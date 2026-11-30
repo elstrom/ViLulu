@@ -1,0 +1,497 @@
+{
+  "session_id": "session_20261130_204139",
+  "updated_at": "2026-11-30T20:49:40.332557+07:00",
+  "total_turns": 16,
+  "turns": [
+    {
+      "timestamp": "2026-11-30T20:42:00.445288+07:00",
+      "task_id": "task-000001",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "kamu siapa",
+      "lulu_reply": "Halo Kak! Kenalin aku Lulu, host virtual paling heboh di sini! Senang banget bisa nemenin kalian hari ini, lagi pada santai apa sibuk nih?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 758.6,
+        "ttfa_ms": 4199.89,
+        "total_turn_ms": 6339.83,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.51,
+          "tts_first_chunk_ms": 2879.8
+        },
+        "marks": {
+          "ttft": 758.6,
+          "ttfa": 4199.89,
+          "total_turn": 6339.83
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:42:36.749489+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes dan seru tentang topik ini: Ajak penonton tebak karakter atau bahas anime seru yang lagi viral.. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Wah iya nih, chat sepi banget. Kayak gak ada yang nge-live streaming bareng nih. Kira-kira kalian lagi ngapain aja ya? Sedang nonton anime seru? Yaudah, aku kasih pertanyaan dulu nih. Aku tuh lagi kepikiran nih, ada anime yang lagi booming banget nih, tapi aku lupa judulnya. Ada adegannya yang kayaknya di tengah hutan aja gitu, ada karakter cewek yang kekuatannya bisa ngeliatin masa depan. Kira-kira anime apa ya itu? Nggak usah bingung, kalau nggak tau jawab aja. Yang penting kita ngobrol bareng aja biar gak terlalu sepi.",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1023.62,
+        "ttfa_ms": 3161.08,
+        "total_turn_ms": 20839.32,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.71,
+          "tts_first_chunk_ms": 1804.42
+        },
+        "marks": {
+          "ttft": 1023.62,
+          "ttfa": 3161.08,
+          "total_turn": 20839.32
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:42:52.425302+07:00",
+      "task_id": "task-000003",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "kamu cwk apa cwk?",
+      "lulu_reply": "Cik, aku kerja sebagai host virtual nih! Jadi, aku bisa ngobrol sama kalian semua, main games, bahas anime, pokoknya seru-seruan bareng di sini. Tapi, kalau ditanya kenapa aku jadi host virtual, ya karena aku suka banget ngobrol sama orang-orang, dan ngisi waktu luang. Jadi, sekarang aku bisa bantu kalian ngobrol, dan kalian juga bisa ngobrol sama aku. Win-win kan? Biar ngga boring, nih pertanyaan buat kamu. Apa yang lagi kamu suka banget nih, selain ngobrol sama aku?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 869.51,
+        "ttfa_ms": 2965.92,
+        "total_turn_ms": 15673.07,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.5,
+          "tts_first_chunk_ms": 1727.85
+        },
+        "marks": {
+          "ttft": 869.51,
+          "ttfa": 2965.92,
+          "total_turn": 15673.07
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:43:44.429754+07:00",
+      "task_id": "task-000004",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes dan seru tentang topik ini: Bahas salah satu figur di katalog yaitu Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), ceritakan kenapa detail karakter ini keren.. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Wah, Chi-Chi MASTERLISE ini keren banget nih, buat kalian yang suka Dragon Ball pasti tahu nih. Wajahnya serius banget kayaknya lagi ngumpetin sesuatu, tapi tetep cantik kok. Detailnya itu baju tradisional Jepang yang bagus banget. Kayak di anime gitu, lengkap dengan aksesorisnya. Yang paling keren itu rambutnya, di buat detail banget, kayak rambut asli gitu. Dan yang pasti, Chi-Chi ini super cool karena dia itu, istri Goku dan ibu dari Gohan dan Goten. Dia itu jago memasak, ngurus rumah, dan kalo kesal bisa ngelontorin kata-kata yang bikin Goku takut.",
+      "product_ids": [
+        "PRD-002",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000004",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1207.64,
+        "ttfa_ms": 4728.44,
+        "total_turn_ms": 18075.22,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.09,
+          "tts_first_chunk_ms": 2643.31
+        },
+        "marks": {
+          "ttft": 1207.64,
+          "ttfa": 4728.44,
+          "total_turn": 18075.22
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:44:08.392154+07:00",
+      "task_id": "task-000005",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "itu gak ada yang lain?",
+      "lulu_reply": "Aduh, gitu ya? Masih banyak banget nih karakter Dragon Ball yang keren. Gue cuma sebutin beberapa yang menurut gue paling ikonik. Kalo mau tau yang lain, kamu bisa nonton anime-nya, pasti seru banget! Ada banyak banget karakter Dragon Ball yang keren dan unik, pasti ada yang bikin kamu suka.",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000005",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 1171.14,
+        "ttfa_ms": 4109.95,
+        "total_turn_ms": 10576.19,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.55,
+          "tts_first_chunk_ms": 2248.25
+        },
+        "marks": {
+          "ttft": 1171.14,
+          "ttfa": 4109.95,
+          "total_turn": 10576.19
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:44:35.880772+07:00",
+      "task_id": "task-000006",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes dan seru tentang topik ini: Sapa penonton yang lagi santai nonton dan tanyakan kabar atau rencana mereka hari ini.. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Halo-halo, para penonton setia! Lama nggak ketemu nih, gimana kabar kalian hari ini? Sedang santai-santai sambil nonton live streaming, atau ada rencana seru hari ini? Ceritanya ke aku dong!",
+      "product_ids": [
+        "PRD-026"
+      ],
+      "latency": {
+        "turn_id": "task-000006",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1109.25,
+        "ttfa_ms": 4372.79,
+        "total_turn_ms": 8124.68,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.77,
+          "tts_first_chunk_ms": 2501.78
+        },
+        "marks": {
+          "ttft": 1109.25,
+          "ttfa": 4372.79,
+          "total_turn": 8124.68
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:44:53.706653+07:00",
+      "task_id": "task-000007",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "kuji lain ada gak min",
+      "lulu_reply": "Wah, pertanyaan bagus nih! Kalau yang lain, ada banyak banget kok! Tapi, aku nggak bisa kasih bocoran detailnya dulu biar makin seru. Nanti kalian bisa cek sendiri deh di katalog kita, atau liat di website kita. Banyak banget pilihan keren yang bisa bikin kalian ketagihan. Ada yang suka anime fantasy, ada yang suka anime action, ada juga yang suka anime komedi. Pokoknya lengkap banget! Nah, kamu suka genre anime apa? Kalo udah ngerti genre favorit kamu, cari deh yang cocok di katalog kita.",
+      "product_ids": [
+        "PRD-019",
+        "PRD-026",
+        "PRD-024"
+      ],
+      "latency": {
+        "turn_id": "task-000007",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 1126.75,
+        "ttfa_ms": 3905.29,
+        "total_turn_ms": 17822.24,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.63,
+          "tts_first_chunk_ms": 2169.08
+        },
+        "marks": {
+          "ttft": 1126.75,
+          "ttfa": 3905.29,
+          "total_turn": 17822.24
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:45:35.415204+07:00",
+      "task_id": "task-000008",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes dan seru tentang topik ini: Bahas jurus atau momen paling berkesan dari seri World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z).. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "World Martial Arts Tournament Announcer MASTERLISE? Aduh, kalo inget momen-momen di turnamen itu, pasti langsung inget beberapa jurus yang keren banget! Ada jurus Kamehameha Goku yang selalu bikin gempar, Terus ada juga Special Beam Cannon dari Piccolo yang super mematikan. Tapi yang paling bikin aku tegang tuh, jurus Spirit Bomb dari Goku yang bisa bikin lawan-lawannya langsung ketakutan. Saking kerennya, turnamen itu selalu bikin aku penasaran dengan jurus baru yang bakal keluar di setiap pertarungannya. Kalian gimana nih, momen World Martial Arts Tournament Announcer MASTERLISE yang paling berkesan buat kalian?",
+      "product_ids": [
+        "PRD-004",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000008",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1410.21,
+        "ttfa_ms": 3921.98,
+        "total_turn_ms": 17352.11,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.66,
+          "tts_first_chunk_ms": 2117.95
+        },
+        "marks": {
+          "ttft": 1410.21,
+          "ttfa": 3921.98,
+          "total_turn": 17352.11
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:45:46.336105+07:00",
+      "task_id": "task-000009",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "yu gi oh ada gak min",
+      "lulu_reply": "Yu-Gi-Oh? Wah, pertanyaan bagus nih! Kalo Yu-Gi-Oh, aku suka banget sama karakter-karakternya yang keren, dan kartu-kartunya yang unik. Kamu pecinta Yu-Gi-Oh juga? Kartu mana yang paling sering kamu pakai? Atau karakter mana yang paling kamu suka?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000009",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 1221.53,
+        "ttfa_ms": 5879.47,
+        "total_turn_ms": 10917.94,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.25,
+          "tts_first_chunk_ms": 3100.87
+        },
+        "marks": {
+          "ttft": 1221.53,
+          "ttfa": 5879.47,
+          "total_turn": 10917.94
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:46:38.546112+07:00",
+      "task_id": "task-000010",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes dan seru tentang topik ini: Ceritain hal lucu atau fakta menarik seputar dunia anime ke penonton.. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Wah, chat lagi sepi ya. Kayak lagi di kelas yang suasana nya malam hari gitu. Padahal, aku punya cerita anime yang lucu banget nih! Tahu gak sih kalau di anime \"Sailor Moon\", Tuxedo Mask itu suka banget pakai mask tapi sebenarnya dia itu rich boy gitu loh. Dan dia punya kebiasaan yang unik banget, dia suka ngasih bunga mawar merah ke Sailor Moon, tapi bunga itu selalu mekar sempurna! Serius deh, aku penasaran juga, gimana caranya dia ngasih bunga yang selalu mekar sempurna gitu. Kalian juga pernah nonton anime lucu kayak gitu? Ceritain dong!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000010",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 992.79,
+        "ttfa_ms": 4254.95,
+        "total_turn_ms": 18028.45,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.85,
+          "tts_first_chunk_ms": 2437.58
+        },
+        "marks": {
+          "ttft": 992.79,
+          "ttfa": 4254.95,
+          "total_turn": 18028.45
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:47:14.942085+07:00",
+      "task_id": "task-000012",
+      "priority": 1,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "nyanyi dong min apa aja coba",
+      "lulu_reply": "Aduh Kak, kamu tau kan aku tuh bukan penyanyi profesional. Tapi kalau lagu-lagu dangdut aku bisa nyanyiin, gimana? Mau aku nyanyikan lagu \"Intip-intip\" atau \"Bintang Kehidupan\" nih?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000012",
+        "priority": 1,
+        "source": "chat",
+        "ttft_ms": 4434.67,
+        "ttfa_ms": 7253.16,
+        "total_turn_ms": 11258.77,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.95,
+          "tts_first_chunk_ms": 2285.33
+        },
+        "marks": {
+          "ttft": 4434.67,
+          "ttfa": 7253.16,
+          "total_turn": 11258.77
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:47:39.684239+07:00",
+      "task_id": "task-000013",
+      "priority": 1,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "nyanyi dong min apa aja coba",
+      "lulu_reply": "Wah, kamu mau aku nyanyi nih? Serius aja? Aku bukan penyanyi profesional kok, tapi kalau lagu-lagu dangdut aku bisa nyanyiin. Mau aku nyanyikan lagu \"Intip-intip\" atau \"Bintang Kehidupan\" nih?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000013",
+        "priority": 1,
+        "source": "chat",
+        "ttft_ms": 1917.72,
+        "ttfa_ms": 4084.99,
+        "total_turn_ms": 9769.51,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.01,
+          "tts_first_chunk_ms": 1799.9
+        },
+        "marks": {
+          "ttft": 1917.72,
+          "ttfa": 4084.99,
+          "total_turn": 9769.51
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:47:59.239931+07:00",
+      "task_id": "task-000014",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "iya nyanyi aja",
+      "lulu_reply": "Oke, oke! Kamu mau aku nyanyi, ya? Wah, semangat nih! Gimana nih, kamu suka lagu dangdut atau lagu pop?",
+      "product_ids": [
+        "PRD-020"
+      ],
+      "latency": {
+        "turn_id": "task-000014",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 1849.61,
+        "ttfa_ms": 4302.65,
+        "total_turn_ms": 7721.47,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.27,
+          "tts_first_chunk_ms": 1981.46
+        },
+        "marks": {
+          "ttft": 1849.61,
+          "ttfa": 4302.65,
+          "total_turn": 7721.47
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:48:27.465823+07:00",
+      "task_id": "task-000015",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes dan seru tentang topik ini: Bahas salah satu figur di katalog yaitu Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), ceritakan kenapa detail karakter ini keren.. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Tumbler? Wah, kalo tumbler nih, aku suka yang desainnya unik kayak gitu. Tumbler yang dari seri Dragon Ball ini keren banget, karena gambarnya detail banget kayak di anime asli. Aku bayangin kalo kita pakai tumbler ini sambil minum minuman dingin, pasti lebih seru deh ngeliat gambar Goku atau Vegeta di atasnya! Pokoknya, tumbler ini cocok banget buat kamu yang suka Dragon Ball dan mau tampil keren sambil minum.",
+      "product_ids": [
+        "PRD-007",
+        "PRD-005",
+        "PRD-001"
+      ],
+      "latency": {
+        "turn_id": "task-000015",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2135.38,
+        "ttfa_ms": 5149.75,
+        "total_turn_ms": 13155.31,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.37,
+          "tts_first_chunk_ms": 2277.35
+        },
+        "marks": {
+          "ttft": 2135.38,
+          "ttfa": 5149.75,
+          "total_turn": 13155.31
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:48:58.503084+07:00",
+      "task_id": "task-000016",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes dan seru tentang topik ini: Sapa penonton yang lagi santai nonton dan tanyakan kabar atau rencana mereka hari ini.. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Halo-halo, para penonton setia! Lama nggak ketemu nih, gimana kabar kalian hari ini? Sedang santai-santai sambil nonton live streaming, atau ada rencana seru hari ini? Ceritanya ke aku dong!",
+      "product_ids": [
+        "PRD-026"
+      ],
+      "latency": {
+        "turn_id": "task-000016",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1762.03,
+        "ttfa_ms": 5146.39,
+        "total_turn_ms": 8959.54,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.71,
+          "tts_first_chunk_ms": 2596.99
+        },
+        "marks": {
+          "ttft": 1762.03,
+          "ttfa": 5146.39,
+          "total_turn": 8959.54
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:49:40.332550+07:00",
+      "task_id": "task-000017",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes dan seru tentang topik ini: Bahas jurus atau momen paling berkesan dari seri Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z).. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Visual Sheet nih, seru banget ya! Aku suka banget liat gambar-gambar karakter di Visual Sheet itu, detailnya keren banget kayak di anime asli. Tapi kalo ngomongin momen paling berkesan, aku inget banget pas Goku pake Super Saiyan buat pertama kalinya melawan Frieza. Gimana rasanya jadi kuat kayak gitu, bisa ngalahin musuh yang super kuat, pasti keren banget! Kalian punya momen paling berkesan dari Visual Sheet lainnya? Ceritain dong!",
+      "product_ids": [
+        "PRD-009",
+        "PRD-005",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000017",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2044.93,
+        "ttfa_ms": 4248.53,
+        "total_turn_ms": 15547.69,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.87,
+          "tts_first_chunk_ms": 1879.98
+        },
+        "marks": {
+          "ttft": 2044.93,
+          "ttfa": 4248.53,
+          "total_turn": 15547.69
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

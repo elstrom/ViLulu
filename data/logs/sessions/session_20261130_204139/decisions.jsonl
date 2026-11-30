@@ -1,0 +1,13 @@
+{"timestamp": "2026-11-30T20:41:54.101932+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "kamu siapa"}
+{"timestamp": "2026-11-30T20:42:22.449740+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "kamu cwk apa cwk?"}
+{"timestamp": "2026-11-30T20:43:57.812126+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "itu gak ada yang lain?"}
+{"timestamp": "2026-11-30T20:44:30.308111+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "kuji lain ada gak min"}
+{"timestamp": "2026-11-30T20:45:34.079369+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "yu gi oh ada gak min"}
+{"timestamp": "2026-11-30T20:45:48.046878+07:00", "decision": "IGNORED", "reason": "cooldown_dropped", "platform": "tiktok", "username": "Tester", "priority": null, "text": "nyanyi dong min apa aja coba"}
+{"timestamp": "2026-11-30T20:47:03.679715+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 1, "text": "nyanyi dong min apa aja coba"}
+{"timestamp": "2026-11-30T20:47:07.310762+07:00", "decision": "IGNORED", "reason": "cooldown_dropped", "platform": "tiktok", "username": "Tester", "priority": null, "text": "nyanyi dong min apa aja coba"}
+{"timestamp": "2026-11-30T20:47:08.782575+07:00", "decision": "IGNORED", "reason": "cooldown_dropped", "platform": "tiktok", "username": "Tester", "priority": null, "text": "nyanyi dong min apa aja coba"}
+{"timestamp": "2026-11-30T20:47:29.911884+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 1, "text": "nyanyi dong min apa aja coba"}
+{"timestamp": "2026-11-30T20:47:31.526991+07:00", "decision": "IGNORED", "reason": "cooldown_dropped", "platform": "tiktok", "username": "Tester", "priority": null, "text": "nyanyi dong min apa aja cobanyanyi dong min apa aja cobanyanyi dong min apa aja coba"}
+{"timestamp": "2026-11-30T20:47:32.142584+07:00", "decision": "IGNORED", "reason": "cooldown_dropped", "platform": "tiktok", "username": "Tester", "priority": null, "text": "nyanyi dong min apa aja coba"}
+{"timestamp": "2026-11-30T20:47:51.515165+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "iya nyanyi aja"}

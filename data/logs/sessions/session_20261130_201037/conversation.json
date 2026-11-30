@@ -1,0 +1,271 @@
+{
+  "session_id": "session_20261130_201037",
+  "updated_at": "2026-11-30T20:15:24.841487+07:00",
+  "total_turns": 8,
+  "turns": [
+    {
+      "timestamp": "2026-11-30T20:10:58.786135+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Spil santai hadiah Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) (Ichiban Kuji) — ceritain kenapa figur/hadiah ini keren buat dikoleksi.",
+      "lulu_reply": "\"Kalian nge-live stream bareng Lulu nih, asyik banget! Goku MASTERLISE ini keren banget buat dikoleksi, pose-nya epic dan detailnya bagus banget, pasti bikin koleksi kalian jadi makin kece! \"",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 933.59,
+        "ttfa_ms": 3150.19,
+        "total_turn_ms": 6207.81,
+        "durations_ms": {
+          "hybrid_rag_ms": 6.47,
+          "tts_first_chunk_ms": 1747.88
+        },
+        "marks": {
+          "ttft": 933.59,
+          "ttfa": 3150.19,
+          "total_turn": 6207.81
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:12:53.804086+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ajak penonton yang lagi nonton buat ngobrol atau tanya soal seri Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) yang masih tersedia.",
+      "lulu_reply": "\"Hai guys! Ada yang penasaran sama Chi-Chi MASTERLISE nih? Yuk kita ngobrol soal seri ini, siapa tau ada yang udah punya atau mau koleksinya! \"",
+      "product_ids": [
+        "PRD-002",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1138.61,
+        "ttfa_ms": 2880.62,
+        "total_turn_ms": 4449.36,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.29,
+          "tts_first_chunk_ms": 1093.34
+        },
+        "marks": {
+          "ttft": 1138.61,
+          "ttfa": 2880.62,
+          "total_turn": 4449.36
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:13:19.144396+07:00",
+      "task_id": "task-000003",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ngobrol random tapi nyambung soal karakter/seri dari Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) dengan gaya host live yang asyik.",
+      "lulu_reply": "\"Piccolo tuh jago banget jaga Z Fighters, apalagi dengan jurusnya yang spesial! Siapa nih yang suka sama Piccolo? \"",
+      "product_ids": [
+        "PRD-003",
+        "PRD-001",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1300.38,
+        "ttfa_ms": 2650.81,
+        "total_turn_ms": 4654.3,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.81,
+          "tts_first_chunk_ms": 893.66
+        },
+        "marks": {
+          "ttft": 1300.38,
+          "ttfa": 2650.81,
+          "total_turn": 4654.3
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:13:44.525092+07:00",
+      "task_id": "task-000004",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Spil santai hadiah World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) (Ichiban Kuji) — ceritain kenapa figur/hadiah ini keren buat dikoleksi.",
+      "lulu_reply": "\"Wah, World Martial Arts Tournament Announcer MASTERLISE ini keren banget nih buat koleksi! Penampilannya elegan, cocok banget buat melengkapi koleksi Dragon Ball kalian! \"",
+      "product_ids": [
+        "PRD-004",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000004",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1401.06,
+        "ttfa_ms": 3350.85,
+        "total_turn_ms": 4864.29,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.08,
+          "tts_first_chunk_ms": 1230.62
+        },
+        "marks": {
+          "ttft": 1401.06,
+          "ttfa": 3350.85,
+          "total_turn": 4864.29
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:14:09.118159+07:00",
+      "task_id": "task-000005",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ajak penonton yang lagi nonton buat ngobrol atau tanya soal seri DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) yang masih tersedia.",
+      "lulu_reply": "\"Hmm, ada yang suka sama DRAGON ARCHIVES nih? Keren banget kan, waktunya ngobrol soal DRAGON ARCHIVES! \"",
+      "product_ids": [
+        "PRD-005",
+        "PRD-001",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000005",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1506.9,
+        "ttfa_ms": 2934.41,
+        "total_turn_ms": 4304.24,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.2,
+          "tts_first_chunk_ms": 980.14
+        },
+        "marks": {
+          "ttft": 1506.9,
+          "ttfa": 2934.41,
+          "total_turn": 4304.24
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:14:34.808130+07:00",
+      "task_id": "task-000006",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ngobrol random tapi nyambung soal karakter/seri dari Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) dengan gaya host live yang asyik.",
+      "lulu_reply": "\"Hmm, Dragon Stand Collection ini tuh keren banget ya! Aku suka desainnya yang simple tapi elegan, cocok buat dipake di meja kerja atau di kamar! \"",
+      "product_ids": [
+        "PRD-006",
+        "PRD-005",
+        "PRD-001"
+      ],
+      "latency": {
+        "turn_id": "task-000006",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1663.24,
+        "ttfa_ms": 3245.98,
+        "total_turn_ms": 4833.05,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.95,
+          "tts_first_chunk_ms": 1100.48
+        },
+        "marks": {
+          "ttft": 1663.24,
+          "ttfa": 3245.98,
+          "total_turn": 4833.05
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:14:59.786177+07:00",
+      "task_id": "task-000007",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Spil santai hadiah Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) (Ichiban Kuji) — ceritain kenapa figur/hadiah ini keren buat dikoleksi.",
+      "lulu_reply": "\"Eits, ada yang suka minum sambil nge-fans Dragon Ball? Tumbler ini bisa jadi pilihan nih, keren buat dibawa kemana-mana! \"",
+      "product_ids": [
+        "PRD-007",
+        "PRD-001",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000007",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1540.12,
+        "ttfa_ms": 3241.37,
+        "total_turn_ms": 4645.47,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.08,
+          "tts_first_chunk_ms": 1086.93
+        },
+        "marks": {
+          "ttft": 1540.12,
+          "ttfa": 3241.37,
+          "total_turn": 4645.47
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:15:24.841480+07:00",
+      "task_id": "task-000008",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ajak penonton yang lagi nonton buat ngobrol atau tanya soal seri Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) yang masih tersedia.",
+      "lulu_reply": "\"Hai guys! Ada yang suka sama Round Plate ini? Yuk kita bahas, siapa tau ada yang udah punya atau mau koleksinya! \"",
+      "product_ids": [
+        "PRD-008",
+        "PRD-001",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000008",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1624.54,
+        "ttfa_ms": 3048.06,
+        "total_turn_ms": 4527.1,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.89,
+          "tts_first_chunk_ms": 926.16
+        },
+        "marks": {
+          "ttft": 1624.54,
+          "ttfa": 3048.06,
+          "total_turn": 4527.1
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

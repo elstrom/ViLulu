@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViLulu — Studio Operator Console</title>
+  <link rel="stylesheet" href="/dashboard-static/dashboard.css" />
+</head>
+<body>
+  <header class="studio-header">
+    <div class="brand-cluster">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+          <line x1="12" x2="12" y1="19" y2="22" />
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <div class="brand-title-row">
+          <h1>ViLulu Studio</h1>
+        </div>
+        <p class="brand-subtitle">Konsol Operator AI Live Stream Shopping</p>
+      </div>
+    </div>
+
+    <div class="emergency-controls" role="group" aria-label="Kontrol Darurat Siaran">
+      <button id="btn-mute" class="btn btn-warning" type="button">
+        <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="23" x2="17" y1="9" y2="15" />
+          <line x1="17" x2="23" y1="9" y2="15" />
+        </svg>
+        <span id="btn-mute-label">Mute Suara</span>
+      </button>
+      <button id="btn-pause" class="btn btn-secondary" type="button">
+        <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" />
+          <rect x="14" y="4" width="4" height="16" />
+        </svg>
+        <span id="btn-pause-label">Pause Live</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="surface live-surface" aria-labelledby="live-feed-heading">
+      <div class="surface-head">
+        <h2 id="live-feed-heading">Arus Interaksi Siaran</h2>
+        <div class="segmented-tabs" role="tablist" aria-label="Tampilan Interaksi">
+          <button id="tab-chat" class="seg-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="chat-list">
+            Chat Penonton <span id="chat-count" class="count-chip tabular">0</span>
+          </button>
+          <button id="tab-reply" class="seg-tab" type="button" role="tab" aria-selected="false" aria-controls="reply-list">
+            Balasan Lulu <span id="reply-count" class="count-chip tabular">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="chat-list" class="feed-stream" role="tabpanel" aria-labelledby="tab-chat" aria-live="polite">
+        <div class="empty-state">Belum ada chat penonton yang masuk.</div>
+      </div>
+      <div id="reply-list" class="feed-stream is-hidden" role="tabpanel" aria-labelledby="tab-reply" aria-live="polite">
+        <div class="empty-state">Belum ada balasan dari Lulu.</div>
+      </div>
+
+      <form id="test-chat-form" class="whisper-bar">
+        <label class="sr-only" for="test-chat-input">Ketik pesan uji coba ke Lulu</label>
+        <input id="test-chat-input" type="text" placeholder="Ketik pesan uji coba ke Lulu (misal: Ada hadiah apa aja di kuji ini?)" autocomplete="off" />
+        <button id="btn-send-test-chat" class="btn btn-primary" type="submit">Kirim</button>
+      </form>
+    </section>
+
+    <aside class="surface workbench-surface" aria-label="Pengaturan Studio dan Katalog">
+      <nav class="workbench-nav" role="tablist" aria-label="Menu Pengaturan">
+        <button id="workbench-tab-catalog" class="wb-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="workbench-catalog">
+          Katalog &amp; Kuji
+        </button>
+        <button id="workbench-tab-faq" class="wb-tab" type="button" role="tab" aria-selected="false" aria-controls="workbench-faq">
+          FAQ Toko
+        </button>
+        <button id="workbench-tab-persona" class="wb-tab" type="button" role="tab" aria-selected="false" aria-controls="workbench-persona">
+          Persona &amp; Guardrail
+        </button>
+        <button id="workbench-tab-tts" class="wb-tab" type="button" role="tab" aria-selected="false" aria-controls="workbench-tts">
+          Suara Lulu
+        </button>
+      </nav>
+
+      <div id="workbench-catalog" class="wb-pane" role="tabpanel" aria-labelledby="workbench-tab-catalog">
+        <div class="sub-section">
+          <div class="sub-head">
+            <h2>Impor Seri Kuji</h2>
+            <span id="kuji-import-status" class="status-note" aria-live="polite"></span>
+          </div>
+          <form id="kuji-import-form" class="control-form">
+            <label for="kuji-name-input">Nama seri atau URL Ichiban Kuji</label>
+            <div class="input-row">
+              <input id="kuji-name-input" type="text" placeholder="Contoh: Ichiban Kuji NARUTO Shippuden" />
+              <button id="btn-search-kuji" class="btn btn-primary" type="submit">Cari</button>
+              <button id="btn-toggle-manual-kuji" class="btn btn-secondary" type="button">Manual</button>
+            </div>
+          </form>
+
+          <form id="kuji-manual-form" class="control-form is-hidden" style="margin-top: 10px;">
+            <label for="manual-kuji-series">Nama Seri Kuji (Manual)</label>
+            <input id="manual-kuji-series" type="text" placeholder="Contoh: Ichiban Kuji Saint Seiya - Gold Saints Arc" />
+            <label for="manual-kuji-prizes">Daftar Hadiah (1 per baris)</label>
+            <textarea id="manual-kuji-prizes" class="code-editor" rows="4" placeholder="Prize A - Gemini Saga&#10;Prize B - Virgo Shaka&#10;Last One - Athena"></textarea>
+            <button id="btn-save-manual-kuji" class="btn btn-primary" type="submit">Simpan Kuji Manual</button>
+          </form>
+
+          <div id="kuji-preview-card" class="kuji-preview is-hidden">
+            <img id="kuji-preview-img" class="kuji-cover is-hidden" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Cover Kuji" />
+            <div class="kuji-preview-info">
+              <div class="kuji-preview-text">
+                <h3 id="kuji-preview-title"></h3>
+                <p id="kuji-preview-meta" class="status-note tabular"></p>
+              </div>
+              <button id="btn-save-kuji" class="btn btn-primary" type="button">Simpan ke Katalog</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-section">
+          <div class="sub-head">
+            <h2>Katalog Produk</h2>
+            <span id="catalog-count" class="status-note tabular">0 item</span>
+          </div>
+          <div id="catalog-list" class="catalog-stream">
+            <div class="empty-state">Katalog produk masih kosong.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="workbench-faq" class="wb-pane is-hidden" role="tabpanel" aria-labelledby="workbench-tab-faq">
+        <div class="sub-section">
+          <div class="sub-head">
+            <h2>Tambah FAQ Toko</h2>
+            <span id="faq-status" class="status-note" aria-live="polite"></span>
+          </div>
+          <form id="faq-add-form" class="control-form">
+            <label for="faq-question-input">Pertanyaan Penonton</label>
+            <input id="faq-question-input" type="text" placeholder="Misal: Apakah bisa COD atau kirim hari ini?" />
+            <label for="faq-answer-input">Jawaban Lulu</label>
+            <textarea id="faq-answer-input" class="text-area" rows="3" placeholder="Tulis jawaban singkat dan jelas..."></textarea>
+            <div class="form-actions">
+              <button id="btn-add-faq" class="btn btn-primary" type="submit">Tambah FAQ</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="sub-section">
+          <div class="sub-head">
+            <h2>Daftar FAQ Aktif</h2>
+          </div>
+          <div id="faq-list" class="catalog-stream">
+            <div class="empty-state">Belum ada FAQ tersimpan.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="workbench-persona" class="wb-pane is-hidden" role="tabpanel" aria-labelledby="workbench-tab-persona">
+        <div class="sub-section">
+          <div class="sub-head">
+            <h2>Persona &amp; Guardrail</h2>
+            <button id="btn-save-persona" class="btn btn-primary" type="button">Simpan &amp; Terapkan</button>
+          </div>
+          <p class="status-note" id="persona-status" aria-live="polite">Mengubah <code>persona_lulu.yaml</code> tanpa restart server.</p>
+
+          <div class="control-form">
+            <label for="persona-prompt-input">System Prompt Lulu</label>
+            <textarea id="persona-prompt-input" class="code-editor" rows="8"></textarea>
+          </div>
+
+          <div class="control-form">
+            <label for="persona-fallback-input">Safe Fallback Text</label>
+            <textarea id="persona-fallback-input" class="code-editor" rows="3"></textarea>
+          </div>
+
+          <div class="control-form">
+            <label for="persona-claims-input">Kata / Klaim Terlarang (1 per baris)</label>
+            <textarea id="persona-claims-input" class="code-editor" rows="4"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div id="workbench-tts" class="wb-pane is-hidden" role="tabpanel" aria-labelledby="workbench-tab-tts">
+        <div class="sub-section">
+          <div class="sub-head">
+            <h2>Pengaturan Suara (F5-TTS)</h2>
+            <button id="btn-save-tts" class="btn btn-primary" type="button">Simpan Suara</button>
+          </div>
+          <p class="status-note" id="tts-status" aria-live="polite">Langsung aktif pada balasan berikutnya tanpa restart.</p>
+
+          <div class="tts-triple-row" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+            <div class="control-form">
+              <label for="tts-speed-input">Kecepatan (Speed)</label>
+              <input id="tts-speed-input" type="number" step="0.05" min="0.5" max="2.0" value="1.05" />
+            </div>
+
+            <div class="control-form">
+              <label for="tts-steps-input">Kualitas (NFE Steps)</label>
+              <input id="tts-steps-input" type="number" step="2" min="8" max="64" value="16" />
+            </div>
+          </div>
+
+          <div class="control-form" style="margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--border-subtle, #334155);">
+            <label><strong>Rekam Sampel Suara Lulu (3 - 6 Detik)</strong></label>
+            <div class="control-form" style="margin-bottom: 10px;">
+              <label for="mic-select">Pilih Perangkat Mikrofon</label>
+              <select id="mic-select" class="code-editor" style="height: 38px; padding: 6px 10px;">
+                <option value="">Default Mikrofon</option>
+              </select>
+            </div>
+            <p class="status-note" style="margin-bottom: 8px;">Ucapkan teks rekomendasi di bawah ini dengan ceria &amp; santai:</p>
+            <blockquote style="margin: 0 0 10px 0; padding: 8px 12px; background: rgba(255,255,255,0.05); border-left: 3px solid #10b981; border-radius: 4px; font-style: italic;">
+              "Halo semuanya! Selamat datang di live shopping bareng aku, yuk kepoin hadiah keren hari ini!"
+            </blockquote>
+            <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
+              <button id="btn-record-audio" class="btn btn-warning" type="button">Mulai Rekam</button>
+              <button id="btn-stop-record" class="btn btn-danger is-hidden" type="button">Stop Rekam</button>
+              <audio id="audio-record-preview" controls class="is-hidden" style="height: 36px;"></audio>
+            </div>
+            <button id="btn-upload-record" class="btn btn-primary is-hidden" type="button">Potong Hening &amp; Simpan Sampel</button>
+            <p id="record-status" class="status-note" style="margin-top: 6px;" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/dashboard-static/dashboard.js"></script>
+</body>
+</html>

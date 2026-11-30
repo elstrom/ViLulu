@@ -1,0 +1,80 @@
+{
+  "bridge_check": {
+    "text": "Sebentar ya Kak, Lulu cek dulu stok etalasenya!",
+    "pcm_bytes": 211968,
+    "sample_rate": 24000,
+    "engine": "edge_tts"
+  },
+  "bridge_search": {
+    "text": "Tunggu sebentar ya Kak, Lulu cariin info lengkapnya dulu!",
+    "pcm_bytes": 224640,
+    "sample_rate": 24000,
+    "engine": "edge_tts"
+  },
+  "bridge_slow_llm": {
+    "text": "Wah pertanyaannya seru banget Kak, bentar ya Lulu jelasin detailnya!",
+    "pcm_bytes": 246528,
+    "sample_rate": 24000,
+    "engine": "edge_tts"
+  },
+  "welcome_join": {
+    "text": "Halo Kakak yang baru bergabung di live Lulu! Selamat datang ya, langsung tanya aja produk favoritnya!",
+    "pcm_bytes": 404352,
+    "sample_rate": 24000,
+    "engine": "edge_tts"
+  },
+  "thanks_gift": {
+    "text": "Wah makasih banyak gift-nya Kak! Semoga rezekinya makin lancar ya!",
+    "pcm_bytes": 293760,
+    "sample_rate": 24000,
+    "engine": "edge_tts"
+  },
+  "thanks_follow": {
+    "text": "Makasih sudah follow Lulu Kak! Jangan lupa klaim voucher tokonya ya!",
+    "pcm_bytes": 285696,
+    "sample_rate": 24000,
+    "engine": "edge_tts"
+  },
+  "cta_checkout": {
+    "text": "Yuk langsung klik keranjang dan checkout sekarang sebelum promo dan stoknya habis ya Kak!",
+    "pcm_bytes": 267264,
+    "sample_rate": 24000,
+    "engine": "edge_tts"
+  },
+  "faq_FAQ-001": {
+    "text": "Bisa banget Kak! Semua etalase di live Lulu mendukung pembayaran COD (bayar di tempat), transfer bank, e-wallet, maupun cicilan resmi di keranjang platform.",
+    "pcm_bytes": 579456,
+    "sample_rate": 24000,
+    "engine": "edge_tts"
+  },
+  "faq_FAQ-002": {
+    "text": "Pengiriman langsung dari gudang resmi Lulu di Jakarta Barat Kak. Pesanan yang masuk sebelum jam 16.00 WIB langsung kami proses dan kirim di hari yang sama!",
+    "pcm_bytes": 535680,
+    "sample_rate": 24000,
+    "engine": "edge_tts"
+  },
+  "faq_FAQ-003": {
+    "text": "Seratus persen original bergaransi toko resmi Kak! Seluruh skincare dan kosmetik di etalase sudah terdaftar resmi di BPOM dan tersegel pabrik.",
+    "pcm_bytes": 505728,
+    "sample_rate": 24000,
+    "engine": "edge_tts"
+  },
+  "faq_FAQ-004": {
+    "text": "Tenang Kak, ada garansi pengembalian 7 hari dengan syarat melampirkan video unboxing tanpa jeda. Untuk produk elektronik VeloTech, garansi resmi tukar baru berlaku 12 bulan!",
+    "pcm_bytes": 645120,
+    "sample_rate": 24000,
+    "engine": "edge_tts"
+  },
+  "faq_FAQ-005": {
+    "text": "Jangan lupa klik tombol klaim voucher toko di ikon keranjang kiri bawah sebelum checkout ya Kak, supaya potongan harga live dan gratis ongkir otomatis kepakai!",
+    "pcm_bytes": 490752,
+    "sample_rate": 24000,
+    "engine": "edge_tts"
+  },
+  "faq_FAQ-006": {
+    "text": "Stok di keranjang etalase diperbarui real-time setiap menit Kak. Selama tombol beli masih bisa diklik, berarti barangnya masih ready untuk langsung di-checkout!",
+    "pcm_bytes": 543744,
+    "sample_rate": 24000,
+    "engine": "edge_tts"
+  }
+}

@@ -1,0 +1,878 @@
+{
+  "session_id": "session_20261130_201713",
+  "updated_at": "2026-11-30T20:26:51.192572+07:00",
+  "total_turns": 27,
+  "turns": [
+    {
+      "timestamp": "2026-11-30T20:17:32.194798+07:00",
+      "task_id": "task-000001",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "halo kamu siapa",
+      "lulu_reply": "Halo Kak! Aku Lulu, hostnya live stream Ichiban Kuji dan merchandise anime nih. Yuk, kita cek-cek barang kerennya bareng!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 531.18,
+        "ttfa_ms": 10532.11,
+        "total_turn_ms": 11429.24,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.66,
+          "tts_first_chunk_ms": 9309.82
+        },
+        "marks": {
+          "ttft": 531.18,
+          "ttfa": 10532.11,
+          "total_turn": 11429.24
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:17:43.595333+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Spil santai hadiah Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) (Ichiban Kuji) — ceritain kenapa figur/hadiah ini keren buat dikoleksi.",
+      "lulu_reply": "Guys, kalian lihat hadiah Goku MASTERLISE ini? Wajib banget dikoleksi, pose-nya keren banget, detailnya bagus banget deh!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 888.29,
+        "ttfa_ms": 2583.29,
+        "total_turn_ms": 3666.6,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.68,
+          "tts_first_chunk_ms": 1281.56
+        },
+        "marks": {
+          "ttft": 888.29,
+          "ttfa": 2583.29,
+          "total_turn": 3666.6
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:18:10.354202+07:00",
+      "task_id": "task-000003",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ajak penonton yang lagi nonton buat ngobrol atau tanya soal seri Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) yang masih tersedia.",
+      "lulu_reply": "Kakak-kakak, seru nggak sih kalau punya Chi-Chi MASTERLISE ini? Ada yang udah punya koleksi dari seri ini? Yuk, share di kolom chat!",
+      "product_ids": [
+        "PRD-002",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1477.15,
+        "ttfa_ms": 3454.74,
+        "total_turn_ms": 5245.79,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.15,
+          "tts_first_chunk_ms": 1239.47
+        },
+        "marks": {
+          "ttft": 1477.15,
+          "ttfa": 3454.74,
+          "total_turn": 5245.79
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:18:13.906895+07:00",
+      "task_id": "task-000004",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "lagi apa",
+      "lulu_reply": "Lagi ngobrol sama kalian sambil tunjukin koleksi Ichiban Kuji Dragon Ball nih! Mau lihat yang mana?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000004",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 939.17,
+        "ttfa_ms": 2764.97,
+        "total_turn_ms": 3551.16,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.12,
+          "tts_first_chunk_ms": 1139.94
+        },
+        "marks": {
+          "ttft": 939.17,
+          "ttfa": 2764.97,
+          "total_turn": 3551.16
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:18:34.387699+07:00",
+      "task_id": "task-000005",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ngobrol random tapi nyambung soal karakter/seri dari Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) dengan gaya host live yang asyik.",
+      "lulu_reply": "Wah, seru nih ngomongin Piccolo! Dia kan karakter yang kuat dan setia banget sama Goku, apalagi jago jurus Makankosen!",
+      "product_ids": [
+        "PRD-003",
+        "PRD-001",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000005",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1061.32,
+        "ttfa_ms": 3299.53,
+        "total_turn_ms": 4126.53,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.16,
+          "tts_first_chunk_ms": 1488.4
+        },
+        "marks": {
+          "ttft": 1061.32,
+          "ttfa": 3299.53,
+          "total_turn": 4126.53
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:18:59.598183+07:00",
+      "task_id": "task-000006",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Spil santai hadiah World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) (Ichiban Kuji) — ceritain kenapa figur/hadiah ini keren buat dikoleksi.",
+      "lulu_reply": "Guys, lihat nih, Announcer World Martial Arts Tournament! Pas banget buat koleksi kalian yang suka Dragon Ball, apalagi kalau mau bikin display seru!",
+      "product_ids": [
+        "PRD-004",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000006",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1245.77,
+        "ttfa_ms": 2920.22,
+        "total_turn_ms": 4143.12,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.69,
+          "tts_first_chunk_ms": 1209.82
+        },
+        "marks": {
+          "ttft": 1245.77,
+          "ttfa": 2920.22,
+          "total_turn": 4143.12
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:19:17.042273+07:00",
+      "task_id": "task-000007",
+      "priority": 1,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "kamu cowok apa cewek",
+      "lulu_reply": "Haha, aku Lulu, cewek nih Kak! Senang bisa ngobrol sama kamu di live stream! 😁",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000007",
+        "priority": 1,
+        "source": "chat",
+        "ttft_ms": 986.67,
+        "ttfa_ms": 2461.65,
+        "total_turn_ms": 3358.45,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.31,
+          "tts_first_chunk_ms": 1156.58
+        },
+        "marks": {
+          "ttft": 986.67,
+          "ttfa": 2461.65,
+          "total_turn": 3358.45
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:19:42.898900+07:00",
+      "task_id": "task-000008",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ajak penonton yang lagi nonton buat ngobrol atau tanya soal seri DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) yang masih tersedia.",
+      "lulu_reply": "Guys, DRAGON ARCHIVES ini keren banget nih, cocok buat koleksi kalian yang suka Dragon Ball! Ada yang udah punya nih? Yuk share di kolom chat! 😄",
+      "product_ids": [
+        "PRD-005",
+        "PRD-001",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000008",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1182.61,
+        "ttfa_ms": 2689.69,
+        "total_turn_ms": 5170.29,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.43,
+          "tts_first_chunk_ms": 1130.59
+        },
+        "marks": {
+          "ttft": 1182.61,
+          "ttfa": 2689.69,
+          "total_turn": 5170.29
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:20:07.062641+07:00",
+      "task_id": "task-000009",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ngobrol random tapi nyambung soal karakter/seri dari Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) dengan gaya host live yang asyik.",
+      "lulu_reply": "Wah, seru ya ngomongin Dragon Stand Collection! Pasti jadi display yang keren banget buat koleksi Dragon Ball, apalagi kalau dipake buat bikin mini arena gitu!",
+      "product_ids": [
+        "PRD-006",
+        "PRD-005",
+        "PRD-001"
+      ],
+      "latency": {
+        "turn_id": "task-000009",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1207.64,
+        "ttfa_ms": 2812.51,
+        "total_turn_ms": 4188.87,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.24,
+          "tts_first_chunk_ms": 1182.37
+        },
+        "marks": {
+          "ttft": 1207.64,
+          "ttfa": 2812.51,
+          "total_turn": 4188.87
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:20:11.079586+07:00",
+      "task_id": "task-000010",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "nyanyi dong lulu",
+      "lulu_reply": "Wah, seru nih kalau nyanyi! Tapi aku belum siap nyanyi, hehe. Kamu mau aku nyanyiin lagu apa? 🎤",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000010",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 763.75,
+        "ttfa_ms": 2325.0,
+        "total_turn_ms": 4015.12,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.51,
+          "tts_first_chunk_ms": 1006.84
+        },
+        "marks": {
+          "ttft": 763.75,
+          "ttfa": 2325.0,
+          "total_turn": 4015.12
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:20:32.373672+07:00",
+      "task_id": "task-000011",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Spil santai hadiah Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) (Ichiban Kuji) — ceritain kenapa figur/hadiah ini keren buat dikoleksi.",
+      "lulu_reply": "Guys, lihat nih Tumbler-nya! Cocok banget buat bawa minum sambil nonton Dragon Ball, pasti makin seru nih! 🐉🥤",
+      "product_ids": [
+        "PRD-007",
+        "PRD-001",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000011",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1127.33,
+        "ttfa_ms": 3427.83,
+        "total_turn_ms": 4329.21,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.81,
+          "tts_first_chunk_ms": 1451.8
+        },
+        "marks": {
+          "ttft": 1127.33,
+          "ttfa": 3427.83,
+          "total_turn": 4329.21
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:20:41.657557+07:00",
+      "task_id": "task-000012",
+      "priority": 1,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "lagu apa aja coba yang kamu bisa nyanyi dong",
+      "lulu_reply": "Ooh, lagu apa ya? Hmm, aku bisa nyanyi lagu-lagu upbeat gitu, kayak \"Let It Go\" atau \"Happy\"! Mau aku coba nyanyiin salah satunya? 😊",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000012",
+        "priority": 1,
+        "source": "chat",
+        "ttft_ms": 1589.52,
+        "ttfa_ms": 3487.66,
+        "total_turn_ms": 5229.58,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.47,
+          "tts_first_chunk_ms": 1197.82
+        },
+        "marks": {
+          "ttft": 1589.52,
+          "ttfa": 3487.66,
+          "total_turn": 5229.58
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:20:58.859137+07:00",
+      "task_id": "task-000013",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ajak penonton yang lagi nonton buat ngobrol atau tanya soal seri Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) yang masih tersedia.",
+      "lulu_reply": "Round Plate dari seri ini juga keren banget nih, cocok buat dipajang di meja! Ada yang udah punya nih? Share di kolom chat yuk! 😄",
+      "product_ids": [
+        "PRD-008",
+        "PRD-001",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000013",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1671.56,
+        "ttfa_ms": 3227.52,
+        "total_turn_ms": 5643.62,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.53,
+          "tts_first_chunk_ms": 1141.24
+        },
+        "marks": {
+          "ttft": 1671.56,
+          "ttfa": 3227.52,
+          "total_turn": 5643.62
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:21:23.052106+07:00",
+      "task_id": "task-000014",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ngobrol random tapi nyambung soal karakter/seri dari Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) dengan gaya host live yang asyik.",
+      "lulu_reply": "Wah, Visual Sheet-nya keren banget nih! Bisa jadi koleksi yang keren buat kalian yang suka Dragon Ball, apalagi kalau dipajang bareng-bareng. 🤩",
+      "product_ids": [
+        "PRD-009",
+        "PRD-001",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000014",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1847.61,
+        "ttfa_ms": 3372.4,
+        "total_turn_ms": 4653.8,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.61,
+          "tts_first_chunk_ms": 1142.31
+        },
+        "marks": {
+          "ttft": 1847.61,
+          "ttfa": 3372.4,
+          "total_turn": 4653.8
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:21:48.542702+07:00",
+      "task_id": "task-000015",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Spil santai hadiah Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) (Ichiban Kuji) — ceritain kenapa figur/hadiah ini keren buat dikoleksi.",
+      "lulu_reply": "Guys, Goku Last One Ver. MASTERLISE ini keren banget nih buat koleksi! Pose-nya jago dan detailnya luar biasa, pasti jadi rebutan! 🤩",
+      "product_ids": [
+        "PRD-010",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000015",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1954.61,
+        "ttfa_ms": 3960.53,
+        "total_turn_ms": 4970.55,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.39,
+          "tts_first_chunk_ms": 1308.37
+        },
+        "marks": {
+          "ttft": 1954.61,
+          "ttfa": 3960.53,
+          "total_turn": 4970.55
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:22:13.985738+07:00",
+      "task_id": "task-000016",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ajak penonton yang lagi nonton buat ngobrol atau tanya soal seri Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) yang masih tersedia.",
+      "lulu_reply": "Hai guys, lagi suka Naruto nggak nih? Naruto Uzumaki Figure ini keren banget buat koleksi, siapa yang udah punya? Yuk share di kolom chat! 😁",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000016",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1771.51,
+        "ttfa_ms": 3216.11,
+        "total_turn_ms": 5245.98,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.91,
+          "tts_first_chunk_ms": 1109.66
+        },
+        "marks": {
+          "ttft": 1771.51,
+          "ttfa": 3216.11,
+          "total_turn": 5245.98
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:22:39.197490+07:00",
+      "task_id": "task-000017",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ngobrol random tapi nyambung soal karakter/seri dari Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) dengan gaya host live yang asyik.",
+      "lulu_reply": "Sasuke Uchiha Figure ini keren banget nih, cocok buat kalian yang suka karakter misterius dan kuat! 🥷🔥 Siapa nih yang fans berat Sasuke?",
+      "product_ids": [
+        "PRD-012",
+        "PRD-014",
+        "PRD-013"
+      ],
+      "latency": {
+        "turn_id": "task-000017",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1964.91,
+        "ttfa_ms": 3435.52,
+        "total_turn_ms": 5285.62,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.2,
+          "tts_first_chunk_ms": 1144.76
+        },
+        "marks": {
+          "ttft": 1964.91,
+          "ttfa": 3435.52,
+          "total_turn": 5285.62
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:23:04.597665+07:00",
+      "task_id": "task-000018",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Spil santai hadiah Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) (Ichiban Kuji) — ceritain kenapa figur/hadiah ini keren buat dikoleksi.",
+      "lulu_reply": "Gaara Figure ini keren banget buat koleksi, guys! Detailnya bagus dan pose-nya keren abis, pasti cocok buat kalian yang suka dengan karakter Gaara! 😎",
+      "product_ids": [
+        "PRD-013",
+        "PRD-011",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000018",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1880.28,
+        "ttfa_ms": 3501.88,
+        "total_turn_ms": 5533.47,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.56,
+          "tts_first_chunk_ms": 1256.25
+        },
+        "marks": {
+          "ttft": 1880.28,
+          "ttfa": 3501.88,
+          "total_turn": 5533.47
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:23:29.812433+07:00",
+      "task_id": "task-000019",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ajak penonton yang lagi nonton buat ngobrol atau tanya soal seri Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) yang masih tersedia.",
+      "lulu_reply": "Guys, Itachi Uchiha Figure ini keren banget nih buat koleksi! Siapa yang suka dengan karakter Itachi? Share di kolom chat yuk! 😎",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-013"
+      ],
+      "latency": {
+        "turn_id": "task-000019",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2087.15,
+        "ttfa_ms": 3912.33,
+        "total_turn_ms": 5596.06,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.07,
+          "tts_first_chunk_ms": 1361.73
+        },
+        "marks": {
+          "ttft": 2087.15,
+          "ttfa": 3912.33,
+          "total_turn": 5596.06
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:23:55.160081+07:00",
+      "task_id": "task-000020",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ngobrol random tapi nyambung soal karakter/seri dari Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) dengan gaya host live yang asyik.",
+      "lulu_reply": "Wah, Art Tumbler ini keren banget nih buat koleksi, apalagi buat kamu yang suka desain karakter NARUTO! Gimana nih, ada favorit karakter NARUTO yang paling suka? 🤔",
+      "product_ids": [
+        "PRD-015",
+        "PRD-013",
+        "PRD-011"
+      ],
+      "latency": {
+        "turn_id": "task-000020",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1919.88,
+        "ttfa_ms": 3705.83,
+        "total_turn_ms": 5784.67,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.15,
+          "tts_first_chunk_ms": 1331.18
+        },
+        "marks": {
+          "ttft": 1919.88,
+          "ttfa": 3705.83,
+          "total_turn": 5784.67
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:24:24.044289+07:00",
+      "task_id": "task-000021",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Spil santai hadiah Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) (Ichiban Kuji) — ceritain kenapa figur/hadiah ini keren buat dikoleksi.",
+      "lulu_reply": "Guys, Rubber Coaster-nya juga keren nih! Coba deh koleksi semua karakter NARUTO-nya, pasti meja kamu makin seru deh! 🤩",
+      "product_ids": [
+        "PRD-016",
+        "PRD-013",
+        "PRD-011"
+      ],
+      "latency": {
+        "turn_id": "task-000021",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6902.59,
+        "ttfa_ms": 8394.14,
+        "total_turn_ms": 9531.05,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.99,
+          "tts_first_chunk_ms": 1078.48
+        },
+        "marks": {
+          "ttft": 6902.59,
+          "ttfa": 8394.14,
+          "total_turn": 9531.05
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:24:45.789231+07:00",
+      "task_id": "task-000022",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ajak penonton yang lagi nonton buat ngobrol atau tanya soal seri Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) yang masih tersedia.",
+      "lulu_reply": "Clear Poster dari seri ini juga keren banget nih, cocok buat dipajang di kamar! Ada yang udah punya nih? Share di kolom chat yuk! 😄",
+      "product_ids": [
+        "PRD-017",
+        "PRD-011",
+        "PRD-013"
+      ],
+      "latency": {
+        "turn_id": "task-000022",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2029.42,
+        "ttfa_ms": 3685.63,
+        "total_turn_ms": 6121.0,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.44,
+          "tts_first_chunk_ms": 1234.28
+        },
+        "marks": {
+          "ttft": 2029.42,
+          "ttfa": 3685.63,
+          "total_turn": 6121.0
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:25:09.716324+07:00",
+      "task_id": "task-000023",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ngobrol random tapi nyambung soal karakter/seri dari Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) dengan gaya host live yang asyik.",
+      "lulu_reply": "Kakashi Hatake nih, karakternya keren banget ya! Nggak cuma jago, tapi juga punya gaya yang unik, apalagi Copy Ninjutsu-nya! 😎",
+      "product_ids": [
+        "PRD-018",
+        "PRD-013",
+        "PRD-011"
+      ],
+      "latency": {
+        "turn_id": "task-000023",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2004.83,
+        "ttfa_ms": 3707.71,
+        "total_turn_ms": 4867.68,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.54,
+          "tts_first_chunk_ms": 1236.65
+        },
+        "marks": {
+          "ttft": 2004.83,
+          "ttfa": 3707.71,
+          "total_turn": 4867.68
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:25:34.904973+07:00",
+      "task_id": "task-000024",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Spil santai hadiah Gemini Saga Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya) (Ichiban Kuji) — ceritain kenapa figur/hadiah ini keren buat dikoleksi.",
+      "lulu_reply": "Gemeni Saga Figure ini keren banget nih buat koleksi! Pose-nya gagah dan detailnya luar biasa, pasti jadi rebutan para fans Saint Seiya! 🤩",
+      "product_ids": [
+        "PRD-019",
+        "PRD-026",
+        "PRD-020"
+      ],
+      "latency": {
+        "turn_id": "task-000024",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2042.49,
+        "ttfa_ms": 3747.34,
+        "total_turn_ms": 4897.36,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.58,
+          "tts_first_chunk_ms": 1272.68
+        },
+        "marks": {
+          "ttft": 2042.49,
+          "ttfa": 3747.34,
+          "total_turn": 4897.36
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:26:00.634385+07:00",
+      "task_id": "task-000025",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ajak penonton yang lagi nonton buat ngobrol atau tanya soal seri Pegasus Seiya Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya) yang masih tersedia.",
+      "lulu_reply": "Guys, Pegasus Seiya Figure ini keren banget nih buat koleksi! Siapa nih yang fans berat Pegasus? Yuk share di kolom chat! 🤩",
+      "product_ids": [
+        "PRD-020",
+        "PRD-019",
+        "PRD-024"
+      ],
+      "latency": {
+        "turn_id": "task-000025",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2039.85,
+        "ttfa_ms": 3849.03,
+        "total_turn_ms": 5456.15,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.61,
+          "tts_first_chunk_ms": 1302.49
+        },
+        "marks": {
+          "ttft": 2039.85,
+          "ttfa": 3849.03,
+          "total_turn": 5456.15
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:26:25.948393+07:00",
+      "task_id": "task-000026",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ngobrol random tapi nyambung soal karakter/seri dari Phoenix Ikki Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya) dengan gaya host live yang asyik.",
+      "lulu_reply": "Phoenix Ikki nih, karakternya keren banget! 🔥 Kostumnya unik dan jurus api-nya juga spektakuler! Siapa nih yang suka dengan Phoenix Ikki? 🤩",
+      "product_ids": [
+        "PRD-021",
+        "PRD-020",
+        "PRD-019"
+      ],
+      "latency": {
+        "turn_id": "task-000026",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2279.31,
+        "ttfa_ms": 3720.97,
+        "total_turn_ms": 5587.21,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.89,
+          "tts_first_chunk_ms": 1062.54
+        },
+        "marks": {
+          "ttft": 2279.31,
+          "ttfa": 3720.97,
+          "total_turn": 5587.21
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:26:51.192566+07:00",
+      "task_id": "task-000027",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Spil santai hadiah Big Metallic Art Sheet (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya) (Ichiban Kuji) — ceritain kenapa figur/hadiah ini keren buat dikoleksi.",
+      "lulu_reply": "Big Metallic Art Sheet ini keren banget nih buat koleksi, guys! Bisa dipajang dan bikin koleksi Saint Seiya kamu makin keren! 🤩",
+      "product_ids": [
+        "PRD-022",
+        "PRD-025",
+        "PRD-019"
+      ],
+      "latency": {
+        "turn_id": "task-000027",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2047.72,
+        "ttfa_ms": 3826.87,
+        "total_turn_ms": 5653.58,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.7,
+          "tts_first_chunk_ms": 1337.65
+        },
+        "marks": {
+          "ttft": 2047.72,
+          "ttfa": 3826.87,
+          "total_turn": 5653.58
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

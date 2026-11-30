@@ -1,0 +1,106 @@
+{
+  "session_id": "session_20261130_200058",
+  "updated_at": "2026-11-30T20:02:09.153378+07:00",
+  "total_turns": 3,
+  "turns": [
+    {
+      "timestamp": "2026-11-30T20:01:18.008477+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Spil santai hadiah Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) (Ichiban Kuji) — ceritain kenapa figur/hadiah ini keren buat dikoleksi.",
+      "lulu_reply": "\"Kalian tahu nggak sih, Kak, Goku MASTERLISE ini keren banget! Pose-nya jagoan banget, cocok banget buat koleksi Dragon Ball Z nih, \"",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 870.69,
+        "ttfa_ms": 3316.88,
+        "total_turn_ms": 4347.52,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.42,
+          "tts_first_chunk_ms": 1828.55
+        },
+        "marks": {
+          "ttft": 870.69,
+          "ttfa": 3316.88,
+          "total_turn": 4347.52
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:01:43.915942+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ajak penonton yang lagi nonton buat ngobrol atau tanya soal seri Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) yang masih tersedia.",
+      "lulu_reply": "\"Eh, kalian suka nggak sama Chi-Chi ini? Masih ada nih, yuk dibicarain bareng! Siapa nih yang pengen punya Chi-Chi MASTERLISE? \"",
+      "product_ids": [
+        "PRD-002",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1014.66,
+        "ttfa_ms": 2514.57,
+        "total_turn_ms": 5085.98,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.21,
+          "tts_first_chunk_ms": 1077.19
+        },
+        "marks": {
+          "ttft": 1014.66,
+          "ttfa": 2514.57,
+          "total_turn": 5085.98
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:02:09.153372+07:00",
+      "task_id": "task-000003",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Ngobrol random tapi nyambung soal karakter/seri dari Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) dengan gaya host live yang asyik.",
+      "lulu_reply": "\"Wah, Piccolo nih karakter yang selalu punya kekuatan dan strategi yang keren ya! Siapa nih yang punya pendapat soal kekuatan Piccolo dibanding karakter lain? \"",
+      "product_ids": [
+        "PRD-003",
+        "PRD-001",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1235.41,
+        "ttfa_ms": 3281.37,
+        "total_turn_ms": 5173.81,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.98,
+          "tts_first_chunk_ms": 1458.35
+        },
+        "marks": {
+          "ttft": 1235.41,
+          "ttfa": 3281.37,
+          "total_turn": 5173.81
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

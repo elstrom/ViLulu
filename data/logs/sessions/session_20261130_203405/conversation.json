@@ -1,0 +1,592 @@
+{
+  "session_id": "session_20261130_203405",
+  "updated_at": "2026-11-30T20:41:28.537124+07:00",
+  "total_turns": 18,
+  "turns": [
+    {
+      "timestamp": "2026-11-30T20:34:27.864148+07:00",
+      "task_id": "task-000001",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "halo lulu kamu siapa",
+      "lulu_reply": "Halo Kak! Kenalin aku Lulu, host virtual paling heboh di sini! Senang banget bisa nemenin kalian hari ini, lagi pada santai apa sibuk nih?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 747.64,
+        "ttfa_ms": 8220.29,
+        "total_turn_ms": 10423.11,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.11,
+          "tts_first_chunk_ms": 6921.03
+        },
+        "marks": {
+          "ttft": 747.64,
+          "ttfa": 8220.29,
+          "total_turn": 10423.11
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:34:42.808087+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Ajak penonton ngobrol santai seputar hari mereka atau anime favorit mereka dengan seru dan hangat.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Haii para viewers! Hari ini seru nggak sih? Atau lagi ada anime keren yang lagi kalian tonton? Ceritain dong anime favorit kalian dan kenapa kalian suka!",
+      "product_ids": [
+        "PRD-003",
+        "PRD-002",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 906.78,
+        "ttfa_ms": 3446.77,
+        "total_turn_ms": 7226.8,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.6,
+          "tts_first_chunk_ms": 2134.97
+        },
+        "marks": {
+          "ttft": 906.78,
+          "ttfa": 3446.77,
+          "total_turn": 7226.8
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:35:10.365733+07:00",
+      "task_id": "task-000003",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Bahas serunya karakter atau anime dari Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) secara santai, tanyakan penonton siapa karakter favorit mereka.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Wah, seru juga nih ngomongin Dragon Ball! Chi-Chi nih, karakternya selalu bikin ngakak ya, apalagi kalau ngomel-ngomel sama Goku. Kalian punya karakter favorit di Dragon Ball gak? Siapa nih yang paling kalian suka?",
+      "product_ids": [
+        "PRD-002",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1163.19,
+        "ttfa_ms": 3662.54,
+        "total_turn_ms": 9614.86,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.87,
+          "tts_first_chunk_ms": 2111.1
+        },
+        "marks": {
+          "ttft": 1163.19,
+          "ttfa": 3662.54,
+          "total_turn": 9614.86
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:35:35.181909+07:00",
+      "task_id": "task-000004",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Bikin obrolan ringan atau tebak-tebakan anime santai ke penonton biar siaran makin asyik dan hidup.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Oke nih, kita coba tebak-tebakan anime! Aku kasih petunjuk, karakternya punya rambut kuning dan suka makan mie instan. Kalian tau karakter siapa nih? Jangan lupa kasih jawaban di kolom chat ya!",
+      "product_ids": [
+        "PRD-003",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000004",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1179.22,
+        "ttfa_ms": 3631.46,
+        "total_turn_ms": 9222.77,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.9,
+          "tts_first_chunk_ms": 2026.25
+        },
+        "marks": {
+          "ttft": 1179.22,
+          "ttfa": 3631.46,
+          "total_turn": 9222.77
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:35:57.774337+07:00",
+      "task_id": "task-000005",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Ajak penonton ngobrol santai seputar hari mereka atau anime favorit mereka dengan seru dan hangat.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Hayooo, lagi apa nih kalian hari ini? Ceritain dong, santai-santai aja biar seru ngobrolnya. Kalau lagi nonton anime apa nih?",
+      "product_ids": [
+        "PRD-003",
+        "PRD-002",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000005",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 868.78,
+        "ttfa_ms": 3156.73,
+        "total_turn_ms": 6659.23,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.12,
+          "tts_first_chunk_ms": 1914.94
+        },
+        "marks": {
+          "ttft": 868.78,
+          "ttfa": 3156.73,
+          "total_turn": 6659.23
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:36:24.483376+07:00",
+      "task_id": "task-000006",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Bahas serunya karakter atau anime dari DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) secara santai, tanyakan penonton siapa karakter favorit mereka.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Dragon Archives keren banget ya, koleksi figurnya selalu bikin gemes. Aku suka banget sama Goku MASTERLISE-nya, pose nya super gagah! Kalian punya karakter favorit dari Dragon Archives gak?",
+      "product_ids": [
+        "PRD-005",
+        "PRD-007",
+        "PRD-001"
+      ],
+      "latency": {
+        "turn_id": "task-000006",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1358.34,
+        "ttfa_ms": 4194.13,
+        "total_turn_ms": 8195.74,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.47,
+          "tts_first_chunk_ms": 2282.48
+        },
+        "marks": {
+          "ttft": 1358.34,
+          "ttfa": 4194.13,
+          "total_turn": 8195.74
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:36:48.895938+07:00",
+      "task_id": "task-000007",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Bikin obrolan ringan atau tebak-tebakan anime santai ke penonton biar siaran makin asyik dan hidup.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Yaudah, kita cobain tebak-tebakan anime lagi nih! Karakternya punya rambut ungu panjang dan suka makan dorayaki. Kalian tau siapa nih?",
+      "product_ids": [
+        "PRD-003",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000007",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 991.35,
+        "ttfa_ms": 3791.17,
+        "total_turn_ms": 7437.22,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.7,
+          "tts_first_chunk_ms": 2185.93
+        },
+        "marks": {
+          "ttft": 991.35,
+          "ttfa": 3791.17,
+          "total_turn": 7437.22
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:37:15.100235+07:00",
+      "task_id": "task-000008",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Ajak penonton ngobrol santai seputar hari mereka atau anime favorit mereka dengan seru dan hangat.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Hai guys, hari ini lagi bagaimana nih? Semoga kalian semua dalam keadaan bahagia dan semangat. Mau tau gak sih anime favorit kalian? Ceritain dong buat seru-seruan!",
+      "product_ids": [
+        "PRD-003",
+        "PRD-002",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000008",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 948.39,
+        "ttfa_ms": 3256.07,
+        "total_turn_ms": 8463.34,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.71,
+          "tts_first_chunk_ms": 1942.55
+        },
+        "marks": {
+          "ttft": 948.39,
+          "ttfa": 3256.07,
+          "total_turn": 8463.34
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:37:40.034309+07:00",
+      "task_id": "task-000009",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Bahas serunya karakter atau anime dari Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) secara santai, tanyakan penonton siapa karakter favorit mereka.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Wah, Round Plate dari Dragon Ball itu keren banget ya! Aku suka banget sama desain Goku-nya, pose nya super kenceng. Kalian punya karakter favorit dari Round Plate gak?",
+      "product_ids": [
+        "PRD-008",
+        "PRD-005",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000009",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1404.74,
+        "ttfa_ms": 4116.32,
+        "total_turn_ms": 8238.95,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.35,
+          "tts_first_chunk_ms": 2234.27
+        },
+        "marks": {
+          "ttft": 1404.74,
+          "ttfa": 4116.32,
+          "total_turn": 8238.95
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:38:04.326022+07:00",
+      "task_id": "task-000010",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Bikin obrolan ringan atau tebak-tebakan anime santai ke penonton biar siaran makin asyik dan hidup.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Yaudah, kita coba tebak-tebakan anime lagi nih! Karakternya suka makan ramen dan punya rambut pirang yang diikat dengan bandana. Siapa nih?",
+      "product_ids": [
+        "PRD-003",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000010",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1112.54,
+        "ttfa_ms": 3752.68,
+        "total_turn_ms": 7370.11,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.85,
+          "tts_first_chunk_ms": 2043.46
+        },
+        "marks": {
+          "ttft": 1112.54,
+          "ttfa": 3752.68,
+          "total_turn": 7370.11
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:38:29.214102+07:00",
+      "task_id": "task-000011",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Ajak penonton ngobrol santai seputar hari mereka atau anime favorit mereka dengan seru dan hangat.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Haiii guys, kalian lagi ngapain nih hari ini? Ceritain dong, mau tau nih anime favorit kalian apa? Nanti kita bahas bareng-bareng!",
+      "product_ids": [
+        "PRD-003",
+        "PRD-002",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000011",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1061.04,
+        "ttfa_ms": 3573.53,
+        "total_turn_ms": 7085.4,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.01,
+          "tts_first_chunk_ms": 1997.29
+        },
+        "marks": {
+          "ttft": 1061.04,
+          "ttfa": 3573.53,
+          "total_turn": 7085.4
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:38:57.461765+07:00",
+      "task_id": "task-000012",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Bahas serunya karakter atau anime dari Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) secara santai, tanyakan penonton siapa karakter favorit mereka.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Naruto Uzumaki Figure tuh keren banget ya! Pose Naruto-nya selalu bikin semangat. Kalian punya karakter favorit dari anime Naruto gak? Siapa nih yang paling kalian suka?",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000012",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2133.12,
+        "ttfa_ms": 4596.73,
+        "total_turn_ms": 10158.99,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.17,
+          "tts_first_chunk_ms": 2095.58
+        },
+        "marks": {
+          "ttft": 2133.12,
+          "ttfa": 4596.73,
+          "total_turn": 10158.99
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:39:20.886628+07:00",
+      "task_id": "task-000013",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Bikin obrolan ringan atau tebak-tebakan anime santai ke penonton biar siaran makin asyik dan hidup.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Yaudah, kita cobain tebak-tebakan lagi nih! Karakternya punya rambut hitam panjang dan suka pakai topi. Siapa nih?",
+      "product_ids": [
+        "PRD-003",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000013",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1861.53,
+        "ttfa_ms": 4502.88,
+        "total_turn_ms": 8420.09,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.6,
+          "tts_first_chunk_ms": 2061.47
+        },
+        "marks": {
+          "ttft": 1861.53,
+          "ttfa": 4502.88,
+          "total_turn": 8420.09
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:39:45.504444+07:00",
+      "task_id": "task-000014",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Ajak penonton ngobrol santai seputar hari mereka atau anime favorit mereka dengan seru dan hangat.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Hai guys, kalian lagi ngapain nih hari ini? Ceritain dong, mau tau nih anime favorit kalian apa? Nanti kita bahas bareng-bareng!",
+      "product_ids": [
+        "PRD-003",
+        "PRD-002",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000014",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1839.45,
+        "ttfa_ms": 4267.45,
+        "total_turn_ms": 7870.11,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.69,
+          "tts_first_chunk_ms": 1941.3
+        },
+        "marks": {
+          "ttft": 1839.45,
+          "ttfa": 4267.45,
+          "total_turn": 7870.11
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:40:12.747749+07:00",
+      "task_id": "task-000015",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Bahas serunya karakter atau anime dari Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) secara santai, tanyakan penonton siapa karakter favorit mereka.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Itachi Uchiha Figure tuh keren banget ya! Pose nya yang dingin dan misterius bikin penasaran. Kalian punya karakter favorit dari anime Naruto gak? Siapa nih yang paling kalian suka?",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-013"
+      ],
+      "latency": {
+        "turn_id": "task-000015",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2166.72,
+        "ttfa_ms": 4469.64,
+        "total_turn_ms": 9950.46,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.43,
+          "tts_first_chunk_ms": 1932.94
+        },
+        "marks": {
+          "ttft": 2166.72,
+          "ttfa": 4469.64,
+          "total_turn": 9950.46
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:40:36.082501+07:00",
+      "task_id": "task-000016",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Bikin obrolan ringan atau tebak-tebakan anime santai ke penonton biar siaran makin asyik dan hidup.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Yaudah, kita coba tebak-tebakan lagi nih! Karakternya punya rambut biru dan suka pakai topi. Siapa nih?",
+      "product_ids": [
+        "PRD-003",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000016",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1890.28,
+        "ttfa_ms": 4496.53,
+        "total_turn_ms": 8104.89,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.58,
+          "tts_first_chunk_ms": 2055.52
+        },
+        "marks": {
+          "ttft": 1890.28,
+          "ttfa": 4496.53,
+          "total_turn": 8104.89
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:41:00.886100+07:00",
+      "task_id": "task-000017",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Ajak penonton ngobrol santai seputar hari mereka atau anime favorit mereka dengan seru dan hangat.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Hai guys, kalian lagi ngapain nih hari ini? Ceritain dong, mau tau nih anime favorit kalian apa? Nanti kita bahas bareng-bareng!",
+      "product_ids": [
+        "PRD-003",
+        "PRD-002",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000017",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1686.79,
+        "ttfa_ms": 4122.21,
+        "total_turn_ms": 7733.17,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.97,
+          "tts_first_chunk_ms": 1958.48
+        },
+        "marks": {
+          "ttft": 1686.79,
+          "ttfa": 4122.21,
+          "total_turn": 7733.17
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T20:41:28.537118+07:00",
+      "task_id": "task-000018",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (2-3 kalimat seru, dilarang pakai emoji) berdasarkan topik ini: Bahas serunya karakter atau anime dari Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) secara santai, tanyakan penonton siapa karakter favorit mereka.. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Wah, Clear Poster dari Naruto itu keren banget ya! Desainnya detail banget dan bikin pengen dipajang di kamar. Kalian punya karakter favorit dari anime Naruto gak? Siapa nih yang paling kalian suka?",
+      "product_ids": [
+        "PRD-017",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000018",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2047.76,
+        "ttfa_ms": 4668.59,
+        "total_turn_ms": 10239.29,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.37,
+          "tts_first_chunk_ms": 2202.73
+        },
+        "marks": {
+          "ttft": 2047.76,
+          "ttfa": 4668.59,
+          "total_turn": 10239.29
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

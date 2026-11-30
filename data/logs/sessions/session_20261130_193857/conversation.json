@@ -1,0 +1,366 @@
+{
+  "session_id": "session_20261130_193857",
+  "updated_at": "2026-11-30T19:42:54.274424+07:00",
+  "total_turns": 11,
+  "turns": [
+    {
+      "timestamp": "2026-11-30T19:39:31.660010+07:00",
+      "task_id": "task-000001",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "halo lulu",
+      "lulu_reply": "Hai kak! 👋 Udah siap-siap buat ikutan live stream Ichiban Kuji dan merchandise anime nih? 🤩",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 680.2,
+        "ttfa_ms": 8713.23,
+        "total_turn_ms": 9884.08,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.98,
+          "tts_first_chunk_ms": 7154.33
+        },
+        "marks": {
+          "ttft": 680.2,
+          "ttfa": 8713.23,
+          "total_turn": 9884.08
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T19:39:50.307662+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-001 (Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)). Materi dasar: Kakak-kakak yang baru gabung, jangan lupa cek Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) di etalase 1! Lagi promo jadi Rp0 dari harga normal Rp0, stok sisa 1 unit aja nih.",
+      "lulu_reply": "Wahh, buat kakak-kakak yang baru join, jangan lewatin Goku MASTERLISE nih! Goku-nya keren banget, di etalase 1, harganya Rp0 lho! Stok cuma 1 unit, buruan grab it sebelum kehabisan, nih! 🤩✨",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 946.27,
+        "ttfa_ms": 9211.49,
+        "total_turn_ms": 12828.72,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.52,
+          "tts_first_chunk_ms": 7832.8
+        },
+        "marks": {
+          "ttft": 946.27,
+          "ttfa": 9211.49,
+          "total_turn": 12828.72
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T19:40:12.445934+07:00",
+      "task_id": "task-000003",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-002 (Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)). Materi dasar: Buat yang cari Ichiban Kuji, Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) paling favorit hari ini! Hadiah resmi Chi-Chi MASTERLISE dari seri Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z. Langsung klik keranjang sekarang sebelum kehabisan ya Kak!",
+      "lulu_reply": "Chi-Chi MASTERLISE lagi jadi favorit nih, kak! Hadiahnya resmi dari Ichiban Kuji Dragon Ball, dijamin keren banget! Yuk langsung klik keranjang biar gak kehabisan, stoknya cuma 1 lho! 👀",
+      "product_ids": [
+        "PRD-002",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1213.64,
+        "ttfa_ms": 1212.93,
+        "total_turn_ms": 5768.05,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.98,
+          "tts_first_chunk_ms": 3120.76
+        },
+        "marks": {
+          "ttfa": 1212.93,
+          "ttft": 1213.64,
+          "total_turn": 5768.05
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T19:40:33.797328+07:00",
+      "task_id": "task-000004",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-003 (Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)). Materi dasar: Reminder manis buat yang lagi mantau live Lulu: klaim voucher toko dulu sebelum checkout Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) di etalase 3. Kalau ada pertanyaan soal varian atau ukuran, tulis aja di chat ya!",
+      "lulu_reply": "Reminder manis nih buat kakak-kakak yang mau dapetin Piccolo MASTERLISE di etalase 3! Jangan lupa klaim voucher toko dulu sebelum checkout, biar makin hemat nih! Ada pertanyaan soal varian atau ukuran? Tulis aja di chat ya, Lulu bantu jawab! 😊",
+      "product_ids": [
+        "PRD-003",
+        "PRD-001",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000004",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1408.74,
+        "ttfa_ms": 1218.4,
+        "total_turn_ms": 7020.1,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.57,
+          "tts_first_chunk_ms": 3481.85
+        },
+        "marks": {
+          "ttfa": 1218.4,
+          "ttft": 1408.74,
+          "total_turn": 7020.1
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T19:40:56.395371+07:00",
+      "task_id": "task-000005",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-004 (World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)). Materi dasar: Kakak-kakak yang baru gabung, jangan lupa cek World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) di etalase 4! Lagi promo jadi Rp0 dari harga normal Rp0, stok sisa 1 unit aja nih.",
+      "lulu_reply": "Aduh, ini World Martial Arts Tournament Announcer MASTERLISE nih! Etalase 4, harganya Rp0 aja kak! Stok cuma 1 unit, jadi buruan deh! 💨",
+      "product_ids": [
+        "PRD-004",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000005",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1667.28,
+        "ttfa_ms": 1205.77,
+        "total_turn_ms": 5472.2,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.2,
+          "tts_first_chunk_ms": 2725.61
+        },
+        "marks": {
+          "ttfa": 1205.77,
+          "ttft": 1667.28,
+          "total_turn": 5472.2
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T19:41:14.830351+07:00",
+      "task_id": "task-000006",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-005 (DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)). Materi dasar: Buat yang cari Ichiban Kuji, DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) paling favorit hari ini! Hadiah resmi DRAGON ARCHIVES dari seri Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z. Langsung klik keranjang sekarang sebelum kehabisan ya Kak!",
+      "lulu_reply": "Wah, DRAGON ARCHIVES nih, kak! Di etalase 5, hadiah resmi dari seri Ichiban Kuji Dragon Ball, dijamin keren banget! Yuk langsung klik keranjang biar gak kehabisan, stoknya cuma 1 lho! 👀",
+      "product_ids": [
+        "PRD-005",
+        "PRD-007",
+        "PRD-001"
+      ],
+      "latency": {
+        "turn_id": "task-000006",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1623.16,
+        "ttfa_ms": 1214.18,
+        "total_turn_ms": 5788.39,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.27,
+          "tts_first_chunk_ms": 2294.32
+        },
+        "marks": {
+          "ttfa": 1214.18,
+          "ttft": 1623.16,
+          "total_turn": 5788.39
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T19:41:35.323128+07:00",
+      "task_id": "task-000007",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-006 (Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)). Materi dasar: Reminder manis buat yang lagi mantau live Lulu: klaim voucher toko dulu sebelum checkout Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) di etalase 6. Kalau ada pertanyaan soal varian atau ukuran, tulis aja di chat ya!",
+      "lulu_reply": "Wahh, Dragon Stand Collection nih, di etalase 6! Inget ya, klaim voucher toko dulu sebelum checkout biar makin hemat. Ada pertanyaan soal varian atau ukuran? Tulis aja di chat ya! 😊",
+      "product_ids": [
+        "PRD-006",
+        "PRD-005",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000007",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1755.27,
+        "ttfa_ms": 1213.19,
+        "total_turn_ms": 6148.45,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.53,
+          "tts_first_chunk_ms": 1701.05
+        },
+        "marks": {
+          "ttfa": 1213.19,
+          "ttft": 1755.27,
+          "total_turn": 6148.45
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T19:41:54.440258+07:00",
+      "task_id": "task-000008",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-007 (Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)). Materi dasar: Kakak-kakak yang baru gabung, jangan lupa cek Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) di etalase 7! Lagi promo jadi Rp0 dari harga normal Rp0, stok sisa 1 unit aja nih.",
+      "lulu_reply": "Aduh, Tumbler nya keren banget nih, kak! Etalase 7, harganya Rp0 aja lho! Stoknya cuma 1 unit, buruan grab it sebelum kehabisan! ✨",
+      "product_ids": [
+        "PRD-007",
+        "PRD-001",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000008",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1996.66,
+        "ttfa_ms": 1210.5,
+        "total_turn_ms": 6141.0,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.55,
+          "tts_first_chunk_ms": 2800.32
+        },
+        "marks": {
+          "ttfa": 1210.5,
+          "ttft": 1996.66,
+          "total_turn": 6141.0
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T19:42:12.410618+07:00",
+      "task_id": "task-000009",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-008 (Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)). Materi dasar: Buat yang cari Ichiban Kuji, Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) paling favorit hari ini! Hadiah resmi Round Plate dari seri Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z. Langsung klik keranjang sekarang sebelum kehabisan ya Kak!",
+      "lulu_reply": "Round Plate nih, kak! Hadiah resmi dari seri Ichiban Kuji Dragon Ball, dijamin keren banget! Yuk langsung klik keranjang biar gak kehabisan, stoknya cuma 1 lho! 👀",
+      "product_ids": [
+        "PRD-008",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000009",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2012.83,
+        "ttfa_ms": 1222.01,
+        "total_turn_ms": 6010.3,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.81,
+          "tts_first_chunk_ms": 2740.47
+        },
+        "marks": {
+          "ttfa": 1222.01,
+          "ttft": 2012.83,
+          "total_turn": 6010.3
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T19:42:32.324867+07:00",
+      "task_id": "task-000010",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-009 (Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)). Materi dasar: Reminder manis buat yang lagi mantau live Lulu: klaim voucher toko dulu sebelum checkout Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) di etalase 9. Kalau ada pertanyaan soal varian atau ukuran, tulis aja di chat ya!",
+      "lulu_reply": "Oh, Visual Sheet nih! Etalase 9, hadiah resmi dari seri Ichiban Kuji Dragon Ball, dijamin keren banget! Jangan lupa klaim voucher toko dulu sebelum checkout ya, kak! Ada pertanyaan soal varian? Tulis aja di chat, Lulu bantu jawab! 😊",
+      "product_ids": [
+        "PRD-009",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000010",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2200.1,
+        "ttfa_ms": 1206.11,
+        "total_turn_ms": 7823.55,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.62,
+          "tts_first_chunk_ms": 2016.37
+        },
+        "marks": {
+          "ttfa": 1206.11,
+          "ttft": 2200.1,
+          "total_turn": 7823.55
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T19:42:54.274417+07:00",
+      "task_id": "task-000011",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-010 (Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)). Materi dasar: Kakak-kakak yang baru gabung, jangan lupa cek Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) di etalase 10! Lagi promo jadi Rp0 dari harga normal Rp0, stok sisa 1 unit aja nih.",
+      "lulu_reply": "Wahh, Goku Last One Ver. MASTERLISE nih, di etalase 10! Harga Rp0 aja, kak, stok cuma 1 unit. Buruan deh sebelum kehabisan! 💨",
+      "product_ids": [
+        "PRD-010",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000011",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2459.79,
+        "ttfa_ms": 1205.82,
+        "total_turn_ms": 6618.41,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.51,
+          "tts_first_chunk_ms": 2420.73
+        },
+        "marks": {
+          "ttfa": 1205.82,
+          "ttft": 2459.79,
+          "total_turn": 6618.41
+        },
+        "alert_level": "green"
+      }
+    }
+  ]
+}

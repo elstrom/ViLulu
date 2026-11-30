@@ -1,0 +1,123 @@
+{
+  "session_id": "session_20261130_194837",
+  "updated_at": "2026-11-30T19:51:54.940413+07:00",
+  "total_turns": 4,
+  "turns": [
+    {
+      "timestamp": "2026-11-30T19:49:44.239131+07:00",
+      "task_id": "task-000001",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "halu lulu",
+      "lulu_reply": "\"Haluuu balik lagi ke aku! Ngobrolin anime apa nih Kak? \"",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 654.33,
+        "ttfa_ms": 3248.86,
+        "total_turn_ms": 4042.63,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.15,
+          "tts_first_chunk_ms": 1930.56
+        },
+        "marks": {
+          "ttft": 654.33,
+          "ttfa": 3248.86,
+          "total_turn": 4042.63
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T19:50:01.429407+07:00",
+      "task_id": "task-000002",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "lu siapa",
+      "lulu_reply": "\"Hai Kak! Aku Lulu, host live stream Ichiban Kuji dan merchandise anime nih. Yuk, kita cari barang anime kesukaan kalian bareng! \"",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 659.34,
+        "ttfa_ms": 2649.17,
+        "total_turn_ms": 4443.26,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.5,
+          "tts_first_chunk_ms": 1336.8
+        },
+        "marks": {
+          "ttft": 659.34,
+          "ttfa": 2649.17,
+          "total_turn": 4443.26
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T19:50:19.375877+07:00",
+      "task_id": "task-000003",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "jual apa aja",
+      "lulu_reply": "\"Wah, banyak banget nih Kak! Mulai dari figurine anime kesukaan, hoodie, pouch, sampai dakimakura! Mau tahu yang mana yang lagi populer nih? \"",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 679.4,
+        "ttfa_ms": 2555.76,
+        "total_turn_ms": 5002.26,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.67,
+          "tts_first_chunk_ms": 1320.05
+        },
+        "marks": {
+          "ttft": 679.4,
+          "ttfa": 2555.76,
+          "total_turn": 5002.26
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T19:51:54.940407+07:00",
+      "task_id": "task-000004",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "lagi ngapain",
+      "lulu_reply": "\"Lagi live stream nih Kak, sambil ngobrol sama kalian semua! Mau liat barang-barang anime keren apa aja? \"",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000004",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 771.15,
+        "ttfa_ms": 2617.83,
+        "total_turn_ms": 4240.33,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.49,
+          "tts_first_chunk_ms": 1275.18
+        },
+        "marks": {
+          "ttft": 771.15,
+          "ttfa": 2617.83,
+          "total_turn": 4240.33
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "session_id": "session_20261130_200724",
+  "updated_at": "2026-11-30T20:07:45.782491+07:00",
+  "total_turns": 1,
+  "turns": [
+    {
+      "timestamp": "2026-11-30T20:07:45.782483+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton (1-2 kalimat ceria, jangan sebut Rp0 atau harga kalau tidak ada) berdasarkan ide ini: Spil santai hadiah Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) (Ichiban Kuji) — ceritain kenapa figur/hadiah ini keren buat dikoleksi.",
+      "lulu_reply": "Haiii! Kok sepi nih? Goku MASTERLISE dari Ichiban Kuji ini keren banget buat dikoleksi, pose-nya epic abis, cocok buat melengkapi koleksi Dragon Ball kalian! 😎",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 957.08,
+        "ttfa_ms": 4272.14,
+        "total_turn_ms": 5354.05,
+        "durations_ms": {
+          "hybrid_rag_ms": 6.56,
+          "tts_first_chunk_ms": 2369.74
+        },
+        "marks": {
+          "ttft": 957.08,
+          "ttfa": 4272.14,
+          "total_turn": 5354.05
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

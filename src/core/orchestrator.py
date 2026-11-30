@@ -1,0 +1,655 @@
+"""7-Layer Asynchronous Streaming Orchestrator for Project ViLulu."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import time
+from typing import Any
+
+import config
+from src.audio import AudioPhraseCache, AudioRouter, AdaptiveTextChunker, TTSEngineBase, create_tts_engine
+from src.core.chat_queue import ChatPriorityQueue
+from src.core.event_bus import EventBus
+from src.core.events import ChatEvent, QueuedTask, ToolCallRequest
+from src.core.idle_manager import IdleAutoPitchManager
+from src.core.state_manager import StateManager
+from src.llm import AsyncToolRouter, KVCachePromptBuilder, OllamaStreamingClient, SessionMemory
+from src.moderation import InputModerationFilter, OutputModerationGuard
+from src.obs import OverlayBroadcastHub
+from src.rag import CatalogSyncService, HybridCatalogRetriever, SemanticFAQCache
+from src.stream_bridge import MockChatBridge, StreamBridgeBase, TikTokChatBridge, create_stream_bridges
+from src.telemetry import LatencySpan, LatencyTracker, SessionAnalytics, SessionFileLogger, get_logger
+from src.telemetry.logger import StepTimer
+from src.tools import ExternalToolbox, ProductToolbox
+
+_log = get_logger("core.orchestrator")
+
+
+class ViLuluOrchestrator:
+    """Coordinates STT-free chat ingest, RAG, LFM3 streaming, chunked TTS, VTS, and OBS."""
+
+    def __init__(
+        self,
+        persist_logs: bool = True,
+        enable_bridges: bool = True,
+        enable_external_ws: bool = True,
+        ollama_client: OllamaStreamingClient | None = None,
+        tts_engine: TTSEngineBase | None = None,
+        audio_router: AudioRouter | None = None,
+    ) -> None:
+        self.state = StateManager()
+        self.analytics = SessionAnalytics(persist_logs=persist_logs)
+        self.session_logger = SessionFileLogger(enabled=persist_logs)
+        self.latency_tracker = LatencyTracker(persist_logs=persist_logs)
+        self._playback_lock = asyncio.Lock()
+        self._active_turn_task: asyncio.Task[dict[str, Any]] | None = None
+        self._active_turn_priority: int | None = None
+        self.event_bus = EventBus()
+        self.queue = ChatPriorityQueue()
+        self.idle_manager = IdleAutoPitchManager(self.state, self.queue)
+
+        self.input_filter = InputModerationFilter()
+        self.output_guard = OutputModerationGuard()
+
+        self.retriever = HybridCatalogRetriever.from_disk()
+        self.faq_cache = SemanticFAQCache.from_disk(config.FAQ_FILE_PATH)
+        self.catalog_sync = CatalogSyncService(self.retriever)
+
+        self.memory = SessionMemory()
+        self.prompt_builder = KVCachePromptBuilder()
+        self.ollama = ollama_client or OllamaStreamingClient()
+        self.tool_router = AsyncToolRouter(self.analytics)
+
+        self.tts_engine = tts_engine or create_tts_engine(config.TTS_ACTIVE_ENGINE)
+        self.fallback_tts: TTSEngineBase | None = (
+            create_tts_engine(config.TTS_FALLBACK_ENGINE)
+            if config.TTS_FALLBACK_ENGINE and config.TTS_FALLBACK_ENGINE != self.tts_engine.name
+            else None
+        )
+        self.phrase_cache = AudioPhraseCache()
+        self.audio_router = audio_router or AudioRouter(self.state)
+
+        self.overlay_hub = OverlayBroadcastHub()
+
+        self.product_tools = ProductToolbox(self.retriever)
+        self.external_tools = ExternalToolbox()
+
+        self._register_tools()
+
+        self._enable_bridges = enable_bridges
+        self._enable_external_ws = enable_external_ws
+        self.bridges: dict[str, StreamBridgeBase] = (
+            create_stream_bridges(config.STREAM_ACTIVE_PLATFORMS, self.ingest_event)
+            if enable_bridges
+            else {}
+        )
+        if "tiktok" in self.bridges and isinstance(self.bridges["tiktok"], TikTokChatBridge):
+            self.bridges["tiktok"]._session_logger = self.session_logger
+        self._worker_task: asyncio.Task[None] | None = None
+        self._idle_task: asyncio.Task[None] | None = None
+        self._dashboard_push_task: asyncio.Task[None] | None = None
+
+    def _register_tools(self) -> None:
+        self.tool_router.register("search_products", self.product_tools.search_products)
+        self.tool_router.register("get_product_detail", self.product_tools.get_product_detail)
+        self.tool_router.register("check_stock", self.product_tools.check_stock)
+        self.tool_router.register("web_search", self.external_tools.web_search)
+        self.tool_router.register("search_anime", self.external_tools.search_anime)
+        self.tool_router.register("curl_request", self.external_tools.curl_request)
+
+    async def start(self, start_workers: bool = True, wait_warmup: bool = False) -> None:
+        """Start background services, caches, bridges, and main pipeline worker."""
+        if self.state.is_running:
+            return
+        self.state.is_running = True
+        self.state.set_health("rag", f"ready ({len(self.retriever.get_all_products())} items)")
+
+        self.phrase_cache.load_from_disk()
+        self.audio_router.start()
+        self.catalog_sync.start()
+
+        ok, latency_ms, _models = await self.ollama.check_health()
+        if ok:
+            self.state.set_health("ollama", f"connected ({latency_ms} ms)")
+            if wait_warmup:
+                await self._prewarm_ollama_safe()
+            else:
+                asyncio.create_task(self._prewarm_ollama_safe(), name="ollama_prewarm")
+        else:
+            self.state.set_health("ollama", "unreachable")
+
+        if wait_warmup:
+            await self.tts_engine.warm_up()
+        else:
+            asyncio.create_task(self.tts_engine.warm_up(), name="tts_warmup")
+
+        if start_workers:
+            for bridge in self.bridges.values():
+                bridge.start()
+            if self.bridges:
+                self.state.set_health("stream_bridge", f"active ({', '.join(self.bridges)})")
+
+            self._worker_task = asyncio.create_task(self._worker_loop(), name="orchestrator_worker")
+            if config.IDLE_AUTO_PITCH_ENABLED:
+                self._idle_task = asyncio.create_task(self._idle_loop(), name="idle_auto_pitch")
+            self._dashboard_push_task = asyncio.create_task(self._dashboard_loop(), name="dashboard_push")
+        _log.info("%s orchestrator started", config.APP_TITLE)
+
+    async def _prewarm_ollama_safe(self) -> None:
+        try:
+            ms = await self.ollama.prewarm()
+            self.state.set_health("ollama", f"warm ({ms} ms)")
+        except Exception as exc:
+            _log.warning("Ollama prewarm warning: %s", exc)
+            self.state.set_health("ollama", "degraded")
+
+    async def stop(self) -> None:
+        """Gracefully stop workers, bridges, WebSocket clients, and audio router."""
+        self.state.is_running = False
+        for task in (self._worker_task, self._idle_task, self._dashboard_push_task):
+            if task is not None:
+                task.cancel()
+                try:
+                    await task
+                except asyncio.CancelledError:
+                    pass
+        self._worker_task = None
+        self._idle_task = None
+        self._dashboard_push_task = None
+
+        for bridge in self.bridges.values():
+            await bridge.stop()
+        await self.catalog_sync.stop()
+        await self.audio_router.stop()
+        await self.tts_engine.aclose()
+        if self.fallback_tts is not None:
+            await self.fallback_tts.aclose()
+        await self.ollama.aclose()
+        _log.info("%s orchestrator stopped cleanly", config.APP_TITLE)
+
+    async def ingest_event(self, event: ChatEvent) -> dict[str, Any]:
+        """Accept incoming pure-text chat event, moderate pre-LLM, and enqueue by priority."""
+        t0 = time.perf_counter()
+        self.analytics.record_incoming()
+        self.analytics.record_incoming_chat(event.username, event.text)
+        self.state.has_viewer_activity = True
+        self.state.touch_chat_activity()
+
+        decision = self.input_filter.evaluate(event.text)
+        mod_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        if not decision.allowed:
+            self.analytics.record_blocked(decision.reason, event.username, event.text)
+            self.session_logger.log_decision("IGNORED", decision.reason, event.platform, event.username, event.text)
+            _log.info("[DECISION: IGNORED] user=%s reason=%s (%.2f ms)", event.username, decision.reason, mod_ms)
+            return {"accepted": False, "reason": decision.reason, "moderation_ms": mod_ms}
+
+        clean_event = ChatEvent(
+            event_id=event.event_id,
+            platform=event.platform,
+            user_id=event.user_id,
+            username=event.username,
+            text=decision.sanitized_text,
+            event_type=event.event_type,
+            received_at=event.received_at,
+        )
+        status, task, expired = self.queue.enqueue(clean_event, bypass_cooldown=(event.platform == "operator"))
+        if expired:
+            for _ in range(expired):
+                self.analytics.record_expired()
+        if status == "enqueued":
+            self.analytics.record_accepted()
+            self.session_logger.log_decision("ANSWERED", "queued", event.platform, event.username, clean_event.text, task.priority if task else None)
+            _log.info("[DECISION: ANSWERED] P%s user=%s mod=%.2f ms text='%s'", task.priority if task else "?", event.username, mod_ms, clean_event.text[:60])
+            # Barge-In: interrupt active P3 idle pitch immediately when P1 buyer question arrives
+            if (
+                task is not None
+                and task.priority == config.PRIORITY_BUY_INTENT
+                and self._active_turn_priority == config.PRIORITY_IDLE_PITCH
+                and self._active_turn_task is not None
+                and not self._active_turn_task.done()
+            ):
+                _log.info("[BARGE-IN] P1 buyer chat interrupted active P3 idle pitch!")
+                self._active_turn_task.cancel()
+                self.audio_router.flush_pending()
+        elif status == "deduplicated":
+            self.analytics.record_accepted()
+            self.analytics.record_deduplicated()
+            self.session_logger.log_decision("ANSWERED", "deduplicated_merged", event.platform, event.username, clean_event.text, task.priority if task else None)
+            _log.info("[DECISION: MERGED] user=%s merged=%d", event.username, task.merged_count if task else 1)
+        elif status == "cooldown_dropped":
+            self.analytics.record_cooldown_drop()
+            self.session_logger.log_decision("IGNORED", "cooldown_dropped", event.platform, event.username, clean_event.text)
+            _log.info("[DECISION: IGNORED] user=%s reason=cooldown_dropped", event.username)
+        else:
+            self.session_logger.log_decision("IGNORED", status, event.platform, event.username, clean_event.text)
+            _log.info("[DECISION: IGNORED] user=%s reason=%s", event.username, status)
+
+        return {
+            "accepted": status in ("enqueued", "deduplicated"),
+            "status": status,
+            "task_id": task.task_id if task else None,
+            "priority": task.priority if task else None,
+            "moderation_ms": mod_ms,
+        }
+
+    def get_mock_bridge(self) -> MockChatBridge | None:
+        bridge = self.bridges.get("mock")
+        return bridge if isinstance(bridge, MockChatBridge) else None
+
+    async def _worker_loop(self) -> None:
+        while self.state.is_running:
+            if self.state.is_paused:
+                await asyncio.sleep(0.2)
+                continue
+            has_item = await self.queue.wait_for_item(timeout_seconds=0.5)
+            if not has_item or self.state.is_paused:
+                continue
+            task, expired = self.queue.pop_ready()
+            if expired:
+                for _ in range(expired):
+                    self.analytics.record_expired()
+            if task is None:
+                continue
+
+            whisper = self.state.pop_whisper()
+            if whisper and not task.whisper_instruction:
+                task.whisper_instruction = whisper
+
+            try:
+                self._active_turn_priority = task.priority
+                self._active_turn_task = asyncio.create_task(self.process_task(task))
+                await self._active_turn_task
+            except asyncio.CancelledError:
+                if self.state.is_running:
+                    _log.info("[BARGE-IN] Active task %s cancelled for higher priority turn", task.task_id)
+                else:
+                    raise
+            except Exception as exc:
+                _log.error("Unhandled error processing task %s: %s", task.task_id, exc, exc_info=True)
+            finally:
+                self._active_turn_task = None
+                self._active_turn_priority = None
+
+    async def _idle_loop(self) -> None:
+        while self.state.is_running:
+            await asyncio.sleep(config.IDLE_CHECK_INTERVAL_SECONDS)
+            if not self.state.is_running:
+                break
+            self.idle_manager.maybe_enqueue_pitch(self.retriever.get_all_products())
+
+    async def _dashboard_loop(self) -> None:
+        while self.state.is_running:
+            await asyncio.sleep(config.WEB_DASHBOARD_PUSH_INTERVAL_SECONDS)
+            if not self.state.is_running:
+                break
+            await self.overlay_hub.broadcast_dashboard_state(self.build_dashboard_snapshot())
+
+    def build_dashboard_snapshot(self) -> dict[str, Any]:
+        """Aggregate state, queue, latency KPIs, and analytics for the Operator Dashboard."""
+        return {
+            "state": self.state.to_dashboard_dict(),
+            "queue": self.queue.snapshot(),
+            "queue_size": len(self.queue),
+            "latency": self.latency_tracker.summary(),
+            "analytics": self.analytics.snapshot(),
+            "audio_device": self.audio_router.device_name,
+            "vb_cable_active": self.audio_router.is_vb_cable_active,
+            "catalog_count": len(self.retriever.get_all_products()),
+        }
+
+    async def _stream_clause_audio(
+        self,
+        text: str,
+        span: LatencySpan,
+        first_audio_event: asyncio.Event,
+    ) -> None:
+        t_tts0 = time.perf_counter()
+        active_engine = self.tts_engine
+        emitted_any = False
+
+        async def _consume_engine(engine: TTSEngineBase) -> None:
+            nonlocal emitted_any
+            async for pcm_chunk in engine.stream_pcm(text):
+                if not pcm_chunk:
+                    continue
+                if "tts_first_chunk_ms" not in span.durations_ms:
+                    span.record_duration("tts_first_chunk_ms", (time.perf_counter() - t_tts0) * 1000.0)
+                if not first_audio_event.is_set():
+                    first_audio_event.set()
+                    if span.ttfa_ms is None:
+                        span.mark_ttfa()
+                emitted_any = True
+                await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=False)
+
+        if self.fallback_tts is not None:
+            try:
+                await asyncio.wait_for(_consume_engine(active_engine), timeout=config.TTS_CHUNK_TIMEOUT_MS / 1000.0)
+                return
+            except Exception as exc:
+                _log.warning("Primary TTS (%s) failed over (%r)", active_engine.name, exc)
+                if not emitted_any:
+                    await asyncio.wait_for(_consume_engine(self.fallback_tts), timeout=config.TTS_REQUEST_TIMEOUT_MS / 1000.0)
+                return
+
+        await asyncio.wait_for(_consume_engine(active_engine), timeout=config.TTS_REQUEST_TIMEOUT_MS / 1000.0)
+
+    async def _consume_tts_clauses(
+        self,
+        clause_queue: asyncio.Queue[str | None],
+        span: LatencySpan,
+        context_products: list[dict[str, Any]],
+        spoken_clauses: list[str],
+        first_audio_event: asyncio.Event,
+    ) -> None:
+        """Synthesize clauses concurrently as they arrive, while queuing PCM in strict order."""
+        allow_ungrounded = False
+        pending_tasks: list[tuple[str, asyncio.Task[bytes]]] = []
+
+        async def _synth_task(clause_text: str) -> bytes:
+            if self.fallback_tts is not None:
+                try:
+                    return await asyncio.wait_for(
+                        self.tts_engine.synthesize_pcm(clause_text),
+                        timeout=config.TTS_CHUNK_TIMEOUT_MS / 1000.0,
+                    )
+                except Exception as exc:
+                    _log.warning("Primary TTS (%s) failed over (%r)", self.tts_engine.name, exc)
+                    return await asyncio.wait_for(
+                        self.fallback_tts.synthesize_pcm(clause_text),
+                        timeout=config.TTS_REQUEST_TIMEOUT_MS / 1000.0,
+                    )
+            return await asyncio.wait_for(
+                self.tts_engine.synthesize_pcm(clause_text),
+                timeout=config.TTS_REQUEST_TIMEOUT_MS / 1000.0,
+            )
+
+        # Clause #1 streams PCM immediately for minimum TTFA; Clauses #2..N prefetch concurrently
+        first_stream_task: asyncio.Task[None] | None = None
+        try:
+            while True:
+                clause = await clause_queue.get()
+                if clause is None:
+                    break
+                guard = self.output_guard.evaluate(
+                    clause,
+                    context_products=context_products,
+                    allow_ungrounded_prices=allow_ungrounded,
+                )
+                final_text = guard.sanitized_text
+                if not guard.allowed:
+                    self.analytics.record_output_guard_block(guard.reason, clause)
+                if not final_text:
+                    continue
+
+                spoken_clauses.append(final_text)
+                self.state.last_lulu_speech_text = " ".join(spoken_clauses)
+                await self.overlay_hub.broadcast_speech_subtitle(
+                    self.state.last_lulu_speech_text,
+                    self.state.current_expression,
+                )
+                if first_stream_task is None:
+                    first_stream_task = asyncio.create_task(
+                        self._stream_clause_audio(final_text, span, first_audio_event)
+                    )
+                else:
+                    pending_tasks.append((final_text, asyncio.create_task(_synth_task(final_text))))
+
+            if first_stream_task is not None:
+                await first_stream_task
+            for _, task in pending_tasks:
+                pcm = await task
+                if pcm:
+                    if not first_audio_event.is_set():
+                        first_audio_event.set()
+                        if span.ttfa_ms is None:
+                            span.mark_ttfa()
+                    await self.audio_router.enqueue_pcm(pcm, wait_finished=False)
+        finally:
+            if first_stream_task is not None and not first_stream_task.done():
+                first_stream_task.cancel()
+            for _, task in pending_tasks:
+                if not task.done():
+                    task.cancel()
+
+    async def _soft_bridge_watcher(
+        self,
+        span: LatencySpan,
+        first_token_event: asyncio.Event,
+    ) -> None:
+        if not config.AUDIO_BRIDGE_ENABLED:
+            return
+        try:
+            await asyncio.wait_for(
+                first_token_event.wait(),
+                timeout=config.OLLAMA_FIRST_TOKEN_SOFT_TIMEOUT_SECONDS,
+            )
+        except asyncio.TimeoutError:
+            pcm = self.phrase_cache.get_pcm("bridge_slow_llm")
+            if pcm and not first_token_event.is_set():
+                self.analytics.audio_bridge_hits += 1
+                if span.ttfa_ms is None:
+                    span.mark_ttfa()
+                await self.audio_router.enqueue_pcm(pcm, wait_finished=False)
+
+    async def process_task(self, task: QueuedTask) -> dict[str, Any]:
+        """Execute a complete 7-layer streaming response cycle for one prioritized task."""
+        span = self.latency_tracker.start_span(task.task_id, task.priority, task.source)
+        step_timer = StepTimer(_log, task.task_id)
+
+        # Layer 3: In-Memory Hybrid RAG + Semantic FAQ Cache (< 80 ms)
+        t_rag0 = time.perf_counter()
+        faq_hit = self.faq_cache.lookup(task.combined_text)
+        rag_hits = self.retriever.search(task.combined_text, top_k=config.RAG_TOP_K_RESULTS)
+        span.record_duration("hybrid_rag_ms", (time.perf_counter() - t_rag0) * 1000.0)
+        step_timer.step("RAG_LOOKUP", f"hits={len(rag_hits)} faq={faq_hit is not None}")
+
+        context_products: list[dict[str, Any]] = [h.product for h in rag_hits]
+        spoken_clauses: list[str] = []
+        first_audio_event = asyncio.Event()
+
+        # Instant FAQ cache bypass when question is purely operational & high similarity
+        if faq_hit is not None and faq_hit.is_direct_answer and not rag_hits:
+            self.analytics.faq_cache_hits += 1
+            faq_id = str(faq_hit.faq["id"])
+            faq_answer = str(faq_hit.faq["answer"])
+            cached_faq_pcm = (
+                self.phrase_cache.get_pcm(f"faq_{faq_id}")
+                if self.phrase_cache.metadata.get(f"faq_{faq_id}", {}).get("engine") == config.TTS_ACTIVE_ENGINE
+                else None
+            )
+            if cached_faq_pcm:
+                spoken_clauses.append(faq_answer)
+                self.state.last_lulu_speech_text = faq_answer
+                span.record_duration("tts_first_chunk_ms", 0.0)
+                span.mark_ttfa()
+                await self.overlay_hub.broadcast_speech_subtitle(faq_answer, "happy")
+                await self.audio_router.enqueue_pcm(cached_faq_pcm, wait_finished=False)
+            else:
+                clause_queue: asyncio.Queue[str | None] = asyncio.Queue()
+                consumer = asyncio.create_task(
+                    self._consume_tts_clauses(clause_queue, span, context_products, spoken_clauses, first_audio_event)
+                )
+                await clause_queue.put(faq_answer)
+                await clause_queue.put(None)
+                await consumer
+            self.tool_router.dispatch_visual_fire_and_forget(
+                ToolCallRequest(call_id="faq_expr", name="trigger_expression", arguments={"emotion": "happy"})
+            )
+            return self._finalize_turn(task, span, context_products, spoken_clauses)
+
+        is_product_query = any(kw in task.combined_text.lower() for kw in ("kuji", "produk", "hadiah", "harga", "figur", "stok", "etalase", "beli", "spil", "one piece", "naruto", "dragon ball", "saint seiya", "yu gi oh", "yugioh", "ada apa", "ada gak", "yang lain"))
+        rag_context = self.retriever.format_context_block(rag_hits) if is_product_query else ""
+        faq_hint = str(faq_hit.faq["answer"]) if faq_hit is not None else ""
+        messages = self.prompt_builder.build_messages(task, self.memory, rag_context, faq_hint)
+
+        clause_queue = asyncio.Queue()
+        first_token_event = asyncio.Event()
+        consumer = asyncio.create_task(
+            self._consume_tts_clauses(clause_queue, span, context_products, spoken_clauses, first_audio_event)
+        )
+        watcher = asyncio.create_task(self._soft_bridge_watcher(span, first_token_event))
+        chunker = AdaptiveTextChunker()
+        banner_pinned = False
+
+        try:
+            async with self._playback_lock:
+                for _ in range(config.OLLAMA_MAX_TOOL_ROUNDS):
+                    chunker.reset()
+                    round_text_parts: list[str] = []
+                    pending_data_calls: list[ToolCallRequest] = []
+                    round_all_calls: list[ToolCallRequest] = []
+
+                    try:
+                        async for ev in self.ollama.stream_chat(messages, config.TOOLS_SCHEMA):
+                            if ev.kind == "token":
+                                if span.ttft_ms is None:
+                                    span.mark_ttft()
+                                first_token_event.set()
+                                round_text_parts.append(ev.text)
+                                for ready_clause in chunker.feed(ev.text):
+                                    await clause_queue.put(ready_clause)
+                            elif ev.kind == "tool_call":
+                                if span.ttft_ms is None:
+                                    span.mark_ttft()
+                                first_token_event.set()
+                                for tc in ev.tool_calls:
+                                    round_all_calls.append(tc)
+                                    if tc.name == "pin_product_banner":
+                                        banner_pinned = True
+                                    if self.tool_router.is_visual_async(tc.name):
+                                        self.tool_router.dispatch_visual_fire_and_forget(tc)
+                                    else:
+                                        pending_data_calls.append(tc)
+                    except Exception as llm_exc:
+                        _log.error("[FALLBACK] Ollama endpoint error (%r); using catalog/cache fallback", llm_exc)
+                        first_token_event.set()
+                        fallback_line = (
+                            f"Kak, {context_products[0]['name']} lagi promo Rp{int(context_products[0]['promo_price']):,} "
+                            f"dengan stok {context_products[0]['stock']} unit. Langsung cek keranjang ya!"
+                        ).replace(",", ".") if context_products else config.AUDIO_PHRASE_CACHE["cta_checkout"]
+                        await clause_queue.put(fallback_line)
+                        break
+
+                    tail = chunker.flush()
+                    if tail and not pending_data_calls:
+                        await clause_queue.put(tail)
+
+                    if not pending_data_calls:
+                        break
+
+                    if any(c.name == "web_search" for c in pending_data_calls):
+                        bridge_pcm = self.phrase_cache.get_pcm("bridge_search")
+                        if bridge_pcm and not first_audio_event.is_set():
+                            first_audio_event.set()
+                            self.analytics.audio_bridge_hits += 1
+                            if span.ttfa_ms is None:
+                                span.mark_ttfa()
+                            await self.audio_router.enqueue_pcm(bridge_pcm, wait_finished=False)
+
+                    tool_results = await self.tool_router.execute_batch(pending_data_calls)
+                    for res in tool_results:
+                        if isinstance(res.output.get("product"), dict):
+                            self._merge_product(context_products, res.output["product"])
+                        if isinstance(res.output.get("products"), list):
+                            for prod in res.output["products"]:
+                                if isinstance(prod, dict):
+                                    self._merge_product(context_products, prod)
+
+                    # Feed tool results back to LFM3 so it produces a grounded spoken answer
+                    messages.append(
+                        {
+                            "role": "assistant",
+                            "content": "".join(round_text_parts),
+                            "tool_calls": [
+                                {"function": {"name": tc.name, "arguments": tc.arguments}}
+                                for tc in round_all_calls
+                            ],
+                        }
+                    )
+                    for res in tool_results:
+                        messages.append(
+                            {
+                                "role": "tool",
+                                "name": res.name,
+                                "content": json.dumps(res.output, ensure_ascii=False),
+                            }
+                        )
+        finally:
+            watcher.cancel()
+            try:
+                await watcher
+            except asyncio.CancelledError:
+                pass
+            await clause_queue.put(None)
+            await consumer
+
+        # Auto-pin matched product banner when an exact etalase/ID/SKU match wasn't explicitly pinned by LLM
+        if not banner_pinned and rag_hits and rag_hits[0].match_reason.startswith("exact_"):
+            self.tool_router.dispatch_visual_fire_and_forget(
+                ToolCallRequest(
+                    call_id="auto_pin",
+                    name="pin_product_banner",
+                    arguments={
+                        "product_id": rag_hits[0].product["id"],
+                        "duration_seconds": config.OVERLAY_DEFAULT_PIN_DURATION_SECONDS,
+                    },
+                )
+            )
+
+        return self._finalize_turn(task, span, context_products, spoken_clauses)
+
+    @staticmethod
+    def _merge_product(target: list[dict[str, Any]], candidate: dict[str, Any]) -> None:
+        cid = candidate.get("id")
+        if cid and not any(item.get("id") == cid for item in target):
+            target.append(candidate)
+
+    def _finalize_turn(
+        self,
+        task: QueuedTask,
+        span: LatencySpan,
+        context_products: list[dict[str, Any]],
+        spoken_clauses: list[str],
+    ) -> dict[str, Any]:
+        full_reply = " ".join(spoken_clauses).strip()
+        product_names = [str(p.get("name", "")) for p in context_products]
+        product_ids = [str(p.get("id", "")) for p in context_products if p.get("id")]
+
+        self.memory.record_turn(task.combined_text, full_reply, product_names)
+        self.state.touch_chat_activity()
+        telemetry = self.latency_tracker.commit_span(span)
+        self.analytics.record_turn_completed(
+            priority=task.priority,
+            usernames=task.usernames,
+            user_text=task.combined_text,
+            assistant_text=full_reply,
+            matched_product_ids=product_ids,
+            ttfa_ms=telemetry.get("ttfa_ms"),
+        )
+        self.session_logger.log_conversation_turn(
+            task_id=task.task_id,
+            priority=task.priority,
+            usernames=task.usernames,
+            user_text=task.combined_text,
+            lulu_reply=full_reply,
+            product_ids=product_ids,
+            telemetry=telemetry,
+        )
+        durs = telemetry.get("durations_ms", {})
+        _log.info(
+            "[TURN DONE %s] RAG=%.1fms | TTFT=%sms | TTS1=%.1fms | TTFA=%sms | Total=%sms | Alert=%s",
+            task.task_id,
+            durs.get("hybrid_rag_ms", 0.0),
+            telemetry.get("ttft_ms"),
+            durs.get("tts_first_chunk_ms", 0.0),
+            telemetry.get("ttfa_ms"),
+            telemetry.get("total_turn_ms"),
+            telemetry.get("alert_level"),
+        )
+        return {
+            "task_id": task.task_id,
+            "reply": full_reply,
+            "product_ids": product_ids,
+            "telemetry": telemetry,
+        }

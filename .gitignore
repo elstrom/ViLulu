@@ -1,0 +1,10 @@
+# Large model weights & caches
+models/*.pt
+models/*.safetensors
+models/*.bin
+models/.cache/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/

@@ -1,0 +1,73 @@
+{
+  "session_id": "session_20261130_170920",
+  "updated_at": "2026-11-30T17:10:09.831730+07:00",
+  "total_turns": 2,
+  "turns": [
+    {
+      "timestamp": "2026-11-30T17:09:41.349860+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-001 (Lumina Glow Serum Vitamin C 20% + Niacinamide), jangan lupa panggil pin_product_banner untuk PRD-001! Materi dasar: Kakak-kakak yang baru gabung, jangan lupa cek Lumina Glow Serum Vitamin C 20% + Niacinamide di etalase 1! Lagi promo jadi Rp89.000 dari harga normal Rp149.000, stok sisa 24 unit aja nih.",
+      "lulu_reply": "Kak, ada promosi seru untuk etalase 1! Lumina Glow Serum Vitamin C 20% + Niacinamide now dibuka diskon 40% ke Rp89.000, stoknya masih 24 unit. Jangan lupa cek etalase 1 ya, bikin Anda terpenuhi cahaya!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 431.72,
+        "ttfa_ms": 3235.25,
+        "total_turn_ms": 4796.08,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.57,
+          "tts_first_chunk_ms": 2701.84
+        },
+        "marks": {
+          "ttft": 431.72,
+          "ttfa": 3235.25,
+          "total_turn": 4796.08
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T17:10:09.831724+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-002 (AquaShield Matte Sunscreen SPF 50+ PA++++), jangan lupa panggil pin_product_banner untuk PRD-002! Materi dasar: Buat yang cari Skincare, AquaShield Matte Sunscreen SPF 50+ PA++++ paling favorit hari ini! Ringan seperti air, bebas whitecast, dan menahan kilap hingga 8 jam untuk kulit berminyak. Langsung klik keranjang sekarang sebelum kehabisan ya Kak!",
+      "lulu_reply": "Kak, promosi AquaShield Matte Sunscreen/SPF 50+ PA++++ memang menarik! Harganya Rp69.000 dari Rp115.000, stoknya masih 18 unit, dan ringannya seperti air. Coba klik keranjang sekarang sebelum kehabisan ya!",
+      "product_ids": [
+        "PRD-002",
+        "PRD-014",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 473.02,
+        "ttfa_ms": 5806.69,
+        "total_turn_ms": 7089.22,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.82,
+          "tts_first_chunk_ms": 5184.42
+        },
+        "marks": {
+          "ttft": 473.02,
+          "ttfa": 5806.69,
+          "total_turn": 7089.22
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

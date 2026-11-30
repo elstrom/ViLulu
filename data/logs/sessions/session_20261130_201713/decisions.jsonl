@@ -1,0 +1,6 @@
+{"timestamp": "2026-11-30T20:17:20.763105+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "halo kamu siapa"}
+{"timestamp": "2026-11-30T20:18:06.319188+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "lagi apa"}
+{"timestamp": "2026-11-30T20:19:13.681956+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 1, "text": "kamu cowok apa cewek"}
+{"timestamp": "2026-11-30T20:19:22.622911+07:00", "decision": "IGNORED", "reason": "cooldown_dropped", "platform": "tiktok", "username": "Tester", "priority": null, "text": "nyanyi dong"}
+{"timestamp": "2026-11-30T20:20:04.659596+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "nyanyi dong lulu"}
+{"timestamp": "2026-11-30T20:20:36.425600+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 1, "text": "lagu apa aja coba yang kamu bisa nyanyi dong"}

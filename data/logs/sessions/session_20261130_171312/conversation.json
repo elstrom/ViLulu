@@ -1,0 +1,73 @@
+{
+  "session_id": "session_20261130_171312",
+  "updated_at": "2026-11-30T17:13:56.240246+07:00",
+  "total_turns": 2,
+  "turns": [
+    {
+      "timestamp": "2026-11-30T17:13:32.859930+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-001 (Lumina Glow Serum Vitamin C 20% + Niacinamide), jangan lupa panggil pin_product_banner untuk PRD-001! Materi dasar: Kakak-kakak yang baru gabung, jangan lupa cek Lumina Glow Serum Vitamin C 20% + Niacinamide di etalase 1! Lagi promo jadi Rp89.000 dari harga normal Rp149.000, stok sisa 24 unit aja nih.",
+      "lulu_reply": "Kak, beneran! Lumina Glow Serum ini memang bikin kulit lebih cerah dan meresap cepat, pas banget buat hari yang cerah. Siapa pun nggak bisa nyasar—stoknya still ada dan promosinya udah dibatisin sampai Rp89.000.",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 530.36,
+        "ttfa_ms": 2076.05,
+        "total_turn_ms": 5078.17,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.67,
+          "tts_first_chunk_ms": 1375.67
+        },
+        "marks": {
+          "ttft": 530.36,
+          "ttfa": 2076.05,
+          "total_turn": 5078.17
+        },
+        "alert_level": "yellow"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T17:13:56.240232+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-002 (AquaShield Matte Sunscreen SPF 50+ PA++++), jangan lupa panggil pin_product_banner untuk PRD-002! Materi dasar: Buat yang cari Skincare, AquaShield Matte Sunscreen SPF 50+ PA++++ paling favorit hari ini! Ringan seperti air, bebas whitecast, dan menahan kilap hingga 8 jam untuk kulit berminyak. Langsung klik keranjang sekarang sebelum kehabisan ya Kak!",
+      "lulu_reply": "Kak, aku ngejawab Lulu dengan senyum: Lumina Glow Serum itu memang bikin kulit lebih terjaga dan radiant, perfect buat rutinitasmu sehari-hari. Sebentar ya Kak, supaya datanya akurat seratus persen, silakan cek harga promo dan sisa stok terbaru langsung di etalase keranjang yang sudah Lulu sematkan ya! Coba klik keranjang sekarang biar tidak hilang!",
+      "product_ids": [
+        "PRD-002",
+        "PRD-014",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 588.07,
+        "ttfa_ms": 4361.93,
+        "total_turn_ms": 7307.08,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.12,
+          "tts_first_chunk_ms": 3664.44
+        },
+        "marks": {
+          "ttft": 588.07,
+          "ttfa": 4361.93,
+          "total_turn": 7307.08
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

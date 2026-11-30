@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <rect width="160" height="160" rx="24" fill="#ccfbf1"/>
+  <rect x="58" y="34" width="44" height="22" rx="6" fill="#0f766e"/>
+  <rect x="46" y="56" width="68" height="72" rx="16" fill="#0d9488"/>
+  <circle cx="80" cy="92" r="16" fill="#f0fdfa"/>
+  <text x="80" y="97" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f766e">GLOW</text>
+</svg>

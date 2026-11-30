@@ -1,0 +1,38 @@
+[
+  {
+    "id": "FAQ-001",
+    "question": "Apakah bisa bayar di tempat atau COD?",
+    "keywords": ["cod", "bayar di tempat", "bayar ditempat", "cash"],
+    "answer": "Bisa banget Kak! Semua etalase di live Lulu mendukung pembayaran COD (bayar di tempat), transfer bank, e-wallet, maupun cicilan resmi di keranjang platform."
+  },
+  {
+    "id": "FAQ-002",
+    "question": "Pengiriman dari mana dan kapan dikirim?",
+    "keywords": ["kirim dari mana", "pengiriman", "dikirim kapan", "lokasi toko", "jakarta"],
+    "answer": "Pengiriman langsung dari gudang resmi Lulu di Jakarta Barat Kak. Pesanan yang masuk sebelum jam 16.00 WIB langsung kami proses dan kirim di hari yang sama!"
+  },
+  {
+    "id": "FAQ-003",
+    "question": "Apakah produk dijamin original dan BPOM?",
+    "keywords": ["ori", "original", "asli", "bpom", "aman", "palsu"],
+    "answer": "Seratus persen original bergaransi toko resmi Kak! Seluruh skincare dan kosmetik di etalase sudah terdaftar resmi di BPOM dan tersegel pabrik."
+  },
+  {
+    "id": "FAQ-004",
+    "question": "Bagaimana cara klaim garansi atau retur jika barang rusak?",
+    "keywords": ["retur", "rusak", "pecah", "komplain", "garansi", "tukar"],
+    "answer": "Tenang Kak, ada garansi pengembalian 7 hari dengan syarat melampirkan video unboxing tanpa jeda. Untuk produk elektronik VeloTech, garansi resmi tukar baru berlaku 12 bulan!"
+  },
+  {
+    "id": "FAQ-005",
+    "question": "Bagaimana cara dapat gratis ongkir dan voucher diskon?",
+    "keywords": ["ongkir", "gratis ongkir", "voucher", "diskon tambahan", "kupon"],
+    "answer": "Jangan lupa klik tombol klaim voucher toko di ikon keranjang kiri bawah sebelum checkout ya Kak, supaya potongan harga live dan gratis ongkir otomatis kepakai!"
+  },
+  {
+    "id": "FAQ-006",
+    "question": "Apakah stok barang di etalase akurat?",
+    "keywords": ["stok akurat", "masih ada", "habis"],
+    "answer": "Stok di keranjang etalase diperbarui real-time setiap menit Kak. Selama tombol beli masih bisa diklik, berarti barangnya masih ready untuk langsung di-checkout!"
+  }
+]

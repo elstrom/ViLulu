@@ -1,0 +1,379 @@
+"""FastAPI web server hosting the OBS Browser Source Overlay and Operator Control Panel."""
+
+from __future__ import annotations
+
+import asyncio
+from contextlib import asynccontextmanager
+from typing import Any
+
+import json
+import yaml
+from fastapi import FastAPI, UploadFile, File, Form, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+import config
+from src.core.events import ChatEvent
+from src.core.orchestrator import ViLuluOrchestrator
+from src.rag.faq_cache import SemanticFAQCache
+from src.stream_bridge import MockChatBridge
+from src.telemetry.logger import get_logger
+from src.tools.kuji_importer import build_kuji_catalog_entries, fetch_kuji_prizes
+
+_log = get_logger("web.server")
+
+
+class MuteRequest(BaseModel):
+    muted: bool
+
+
+class PauseRequest(BaseModel):
+    paused: bool
+
+
+class WhisperRequest(BaseModel):
+    instruction: str
+
+
+class PinRequest(BaseModel):
+    product_id: str
+    duration_seconds: int = config.OVERLAY_DEFAULT_PIN_DURATION_SECONDS
+
+
+class SceneRequest(BaseModel):
+    scene_name: str
+
+
+class ExpressionRequest(BaseModel):
+    emotion: str
+
+
+class StockUpdateRequest(BaseModel):
+    product_id: str
+    stock: int | None = None
+    delta: int | None = None
+
+
+class TikTokEventRequest(BaseModel):
+    event_type: str = "chat"
+    user_id: str
+    username: str
+    text: str = ""
+    gift_name: str = ""
+    gift_count: int = 1
+    like_count: int = 1
+
+
+class KujiImportRequest(BaseModel):
+    name_or_url: str
+
+
+class KujiSaveRequest(BaseModel):
+    title: str
+    prizes: list[dict[str, str]]
+
+
+class DeleteSeriesRequest(BaseModel):
+    series: str
+
+
+class PersonaUpdateRequest(BaseModel):
+    system_prompt: str
+    safe_fallback_text: str
+    forbidden_claims: list[str]
+
+
+class TTSSettingsRequest(BaseModel):
+    speed: float
+    nfe_step: int
+    ref_text: str
+
+
+def create_web_app(
+    orchestrator: ViLuluOrchestrator,
+    manage_lifecycle: bool = True,
+) -> FastAPI:
+    """Create and configure the FastAPI application bound to a ViLuluOrchestrator."""
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        if manage_lifecycle:
+            await orchestrator.start()
+        try:
+            yield
+        finally:
+            if manage_lifecycle:
+                await orchestrator.stop()
+
+    app = FastAPI(title=config.APP_TITLE, version=config.APP_VERSION, lifespan=lifespan)
+
+    app.mount("/dashboard-static", StaticFiles(directory=str(config.WEB_DASHBOARD_DIR)), name="dashboard-static")
+    app.mount("/assets", StaticFiles(directory=str(config.ASSETS_DIR)), name="assets")
+
+    @app.get("/")
+    @app.get("/dashboard")
+    async def get_dashboard_page() -> FileResponse:
+        return FileResponse(config.WEB_DASHBOARD_DIR / "index.html")
+
+    @app.get("/api/health")
+    async def get_health() -> dict[str, Any]:
+        return {
+            "app": config.APP_TITLE,
+            "version": config.APP_VERSION,
+            "running": orchestrator.state.is_running,
+            "component_health": orchestrator.state.component_health,
+            "catalog_count": len(orchestrator.retriever.get_all_products()),
+        }
+
+    @app.get("/api/state")
+    async def get_state() -> dict[str, Any]:
+        return orchestrator.build_dashboard_snapshot()
+
+    @app.get("/api/catalog")
+    async def get_catalog() -> dict[str, Any]:
+        return {
+            "products": orchestrator.retriever.get_all_products(),
+            "scenes": list(config.OBS_SCENE_NAMES),
+            "expressions": list(config.AVATAR_EXPRESSION_HOTKEYS.keys()),
+        }
+
+    @app.post("/api/catalog/webhook")
+    async def post_catalog_webhook(products: list[dict[str, Any]]) -> dict[str, Any]:
+        count = orchestrator.catalog_sync.apply_webhook_payload(products)
+        return {"ok": True, "count": count}
+
+    @app.post("/api/catalog/stock")
+    async def post_catalog_stock(req: StockUpdateRequest) -> dict[str, Any]:
+        all_products = orchestrator.retriever.get_all_products()
+        updated_item: dict[str, Any] | None = None
+        for item in all_products:
+            if str(item["id"]).upper() == req.product_id.strip().upper():
+                current_stock = int(item["stock"])
+                new_stock = req.stock if req.stock is not None else max(0, current_stock + (req.delta or 0))
+                item["stock"] = max(0, int(new_stock))
+                updated_item = item
+                break
+        if updated_item is None:
+            return {"ok": False, "error": f"Unknown product_id: {req.product_id}"}
+        orchestrator.catalog_sync.apply_webhook_payload(all_products)
+        return {"ok": True, "product_id": updated_item["id"], "stock": updated_item["stock"]}
+
+    @app.post("/api/catalog/search_kuji")
+    async def post_search_kuji(req: KujiImportRequest) -> dict[str, Any]:
+        try:
+            url, title, cover_url, prizes = await fetch_kuji_prizes(req.name_or_url)
+            return {
+                "ok": True,
+                "url": url,
+                "title": title.split("|")[0].strip(),
+                "cover_image_url": cover_url,
+                "prizes": prizes,
+            }
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+
+    @app.post("/api/catalog/save_kuji")
+    async def post_save_kuji(req: KujiSaveRequest) -> dict[str, Any]:
+        existing = orchestrator.retriever.get_all_products()
+        added = build_kuji_catalog_entries(existing, req.title, req.prizes, 0, 1)
+        if added:
+            orchestrator.catalog_sync.apply_webhook_payload(existing + added)
+        return {"ok": True, "added_count": len(added)}
+
+    @app.post("/api/catalog/delete_series")
+    async def delete_catalog_series(req: DeleteSeriesRequest) -> dict[str, Any]:
+        target = req.series.strip().lower()
+        existing = orchestrator.retriever.get_all_products()
+        filtered = [
+            p for p in existing
+            if str((p.get("specs") or {}).get("seri", "Produk Lainnya")).strip().lower() != target
+        ]
+        orchestrator.catalog_sync.apply_webhook_payload(filtered)
+        return {"ok": True, "count": len(filtered)}
+
+    @app.delete("/api/catalog/{product_id}")
+    async def delete_catalog_item(product_id: str) -> dict[str, Any]:
+        existing = orchestrator.retriever.get_all_products()
+        filtered = [p for p in existing if str(p.get("id", "")).upper() != product_id.strip().upper()]
+        orchestrator.catalog_sync.apply_webhook_payload(filtered)
+        return {"ok": True, "count": len(filtered)}
+
+    @app.get("/api/settings/faq")
+    async def get_faq_settings() -> dict[str, Any]:
+        items = json.loads(config.FAQ_FILE_PATH.read_text(encoding="utf-8")) if config.FAQ_FILE_PATH.exists() else []
+        return {"items": items}
+
+    @app.post("/api/settings/faq")
+    async def save_faq_settings(items: list[dict[str, Any]]) -> dict[str, Any]:
+        config.FAQ_FILE_PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+        orchestrator.faq_cache = SemanticFAQCache.from_disk(config.FAQ_FILE_PATH)
+        return {"ok": True, "count": len(items)}
+
+    @app.get("/api/settings/persona")
+    async def get_persona_settings() -> dict[str, Any]:
+        data = yaml.safe_load(config.PERSONA_YAML_PATH.read_text(encoding="utf-8"))
+        return {
+            "system_prompt": str(data.get("system_prompt", "")).strip(),
+            "safe_fallback_text": str(data.get("guardrails", {}).get("safe_fallback_text", "")).strip(),
+            "forbidden_claims": list(data.get("guardrails", {}).get("forbidden_claims", [])),
+        }
+
+    @app.post("/api/settings/persona")
+    async def save_persona_settings(req: PersonaUpdateRequest) -> dict[str, Any]:
+        data = yaml.safe_load(config.PERSONA_YAML_PATH.read_text(encoding="utf-8"))
+        data["system_prompt"] = req.system_prompt.strip()
+        data.setdefault("guardrails", {})
+        data["guardrails"]["safe_fallback_text"] = req.safe_fallback_text.strip()
+        data["guardrails"]["forbidden_claims"] = [c.strip() for c in req.forbidden_claims if c.strip()]
+        config.PERSONA_YAML_PATH.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        config.PERSONA_LULU_SYSTEM_PROMPT = data["system_prompt"]
+        config.OUTPUT_GUARD_SAFE_FALLBACK_TEXT = data["guardrails"]["safe_fallback_text"]
+        config.MODERATION_FORBIDDEN_OUTPUT_CLAIMS = tuple(data["guardrails"]["forbidden_claims"])
+        return {"ok": True}
+
+    @app.get("/api/settings/tts")
+    async def get_tts_settings() -> dict[str, Any]:
+        return {
+            "engine": config.TTS_ACTIVE_ENGINE,
+            "speed": config.F5_TTS_SPEED,
+            "nfe_step": config.F5_TTS_NFE_STEP,
+            "ref_text": config.F5_TTS_REF_TEXT,
+        }
+
+    @app.post("/api/settings/tts")
+    async def post_tts_settings(req: TTSSettingsRequest) -> dict[str, Any]:
+        config.F5_TTS_SPEED = max(0.5, min(2.0, float(req.speed)))
+        config.F5_TTS_NFE_STEP = max(8, min(64, int(req.nfe_step)))
+        config.F5_TTS_REF_TEXT = req.ref_text.strip() or config.F5_TTS_REF_TEXT
+        data = yaml.safe_load(config.PERSONA_YAML_PATH.read_text(encoding="utf-8")) or {}
+        data["tts"] = {
+            "speed": config.F5_TTS_SPEED,
+            "nfe_step": config.F5_TTS_NFE_STEP,
+            "ref_text": config.F5_TTS_REF_TEXT,
+        }
+        config.PERSONA_YAML_PATH.write_text(
+            yaml.safe_dump(data, allow_unicode=True, sort_keys=False),
+            encoding="utf-8",
+        )
+        return {
+            "ok": True,
+            "speed": config.F5_TTS_SPEED,
+            "nfe_step": config.F5_TTS_NFE_STEP,
+            "ref_text": config.F5_TTS_REF_TEXT,
+        }
+
+    @app.post("/api/settings/tts/upload_sample")
+    async def upload_tts_sample(
+        audio: UploadFile = File(...),
+        ref_text: str = Form(""),
+    ) -> dict[str, Any]:
+        """Decode browser audio (webm/wav/ogg) via ffmpeg, trim silence, and save 24kHz WAV for F5-TTS."""
+        import librosa
+        import numpy as np
+        import soundfile as sf
+        from f5_tts.infer.utils_infer import transcribe
+        from src.audio.tts_base import decode_audio_bytes_to_pcm
+
+        try:
+            contents = await audio.read()
+            ext = (audio.filename or "sample.webm").rsplit(".", 1)[-1].lower()
+            input_fmt = ext if ext in {"webm", "ogg", "wav", "mp3", "mp4"} else "webm"
+            pcm_bytes = await decode_audio_bytes_to_pcm(contents, input_format=input_fmt)
+            y = np.frombuffer(pcm_bytes, dtype=np.int16).astype(np.float32) / 32768.0
+
+            trimmed, _ = librosa.effects.trim(y, top_db=20)
+            if len(trimmed) == 0:
+                return {"ok": False, "error": "Audio kosong atau terlalu hening."}
+
+            config.F5_TTS_REF_AUDIO_PATH.parent.mkdir(parents=True, exist_ok=True)
+            await asyncio.to_thread(sf.write, str(config.F5_TTS_REF_AUDIO_PATH), trimmed, config.AUDIO_SAMPLE_RATE)
+
+            detected_text = ref_text.strip()
+            if not detected_text:
+                try:
+                    detected_text = await asyncio.to_thread(transcribe, str(config.F5_TTS_REF_AUDIO_PATH), "id")
+                except Exception as e:
+                    _log.warning("Auto-transcribe fallback: %s", e)
+                    detected_text = config.F5_TTS_REF_TEXT
+
+            if detected_text:
+                config.F5_TTS_REF_TEXT = detected_text
+                data = yaml.safe_load(config.PERSONA_YAML_PATH.read_text(encoding="utf-8")) or {}
+                data.setdefault("tts", {})
+                data["tts"]["ref_text"] = detected_text
+                config.PERSONA_YAML_PATH.write_text(
+                    yaml.safe_dump(data, allow_unicode=True, sort_keys=False),
+                    encoding="utf-8",
+                )
+
+            return {
+                "ok": True,
+                "duration_seconds": round(len(trimmed) / config.AUDIO_SAMPLE_RATE, 2),
+                "ref_text": config.F5_TTS_REF_TEXT,
+            }
+        except Exception as exc:
+            _log.exception("upload_tts_sample failed: %s", exc)
+            return {"ok": False, "error": str(exc)}
+
+    @app.post("/api/tiktok/event")
+    async def post_tiktok_event(req: TikTokEventRequest) -> dict[str, Any]:
+        bridge = orchestrator.bridges.get("tiktok")
+        if hasattr(bridge, "handle_tiktok_event"):
+            return await bridge.handle_tiktok_event(  # type: ignore[union-attr]
+                event_type=req.event_type,
+                user_id=req.user_id,
+                username=req.username,
+                text=req.text,
+                gift_name=req.gift_name,
+                gift_count=req.gift_count,
+                like_count=req.like_count,
+            )
+        evt = ChatEvent(
+            event_id=f"tt_api_{int(asyncio.get_running_loop().time() * 1000)}",
+            platform="tiktok",
+            user_id=req.user_id,
+            username=req.username,
+            text=req.text,
+            event_type=req.event_type,
+        )
+        return await orchestrator.ingest_event(evt)
+
+    @app.post("/api/control/mute")
+    async def post_mute(req: MuteRequest) -> dict[str, Any]:
+        orchestrator.state.is_muted = req.muted
+        if req.muted:
+            orchestrator.audio_router.flush_pending()
+        return {"ok": True, "is_muted": orchestrator.state.is_muted}
+
+    @app.post("/api/control/pause")
+    async def post_pause(req: PauseRequest) -> dict[str, Any]:
+        orchestrator.state.is_paused = req.paused
+        return {"ok": True, "is_paused": orchestrator.state.is_paused}
+
+    @app.post("/api/control/clear_queue")
+    async def post_clear_queue() -> dict[str, Any]:
+        cleared = orchestrator.queue.clear()
+        return {"ok": True, "cleared": cleared}
+
+    @app.post("/api/control/whisper")
+    async def post_whisper(req: WhisperRequest) -> dict[str, Any]:
+        orchestrator.state.add_whisper(req.instruction)
+        return {"ok": True, "pending_whispers": list(orchestrator.state.pending_whispers)}
+
+    @app.websocket("/ws/dashboard")
+    async def ws_dashboard(ws: WebSocket) -> None:
+        await ws.accept()
+        orchestrator.overlay_hub.register_dashboard(ws)
+        try:
+            await ws.send_json({"type": "dashboard_state", **orchestrator.build_dashboard_snapshot()})
+            while True:
+                await ws.receive_text()
+        except WebSocketDisconnect:
+            pass
+        except Exception as exc:
+            _log.debug("Dashboard WebSocket closed (%s)", exc)
+        finally:
+            orchestrator.overlay_hub.unregister_dashboard(ws)
+
+    return app

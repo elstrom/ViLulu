@@ -1,0 +1,751 @@
+(() => {
+  const btnMute = document.getElementById("btn-mute");
+  const btnMuteLabel = document.getElementById("btn-mute-label");
+  const btnPause = document.getElementById("btn-pause");
+  const btnPauseLabel = document.getElementById("btn-pause-label");
+
+  const tabChat = document.getElementById("tab-chat");
+  const tabReply = document.getElementById("tab-reply");
+  const chatCount = document.getElementById("chat-count");
+  const replyCount = document.getElementById("reply-count");
+  const chatList = document.getElementById("chat-list");
+  const replyList = document.getElementById("reply-list");
+  const testChatForm = document.getElementById("test-chat-form");
+  const testChatInput = document.getElementById("test-chat-input");
+  const btnSendTestChat = document.getElementById("btn-send-test-chat");
+
+  const workbenchTabs = [
+    { btn: document.getElementById("workbench-tab-catalog"), pane: document.getElementById("workbench-catalog") },
+    { btn: document.getElementById("workbench-tab-faq"), pane: document.getElementById("workbench-faq") },
+    { btn: document.getElementById("workbench-tab-persona"), pane: document.getElementById("workbench-persona") },
+    { btn: document.getElementById("workbench-tab-tts"), pane: document.getElementById("workbench-tts") },
+  ];
+
+  const ttsSpeedInput = document.getElementById("tts-speed-input");
+  const ttsStepsInput = document.getElementById("tts-steps-input");
+  const btnSaveTts = document.getElementById("btn-save-tts");
+  const ttsStatus = document.getElementById("tts-status");
+
+  const btnRecordAudio = document.getElementById("btn-record-audio");
+  const btnStopRecord = document.getElementById("btn-stop-record");
+  const audioRecordPreview = document.getElementById("audio-record-preview");
+  const btnUploadRecord = document.getElementById("btn-upload-record");
+  const recordStatus = document.getElementById("record-status");
+  const micSelect = document.getElementById("mic-select");
+
+  let mediaRecorder = null;
+  let recordedChunks = [];
+  let recordedBlob = null;
+
+  async function populateMics() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const audioInputs = devices.filter((d) => d.kind === "audioinput");
+      if (audioInputs.length > 0) {
+        micSelect.innerHTML = "";
+        audioInputs.forEach((d, idx) => {
+          const opt = document.createElement("option");
+          opt.value = d.deviceId;
+          opt.textContent = d.label || `Microphone ${idx + 1}`;
+          micSelect.appendChild(opt);
+        });
+      }
+    } catch (e) {
+      console.warn("Gagal membaca daftar mikrofon:", e);
+    }
+  }
+
+  const kujiForm = document.getElementById("kuji-import-form");
+  const kujiNameInput = document.getElementById("kuji-name-input");
+  const btnSearchKuji = document.getElementById("btn-search-kuji");
+  const btnToggleManualKuji = document.getElementById("btn-toggle-manual-kuji");
+  const kujiManualForm = document.getElementById("kuji-manual-form");
+  const manualKujiSeries = document.getElementById("manual-kuji-series");
+  const manualKujiPrizes = document.getElementById("manual-kuji-prizes");
+  const btnSaveManualKuji = document.getElementById("btn-save-manual-kuji");
+  const kujiStatus = document.getElementById("kuji-import-status");
+  const kujiPreviewCard = document.getElementById("kuji-preview-card");
+  const kujiPreviewImg = document.getElementById("kuji-preview-img");
+  const kujiPreviewTitle = document.getElementById("kuji-preview-title");
+  const kujiPreviewMeta = document.getElementById("kuji-preview-meta");
+  const btnSaveKuji = document.getElementById("btn-save-kuji");
+
+  const catalogCount = document.getElementById("catalog-count");
+  const catalogList = document.getElementById("catalog-list");
+
+  const faqAddForm = document.getElementById("faq-add-form");
+  const faqQuestionInput = document.getElementById("faq-question-input");
+  const faqAnswerInput = document.getElementById("faq-answer-input");
+  const faqList = document.getElementById("faq-list");
+  const faqStatus = document.getElementById("faq-status");
+
+  const personaPromptInput = document.getElementById("persona-prompt-input");
+  const personaFallbackInput = document.getElementById("persona-fallback-input");
+  const personaClaimsInput = document.getElementById("persona-claims-input");
+  const personaStatus = document.getElementById("persona-status");
+  const btnSavePersona = document.getElementById("btn-save-persona");
+
+  let isMuted = false;
+  let isPaused = false;
+  let pendingKujiPreview = null;
+  let faqItems = [];
+  const expandedSeries = new Set();
+
+  async function apiPost(url, body) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {}),
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    return res.json();
+  }
+
+  function createChevronIcon(isOpen) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("width", "14");
+    svg.setAttribute("height", "14");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.classList.add("chevron-icon");
+    if (isOpen) svg.classList.add("is-open");
+
+    const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    poly.setAttribute("points", "9 18 15 12 9 6");
+    svg.appendChild(poly);
+    return svg;
+  }
+
+  function setActiveChatTab(tab) {
+    const isChat = tab === "chat";
+    chatList.classList.toggle("is-hidden", !isChat);
+    replyList.classList.toggle("is-hidden", isChat);
+    testChatForm.classList.toggle("is-hidden", !isChat);
+    tabChat.classList.toggle("is-active", isChat);
+    tabReply.classList.toggle("is-active", !isChat);
+    tabChat.setAttribute("aria-selected", String(isChat));
+    tabReply.setAttribute("aria-selected", String(!isChat));
+  }
+
+  tabChat.onclick = () => setActiveChatTab("chat");
+  tabReply.onclick = () => setActiveChatTab("reply");
+
+  workbenchTabs.forEach((entry, idx) => {
+    entry.btn.onclick = () => {
+      workbenchTabs.forEach((other, j) => {
+        const active = idx === j;
+        other.btn.classList.toggle("is-active", active);
+        other.btn.setAttribute("aria-selected", String(active));
+        other.pane.classList.toggle("is-hidden", !active);
+      });
+    };
+  });
+
+  function updateStatusBadge() {}
+
+  async function loadCatalog() {
+    try {
+      const res = await fetch("/api/catalog");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const products = data.products || [];
+      const groups = new Map();
+      products.forEach((p) => {
+        const series = (p.specs && p.specs.seri) || "Produk Lainnya";
+        if (!groups.has(series)) groups.set(series, []);
+        groups.get(series).push(p);
+      });
+
+      catalogCount.textContent = `${groups.size} katalog (${products.length} item)`;
+      catalogList.innerHTML = "";
+
+      if (groups.size === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Katalog produk masih kosong.";
+        catalogList.appendChild(empty);
+        return;
+      }
+
+      groups.forEach((items, series) => {
+        const isOpen = expandedSeries.has(series);
+        const wrap = document.createElement("div");
+        wrap.className = "catalog-group";
+
+        const head = document.createElement("div");
+        head.className = "catalog-group-head";
+
+        const titleBtn = document.createElement("button");
+        titleBtn.type = "button";
+        titleBtn.className = "catalog-series-toggle";
+        titleBtn.setAttribute("aria-expanded", String(isOpen));
+        titleBtn.appendChild(createChevronIcon(isOpen));
+
+        const titleText = document.createElement("span");
+        titleText.textContent = `${series} (${items.length})`;
+        titleBtn.appendChild(titleText);
+
+        titleBtn.onclick = () => {
+          if (expandedSeries.has(series)) expandedSeries.delete(series);
+          else expandedSeries.add(series);
+          loadCatalog();
+        };
+
+        const delSeriesBtn = document.createElement("button");
+        delSeriesBtn.type = "button";
+        delSeriesBtn.className = "btn btn-sm btn-ghost-danger";
+        delSeriesBtn.textContent = "Hapus Katalog";
+        delSeriesBtn.onclick = async () => {
+          delSeriesBtn.disabled = true;
+          try {
+            await apiPost("/api/catalog/delete_series", { series });
+            expandedSeries.delete(series);
+            await loadCatalog();
+          } catch (err) {
+            kujiStatus.textContent = `Gagal menghapus katalog: ${err.message}`;
+            delSeriesBtn.disabled = false;
+          }
+        };
+
+        head.appendChild(titleBtn);
+        head.appendChild(delSeriesBtn);
+        wrap.appendChild(head);
+
+        if (isOpen) {
+          const subList = document.createElement("div");
+          subList.className = "catalog-sublist";
+          items.forEach((p) => {
+            const isSold = Number(p.stock) <= 0;
+            const prizeLabel = (p.specs && p.specs.hadiah) || p.name;
+            const row = document.createElement("div");
+            row.className = `catalog-subitem${isSold ? " is-sold" : ""}`;
+
+            const label = document.createElement("span");
+            label.className = "catalog-subitem-label tabular";
+            label.textContent = `#${p.etalase_no} ${prizeLabel} — ${isSold ? "SOLD" : "Tersedia"}`;
+
+            const actions = document.createElement("div");
+            actions.className = "catalog-subitem-actions";
+
+            const soldBtn = document.createElement("button");
+            soldBtn.className = "btn btn-sm btn-secondary";
+            soldBtn.type = "button";
+            soldBtn.textContent = isSold ? "Ada" : "Sold";
+            soldBtn.onclick = async () => {
+              soldBtn.disabled = true;
+              try {
+                await apiPost("/api/catalog/stock", { product_id: p.id, stock: isSold ? 1 : 0 });
+                await loadCatalog();
+              } catch (err) {
+                kujiStatus.textContent = `Gagal memperbarui stok: ${err.message}`;
+                soldBtn.disabled = false;
+              }
+            };
+
+            const delBtn = document.createElement("button");
+            delBtn.className = "btn btn-sm btn-ghost-danger";
+            delBtn.type = "button";
+            delBtn.textContent = "Hapus";
+            delBtn.onclick = async () => {
+              delBtn.disabled = true;
+              try {
+                const delRes = await fetch(`/api/catalog/${encodeURIComponent(p.id)}`, { method: "DELETE" });
+                if (!delRes.ok) throw new Error(`HTTP ${delRes.status}`);
+                await loadCatalog();
+              } catch (err) {
+                kujiStatus.textContent = `Gagal menghapus item: ${err.message}`;
+                delBtn.disabled = false;
+              }
+            };
+
+            actions.appendChild(soldBtn);
+            actions.appendChild(delBtn);
+            row.appendChild(label);
+            row.appendChild(actions);
+            subList.appendChild(row);
+          });
+          wrap.appendChild(subList);
+        }
+
+        catalogList.appendChild(wrap);
+      });
+    } catch (err) {
+      catalogCount.textContent = "Gagal memuat";
+      kujiStatus.textContent = `Gagal memuat katalog: ${err.message}`;
+    }
+  }
+
+  function renderFaqList() {
+    faqList.innerHTML = "";
+    if (faqItems.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "Belum ada FAQ tersimpan.";
+      faqList.appendChild(empty);
+      return;
+    }
+
+    faqItems.forEach((item, idx) => {
+      const div = document.createElement("div");
+      div.className = "faq-row";
+
+      const head = document.createElement("div");
+      head.className = "faq-row-head";
+
+      const qSpan = document.createElement("span");
+      qSpan.className = "faq-q";
+      qSpan.textContent = item.question || "";
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "btn btn-sm btn-ghost-danger";
+      delBtn.type = "button";
+      delBtn.textContent = "Hapus";
+      delBtn.onclick = async () => {
+        delBtn.disabled = true;
+        faqItems.splice(idx, 1);
+        await saveFaqItems();
+      };
+
+      const aDiv = document.createElement("div");
+      aDiv.className = "faq-a";
+      aDiv.textContent = item.answer || "";
+
+      head.appendChild(qSpan);
+      head.appendChild(delBtn);
+      div.appendChild(head);
+      div.appendChild(aDiv);
+      faqList.appendChild(div);
+    });
+  }
+
+  async function saveFaqItems() {
+    try {
+      const res = await apiPost("/api/settings/faq", faqItems);
+      if (res.ok) {
+        faqStatus.textContent = `Tersimpan (${res.count} item)`;
+        renderFaqList();
+      } else {
+        faqStatus.textContent = "Gagal menyimpan FAQ.";
+      }
+    } catch (err) {
+      faqStatus.textContent = `Gagal menyimpan FAQ: ${err.message}`;
+    }
+  }
+
+  async function loadFaqAndPersona() {
+    try {
+      const [faqResp, perResp, ttsResp] = await Promise.all([
+        fetch("/api/settings/faq"),
+        fetch("/api/settings/persona"),
+        fetch("/api/settings/tts"),
+      ]);
+      if (!faqResp.ok || !perResp.ok || !ttsResp.ok) throw new Error("Gagal mengambil konfigurasi");
+      const [faqRes, perRes, ttsRes] = await Promise.all([faqResp.json(), perResp.json(), ttsResp.json()]);
+      faqItems = Array.isArray(faqRes.items) ? faqRes.items : [];
+      renderFaqList();
+      personaPromptInput.value = perRes.system_prompt || "";
+      personaFallbackInput.value = perRes.safe_fallback_text || "";
+      personaClaimsInput.value = (perRes.forbidden_claims || []).join("\n");
+      ttsSpeedInput.value = String(ttsRes.speed ?? 1.05);
+      ttsStepsInput.value = String(ttsRes.nfe_step ?? 16);
+    } catch (err) {
+      faqStatus.textContent = `Gagal memuat pengaturan: ${err.message}`;
+    }
+  }
+
+  function renderDashboard(data) {
+    const st = data.state || {};
+    const an = data.analytics || {};
+    const lat = data.latency || {};
+
+    isMuted = Boolean(st.is_muted);
+    isPaused = Boolean(st.is_paused);
+    btnMuteLabel.textContent = isMuted ? "Unmute Suara" : "Mute Suara";
+    btnPauseLabel.textContent = isPaused ? "Lanjut Live" : "Pause Live";
+    updateStatusBadge();
+
+    function formatLocalTime(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      if (Number.isNaN(d.getTime())) return String(ts).slice(11, 19);
+      return d.toLocaleTimeString("id-ID", { hour12: false });
+    }
+
+    const chats = (an.recent_chats || []).slice().reverse();
+    const interactions = (an.recent_interactions || []).slice().reverse();
+    chatCount.textContent = String(an.chats_received || chats.length || 0);
+    replyCount.textContent = String(interactions.length);
+
+    chatList.innerHTML = "";
+    replyList.innerHTML = "";
+
+    if (chats.length === 0 && interactions.length === 0) {
+      const emptyChat = document.createElement("div");
+      emptyChat.className = "empty-state";
+      emptyChat.textContent = "Belum ada chat penonton yang masuk.";
+      chatList.appendChild(emptyChat);
+    } else {
+      const chatSource = chats.length > 0 ? chats : interactions.map((it) => ({
+        timestamp: it.timestamp,
+        username: (it.usernames || []).join(", ") || "Penonton",
+        text: it.user_text || "",
+      }));
+      chatSource.forEach((c) => {
+        const chatDiv = document.createElement("div");
+        chatDiv.className = "feed-row";
+        const chatHead = document.createElement("div");
+        chatHead.className = "feed-row-head";
+        const chatUser = document.createElement("span");
+        chatUser.className = "feed-speaker";
+        chatUser.textContent = c.username || "Penonton";
+        const chatTime = document.createElement("span");
+        chatTime.className = "feed-time tabular";
+        chatTime.textContent = formatLocalTime(c.timestamp);
+        chatHead.appendChild(chatUser);
+        chatHead.appendChild(chatTime);
+        const chatBody = document.createElement("div");
+        chatBody.className = "feed-body";
+        chatBody.textContent = c.text || "";
+        chatDiv.appendChild(chatHead);
+        chatDiv.appendChild(chatBody);
+        chatList.appendChild(chatDiv);
+      });
+    }
+
+    if (interactions.length === 0) {
+      const emptyReply = document.createElement("div");
+      emptyReply.className = "empty-state";
+      emptyReply.textContent = "Belum ada balasan dari Lulu.";
+      replyList.appendChild(emptyReply);
+      return;
+    }
+
+    interactions.forEach((item) => {
+      const timeStr = formatLocalTime(item.timestamp);
+      const users = (item.usernames || []).join(", ") || "Penonton";
+
+      const repDiv = document.createElement("div");
+      repDiv.className = "feed-row";
+      const repHead = document.createElement("div");
+      repHead.className = "feed-row-head";
+      const repSpeaker = document.createElement("span");
+      repSpeaker.className = "feed-speaker feed-speaker-lulu";
+      repSpeaker.textContent = users === "Lulu" ? "Lulu (Live Monolog)" : `Lulu → ${users}`;
+      const repTime = document.createElement("span");
+      repTime.className = "feed-time tabular";
+      repTime.textContent = timeStr;
+      repHead.appendChild(repSpeaker);
+      repHead.appendChild(repTime);
+      const repBody = document.createElement("div");
+      repBody.className = "feed-body";
+      repBody.textContent = item.assistant_text || "";
+      repDiv.appendChild(repHead);
+      repDiv.appendChild(repBody);
+      replyList.appendChild(repDiv);
+    });
+  }
+
+  btnMute.onclick = async () => {
+    btnMute.disabled = true;
+    try {
+      const res = await apiPost("/api/control/mute", { muted: !isMuted });
+      isMuted = Boolean(res.is_muted);
+      btnMuteLabel.textContent = isMuted ? "Unmute Suara" : "Mute Suara";
+      updateStatusBadge();
+    } catch (err) {
+      console.error("Gagal mengubah mute:", err);
+    } finally {
+      btnMute.disabled = false;
+    }
+  };
+
+  btnPause.onclick = async () => {
+    btnPause.disabled = true;
+    try {
+      const res = await apiPost("/api/control/pause", { paused: !isPaused });
+      isPaused = Boolean(res.is_paused);
+      btnPauseLabel.textContent = isPaused ? "Lanjut Live" : "Pause Live";
+      updateStatusBadge();
+    } catch (err) {
+      console.error("Gagal mengubah pause:", err);
+    } finally {
+      btnPause.disabled = false;
+    }
+  };
+
+  btnToggleManualKuji.onclick = () => {
+    kujiManualForm.classList.toggle("is-hidden");
+    if (!kujiManualForm.classList.contains("is-hidden") && kujiNameInput.value.trim() && !manualKujiSeries.value.trim()) {
+      manualKujiSeries.value = kujiNameInput.value.trim();
+    }
+  };
+
+  kujiManualForm.onsubmit = async (e) => {
+    e.preventDefault();
+    const title = manualKujiSeries.value.trim();
+    const prizes = manualKujiPrizes.value
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((name) => ({ name, image_url: "" }));
+    if (!title || prizes.length === 0) {
+      kujiStatus.textContent = "Isi nama seri Kuji dan minimal 1 hadiah.";
+      return;
+    }
+    btnSaveManualKuji.disabled = true;
+    kujiStatus.textContent = "Menyimpan Kuji manual...";
+    try {
+      const res = await apiPost("/api/catalog/save_kuji", { title, prizes });
+      if (res.ok) {
+        kujiStatus.textContent = `Tersimpan ${res.added_count} hadiah manual ke katalog.`;
+        manualKujiSeries.value = "";
+        manualKujiPrizes.value = "";
+        kujiManualForm.classList.add("is-hidden");
+        await loadCatalog();
+      } else {
+        kujiStatus.textContent = "Gagal menyimpan Kuji manual.";
+      }
+    } catch (err) {
+      kujiStatus.textContent = `Gagal menyimpan Kuji manual: ${err.message}`;
+    } finally {
+      btnSaveManualKuji.disabled = false;
+    }
+  };
+
+  kujiForm.onsubmit = async (e) => {
+    e.preventDefault();
+    const query = kujiNameInput.value.trim();
+    if (!query) return;
+    btnSearchKuji.disabled = true;
+    kujiStatus.textContent = "Mencari seri Kuji...";
+    kujiPreviewCard.classList.add("is-hidden");
+    try {
+      const res = await apiPost("/api/catalog/search_kuji", { name_or_url: query });
+      if (res.ok) {
+        pendingKujiPreview = res;
+        if (res.cover_image_url) {
+          kujiPreviewImg.src = res.cover_image_url;
+          kujiPreviewImg.classList.remove("is-hidden");
+        } else {
+          kujiPreviewImg.removeAttribute("src");
+          kujiPreviewImg.classList.add("is-hidden");
+        }
+        kujiPreviewTitle.textContent = res.title;
+        kujiPreviewMeta.textContent = `${(res.prizes || []).length} hadiah ditemukan`;
+        kujiPreviewCard.classList.remove("is-hidden");
+        kujiStatus.textContent = "Periksa seri Kuji, lalu klik Simpan ke Katalog.";
+      } else {
+        pendingKujiPreview = null;
+        kujiStatus.textContent = `Gagal: ${res.error || "Tidak ditemukan"}`;
+      }
+    } catch (err) {
+      pendingKujiPreview = null;
+      kujiStatus.textContent = `Gagal mencari Kuji: ${err.message}`;
+    } finally {
+      btnSearchKuji.disabled = false;
+    }
+  };
+
+  btnSaveKuji.onclick = async () => {
+    if (!pendingKujiPreview) return;
+    btnSaveKuji.disabled = true;
+    try {
+      const res = await apiPost("/api/catalog/save_kuji", {
+        title: pendingKujiPreview.title,
+        prizes: pendingKujiPreview.prizes,
+      });
+      if (res.ok) {
+        kujiStatus.textContent = `Tersimpan ${res.added_count} hadiah ke katalog.`;
+        kujiPreviewCard.classList.add("is-hidden");
+        kujiNameInput.value = "";
+        pendingKujiPreview = null;
+        await loadCatalog();
+      } else {
+        kujiStatus.textContent = "Gagal menyimpan ke katalog.";
+      }
+    } catch (err) {
+      kujiStatus.textContent = `Gagal menyimpan: ${err.message}`;
+    } finally {
+      btnSaveKuji.disabled = false;
+    }
+  };
+
+  faqAddForm.onsubmit = async (e) => {
+    e.preventDefault();
+    const q = faqQuestionInput.value.trim();
+    const a = faqAnswerInput.value.trim();
+    if (!q || !a) return;
+    faqItems.push({
+      id: `FAQ-${String(faqItems.length + 1).padStart(3, "0")}`,
+      question: q,
+      keywords: q.toLowerCase().split(/\s+/).filter((w) => w.length > 2),
+      answer: a,
+    });
+    faqQuestionInput.value = "";
+    faqAnswerInput.value = "";
+    await saveFaqItems();
+  };
+
+  btnSavePersona.onclick = async () => {
+    btnSavePersona.disabled = true;
+    personaStatus.textContent = "Menyimpan persona...";
+    try {
+      const claims = personaClaimsInput.value.split("\n").map((s) => s.trim()).filter(Boolean);
+      const res = await apiPost("/api/settings/persona", {
+        system_prompt: personaPromptInput.value,
+        safe_fallback_text: personaFallbackInput.value,
+        forbidden_claims: claims,
+      });
+      personaStatus.textContent = res.ok
+        ? "Persona & Guardrail tersimpan dan langsung aktif tanpa restart."
+        : "Gagal menyimpan Persona.";
+    } catch (err) {
+      personaStatus.textContent = `Gagal menyimpan Persona: ${err.message}`;
+    } finally {
+      btnSavePersona.disabled = false;
+    }
+  };
+
+  btnSaveTts.onclick = async () => {
+    btnSaveTts.disabled = true;
+    ttsStatus.textContent = "Menyimpan pengaturan suara...";
+    try {
+      const res = await apiPost("/api/settings/tts", {
+        speed: parseFloat(ttsSpeedInput.value) || 1.05,
+        nfe_step: parseInt(ttsStepsInput.value, 10) || 16,
+        ref_text: "",
+      });
+      ttsStatus.textContent = res.ok
+        ? `F5-TTS (speed ${res.speed}, steps ${res.nfe_step}) tersimpan & langsung aktif.`
+        : "Gagal menyimpan pengaturan suara.";
+    } catch (err) {
+      ttsStatus.textContent = `Gagal menyimpan suara: ${err.message}`;
+    } finally {
+      btnSaveTts.disabled = false;
+    }
+  };
+
+  btnRecordAudio.onclick = async () => {
+    try {
+      const selectedDeviceId = micSelect ? micSelect.value : "";
+      const constraints = {
+        audio: selectedDeviceId ? { deviceId: { exact: selectedDeviceId } } : true,
+      };
+      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      await populateMics();
+      recordedChunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data.size > 0) recordedChunks.push(e.data);
+      };
+      mediaRecorder.onstop = () => {
+        recordedBlob = new Blob(recordedChunks, { type: "audio/webm" });
+        audioRecordPreview.src = URL.createObjectURL(recordedBlob);
+        audioRecordPreview.classList.remove("is-hidden");
+        btnUploadRecord.classList.remove("is-hidden");
+        recordStatus.textContent = "Rekaman selesai! Dengarkan preview atau klik Potong & Simpan.";
+      };
+      mediaRecorder.start();
+      btnRecordAudio.classList.add("is-hidden");
+      btnStopRecord.classList.remove("is-hidden");
+      audioRecordPreview.classList.add("is-hidden");
+      btnUploadRecord.classList.add("is-hidden");
+      recordStatus.textContent = "Merekam suara... Silakan baca teks di atas!";
+    } catch (err) {
+      recordStatus.textContent = `Izin mikrofon gagal: ${err.message}`;
+    }
+  };
+
+  btnStopRecord.onclick = () => {
+    if (mediaRecorder && mediaRecorder.state !== "inactive") {
+      mediaRecorder.stop();
+      mediaRecorder.stream.getTracks().forEach((t) => t.stop());
+      btnStopRecord.classList.add("is-hidden");
+      btnRecordAudio.classList.remove("is-hidden");
+    }
+  };
+
+  btnUploadRecord.onclick = async () => {
+    if (!recordedBlob) return;
+    btnUploadRecord.disabled = true;
+    recordStatus.textContent = "Memotong bagian hening & menyimpan sampel...";
+    try {
+      const formData = new FormData();
+      formData.append("audio", recordedBlob, "sample.webm");
+      formData.append("ref_text", "Halo semuanya! Selamat datang di live shopping bareng aku, yuk kepoin hadiah keren hari ini!");
+
+      const res = await fetch("/api/settings/tts/upload_sample", {
+        method: "POST",
+        body: formData,
+      });
+      let data;
+      try {
+        data = await res.json();
+      } catch (jsonErr) {
+        const rawText = await res.text();
+        throw new Error(rawText || `Server error HTTP ${res.status}`);
+      }
+      if (data.ok) {
+        recordStatus.textContent = `Berhasil disimpan! Durasi bersih: ${data.duration_seconds}s. F5-TTS langsung memakai suara ini.`;
+      } else {
+        recordStatus.textContent = `Gagal: ${data.error || "Gagal memproses"}`;
+      }
+    } catch (err) {
+      recordStatus.textContent = `Gagal upload: ${err.message}`;
+    } finally {
+      btnUploadRecord.disabled = false;
+    }
+  };
+
+  testChatForm.onsubmit = async (e) => {
+    e.preventDefault();
+    const text = testChatInput.value.trim();
+    if (!text) return;
+    btnSendTestChat.disabled = true;
+    try {
+      await apiPost("/api/tiktok/event", {
+        event_type: "chat",
+        user_id: "operator_test",
+        username: "Tester",
+        text,
+      });
+      testChatInput.value = "";
+    } catch (err) {
+      console.error("Gagal kirim chat uji coba:", err);
+    } finally {
+      btnSendTestChat.disabled = false;
+    }
+  };
+
+  function connectWS() {
+    const proto = location.protocol === "https:" ? "wss:" : "ws:";
+    const ws = new WebSocket(`${proto}//${location.host}/ws/dashboard`);
+    ws.onopen = () => {};
+    ws.onmessage = (evt) => {
+      try {
+        const msg = JSON.parse(evt.data);
+        if (msg.type === "dashboard_state") {
+          renderDashboard(msg);
+        }
+      } catch (err) {
+        console.error("Dashboard WS parse error:", err);
+      }
+    };
+    ws.onclose = () => {
+      setTimeout(connectWS, 1500);
+    };
+  }
+
+  loadCatalog();
+  loadFaqAndPersona();
+  populateMics();
+  connectWS();
+})();

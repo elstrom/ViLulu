@@ -1,0 +1,535 @@
+{
+  "session_id": "session_20261130_180756",
+  "updated_at": "2026-11-30T18:15:51.571210+07:00",
+  "total_turns": 16,
+  "turns": [
+    {
+      "timestamp": "2026-11-30T18:10:29.965566+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-001 (Shikamaru Nara MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-001! Materi dasar: Kakak-kakak yang baru gabung, jangan lupa cek Shikamaru Nara MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) di etalase 1! Lagi promo jadi Rp0 dari harga normal Rp0, stok sisa 1 unit aja nih.",
+      "lulu_reply": "Kak, ada tiga etalase Shikamaru Nara MASTERLISE dari seri Naruto Shippuden yang sedang dipromosikan dengan harga normal Rp0 dan Diskon 0%. Stoknya tetap ada, dan kita bisa mempersingkatnya langsung ke etalase 1 untuk menyelesaikan penawaran ini.",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-004"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 597.45,
+        "ttfa_ms": 3071.81,
+        "total_turn_ms": 4822.14,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.92,
+          "tts_first_chunk_ms": 2284.93
+        },
+        "marks": {
+          "ttft": 597.45,
+          "ttfa": 3071.81,
+          "total_turn": 4822.14
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:10:53.413143+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-002 (Asuma Sarutobi MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-002! Materi dasar: Buat yang cari Ichiban Kuji, Asuma Sarutobi MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) paling favorit hari ini! Hadiah resmi Asuma Sarutobi MASTERLISE dari seri Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto. Langsung klik keranjang sekarang sebelum kehabisan ya Kak!",
+      "lulu_reply": "Kak, Shikamaru Nara MASTERLISE dari Seri Naruto Shippuden sudah siap promosinya dengan harga normal dan promo Rp0, dan stoknya masih ada. Kita bisa langsung mempersingkatnya ke etalase 1 untuk menyelesaikan penawaran ini!",
+      "product_ids": [
+        "PRD-002",
+        "PRD-003",
+        "PRD-004"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 632.54,
+        "ttfa_ms": 3447.06,
+        "total_turn_ms": 4078.11,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.92,
+          "tts_first_chunk_ms": 2624.06
+        },
+        "marks": {
+          "ttft": 632.54,
+          "ttfa": 3447.06,
+          "total_turn": 4078.11
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:11:16.556844+07:00",
+      "task_id": "task-000003",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-003 (Hidan MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-003! Materi dasar: Reminder manis buat yang lagi mantau live Lulu: klaim voucher toko dulu sebelum checkout Hidan MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) di etalase 3. Kalau ada pertanyaan soal varian atau ukuran, tulis aja di chat ya!",
+      "lulu_reply": "Wah, Shikamaru Nara MASTERLISE dari Seri Naruto Shippuden memang sangat menarik dengan harga normal dan promo Rp0, dan stoknya tetap ada di etalase 1. Kita bisa langsung mempersingkatnya untuk menyelesaikan penawaran ini!",
+      "product_ids": [
+        "PRD-003",
+        "PRD-004",
+        "PRD-001"
+      ],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 663.89,
+        "ttfa_ms": 5277.43,
+        "total_turn_ms": 6030.58,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.57,
+          "tts_first_chunk_ms": 4433.63
+        },
+        "marks": {
+          "ttft": 663.89,
+          "ttfa": 5277.43,
+          "total_turn": 6030.58
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:11:37.629397+07:00",
+      "task_id": "task-000004",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-004 (Kakuzu MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-004! Materi dasar: Kakak-kakak yang baru gabung, jangan lupa cek Kakuzu MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) di etalase 4! Lagi promo jadi Rp0 dari harga normal Rp0, stok sisa 1 unit aja nih.",
+      "lulu_reply": "Kak, ada empat produk Shikamaru Nara MASTERLISE dan Asuma Sarutobi MASTERLISE yang sedang dipromosikan dengan harga normal dan promo Rp0, dan stoknya masih ada. Kita bisa langsung mempersingkatnya ke etalase 1 untuk menyelesaikan penawaran ini!",
+      "product_ids": [
+        "PRD-004",
+        "PRD-003",
+        "PRD-001"
+      ],
+      "latency": {
+        "turn_id": "task-000004",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 683.64,
+        "ttfa_ms": 3275.68,
+        "total_turn_ms": 3916.1,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.26,
+          "tts_first_chunk_ms": 2405.56
+        },
+        "marks": {
+          "ttft": 683.64,
+          "ttfa": 3275.68,
+          "total_turn": 3916.1
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:12:00.444043+07:00",
+      "task_id": "task-000005",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-005 (Rug Mat (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-005! Materi dasar: Buat yang cari Ichiban Kuji, Rug Mat (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) paling favorit hari ini! Hadiah resmi Rug Mat dari seri Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto. Langsung klik keranjang sekarang sebelum kehabisan ya Kak!",
+      "lulu_reply": "Bukan, saya hanya menyebutkan katalog produk yang dimaksud untuk menyelesaikan penawaran. Biar lebih lanjut, silakan minta detail spesifik dari katalog produk tersebut, dan saya akan mengingatkan Anda untuk meminum pin_product_banner saat Anda menyebut produk tersebut.",
+      "product_ids": [
+        "PRD-005",
+        "PRD-003",
+        "PRD-004"
+      ],
+      "latency": {
+        "turn_id": "task-000005",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 706.74,
+        "ttfa_ms": 2541.25,
+        "total_turn_ms": 4541.94,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.3,
+          "tts_first_chunk_ms": 1667.61
+        },
+        "marks": {
+          "ttft": 706.74,
+          "ttfa": 2541.25,
+          "total_turn": 4541.94
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:12:23.194923+07:00",
+      "task_id": "task-000006",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-006 (Chokonokko Figure “Akatsuki” Ver. (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-006! Materi dasar: Reminder manis buat yang lagi mantau live Lulu: klaim voucher toko dulu sebelum checkout Chokonokko Figure “Akatsuki” Ver. (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) di etalase 6. Kalau ada pertanyaan soal varian atau ukuran, tulis aja di chat ya!",
+      "lulu_reply": "Kamu sudah menyebutkan produk Shikamaru Nara MASTERLISE dari Seri Naruto Shippuden yang sedang dipromosikan dengan harga normal dan promo Rp0, dan stoknya tetap ada di etalase 1. Kita bisa langsung mempersingkatnya untuk menyelesaikan penawaran ini!",
+      "product_ids": [
+        "PRD-006",
+        "PRD-003",
+        "PRD-004"
+      ],
+      "latency": {
+        "turn_id": "task-000006",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 565.3,
+        "ttfa_ms": 4472.66,
+        "total_turn_ms": 5116.15,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.49,
+          "tts_first_chunk_ms": 3705.78
+        },
+        "marks": {
+          "ttft": 565.3,
+          "ttfa": 4472.66,
+          "total_turn": 5116.15
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:12:49.071553+07:00",
+      "task_id": "task-000007",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-007 (Poko Charm (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-007! Materi dasar: Kakak-kakak yang baru gabung, jangan lupa cek Poko Charm (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) di etalase 7! Lagi promo jadi Rp0 dari harga normal Rp0, stok sisa 1 unit aja nih.",
+      "lulu_reply": "Jadi, Shikamaru Nara MASTERLISE dan Poko Charm (PRI-D-007) dari Seri Naruto Shippuden sedang dipromosikan dengan harga normal dan promo Rp0. Kita bisa langsung mempersingkatnya ke etalase 1 untuk menyelesaikan penawaran ini!",
+      "product_ids": [
+        "PRD-007",
+        "PRD-004",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000007",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 590.82,
+        "ttfa_ms": 5903.55,
+        "total_turn_ms": 6806.83,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.33,
+          "tts_first_chunk_ms": 5081.21
+        },
+        "marks": {
+          "ttft": 590.82,
+          "ttfa": 5903.55,
+          "total_turn": 6806.83
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:13:11.538538+07:00",
+      "task_id": "task-000008",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-008 (-NARUTO 72 series- Acrylic Charm (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-008! Materi dasar: Buat yang cari Ichiban Kuji, -NARUTO 72 series- Acrylic Charm (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) paling favorit hari ini! Hadiah resmi -NARUTO 72 series- Acrylic Charm dari seri Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto. Langsung klik keranjang sekarang sebelum kehabisan ya Kak!",
+      "lulu_reply": "Sesuai permintaan penonton, Shikamaru Nara MASTERLISE dan NARUTO 72 series- Acrylic Charm dari seri Ichiban Kuji yang sedang dipromosikan dengan harga normal dan promo Rp0. Kita bisa langsung mempersingkatnya ke etalase 1 untuk menyelesaikan penawaran ini!",
+      "product_ids": [
+        "PRD-008",
+        "PRD-007",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000008",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 795.89,
+        "ttfa_ms": 2672.03,
+        "total_turn_ms": 4065.31,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.26,
+          "tts_first_chunk_ms": 1817.18
+        },
+        "marks": {
+          "ttft": 795.89,
+          "ttfa": 2672.03,
+          "total_turn": 4065.31
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:13:35.263381+07:00",
+      "task_id": "task-000009",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-009 (Variety Stickers (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-009! Materi dasar: Reminder manis buat yang lagi mantau live Lulu: klaim voucher toko dulu sebelum checkout Variety Stickers (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) di etalase 9. Kalau ada pertanyaan soal varian atau ukuran, tulis aja di chat ya!",
+      "lulu_reply": "Hai, Shikamaru Nara MASTERLISE dan Variety St",
+      "product_ids": [
+        "PRD-009",
+        "PRD-003",
+        "PRD-004"
+      ],
+      "latency": {
+        "turn_id": "task-000009",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 816.39,
+        "ttfa_ms": 3108.08,
+        "total_turn_ms": 3609.25,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.94,
+          "tts_first_chunk_ms": 2176.27
+        },
+        "marks": {
+          "ttft": 816.39,
+          "ttfa": 3108.08,
+          "total_turn": 3609.25
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:13:52.705830+07:00",
+      "task_id": "task-000010",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-010 (Naruto Uzumaki Wind Style: Rasenshuriken MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-010! Materi dasar: Kakak-kakak yang baru gabung, jangan lupa cek Naruto Uzumaki Wind Style: Rasenshuriken MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) di etalase 10! Lagi promo jadi Rp0 dari harga normal Rp0, stok sisa 1 unit aja nih.",
+      "lulu_reply": "Sesuai permintaan penonton, Shikamaru Nara MASTERLISE dan Naruto Uzumaki Wind Style: Ras",
+      "product_ids": [
+        "PRD-010",
+        "PRD-004",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000010",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 697.48,
+        "ttfa_ms": 1155.43,
+        "total_turn_ms": 2914.8,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.65,
+          "tts_first_chunk_ms": 398.09
+        },
+        "marks": {
+          "ttft": 697.48,
+          "ttfa": 1155.43,
+          "total_turn": 2914.8
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:14:10.056332+07:00",
+      "task_id": "task-000011",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-001 (Shikamaru Nara MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-001! Materi dasar: Buat yang cari Ichiban Kuji, Shikamaru Nara MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) paling favorit hari ini! Hadiah resmi Shikamaru Nara MASTERLISE dari seri Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto. Langsung klik keranjang sekarang sebelum kehabisan ya Kak!",
+      "lulu_reply": "Kak, Shikamaru",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-004"
+      ],
+      "latency": {
+        "turn_id": "task-000011",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 753.16,
+        "ttfa_ms": 1869.69,
+        "total_turn_ms": 2136.97,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.22,
+          "tts_first_chunk_ms": 1071.82
+        },
+        "marks": {
+          "ttft": 753.16,
+          "ttfa": 1869.69,
+          "total_turn": 2136.97
+        },
+        "alert_level": "yellow"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:14:29.484853+07:00",
+      "task_id": "task-000012",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-002 (Asuma Sarutobi MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-002! Materi dasar: Reminder manis buat yang lagi mantau live Lulu: klaim voucher toko dulu sebelum checkout Asuma Sarutobi MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) di etalase 2. Kalau ada pertanyaan soal varian atau ukuran, tulis aja di chat ya!",
+      "lulu_reply": "Kamu sudah menyebutkan produk Shikamaru Nara MASTERLISE dan Variety Stickers yang sedang dipromosikan dengan harga normal dan promo Rp0. Kita bisa langsung mempersingkatnya ke etalase 1 untuk menyelesaikan penawaran",
+      "product_ids": [
+        "PRD-002",
+        "PRD-003",
+        "PRD-004"
+      ],
+      "latency": {
+        "turn_id": "task-000012",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 824.23,
+        "ttfa_ms": 2994.47,
+        "total_turn_ms": 3457.17,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.13,
+          "tts_first_chunk_ms": 1952.15
+        },
+        "marks": {
+          "ttft": 824.23,
+          "ttfa": 2994.47,
+          "total_turn": 3457.17
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:14:51.754055+07:00",
+      "task_id": "task-000013",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-003 (Hidan MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-003! Materi dasar: Kakak-kakak yang baru gabung, jangan lupa cek Hidan MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) di etalase 3! Lagi promo jadi Rp0 dari harga normal Rp0, stok sisa 1 unit aja nih.",
+      "lulu_reply": "Hai! Shikamaru Nara MASTERLISE dan Hidan MASTERLISE dari Seri Ichiban Kuji yang sedang dipromosikan dengan harga normal dan promo Rp0. Kita bisa langsung mempersingkatnya ke etalase 1 untuk menyelesaikan penawaran ini",
+      "product_ids": [
+        "PRD-003",
+        "PRD-004",
+        "PRD-001"
+      ],
+      "latency": {
+        "turn_id": "task-000013",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 700.14,
+        "ttfa_ms": 2093.42,
+        "total_turn_ms": 5575.28,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.44,
+          "tts_first_chunk_ms": 1204.74
+        },
+        "marks": {
+          "ttft": 700.14,
+          "ttfa": 2093.42,
+          "total_turn": 5575.28
+        },
+        "alert_level": "yellow"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:15:12.136856+07:00",
+      "task_id": "task-000014",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-004 (Kakuzu MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-004! Materi dasar: Buat yang cari Ichiban Kuji, Kakuzu MASTERLISE (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) paling favorit hari ini! Hadiah resmi Kakuzu MASTERLISE dari seri Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto. Langsung klik keranjang sekarang sebelum kehabisan ya Kak!",
+      "lulu_reply": "Kak, Shikamaru Nara MASTERLISE dan Kakuzu MASTERLISE dari Seri Ichiban Kuji yang sedang dipromosikan dengan harga normal dan promo Rp0. Kita bisa langsung mempersingkatnya ke etalase 1 untuk",
+      "product_ids": [
+        "PRD-004",
+        "PRD-003",
+        "PRD-001"
+      ],
+      "latency": {
+        "turn_id": "task-000014",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 711.4,
+        "ttfa_ms": 4335.12,
+        "total_turn_ms": 5790.14,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.82,
+          "tts_first_chunk_ms": 3422.07
+        },
+        "marks": {
+          "ttft": 711.4,
+          "ttfa": 4335.12,
+          "total_turn": 5790.14
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:15:31.281063+07:00",
+      "task_id": "task-000015",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-005 (Rug Mat (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-005! Materi dasar: Reminder manis buat yang lagi mantau live Lulu: klaim voucher toko dulu sebelum checkout Rug Mat (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) di etalase 5. Kalau ada pertanyaan soal varian atau ukuran, tulis aja di chat ya!",
+      "lulu_reply": "Shikamaru Nara MASTERLISE dan Variety Stickers dari Seri Ichiban Kuji yang sedang dipromosikan dengan harga normal dan promo Rp0. Kita bisa langsung mempersingkatnya ke etalase 1 untuk menyelesaikan penawaran ini!",
+      "product_ids": [
+        "PRD-005",
+        "PRD-003",
+        "PRD-004"
+      ],
+      "latency": {
+        "turn_id": "task-000015",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 766.92,
+        "ttfa_ms": 4028.27,
+        "total_turn_ms": 4807.2,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.58,
+          "tts_first_chunk_ms": 3067.91
+        },
+        "marks": {
+          "ttft": 766.92,
+          "ttfa": 4028.27,
+          "total_turn": 4807.2
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-11-30T18:15:51.571205+07:00",
+      "task_id": "task-000016",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Mode Idle Auto-Pitching: bacakan dan kembangkan secara natural promo untuk produk ID PRD-006 (Chokonokko Figure “Akatsuki” Ver. (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto)), jangan lupa panggil pin_product_banner untuk PRD-006! Materi dasar: Kakak-kakak yang baru gabung, jangan lupa cek Chokonokko Figure “Akatsuki” Ver. (Ichiban Kuji Ichiban Kuji Naruto Shippuden – Hidan & Kakuzu Arc - Naruto) di etalase 6! Lagi promo jadi Rp0 dari harga normal Rp0, stok sisa 1 unit aja nih.",
+      "lulu_reply": "Hai, Shikamaru Nara MASTERLISE dan Chokonokko Figure “Akatsuki” Ver. dari Seri Ichiban Kuji yang sedang dipromosikan dengan harga normal dan promo Rp0. Kita bisa langsung mempersingkatnya ke etalase 1 untuk menyelesaikan penawaran ini!",
+      "product_ids": [
+        "PRD-006",
+        "PRD-004",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000016",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 663.55,
+        "ttfa_ms": 3406.82,
+        "total_turn_ms": 3988.36,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.31,
+          "tts_first_chunk_ms": 2563.36
+        },
+        "marks": {
+          "ttft": 663.55,
+          "ttfa": 3406.82,
+          "total_turn": 3988.36
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

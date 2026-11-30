@@ -1,0 +1,574 @@
+[
+  {
+    "id": "PRD-001",
+    "sku": "KUJI-GOKUMASTER-01",
+    "etalase_no": 1,
+    "name": "Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Goku MASTERLISE dari seri Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+      "hadiah": "Goku MASTERLISE"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/dragon-ball/ichiban-kuji-dragon-ball-ex-combat-acharne-tenkaichi-budokai/main_A_6929b313398b3.jpg"
+  },
+  {
+    "id": "PRD-002",
+    "sku": "KUJI-CHICHIMAST-02",
+    "etalase_no": 2,
+    "name": "Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Chi-Chi MASTERLISE dari seri Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+      "hadiah": "Chi-Chi MASTERLISE"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/dragon-ball/ichiban-kuji-dragon-ball-ex-combat-acharne-tenkaichi-budokai/main_B_6929b31339e85.jpg"
+  },
+  {
+    "id": "PRD-003",
+    "sku": "KUJI-PICCOLOMAS-03",
+    "etalase_no": 3,
+    "name": "Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Piccolo MASTERLISE dari seri Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+      "hadiah": "Piccolo MASTERLISE"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/dragon-ball/ichiban-kuji-dragon-ball-ex-combat-acharne-tenkaichi-budokai/main_C_6929b3133a4f0.jpg"
+  },
+  {
+    "id": "PRD-004",
+    "sku": "KUJI-WORLDMARTI-04",
+    "etalase_no": 4,
+    "name": "World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi World Martial Arts Tournament Announcer MASTERLISE dari seri Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+      "hadiah": "World Martial Arts Tournament Announcer MASTERLISE"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/dragon-ball/ichiban-kuji-dragon-ball-ex-combat-acharne-tenkaichi-budokai/main_D_6929b3133a824.jpg"
+  },
+  {
+    "id": "PRD-005",
+    "sku": "KUJI-DRAGONARCH-05",
+    "etalase_no": 5,
+    "name": "DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi DRAGON ARCHIVES dari seri Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+      "hadiah": "DRAGON ARCHIVES"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/dragon-ball/ichiban-kuji-dragon-ball-ex-combat-acharne-tenkaichi-budokai/main_E_6929b3133b2dc.jpg"
+  },
+  {
+    "id": "PRD-006",
+    "sku": "KUJI-DRAGONSTAN-06",
+    "etalase_no": 6,
+    "name": "Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Dragon Stand Collection dari seri Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+      "hadiah": "Dragon Stand Collection"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/dragon-ball/ichiban-kuji-dragon-ball-ex-combat-acharne-tenkaichi-budokai/main_F_6929b3133b796.jpg"
+  },
+  {
+    "id": "PRD-007",
+    "sku": "KUJI-TUMBLER-07",
+    "etalase_no": 7,
+    "name": "Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Tumbler dari seri Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+      "hadiah": "Tumbler"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/dragon-ball/ichiban-kuji-dragon-ball-ex-combat-acharne-tenkaichi-budokai/main_G_6929b3133bd0a.jpg"
+  },
+  {
+    "id": "PRD-008",
+    "sku": "KUJI-ROUNDPLATE-08",
+    "etalase_no": 8,
+    "name": "Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Round Plate dari seri Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+      "hadiah": "Round Plate"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/dragon-ball/ichiban-kuji-dragon-ball-ex-combat-acharne-tenkaichi-budokai/main_H_6929b3133c0e9.jpg"
+  },
+  {
+    "id": "PRD-009",
+    "sku": "KUJI-VISUALSHEE-09",
+    "etalase_no": 9,
+    "name": "Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Visual Sheet dari seri Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+      "hadiah": "Visual Sheet"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/dragon-ball/ichiban-kuji-dragon-ball-ex-combat-acharne-tenkaichi-budokai/main_I_6929b3133c726.jpg"
+  },
+  {
+    "id": "PRD-010",
+    "sku": "KUJI-GOKULASTON-10",
+    "etalase_no": 10,
+    "name": "Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Goku Last One Ver. MASTERLISE dari seri Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z",
+      "hadiah": "Goku Last One Ver. MASTERLISE"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/dragon-ball/ichiban-kuji-dragon-ball-ex-combat-acharne-tenkaichi-budokai/main_LO_6929b3133cfad.jpg"
+  },
+  {
+    "id": "PRD-011",
+    "sku": "KUJI-NARUTOUZUM-01",
+    "etalase_no": 11,
+    "name": "Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Naruto Uzumaki Figure dari seri Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+      "hadiah": "Naruto Uzumaki Figure"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/naruto/ichiban-kuji-naruto-naruto-shippuden-le-lien-des-ninjas/main_A_6929b34257ed9.jpg"
+  },
+  {
+    "id": "PRD-012",
+    "sku": "KUJI-SASUKEUCHI-02",
+    "etalase_no": 12,
+    "name": "Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Sasuke Uchiha Figure dari seri Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+      "hadiah": "Sasuke Uchiha Figure"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/naruto/ichiban-kuji-naruto-naruto-shippuden-le-lien-des-ninjas/main_B_6929b342581f3.jpg"
+  },
+  {
+    "id": "PRD-013",
+    "sku": "KUJI-GAARAFIGUR-03",
+    "etalase_no": 13,
+    "name": "Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Gaara Figure dari seri Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+      "hadiah": "Gaara Figure"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/naruto/ichiban-kuji-naruto-naruto-shippuden-le-lien-des-ninjas/main_C_6929b3425849a.jpg"
+  },
+  {
+    "id": "PRD-014",
+    "sku": "KUJI-ITACHIUCHI-04",
+    "etalase_no": 14,
+    "name": "Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Itachi Uchiha Figure dari seri Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+      "hadiah": "Itachi Uchiha Figure"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/naruto/ichiban-kuji-naruto-naruto-shippuden-le-lien-des-ninjas/main_D_6929b3425883a.jpg"
+  },
+  {
+    "id": "PRD-015",
+    "sku": "KUJI-ARTTUMBLER-05",
+    "etalase_no": 15,
+    "name": "Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Art Tumbler dari seri Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+      "hadiah": "Art Tumbler"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/naruto/ichiban-kuji-naruto-naruto-shippuden-le-lien-des-ninjas/main_E_6929b34258ba1.jpg"
+  },
+  {
+    "id": "PRD-016",
+    "sku": "KUJI-RUBBERCOAS-06",
+    "etalase_no": 16,
+    "name": "Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Rubber Coaster dari seri Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+      "hadiah": "Rubber Coaster"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/naruto/ichiban-kuji-naruto-naruto-shippuden-le-lien-des-ninjas/main_F_6929b3425968e.jpg"
+  },
+  {
+    "id": "PRD-017",
+    "sku": "KUJI-CLEARPOSTE-07",
+    "etalase_no": 17,
+    "name": "Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Clear Poster dari seri Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+      "hadiah": "Clear Poster"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/naruto/ichiban-kuji-naruto-naruto-shippuden-le-lien-des-ninjas/main_G_6929b34259a53.jpg"
+  },
+  {
+    "id": "PRD-018",
+    "sku": "KUJI-KAKASHIHAT-08",
+    "etalase_no": 18,
+    "name": "Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Kakashi Hatake Figure dari seri Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto",
+      "hadiah": "Kakashi Hatake Figure"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/naruto/ichiban-kuji-naruto-naruto-shippuden-le-lien-des-ninjas/main_LO_6929b34259d3e.jpg"
+  },
+  {
+    "id": "PRD-019",
+    "sku": "KUJI-GEMINISAGA-01",
+    "etalase_no": 19,
+    "name": "Gemini Saga Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Gemini Saga Figure dari seri Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+      "hadiah": "Gemini Saga Figure"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/saint-seiya/yi-fankuji-sheng-dou-shi-xing-shi-huang-jin-sheng-dou-shi-bian/main_A_69b67ea57bcd3.jpg"
+  },
+  {
+    "id": "PRD-020",
+    "sku": "KUJI-PEGASUSSEI-02",
+    "etalase_no": 20,
+    "name": "Pegasus Seiya Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Pegasus Seiya Figure dari seri Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+      "hadiah": "Pegasus Seiya Figure"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/saint-seiya/yi-fankuji-sheng-dou-shi-xing-shi-huang-jin-sheng-dou-shi-bian/main_B_69b67ea57c4fd.jpg"
+  },
+  {
+    "id": "PRD-021",
+    "sku": "KUJI-PHOENIXIKK-03",
+    "etalase_no": 21,
+    "name": "Phoenix Ikki Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Phoenix Ikki Figure dari seri Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+      "hadiah": "Phoenix Ikki Figure"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/saint-seiya/yi-fankuji-sheng-dou-shi-xing-shi-huang-jin-sheng-dou-shi-bian/main_C_69b67ea57cba2.jpg"
+  },
+  {
+    "id": "PRD-022",
+    "sku": "KUJI-BIGMETALLI-04",
+    "etalase_no": 22,
+    "name": "Big Metallic Art Sheet (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Big Metallic Art Sheet dari seri Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+      "hadiah": "Big Metallic Art Sheet"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/saint-seiya/yi-fankuji-sheng-dou-shi-xing-shi-huang-jin-sheng-dou-shi-bian/main_D_69b67ea57d452.jpg"
+  },
+  {
+    "id": "PRD-023",
+    "sku": "KUJI-ACRYLICSTA-05",
+    "etalase_no": 23,
+    "name": "Acrylic Stand (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Acrylic Stand dari seri Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+      "hadiah": "Acrylic Stand"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/saint-seiya/yi-fankuji-sheng-dou-shi-xing-shi-huang-jin-sheng-dou-shi-bian/main_E_69b67ea57dfdf.jpg"
+  },
+  {
+    "id": "PRD-024",
+    "sku": "KUJI-VISUALBOAR-06",
+    "etalase_no": 24,
+    "name": "Visual Board (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Visual Board dari seri Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+      "hadiah": "Visual Board"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/saint-seiya/yi-fankuji-sheng-dou-shi-xing-shi-huang-jin-sheng-dou-shi-bian/main_F_69b67ea57eabe.jpg"
+  },
+  {
+    "id": "PRD-025",
+    "sku": "KUJI-METALLICSH-07",
+    "etalase_no": 25,
+    "name": "Metallic Shikishi Art Board (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Metallic Shikishi Art Board dari seri Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+      "hadiah": "Metallic Shikishi Art Board"
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/saint-seiya/yi-fankuji-sheng-dou-shi-xing-shi-huang-jin-sheng-dou-shi-bian/main_G_69b67ea57f5e9.jpg"
+  },
+  {
+    "id": "PRD-026",
+    "sku": "KUJI-GEMINISAGA-08",
+    "etalase_no": 26,
+    "name": "Gemini Saga Figure – Last One ver. (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya)",
+    "brand": "Ichiban Kuji",
+    "category": "Ichiban Kuji",
+    "variants": [
+      "Original"
+    ],
+    "normal_price": 0,
+    "promo_price": 0,
+    "discount_percent": 0,
+    "stock": 1,
+    "promo_tag": "ICHIBAN KUJI",
+    "pitch_highlight": "Hadiah resmi Gemini Saga Figure – Last One ver. dari seri Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+    "specs": {
+      "seri": "Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya",
+      "hadiah": "Gemini Saga Figure – Last One ver."
+    },
+    "image_url": "https://www.kuji-collection.com/media/cache/prize_main_desktop_jpg/media/prize/saint-seiya/yi-fankuji-sheng-dou-shi-xing-shi-huang-jin-sheng-dou-shi-bian/main_LO_69b67ea580178.jpg"
+  }
+]

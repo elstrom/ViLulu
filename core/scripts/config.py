@@ -11,9 +11,12 @@ from pathlib import Path
 import yaml
 from dotenv import load_dotenv
 
+# Root proyek ViLulu (3 tingkat di atas core/scripts/config.py)
 PROJECT_ROOT: Path = Path(__file__).resolve().parent.parent.parent
 load_dotenv(PROJECT_ROOT / ".env")
-PERSONA_YAML_PATH: Path = PROJECT_ROOT / "assets" / "persona_lulu.yaml"
+
+ASSETS_DIR: Path = PROJECT_ROOT / "assets"
+PERSONA_YAML_PATH: Path = ASSETS_DIR / "persona_lulu.yaml"
 _PERSONA_DATA: dict = yaml.safe_load(PERSONA_YAML_PATH.read_text(encoding="utf-8"))
 
 # ---------------------------------------------------------------------------
@@ -46,7 +49,6 @@ TELEMETRY_LOG_FILE_PATH: Path = LOGS_DIR / "latency_telemetry.jsonl"
 ANALYTICS_LOG_FILE_PATH: Path = LOGS_DIR / "analytics_events.jsonl"
 VTS_TOKEN_FILE_PATH: Path = DATA_DIR / "vts_token.txt"
 
-ASSETS_DIR: Path = PROJECT_ROOT / "assets"
 LIVE2D_ASSETS_DIR: Path = ASSETS_DIR / "live2d"
 OVERLAY_MEDIA_DIR: Path = ASSETS_DIR / "overlay_media"
 SFX_ASSETS_DIR: Path = ASSETS_DIR / "sfx"
@@ -271,6 +273,7 @@ DATA_SYNC_TOOL_NAMES: tuple[str, ...] = (
     "get_product_detail",
     "check_stock",
     "web_search",
+    "search_anime",
     "curl_request",
 )
 
@@ -323,11 +326,11 @@ IDLE_TRIGGER_SECONDS: float = 15.0
 IDLE_CHECK_INTERVAL_SECONDS: float = 1.0
 IDLE_PITCH_COOLDOWN_SECONDS: float = 35.0
 IDLE_PITCH_TEMPLATES: tuple[str, ...] = (
-    "Ajak penonton tebak karakter atau bahas anime seru yang lagi viral.",
-    "Bahas salah satu figur di katalog yaitu {product_name}, ceritakan kenapa detail karakter ini keren.",
-    "Sapa penonton yang lagi santai nonton dan tanyakan kabar atau rencana mereka hari ini.",
-    "Bahas jurus atau momen paling berkesan dari seri {product_name}.",
-    "Ceritain hal lucu atau fakta menarik seputar dunia anime ke penonton.",
+    "Sapa penonton yang baru mampir dan kasih opini seru soal figur atau seri {product_name} yang ada di etalase hari ini.",
+    "Bahas salah satu figur di katalog yaitu {product_name}, kasih opini jujur kamu kenapa detail karakter ini keren banget buat dikoleksi.",
+    "Sapa penonton yang lagi santai nonton, ajak ngobrol santai, dan tanyakan karakter favorit mereka dari seri yang ada hari ini.",
+    "Bahas jurus atau momen paling berkesan dari seri {product_name} menurut pendapat pribadi kamu.",
+    "Ceritain hal lucu atau opini pribadimu tentang serunya berburu hadiah Ichiban Kuji bareng penonton.",
 )
 
 # ---------------------------------------------------------------------------
@@ -361,15 +364,47 @@ OUTPUT_GUARD_SAFE_FALLBACK_TEXT: str = str(_PERSONA_DATA["guardrails"]["safe_fal
 # ---------------------------------------------------------------------------
 # Hybrid RAG & 3-Layer Cache Configuration
 # ---------------------------------------------------------------------------
-RAG_TOP_K_RESULTS: int = 3
+RAG_TOP_K_RESULTS: int = 5
+RAG_SERIES_MAX_ITEMS: int = 12
 RAG_EXACT_MATCH_BOOST: float = 2.0
-RAG_WORD_WEIGHT: float = 0.55
-RAG_CHAR_NGRAM_WEIGHT: float = 0.45
+RAG_WORD_WEIGHT: float = 0.35
+RAG_CHAR_NGRAM_WEIGHT: float = 0.30
+RAG_BM25_WEIGHT: float = 0.35
+RAG_FIELD_BOOST_NAME: float = 0.25
+RAG_FIELD_BOOST_SERIES: float = 0.18
 RAG_CHAR_NGRAM_RANGE: tuple[int, int] = (2, 4)
 RAG_MIN_SCORE_THRESHOLD: float = 0.12
+RAG_CONFIDENT_MATCH_THRESHOLD: float = 0.24
 RAG_CATALOG_SYNC_INTERVAL_SECONDS: float = 30.0
 RAG_LOW_STOCK_LIVE_CHECK_THRESHOLD: int = 5
-FAQ_CACHE_SIMILARITY_THRESHOLD: float = 0.92
+RAG_SYNONYM_MAP: dict[str, tuple[str, ...]] = {
+    "db": ("dragon ball",),
+    "dbz": ("dragon ball", "dragon ball z"),
+    "tenkaichi": ("tenkaichi budokai", "dragon ball"),
+    "budokai": ("tenkaichi budokai", "dragon ball"),
+    "shippuden": ("naruto", "naruto shippuden"),
+    "seiya": ("saint seiya", "pegasus seiya"),
+    "gold saint": ("saint seiya", "gold saints"),
+    "saga": ("gemini saga", "saint seiya"),
+    "ikki": ("phoenix ikki", "saint seiya"),
+    "chichi": ("chi chi", "chi-chi"),
+    "lo": ("last one",),
+    "lastone": ("last one",),
+    "figur": ("figure", "masterlise"),
+    "action figure": ("figure", "masterlise"),
+    "gelas": ("tumbler",),
+    "piring": ("round plate", "plate"),
+    "tatakan": ("coaster", "rubber coaster"),
+    "akrilik": ("acrylic", "acrylic stand"),
+    "hadiah": ("prize", "kuji"),
+    "et": ("etalase",),
+    "brp": ("berapa", "harga"),
+    "hrg": ("harga",),
+    "spek": ("spesifikasi",),
+    "ready": ("tersedia", "stok"),
+    "sold": ("habis", "kosong"),
+}
+FAQ_CACHE_SIMILARITY_THRESHOLD: float = 0.88
 FAQ_CACHE_DIRECT_THRESHOLD: float = 0.94
 
 # ---------------------------------------------------------------------------
@@ -402,8 +437,8 @@ CHUNKER_SOFT_DELIMITERS: tuple[str, ...] = (",", ";", ":")
 
 TTS_ACTIVE_ENGINE: str = os.environ.get("VILULU_TTS_ENGINE", "f5_tts")
 TTS_FALLBACK_ENGINE: str = ""
-TTS_CHUNK_TIMEOUT_MS: float = 15000.0
-TTS_REQUEST_TIMEOUT_MS: float = 15000.0
+TTS_CHUNK_TIMEOUT_MS: float = 60000.0
+TTS_REQUEST_TIMEOUT_MS: float = 60000.0
 TTS_PRONUNCIATION_MAP: dict[str, str] = {
     "COD": "C O D",
     "TWS": "T W S",
@@ -419,10 +454,11 @@ PIPER_MODEL_PATH: str = os.environ.get("VILULU_PIPER_MODEL", "")
 XTTS_API_URL: str = os.environ.get("VILULU_XTTS_URL", "http://127.0.0.1:8020/tts_stream")
 XTTS_SPEAKER_WAV: str = os.environ.get("VILULU_XTTS_SPEAKER", "")
 F5_TTS_MODEL_NAME: str = "F5TTS_v1_Base"
-F5_TTS_CKPT_PATH: Path = PROJECT_ROOT / "assets" / "models" / "f5_tts_indo_v2.pt"
-F5_TTS_VOCAB_PATH: Path = PROJECT_ROOT / "assets" / "models" / "vocab.txt"
-F5_TTS_REF_AUDIO_PATH: Path = PROJECT_ROOT / "assets" / "models" / "ref_lulu.wav"
-F5_TTS_REF_TEXT: str = str(_TTS_DATA.get("ref_text") or "Halo guys, selamat datang di stream aku hari ini! Jangan lupa di-like dan share ya.")
+MODELS_DIR: Path = ASSETS_DIR / "models" if (ASSETS_DIR / "models").exists() else PROJECT_ROOT / "models"
+F5_TTS_CKPT_PATH: Path = MODELS_DIR / "f5_tts_indo_v2.pt"
+F5_TTS_VOCAB_PATH: Path = MODELS_DIR / "vocab.txt"
+F5_TTS_REF_AUDIO_PATH: Path = MODELS_DIR / "ref_lulu.wav"
+F5_TTS_REF_TEXT: str = str(_TTS_DATA.get("ref_text") or "Halo Kak, aku Lulu! Selamat datang di live stream hari ini, yuk cek hadiah serunya!")
 F5_TTS_NFE_STEP: int = int(_TTS_DATA.get("nfe_step") or 32)
 F5_TTS_SPEED: float = float(_TTS_DATA.get("speed") or 1.05)
 
@@ -523,14 +559,10 @@ BRIDGE_RECONNECT_MULTIPLIER: float = 2.0
 MOCK_STRESS_RATES_PER_MINUTE: tuple[int, ...] = (20, 50, 100)
 MOCK_STRESS_DEFAULT_RATE_PER_MINUTE: int = 60
 MOCK_STRESS_SAMPLE_MESSAGES: tuple[dict[str, str], ...] = (
-    {"user_id": "u_budi", "username": "Kak Budi", "text": "Etalase 1 serum vitamin c harganya berapa kak, stok masih ready?", "event_type": "chat"},
-    {"user_id": "u_sinta", "username": "Sinta_99", "text": "Kak Lulu, sunscreen spf 50 cocok buat kulit berminyak gak?", "event_type": "chat"},
-    {"user_id": "u_rani", "username": "RaniPutri", "text": "Halo kak Lulu baru join nih!", "event_type": "follow"},
-    {"user_id": "u_andi", "username": "AndiShop", "text": "Bisa COD gak kak? Pengiriman dari mana?", "event_type": "chat"},
-    {"user_id": "u_dewi", "username": "DewiLestari", "text": "Etalase 2 sunscreen ready warna apa aja dan harganya brp?", "event_type": "chat"},
-    {"user_id": "u_troll", "username": "Spammer01", "text": "cek toko sebelah lebih murah https://spam.example.com goblok", "event_type": "chat"},
-    {"user_id": "u_mega", "username": "MegaSari", "text": "Terima kasih kak Lulu!", "event_type": "gift"},
-    {"user_id": "u_riko", "username": "RikoPratama", "text": "Earbuds TWS etalase 11 tahan berapa jam baterainya dan berapa harganya?", "event_type": "chat"},
+    {"user_id": "mock_u1", "username": "Kak Budi", "text": "Etalase 1 masih tersedia gak kak?", "event_type": "chat"},
+    {"user_id": "mock_u2", "username": "Sinta_99", "text": "Ada kuji Naruto gak Lulu?", "event_type": "chat"},
+    {"user_id": "mock_u3", "username": "Riko", "text": "Bisa bayar di tempat COD gak kak?", "event_type": "chat"},
+    {"user_id": "mock_u4", "username": "Rani", "text": "Halo Lulu, hari ini bahas apa aja nih?", "event_type": "chat"},
 )
 
 # ---------------------------------------------------------------------------

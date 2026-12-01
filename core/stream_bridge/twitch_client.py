@@ -6,10 +6,10 @@ import re
 
 import websockets
 
-import config
-from src.core.events import ChatEvent
-from src.stream_bridge.base import ChatEventCallback, StreamBridgeBase
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.engine.events import ChatEvent
+from core.stream_bridge.base import ChatEventCallback, StreamBridgeBase
+from core.telemetry.logger import get_logger
 
 _log = get_logger("stream_bridge.twitch")
 _PRIVMSG_RE = re.compile(r"^:(?P<user>[^!]+)![^ ]+ PRIVMSG #[^ ]+ :(?P<msg>.+)$")

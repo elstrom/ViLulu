@@ -6,15 +6,18 @@ import argparse
 import asyncio
 import os
 import sys
+from pathlib import Path
+
+# Ensure project root is in sys.path
+PROJECT_ROOT = Path(__file__).resolve().parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import uvicorn
 
-import core
-sys.modules["src"] = core
-
-import config
-from src.core.orchestrator import ViLuluOrchestrator
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.engine.orchestrator import ViLuluOrchestrator
+from core.telemetry.logger import get_logger
 from web.server import create_web_app
 
 _log = get_logger("main")
@@ -89,6 +92,9 @@ def main() -> None:
         asyncio.run(run_application(args, restart_flag))
     except KeyboardInterrupt:
         _log.info("Shutting down ViLulu cleanly (Ctrl+C)")
+    except Exception:
+        _log.exception("Fatal error in ViLulu")
+        os._exit(1)
     finally:
         # Exit code 42 signals run_vilulu.bat to restart immediately; 0 exits cleanly
         os._exit(42 if restart_flag[0] else 0)

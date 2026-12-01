@@ -13,13 +13,13 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-import config
-from src.core.events import ChatEvent
-from src.core.orchestrator import ViLuluOrchestrator
-from src.rag.faq_cache import SemanticFAQCache
-from src.stream_bridge import MockChatBridge
-from src.telemetry.logger import get_logger
-from src.tools.kuji_importer import build_kuji_catalog_entries, fetch_kuji_prizes
+from core.scripts import config
+from core.engine.events import ChatEvent
+from core.engine.orchestrator import ViLuluOrchestrator
+from core.rag.faq_cache import SemanticFAQCache
+from core.stream_bridge import MockChatBridge
+from core.telemetry.logger import get_logger
+from core.tools.kuji_importer import build_kuji_catalog_entries, fetch_kuji_prizes
 
 _log = get_logger("web.server")
 
@@ -273,7 +273,7 @@ def create_web_app(
         import numpy as np
         import soundfile as sf
         from f5_tts.infer.utils_infer import transcribe
-        from src.audio.tts_base import decode_audio_bytes_to_pcm
+        from core.audio.tts_base import decode_audio_bytes_to_pcm
 
         try:
             contents = await audio.read()

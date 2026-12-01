@@ -8,10 +8,10 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-import config
-from src.rag.ingest import load_faq_items
-from src.rag.schemas import FAQHit, FAQItemSchema
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.rag.ingest import load_faq_items
+from core.rag.schemas import FAQHit, FAQItemSchema
+from core.telemetry.logger import get_logger
 
 _log = get_logger("rag.faq_cache")
 

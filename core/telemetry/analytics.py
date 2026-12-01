@@ -6,8 +6,8 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
 
-import config
-from src.telemetry.logger import append_jsonl, get_logger, utc_now_iso
+from core.scripts import config
+from .logger import append_jsonl, get_logger, utc_now_iso
 
 _log = get_logger("telemetry.analytics")
 

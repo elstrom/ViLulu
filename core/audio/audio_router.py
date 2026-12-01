@@ -11,9 +11,9 @@ from typing import Any
 import numpy as np
 import sounddevice as sd
 
-import config
-from src.core.state_manager import StateManager
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.engine.state_manager import StateManager
+from core.telemetry.logger import get_logger
 
 _log = get_logger("audio.router")
 
@@ -125,7 +125,10 @@ class AudioRouter:
                 except Exception as exc:
                     _log.error("Audio playback cycle error: %s", exc)
                 finally:
-                    self._state.is_speaking = self._pcm_queue.qsize() > 0
+                    has_more = self._pcm_queue.qsize() > 0
+                    self._state.is_speaking = has_more
+                    if not has_more:
+                        self._state.mark_speech_finished()
                     if loop is not None and done_fut is not None and not done_fut.done():
                         loop.call_soon_threadsafe(done_fut.set_result, None)
         finally:
@@ -164,6 +167,7 @@ class AudioRouter:
                 loop.call_soon_threadsafe(fut.set_result, None)
             dropped += 1
         self._state.is_speaking = False
+        self._state.mark_speech_finished()
         return dropped
 
     async def play_sfx_chime(self) -> None:

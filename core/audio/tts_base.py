@@ -9,9 +9,7 @@ from collections.abc import AsyncIterator
 
 import imageio_ffmpeg
 
-import config
-
-
+from core.scripts import config
 async def decode_audio_bytes_to_pcm(raw_bytes: bytes, input_format: str) -> bytes:
     """Decode compressed audio bytes (e.g. mp3/wav) into raw int16 mono PCM via ffmpeg pipe."""
     if not raw_bytes:

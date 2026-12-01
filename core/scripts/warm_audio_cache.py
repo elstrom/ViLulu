@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import config
-from src.audio import AudioPhraseCache, create_tts_engine
+from core.scripts import config
+from core.audio import AudioPhraseCache, create_tts_engine
 
 
 async def main() -> int:

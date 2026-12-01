@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import httpx
 
-import config
-from src.audio.tts_base import TTSEngineBase, decode_audio_bytes_to_pcm
+from core.scripts import config
+from core.audio.tts_base import TTSEngineBase, decode_audio_bytes_to_pcm
 
 
 class XTTSEngine(TTSEngineBase):

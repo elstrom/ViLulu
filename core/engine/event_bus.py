@@ -7,7 +7,7 @@ from collections import defaultdict
 from collections.abc import Awaitable, Callable
 from typing import Any
 
-from src.telemetry.logger import get_logger
+from core.telemetry.logger import get_logger
 
 _log = get_logger("core.event_bus")
 Subscriber = Callable[[dict[str, Any]], Awaitable[None]]

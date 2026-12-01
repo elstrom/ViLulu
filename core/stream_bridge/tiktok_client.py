@@ -8,11 +8,11 @@ from typing import Any
 
 import httpx
 
-import config
-from src.core.events import ChatEvent
-from src.stream_bridge.base import ChatEventCallback, StreamBridgeBase
-from src.telemetry.logger import get_logger
-from src.telemetry.session_logger import SessionFileLogger
+from core.scripts import config
+from core.engine.events import ChatEvent
+from core.stream_bridge.base import ChatEventCallback, StreamBridgeBase
+from core.telemetry.logger import get_logger
+from core.telemetry.session_logger import SessionFileLogger
 
 _log = get_logger("stream_bridge.tiktok")
 _ROOM_ID_RE = re.compile(r'"roomId":"(\d+)"')

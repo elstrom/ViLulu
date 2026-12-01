@@ -7,8 +7,8 @@ from collections import deque
 from dataclasses import dataclass, field
 from typing import Any
 
-import config
-from src.telemetry.logger import append_jsonl, get_logger
+from core.scripts import config
+from core.telemetry.logger import append_jsonl, get_logger
 
 _log = get_logger("telemetry.latency")
 

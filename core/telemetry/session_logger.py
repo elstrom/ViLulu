@@ -7,8 +7,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-import config
-from src.telemetry.logger import append_jsonl, get_logger, utc_now_iso
+from core.scripts import config
+from core.telemetry.logger import append_jsonl, get_logger, utc_now_iso
 
 _log = get_logger("telemetry.session_logger")
 _WIB_TZ = timezone(timedelta(hours=config.APP_HOST_TIMEZONE_OFFSET_HOURS))

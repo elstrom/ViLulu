@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import config
-from src.audio.tts_base import TTSEngineBase
-from src.rag.ingest import load_faq_items
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.audio.tts_base import TTSEngineBase
+from core.rag.ingest import load_faq_items
+from core.telemetry.logger import get_logger
 
 _log = get_logger("audio.phrase_cache")
 

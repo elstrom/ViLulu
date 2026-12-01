@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
+import io
 from typing import Any
 
 import numpy as np
 
-import config
-from src.audio.text_sanitizer import sanitize_for_tts
-from src.audio.tts_base import TTSEngineBase
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.audio.text_sanitizer import sanitize_for_tts
+from core.audio.tts_base import TTSEngineBase
+from core.telemetry.logger import get_logger
 
 _log = get_logger("audio.f5_tts")
 
@@ -66,15 +68,16 @@ class F5TTSEngine(TTSEngineBase):
             await self.warm_up()
 
         def _infer_sync() -> tuple[np.ndarray, int]:
-            wav, sr, _ = self._model.infer(
-                ref_file=str(config.F5_TTS_REF_AUDIO_PATH),
-                ref_text=config.F5_TTS_REF_TEXT,
-                gen_text=clean,
-                nfe_step=config.F5_TTS_NFE_STEP,
-                speed=config.F5_TTS_SPEED,
-                show_info=lambda *_args, **_kwargs: None,
-                progress=None,
-            )
+            with contextlib.redirect_stdout(io.StringIO()):
+                wav, sr, _ = self._model.infer(
+                    ref_file=str(config.F5_TTS_REF_AUDIO_PATH),
+                    ref_text=config.F5_TTS_REF_TEXT,
+                    gen_text=clean,
+                    nfe_step=config.F5_TTS_NFE_STEP,
+                    speed=config.F5_TTS_SPEED,
+                    show_info=lambda *_args, **_kwargs: None,
+                    progress=None,
+                )
             return np.asarray(wav, dtype=np.float32), int(sr)
 
         async with self._lock:

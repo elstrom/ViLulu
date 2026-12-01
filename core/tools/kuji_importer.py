@@ -10,8 +10,8 @@ import httpx
 from bs4 import BeautifulSoup
 from ddgs import DDGS
 
-import config
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.telemetry.logger import get_logger
 
 _log = get_logger("tools.kuji_importer")
 _IGNORED_HEADINGS = {"report an error", "leave a review", "navigation", "support us", "all prizes", "photo gallery", "join the adventure"}

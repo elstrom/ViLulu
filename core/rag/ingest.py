@@ -11,9 +11,9 @@ from typing import Any
 from scipy.sparse import csr_matrix
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-import config
-from src.rag.schemas import FAQItemSchema, ProductSchema
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.rag.schemas import FAQItemSchema, ProductSchema
+from core.telemetry.logger import get_logger
 
 _log = get_logger("rag.ingest")
 

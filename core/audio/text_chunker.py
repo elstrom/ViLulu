@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import config
-
-
+from core.scripts import config
 class AdaptiveTextChunker:
     """Splits streaming LLM token deltas into natural TTS clauses without waiting for full response."""
 

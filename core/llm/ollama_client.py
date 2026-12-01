@@ -10,9 +10,9 @@ from typing import Any
 
 import httpx
 
-import config
-from src.core.events import ToolCallRequest
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.engine.events import ToolCallRequest
+from core.telemetry.logger import get_logger
 
 _log = get_logger("llm.ollama_client")
 

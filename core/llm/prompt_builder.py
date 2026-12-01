@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import config
-from src.core.events import QueuedTask
-from src.llm.memory import SessionMemory
+from core.scripts import config
+from core.engine.events import QueuedTask
+from core.llm.memory import SessionMemory
 
 
 class KVCachePromptBuilder:

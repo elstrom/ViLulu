@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from src.stream_bridge.base import ChatEventCallback, StreamBridgeBase
-from src.stream_bridge.mock_client import MockChatBridge
-from src.stream_bridge.tiktok_client import TikTokChatBridge
-from src.stream_bridge.twitch_client import TwitchChatBridge
-from src.stream_bridge.youtube_client import YouTubeChatBridge
+from core.stream_bridge.base import ChatEventCallback, StreamBridgeBase
+from core.stream_bridge.mock_client import MockChatBridge
+from core.stream_bridge.tiktok_client import TikTokChatBridge
+from core.stream_bridge.twitch_client import TwitchChatBridge
+from core.stream_bridge.youtube_client import YouTubeChatBridge
 
 
 def create_stream_bridges(

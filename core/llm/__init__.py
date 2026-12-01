@@ -1,9 +1,9 @@
 """LLM package exports."""
 
-from src.llm.memory import SessionMemory
-from src.llm.ollama_client import OllamaStreamEvent, OllamaStreamingClient
-from src.llm.prompt_builder import KVCachePromptBuilder
-from src.llm.tool_router import AsyncToolRouter
+from core.llm.memory import SessionMemory
+from core.llm.ollama_client import OllamaStreamEvent, OllamaStreamingClient
+from core.llm.prompt_builder import KVCachePromptBuilder
+from core.llm.tool_router import AsyncToolRouter
 
 __all__ = [
     "AsyncToolRouter",

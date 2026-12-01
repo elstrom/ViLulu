@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-import config
-from src.audio.audio_router import AudioRouter, find_preferred_output_device
-from src.audio.f5_tts_engine import F5TTSEngine
-from src.audio.phrase_cache import AudioPhraseCache
-from src.audio.piper_engine import PiperTTSEngine
-from src.audio.text_chunker import AdaptiveTextChunker
-from src.audio.tts_base import TTSEngineBase
-from src.audio.xtts_engine import XTTSEngine
+from core.scripts import config
+from core.audio.audio_router import AudioRouter, find_preferred_output_device
+from core.audio.f5_tts_engine import F5TTSEngine
+from core.audio.phrase_cache import AudioPhraseCache
+from core.audio.piper_engine import PiperTTSEngine
+from core.audio.text_chunker import AdaptiveTextChunker
+from core.audio.tts_base import TTSEngineBase
+from core.audio.xtts_engine import XTTSEngine
 
 
 def create_tts_engine(engine_name: str) -> TTSEngineBase:

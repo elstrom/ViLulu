@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any, Protocol
 
-import config
-from src.core.state_manager import StateManager
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.engine.state_manager import StateManager
+from core.telemetry.logger import get_logger
 
 _log = get_logger("tools.avatar")
 

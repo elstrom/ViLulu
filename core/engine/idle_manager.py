@@ -5,10 +5,10 @@ from __future__ import annotations
 import time
 from typing import Any
 
-import config
-from src.core.chat_queue import ChatPriorityQueue
-from src.core.state_manager import StateManager
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.engine.chat_queue import ChatPriorityQueue
+from core.engine.state_manager import StateManager
+from core.telemetry.logger import get_logger
 
 _log = get_logger("core.idle_manager")
 
@@ -28,8 +28,8 @@ class IdleAutoPitchManager:
         self._template_cursor: int = 0
         self._last_pitch_at: float = 0.0
 
-    def maybe_enqueue_pitch(self, products: list[dict[str, Any]]) -> bool:
-        """Check idle duration and enqueue a P3 pitch task if eligible."""
+    def maybe_enqueue_pitch(self, products: list[dict[str, Any]], recent_topic: str = "") -> bool:
+        """Check idle duration (counted after TTS/audio finishes) and enqueue a P3 pitch task if eligible."""
         if not config.IDLE_AUTO_PITCH_ENABLED:
             return False
         if not products or self._state.is_paused or self._state.is_speaking or self._state.audio_output_busy():
@@ -38,7 +38,7 @@ class IdleAutoPitchManager:
             return False
 
         now = time.monotonic()
-        idle_elapsed = now - self._state.last_chat_activity_monotonic
+        idle_elapsed = now - self._state.idle_reference_monotonic()
         since_last_pitch = now - self._last_pitch_at
         if idle_elapsed < config.IDLE_TRIGGER_SECONDS:
             return False
@@ -60,8 +60,13 @@ class IdleAutoPitchManager:
             stock=product["stock"],
             pitch_highlight=product["pitch_highlight"],
         )
+        topic_note = (
+            f" Tetap nyambung atau lanjutkan obrolan dari topik sebelumnya ({recent_topic}) kalau masih relevan, sebelum transisi halus ke topik baru." 
+            if recent_topic.strip()
+            else ""
+        )
         instruction = (
-            f"Chat lagi sepi. Ngomong santai ke penonton secara luwes dan seru tentang topik ini: {pitch_text}. "
+            f"Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: {pitch_text}.{topic_note} "
             "Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong."
         )
         self._queue.enqueue_system_task(

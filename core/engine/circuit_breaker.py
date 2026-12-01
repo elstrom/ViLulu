@@ -7,8 +7,8 @@ import time
 from collections.abc import Awaitable, Callable
 from typing import TypeVar
 
-import config
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.telemetry.logger import get_logger
 
 _log = get_logger("core.circuit_breaker")
 T = TypeVar("T")

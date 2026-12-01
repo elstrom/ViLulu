@@ -4,8 +4,7 @@ from __future__ import annotations
 
 import re
 
-import config
-
+from core.scripts import config
 _URL_RE = re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE)
 _MARKDOWN_RE = re.compile(r"[*_`#~>|]+")
 _EMOJI_AND_SYMBOLS_RE = re.compile(

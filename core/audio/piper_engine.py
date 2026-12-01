@@ -6,8 +6,8 @@ import asyncio
 import subprocess
 from pathlib import Path
 
-import config
-from src.audio.tts_base import TTSEngineBase
+from core.scripts import config
+from core.audio.tts_base import TTSEngineBase
 
 
 class PiperTTSEngine(TTSEngineBase):

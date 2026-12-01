@@ -1,8 +1,8 @@
 # Large model weights & caches
-models/*.pt
-models/*.safetensors
-models/*.bin
-models/.cache/
+assets/models/*.pt
+assets/models/*.safetensors
+assets/models/*.bin
+assets/models/.cache/
 
 # Python caches
 __pycache__/

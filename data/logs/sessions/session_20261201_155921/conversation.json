@@ -1,0 +1,135 @@
+{
+  "session_id": "session_20261201_155921",
+  "updated_at": "2026-12-01T16:01:57.603252+07:00",
+  "total_turns": 4,
+  "turns": [
+    {
+      "timestamp": "2026-12-01T16:00:05.338008+07:00",
+      "task_id": "task-000001",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "halo lulu",
+      "lulu_reply": "Halo Kak Tester! Seneng banget nih ada kamu di live kali ini. Sedang asyik ngapain nih?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 720.32,
+        "ttfa_ms": 27444.37,
+        "total_turn_ms": 29893.81,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.43,
+          "tts_first_chunk_ms": 26105.21
+        },
+        "marks": {
+          "ttft": 720.32,
+          "ttfa": 27444.37,
+          "total_turn": 29893.81
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-01T16:00:50.100288+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: Sapa penonton yang baru mampir dan kasih opini seru soal figur atau seri Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) yang ada di etalase hari ini.. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Halo guys! Selamat datang di live aku hari ini. Semoga semua dalam keadaan sehat dan semangat ya. Wah, ngomongin Goku MASTERLISE nih, aku suka banget sama yang versi Last One Ver. Gimana nih menurut kalian? Adem banget detailnya, kayak Goku lagi ngasih semangat buat nge-fight gitu. Serius, kalo liat versi ini, aku langsung jadi semangat buat nonton Dragon Ball lagi!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1427.74,
+        "ttfa_ms": 5207.96,
+        "total_turn_ms": 21962.46,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.47,
+          "tts_first_chunk_ms": 3358.0
+        },
+        "marks": {
+          "ttft": 1427.74,
+          "ttfa": 5207.96,
+          "total_turn": 21962.46
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-01T16:00:58.889122+07:00",
+      "task_id": "task-000003",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "kamu siapa",
+      "lulu_reply": "Halo Kak Tester! Kenalin aku Lulu, host virtual paling heboh di sini! Senang banget bisa nemenin kalian hari ini, lagi pada santai apa sibuk nih?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 1140.33,
+        "ttfa_ms": 5175.85,
+        "total_turn_ms": 8786.99,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.46,
+          "tts_first_chunk_ms": 3407.15
+        },
+        "marks": {
+          "ttft": 1140.33,
+          "ttfa": 5175.85,
+          "total_turn": 8786.99
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-01T16:01:57.603246+07:00",
+      "task_id": "task-000004",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: Bahas salah satu figur di katalog yaitu Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), kasih opini jujur kamu kenapa detail karakter ini keren banget buat dikoleksi.. Tetap nyambung atau lanjutkan obrolan dari topik sebelumnya (Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban K) kalau masih relevan, sebelum transisi halus ke topik baru. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Wah, ngomongin Chi-Chi MASTERLISE ini, aku suka banget detailnya! Serius deh, detail baju dan rambutnya bikin kayak lagi liat langsung scene dari Dragon Ball, gitu deh! Yang bikin keren banget menurutku, ekspresi Chi-Chi di sini tuh kayak lagi ngasih semangat buat Goku, gitu. Pasti seru banget buat dipajang, apalagi buat yang suka sama karakter-karakter Dragon Ball yang lain. Gimana nih menurut kalian?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000004",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1688.6,
+        "ttfa_ms": 5164.84,
+        "total_turn_ms": 15891.14,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.83,
+          "tts_first_chunk_ms": 2689.31
+        },
+        "marks": {
+          "ttft": 1688.6,
+          "ttfa": 5164.84,
+          "total_turn": 15891.14
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

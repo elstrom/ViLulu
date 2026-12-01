@@ -46,28 +46,13 @@ class IdleAutoPitchManager:
             return False
 
         product = products[self._product_cursor % len(products)]
-        template = config.IDLE_PITCH_TEMPLATES[self._template_cursor % len(config.IDLE_PITCH_TEMPLATES)]
         self._product_cursor += 1
-        self._template_cursor += 1
         self._last_pitch_at = now
 
-        pitch_text = template.format(
-            product_name=product["name"],
-            etalase_no=product["etalase_no"],
-            category=product["category"],
-            normal_price_fmt=format_rupiah(int(product["normal_price"])),
-            promo_price_fmt=format_rupiah(int(product["promo_price"])),
-            stock=product["stock"],
-            pitch_highlight=product["pitch_highlight"],
-        )
-        topic_note = (
-            f" Tetap nyambung atau lanjutkan obrolan dari topik sebelumnya ({recent_topic}) kalau masih relevan, sebelum transisi halus ke topik baru." 
-            if recent_topic.strip()
-            else ""
-        )
         instruction = (
-            f"Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: {pitch_text}.{topic_note} "
-            "Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong."
+            f"[IDLE] {recent_topic.strip()}"
+            if recent_topic.strip()
+            else f"[IDLE] {product['name']}"
         )
         self._queue.enqueue_system_task(
             priority=config.PRIORITY_IDLE_PITCH,

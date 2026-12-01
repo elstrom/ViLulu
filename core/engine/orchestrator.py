@@ -430,7 +430,7 @@ class ViLuluOrchestrator:
                 timeout=config.OLLAMA_FIRST_TOKEN_SOFT_TIMEOUT_SECONDS,
             )
         except asyncio.TimeoutError:
-            pcm = self.phrase_cache.get_pcm("bridge_slow_llm")
+            pcm = self.phrase_cache.get_bridge_hum_pcm()
             if pcm and not first_token_event.is_set():
                 self.analytics.audio_bridge_hits += 1
                 if span.ttfa_ms is None:
@@ -452,36 +452,6 @@ class ViLuluOrchestrator:
         context_products: list[dict[str, Any]] = [h.product for h in rag_hits]
         spoken_clauses: list[str] = []
         first_audio_event = asyncio.Event()
-
-        # Instant FAQ cache bypass when question is purely operational & high similarity
-        if faq_hit is not None and faq_hit.is_direct_answer and not rag_hits:
-            self.analytics.faq_cache_hits += 1
-            faq_id = str(faq_hit.faq["id"])
-            faq_answer = str(faq_hit.faq["answer"])
-            cached_faq_pcm = (
-                self.phrase_cache.get_pcm(f"faq_{faq_id}")
-                if self.phrase_cache.metadata.get(f"faq_{faq_id}", {}).get("engine") == config.TTS_ACTIVE_ENGINE
-                else None
-            )
-            if cached_faq_pcm:
-                spoken_clauses.append(faq_answer)
-                self.state.last_lulu_speech_text = faq_answer
-                span.record_duration("tts_first_chunk_ms", 0.0)
-                span.mark_ttfa()
-                await self.overlay_hub.broadcast_speech_subtitle(faq_answer, "happy")
-                await self.audio_router.enqueue_pcm(cached_faq_pcm, wait_finished=False)
-            else:
-                clause_queue: asyncio.Queue[str | None] = asyncio.Queue()
-                consumer = asyncio.create_task(
-                    self._consume_tts_clauses(clause_queue, span, context_products, spoken_clauses, first_audio_event)
-                )
-                await clause_queue.put(faq_answer)
-                await clause_queue.put(None)
-                await consumer
-            self.tool_router.dispatch_visual_fire_and_forget(
-                ToolCallRequest(call_id="faq_expr", name="trigger_expression", arguments={"emotion": "happy"})
-            )
-            return self._finalize_turn(task, span, context_products, spoken_clauses)
 
         is_product_query = any(kw in task.combined_text.lower() for kw in ("kuji", "produk", "hadiah", "harga", "figur", "stok", "etalase", "beli", "spil", "one piece", "naruto", "dragon ball", "saint seiya", "yu gi oh", "yugioh", "ada apa", "ada gak", "yang lain"))
         rag_context = self.retriever.format_context_block(rag_hits) if is_product_query else ""
@@ -527,13 +497,8 @@ class ViLuluOrchestrator:
                                     else:
                                         pending_data_calls.append(tc)
                     except Exception as llm_exc:
-                        _log.error("[FALLBACK] Ollama endpoint error (%r); using catalog/cache fallback", llm_exc)
+                        _log.error("[FALLBACK] Ollama endpoint error (%r); skipping hardcoded text fallback", llm_exc)
                         first_token_event.set()
-                        fallback_line = (
-                            f"Kak, {context_products[0]['name']} lagi promo Rp{int(context_products[0]['promo_price']):,} "
-                            f"dengan stok {context_products[0]['stock']} unit. Langsung cek keranjang ya!"
-                        ).replace(",", ".") if context_products else config.AUDIO_PHRASE_CACHE["cta_checkout"]
-                        await clause_queue.put(fallback_line)
                         break
 
                     tail = chunker.flush()
@@ -544,7 +509,7 @@ class ViLuluOrchestrator:
                         break
 
                     if any(c.name == "web_search" for c in pending_data_calls):
-                        bridge_pcm = self.phrase_cache.get_pcm("bridge_search")
+                        bridge_pcm = self.phrase_cache.get_bridge_hum_pcm()
                         if bridge_pcm and not first_audio_event.is_set():
                             first_audio_event.set()
                             self.analytics.audio_bridge_hits += 1

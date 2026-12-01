@@ -1,0 +1,205 @@
+{
+  "session_id": "session_20261201_161137",
+  "updated_at": "2026-12-01T16:14:18.112884+07:00",
+  "total_turns": 6,
+  "turns": [
+    {
+      "timestamp": "2026-12-01T16:11:56.506370+07:00",
+      "task_id": "task-000001",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "lu siapa",
+      "lulu_reply": "Halo Kak! Kenalin aku Lulu, host virtual paling heboh di sini! Senang banget bisa nemenin kalian hari ini, lagi pada santai apa sibuk nih?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 545.38,
+        "ttfa_ms": 8878.26,
+        "total_turn_ms": 9855.95,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.03,
+          "tts_first_chunk_ms": 7746.2
+        },
+        "marks": {
+          "ttft": 545.38,
+          "ttfa": 8878.26,
+          "total_turn": 9855.95
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-01T16:12:21.849526+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: Sapa penonton yang baru mampir dan kasih opini seru soal figur atau seri Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) yang ada di etalase hari ini.. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Haiii semuanya! Selamat datang di liveku, buat yang baru mampir semoga betah ya. Aduh, serius nih, kalau liat figur Goku MASTERLISE ini, aku langsung inget jaman dulu suka banget nonton Dragon Ball. Poses-posesnya keren banget, apalagi yang Last One Ver. itu cakep abis! Kayaknya cocok banget buat dipajang di meja, ngasih vibes jagoan gitu. Jadi, sekarang lagi seru-seruan apa nih? Share dong sama Lulu!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1320.27,
+        "ttfa_ms": 2954.68,
+        "total_turn_ms": 6781.16,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.57,
+          "tts_first_chunk_ms": 811.31
+        },
+        "marks": {
+          "ttft": 1320.27,
+          "ttfa": 2954.68,
+          "total_turn": 6781.16
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-01T16:12:26.462715+07:00",
+      "task_id": "task-000003",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "jual apa? ada kamen rider gak",
+      "lulu_reply": "Wah, pertanyaan bagus nih dari TikTok! Kalau Kamen Rider, aku belum ada nih, tapi kalau Dragon Ball masih banyak stok, nih. Eh tapi, kamu suka Kamen Rider yang mana sih? Aku suka yang versi klasik dulu, jaman aku kecil tuh sering nonton. Seru juga yang ada transformasinya. Mau tau info soal Dragon Ball, boleh aja tanya, aku kasih tau detailnya!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 782.15,
+        "ttfa_ms": 1611.65,
+        "total_turn_ms": 4611.32,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.72,
+          "tts_first_chunk_ms": 558.22
+        },
+        "marks": {
+          "ttft": 782.15,
+          "ttfa": 1611.65,
+          "total_turn": 4611.32
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-12-01T16:13:07.495714+07:00",
+      "task_id": "task-000004",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: Bahas salah satu figur di katalog yaitu Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), kasih opini jujur kamu kenapa detail karakter ini keren banget buat dikoleksi.. Tetap nyambung atau lanjutkan obrolan dari topik sebelumnya (Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban K) kalau masih relevan, sebelum transisi halus ke topik baru. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Wah, aku suka banget nih kalau liat figur Chi-Chi MASTERLISE! Serius, detailnya keren banget, apalagi rambutnya yang rapi dan baju khasnya. Dulu pas nonton Dragon Ball, Chi-Chi tuh selalu tegas dan jago ngurus keluarga, jadi kalau liat figurnya, aku langsung inget banget karakternya. Buat kalian yang suka Dragon Ball, aku rasa figur ini wajib banget di koleksi, karena detailnya super bagus dan jarang ada figur Chi-Chi yang sekeren ini.",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000004",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1593.86,
+        "ttfa_ms": 2936.95,
+        "total_turn_ms": 7097.04,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.51,
+          "tts_first_chunk_ms": 674.47
+        },
+        "marks": {
+          "ttft": 1593.86,
+          "ttfa": 2936.95,
+          "total_turn": 7097.04
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-01T16:13:42.428644+07:00",
+      "task_id": "task-000005",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: Sapa penonton yang lagi santai nonton, ajak ngobrol santai, dan tanyakan karakter favorit mereka dari seri yang ada hari ini.. Tetap nyambung atau lanjutkan obrolan dari topik sebelumnya (Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban K) kalau masih relevan, sebelum transisi halus ke topik baru. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Aduh, nih chat sepi banget ya. Kirain udah rame-rame nih. Eh, tapi tenang aja, Lulu selalu siap menemani kalian. Kalian lagi ngapain nih sambil nonton liveku? Eh, aku mau tanya nih, karakter Dragon Ball yang mana nih favorit kalian? Aku suka Goku sih, tapi Piccolo juga keren juga. Kalian gimana?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010",
+        "PRD-003",
+        "PRD-005",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000005",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2184.56,
+        "ttfa_ms": 3387.06,
+        "total_turn_ms": 6783.42,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.98,
+          "tts_first_chunk_ms": 817.42
+        },
+        "marks": {
+          "ttft": 2184.56,
+          "ttfa": 3387.06,
+          "total_turn": 6783.42
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-01T16:14:18.112879+07:00",
+      "task_id": "task-000006",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: Bahas jurus atau momen paling berkesan dari seri World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) menurut pendapat pribadi kamu.. Tetap nyambung atau lanjutkan obrolan dari topik sebelumnya (Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban K) kalau masih relevan, sebelum transisi halus ke topik baru. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "World Martial Arts Tournament seru banget ya! Setiap turnamen selalu penuh kejutan dan jurus-jurus keren. Kalau aku, yang paling berkesan itu momen Goku melawan Piccolo di turnamen kedua. Dua jagoan itu bertarung sampai habis-habisan, penuh dengan teknik dan semangat juang yang luar biasa. Penggambarannya di seri MASTERLISE juga keren banget! Kalian gimana, ada momen favorit dari World Martial Arts Tournament yang kalian suka?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000006",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 2384.04,
+        "ttfa_ms": 3423.98,
+        "total_turn_ms": 7186.16,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.32,
+          "tts_first_chunk_ms": 719.41
+        },
+        "marks": {
+          "ttft": 2384.04,
+          "ttfa": 3423.98,
+          "total_turn": 7186.16
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "session_id": "session_20261201_170424",
+  "updated_at": "2026-12-01T17:07:01.712764+07:00",
+  "total_turns": 3,
+  "turns": [
+    {
+      "timestamp": "2026-12-01T17:05:04.993582+07:00",
+      "task_id": "task-000001",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "halo lulu",
+      "lulu_reply": "Halo Kak Tester! Senang banget bisa ketemu sama kamu di sini. Udah ngapain nih hari ini?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 771.78,
+        "ttfa_ms": 22949.91,
+        "total_turn_ms": 27753.98,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.02,
+          "tts_first_chunk_ms": 21628.5
+        },
+        "marks": {
+          "ttft": 771.78,
+          "ttfa": 22949.91,
+          "total_turn": 27753.98
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-01T17:06:02.763311+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Wah, Goku MASTERLISE nih? Serius sih, hadiah keren banget! Aku juga suka banget sama Goku, apalagi versi ini, keren banget! Kamu udah punya yang lain dari seri Ichiban Kuji ini nggak?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1262.35,
+        "ttfa_ms": 1208.08,
+        "total_turn_ms": 39037.36,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.07,
+          "tts_first_chunk_ms": 12457.9
+        },
+        "marks": {
+          "ttfa": 1208.08,
+          "ttft": 1262.35,
+          "total_turn": 39037.36
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-12-01T17:07:01.712756+07:00",
+      "task_id": "task-000003",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Wah, seru banget sih ngobrol soal figuran Dragon Ball! Aku suka banget sama seri Ichiban Kuji ini, selalu ada yang bikin ketagihan. Kamu punya koleksi Dragon Ball lainnya selain yang udah kamu sebutin?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1649.33,
+        "ttfa_ms": 1218.72,
+        "total_turn_ms": 36501.67,
+        "durations_ms": {
+          "hybrid_rag_ms": 8.35,
+          "tts_first_chunk_ms": 10057.33
+        },
+        "marks": {
+          "ttfa": 1218.72,
+          "ttft": 1649.33,
+          "total_turn": 36501.67
+        },
+        "alert_level": "green"
+      }
+    }
+  ]
+}

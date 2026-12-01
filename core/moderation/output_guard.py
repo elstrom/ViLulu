@@ -107,7 +107,7 @@ class OutputModerationGuard:
                 return ModerationDecision(
                     allowed=False,
                     reason="false_ready_stock_claim",
-                    sanitized_text="Maaf Kak, stok untuk item yang ditanyakan sedang habis saat ini. Cek varian atau etalase lainnya di keranjang Lulu ya!",
+                    sanitized_text=config.OUTPUT_GUARD_SAFE_FALLBACK_TEXT,
                 )
 
         return ModerationDecision(allowed=True, reason="ok", sanitized_text=cleaned)

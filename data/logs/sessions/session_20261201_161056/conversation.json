@@ -1,0 +1,42 @@
+{
+  "session_id": "session_20261201_161056",
+  "updated_at": "2026-12-01T16:11:24.529924+07:00",
+  "total_turns": 1,
+  "turns": [
+    {
+      "timestamp": "2026-12-01T16:11:24.529917+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: Sapa penonton yang baru mampir dan kasih opini seru soal figur atau seri Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) yang ada di etalase hari ini.. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "\"Halo halo! Selamat datang buat yang baru mampir, semoga hari kalian cerah dan penuh energi. Wah, gue lihat etalase Goku MASTERLISE di sini, keren banget ya! Bagi gue, Goku MASTERLISE itu figur yang wajib dimiliki buat fans Dragon Ball. Detailnya luar biasa, pose-pose nya juga keren abis, bisa dibilang ini figur Goku yang paling powerful diantara yang lain. Kalian setuju nggak? Atau ada figur favorit kalian yang lain? Share di kolom chat yuk! Gue pengen tau juga! \"",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1187.03,
+        "ttfa_ms": 3926.75,
+        "total_turn_ms": 11999.01,
+        "durations_ms": {
+          "hybrid_rag_ms": 6.07,
+          "tts_first_chunk_ms": 1951.51
+        },
+        "marks": {
+          "ttft": 1187.03,
+          "ttfa": 3926.75,
+          "total_turn": 11999.01
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

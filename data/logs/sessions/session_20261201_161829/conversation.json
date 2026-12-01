@@ -1,0 +1,77 @@
+{
+  "session_id": "session_20261201_161829",
+  "updated_at": "2026-12-01T16:20:29.078704+07:00",
+  "total_turns": 2,
+  "turns": [
+    {
+      "timestamp": "2026-12-01T16:19:28.208465+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: Sapa penonton yang baru mampir dan kasih opini seru soal figur atau seri Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) yang ada di etalase hari ini.. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "\"Haii guys! Halo buat yang baru mampir, selamat datang di live stream aku hari ini. Kalian ngapain aja nih? Masih aja santai di rumah? Wah, aku pengen ngomongin soal Goku MASTERLISE nih. Serius, figur ini keren banget! Detailnya halus, pose-nya dynamic, dan wujud Goku-nya juga super iconic. Aku suka banget deh sama seri ini, apalagi kalau dipajang bareng-bareng. Jadi kayak suasana turnamen Tenkaichi Budokai langsung kelihatan di tempat kita. Eh, tapi menurut kalian gimana sih? Figur mana yang paling kalian suka dari seri ini? Share dong di chat, biar kita bisa bahas bareng-bareng! \"",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1120.04,
+        "ttfa_ms": 6683.8,
+        "total_turn_ms": 42759.84,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.93,
+          "tts_first_chunk_ms": 4705.21
+        },
+        "marks": {
+          "ttft": 1120.04,
+          "ttfa": 6683.8,
+          "total_turn": 42759.84
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-01T16:20:29.078693+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: Bahas salah satu figur di katalog yaitu Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), kasih opini jujur kamu kenapa detail karakter ini keren banget buat dikoleksi.. Tetap nyambung atau lanjutkan obrolan dari topik sebelumnya (Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban K) kalau masih relevan, sebelum transisi halus ke topik baru. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "\"Oh iya nih, Chi-Chi MASTERLISE ini juga keren banget, guys! Detailnya halus banget, kayak baju tradisional yang dikenakin Chi-Chi. Wajahnya juga ekspresif banget, kayak lagi ngeliatin Goku yang lagi ngelakuin hal-hal aneh. Aku suka banget nih sama detail rambutnya, keritingnya pas banget. Pokoknya kalau kalian suka karakter-karakter Dragon Ball yang unik dan detailnya oke, Chi-Chi MASTERLISE ini wajib banget di koleksi! Eh, tapi menurut kalian gimana sih? Figur mana lagi nih yang menurut kalian keren dan wajib di koleksi? Beri tahu aku di chat! \"",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1703.8,
+        "ttfa_ms": 5934.22,
+        "total_turn_ms": 35134.75,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.92,
+          "tts_first_chunk_ms": 3501.06
+        },
+        "marks": {
+          "ttft": 1703.8,
+          "ttfa": 5934.22,
+          "total_turn": 35134.75
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

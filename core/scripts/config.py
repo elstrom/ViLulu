@@ -74,7 +74,7 @@ OLLAMA_USE_HTTP2: bool = True
 OLLAMA_CONNECT_TIMEOUT_SECONDS: float = 3.0
 OLLAMA_READ_TIMEOUT_SECONDS: float = 12.0
 OLLAMA_FIRST_TOKEN_SOFT_TIMEOUT_SECONDS: float = 1.2
-AUDIO_BRIDGE_ENABLED: bool = False
+AUDIO_BRIDGE_ENABLED: bool = True
 OLLAMA_MAX_CONNECTIONS: int = 16
 OLLAMA_MAX_KEEPALIVE_CONNECTIONS: int = 8
 OLLAMA_TEMPERATURE: float = 0.7
@@ -325,13 +325,6 @@ IDLE_AUTO_PITCH_ENABLED: bool = True
 IDLE_TRIGGER_SECONDS: float = 15.0
 IDLE_CHECK_INTERVAL_SECONDS: float = 1.0
 IDLE_PITCH_COOLDOWN_SECONDS: float = 35.0
-IDLE_PITCH_TEMPLATES: tuple[str, ...] = (
-    "Sapa penonton yang baru mampir dan kasih opini seru soal figur atau seri {product_name} yang ada di etalase hari ini.",
-    "Bahas salah satu figur di katalog yaitu {product_name}, kasih opini jujur kamu kenapa detail karakter ini keren banget buat dikoleksi.",
-    "Sapa penonton yang lagi santai nonton, ajak ngobrol santai, dan tanyakan karakter favorit mereka dari seri yang ada hari ini.",
-    "Bahas jurus atau momen paling berkesan dari seri {product_name} menurut pendapat pribadi kamu.",
-    "Ceritain hal lucu atau opini pribadimu tentang serunya berburu hadiah Ichiban Kuji bareng penonton.",
-)
 
 # ---------------------------------------------------------------------------
 # Moderation Rules (Pre-LLM Input Filter & Post-LLM Output Guard)
@@ -359,7 +352,7 @@ MODERATION_FORBIDDEN_OUTPUT_CLAIMS: tuple[str, ...] = tuple(
     _PERSONA_DATA["guardrails"]["forbidden_claims"]
 )
 OUTPUT_GUARD_PRICE_TOLERANCE_RUPIAH: int = 100
-OUTPUT_GUARD_SAFE_FALLBACK_TEXT: str = str(_PERSONA_DATA["guardrails"]["safe_fallback_text"]).strip()
+OUTPUT_GUARD_SAFE_FALLBACK_TEXT: str = ""
 
 # ---------------------------------------------------------------------------
 # Hybrid RAG & 3-Layer Cache Configuration
@@ -435,7 +428,7 @@ CHUNKER_MAX_CLAUSE_WORDS: int = 26
 CHUNKER_HARD_DELIMITERS: tuple[str, ...] = (".", "!", "?", "\n")
 CHUNKER_SOFT_DELIMITERS: tuple[str, ...] = (",", ";", ":")
 
-TTS_ACTIVE_ENGINE: str = os.environ.get("VILULU_TTS_ENGINE", "f5_tts")
+TTS_ACTIVE_ENGINE: str = os.environ.get("VILULU_TTS_ENGINE", "fish_speech")
 TTS_FALLBACK_ENGINE: str = ""
 TTS_CHUNK_TIMEOUT_MS: float = 60000.0
 TTS_REQUEST_TIMEOUT_MS: float = 60000.0
@@ -462,6 +455,25 @@ F5_TTS_REF_TEXT: str = str(_TTS_DATA.get("ref_text") or "Halo Kak, aku Lulu! Sel
 F5_TTS_NFE_STEP: int = int(_TTS_DATA.get("nfe_step") or 32)
 F5_TTS_SPEED: float = float(_TTS_DATA.get("speed") or 1.05)
 
+FISH_SPEECH_DIR: Path = Path(os.environ.get("VILULU_FISH_SPEECH_DIR", r"C:\AI\fish-speech"))
+FISH_SPEECH_PYTHON_EXE: Path = FISH_SPEECH_DIR / ".venv" / "Scripts" / "python.exe"
+FISH_SPEECH_CHECKPOINT_DIR: Path = FISH_SPEECH_DIR / "checkpoints" / "fish-speech-1.5"
+FISH_SPEECH_DECODER_CKPT_PATH: Path = FISH_SPEECH_CHECKPOINT_DIR / "firefly-gan-vq-fsq-8x1024-21hz-generator.pth"
+FISH_SPEECH_DECODER_CONFIG: str = "firefly_gan_vq"
+FISH_SPEECH_LISTEN_ADDR: str = os.environ.get("VILULU_FISH_SPEECH_LISTEN", "127.0.0.1:8021")
+FISH_SPEECH_API_URL: str = os.environ.get("VILULU_FISH_SPEECH_URL", f"http://{FISH_SPEECH_LISTEN_ADDR}/v1/tts")
+FISH_SPEECH_HEALTH_URL: str = os.environ.get("VILULU_FISH_SPEECH_HEALTH_URL", f"http://{FISH_SPEECH_LISTEN_ADDR}/v1/health")
+FISH_SPEECH_REF_AUDIO_PATH: Path = F5_TTS_REF_AUDIO_PATH
+FISH_SPEECH_REF_TEXT: str = F5_TTS_REF_TEXT
+FISH_SPEECH_CHUNK_LENGTH: int = 200
+FISH_SPEECH_USE_MEMORY_CACHE: str = "on"
+FISH_SPEECH_TOP_P: float = 0.7
+FISH_SPEECH_REPETITION_PENALTY: float = 1.2
+FISH_SPEECH_TEMPERATURE: float = 0.7
+FISH_SPEECH_AUTO_START: bool = True
+FISH_SPEECH_HALF_PRECISION: bool = True
+FISH_SPEECH_STARTUP_TIMEOUT_SECONDS: float = 90.0
+
 # ---------------------------------------------------------------------------
 # Audio Output & VB-Audio Virtual Cable Routing
 # ---------------------------------------------------------------------------
@@ -477,17 +489,21 @@ AUDIO_PLAYBACK_ENABLED: bool = os.environ.get("VILULU_AUDIO_PLAYBACK", "true").l
 AUDIO_PLAY_BANNER_SFX: bool = True
 
 # ---------------------------------------------------------------------------
-# Pre-Rendered Audio Phrase Cache (0 ms Latency)
+# Pre-Rendered Audio Phrase Cache & Latency Humming Bridge (0 ms Latency)
 # ---------------------------------------------------------------------------
-AUDIO_PHRASE_CACHE: dict[str, str] = {
-    "bridge_check": "Sebentar ya Kak, Lulu cek dulu stok etalasenya!",
-    "bridge_search": "Tunggu sebentar ya Kak, Lulu cariin info lengkapnya dulu!",
-    "bridge_slow_llm": "Wah pertanyaannya seru banget Kak, bentar ya Lulu jelasin detailnya!",
-    "welcome_join": "Halo Kakak yang baru bergabung di live Lulu! Selamat datang ya, langsung tanya aja produk favoritnya!",
-    "thanks_gift": "Wah makasih banyak gift-nya Kak! Semoga rezekinya makin lancar ya!",
-    "thanks_follow": "Makasih sudah follow Lulu Kak! Jangan lupa klaim voucher tokonya ya!",
-    "cta_checkout": "Yuk langsung klik keranjang dan checkout sekarang sebelum promo dan stoknya habis ya Kak!",
-}
+AUDIO_PHRASE_CACHE: dict[str, str] = {}
+AUDIO_BRIDGE_HUM_PATTERNS: tuple[tuple[float, ...], ...] = (
+    (293.66, 329.63, 392.00, 329.63),
+    (329.63, 392.00, 440.00, 392.00),
+    (261.63, 293.66, 329.63, 293.66),
+    (392.00, 329.63, 293.66, 329.63),
+    (293.66, 349.23, 392.00, 440.00, 392.00),
+)
+AUDIO_BRIDGE_HUM_NOTE_SECONDS: float = 0.24
+AUDIO_BRIDGE_HUM_GAP_SECONDS: float = 0.04
+AUDIO_BRIDGE_HUM_AMPLITUDE: float = 0.14
+AUDIO_BRIDGE_HUM_VIBRATO_HZ: float = 5.2
+AUDIO_BRIDGE_HUM_VIBRATO_DEPTH: float = 0.012
 
 # ---------------------------------------------------------------------------
 # VTube Studio & Godot 4 Avatar Configuration

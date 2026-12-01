@@ -1,0 +1,77 @@
+{
+  "session_id": "session_20261201_161434",
+  "updated_at": "2026-12-01T16:15:36.151197+07:00",
+  "total_turns": 2,
+  "turns": [
+    {
+      "timestamp": "2026-12-01T16:14:58.220421+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: Sapa penonton yang baru mampir dan kasih opini seru soal figur atau seri Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) yang ada di etalase hari ini.. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "\"Halo halo! Selamat datang di live aku, para teman-teman! Semoga hari kalian semua menyenangkan. Wah, udah banyak yang masuk nih, makasih ya udah mampir! Eh, ngomongin Ichiban Kuji Dragon Ball, serius nih, aku suka banget sama seri Goku MASTERLISE ini! Detailnya keren banget, apalagi pose-pose Goku yang ada di sini kayaknya bisa bikin semangat buat nonton anime Dragon Ball lagi! Kalian juga suka figure Goku yang mana nih? Ada yang udah punya? Seru banget kalau bisa kumpul-kumpul bareng figure-figure keren ini. \"",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1239.98,
+        "ttfa_ms": 3090.75,
+        "total_turn_ms": 7827.57,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.43,
+          "tts_first_chunk_ms": 1274.3
+        },
+        "marks": {
+          "ttft": 1239.98,
+          "ttfa": 3090.75,
+          "total_turn": 7827.57
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-01T16:15:36.151192+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: Bahas salah satu figur di katalog yaitu Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), kasih opini jujur kamu kenapa detail karakter ini keren banget buat dikoleksi.. Tetap nyambung atau lanjutkan obrolan dari topik sebelumnya (Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban K) kalau masih relevan, sebelum transisi halus ke topik baru. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "\"Eh, ngomongin figure Dragon Ball, Chi-Chi MASTERLISE ini keren banget lho! Detailnya super rapi, dari rambutnya yang dikuncir sampai baju khasnya, semuanya detail banget. Serius, kalau ngeliat Chi-Chi MASTERLISE ini rasanya pengen nonton Dragon Ball Z ulang deh! Aku suka banget sama karakternya yang kuat, meskipun nggak selalu bertarung. Dia ibu rumah tangga yang hebat dan selalu mendukung Goku, keren banget ya? Kalian juga suka figure Chi-Chi ini? \"",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1831.19,
+        "ttfa_ms": 3424.82,
+        "total_turn_ms": 7454.23,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.06,
+          "tts_first_chunk_ms": 764.51
+        },
+        "marks": {
+          "ttft": 1831.19,
+          "ttfa": 3424.82,
+          "total_turn": 7454.23
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

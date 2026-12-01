@@ -1,0 +1,76 @@
+{
+  "edge_tts": {
+    "wav": "C:\\AI\\ViLulu\\data\\tts_benchmark\\edge_tts.wav",
+    "png": "C:\\AI\\ViLulu\\data\\tts_benchmark\\edge_tts.png",
+    "artifact_png": "C:\\Users\\danra\\.gemini\\antigravity\\brain\\a33e5f66-5309-4638-9246-6e24f8ffa368\\edge_tts.png",
+    "audio_duration_s": 8.04,
+    "pcm_bytes": 385920,
+    "warm_up_s": 0.0,
+    "synth_s": 6.84,
+    "vram_delta_mb": 13,
+    "vram_total_mb": 2830
+  },
+  "f5_tts": {
+    "wav": "C:\\AI\\ViLulu\\data\\tts_benchmark\\f5_tts.wav",
+    "png": "C:\\AI\\ViLulu\\data\\tts_benchmark\\f5_tts.png",
+    "artifact_png": "C:\\Users\\danra\\.gemini\\antigravity\\brain\\a33e5f66-5309-4638-9246-6e24f8ffa368\\f5_tts.png",
+    "audio_duration_s": 6.68,
+    "pcm_bytes": 320512,
+    "warm_up_s": 25.97,
+    "synth_s": 7.3,
+    "vram_delta_mb": 954,
+    "vram_total_mb": 3816
+  },
+  "fish_speech": {
+    "wav": "C:\\AI\\ViLulu\\data\\tts_benchmark\\fish_speech.wav",
+    "png": "C:\\AI\\ViLulu\\data\\tts_benchmark\\fish_speech.png",
+    "artifact_png": "C:\\Users\\danra\\.gemini\\antigravity\\brain\\a33e5f66-5309-4638-9246-6e24f8ffa368\\fish_speech.png",
+    "audio_duration_s": 9.89,
+    "pcm_bytes": 474802,
+    "warm_up_s": 24.16,
+    "synth_s": 22.42,
+    "vram_delta_mb": 1751,
+    "vram_total_mb": 4813
+  },
+  "mms_tts_ind": {
+    "wav": "C:\\AI\\ViLulu\\data\\tts_benchmark\\mms_tts_ind.wav",
+    "png": "C:\\AI\\ViLulu\\data\\tts_benchmark\\mms_tts_ind.png",
+    "artifact_png": "C:\\Users\\danra\\.gemini\\antigravity\\brain\\a33e5f66-5309-4638-9246-6e24f8ffa368\\mms_tts_ind.png",
+    "audio_duration_s": 6.19,
+    "sample_rate": 16000,
+    "warm_up_s": 3.05,
+    "synth_s": 0.67,
+    "vram_delta_mb": 396,
+    "vram_total_mb": 3687
+  },
+  "piper_id": {
+    "wav": "C:\\AI\\ViLulu\\data\\tts_benchmark\\piper_id.wav",
+    "png": "C:\\AI\\ViLulu\\data\\tts_benchmark\\piper_id.png",
+    "audio_duration_s": 5.7,
+    "sample_rate": 22050,
+    "warm_up_s": 1.35,
+    "synth_s": 0.5,
+    "vram_delta_mb": 6,
+    "vram_total_mb": 3403
+  },
+  "fish_speech_ja": {
+    "wav": "C:\\AI\\ViLulu\\data\\tts_benchmark\\fish_speech_ja.wav",
+    "png": "C:\\AI\\ViLulu\\data\\tts_benchmark\\fish_speech_ja.png",
+    "audio_duration_s": 9.33,
+    "sample_rate": 24000,
+    "warm_up_s": 23.67,
+    "synth_s": 20.97,
+    "vram_delta_mb": 1687,
+    "vram_total_mb": 6003
+  },
+  "chatterbox_id": {
+    "wav": "C:\\AI\\ViLulu\\data\\tts_benchmark\\chatterbox_id.wav",
+    "png": "C:\\AI\\ViLulu\\data\\tts_benchmark\\chatterbox_id.png",
+    "audio_duration_s": 7.0,
+    "sample_rate": 24000,
+    "warm_up_s": 17.13,
+    "synth_s": 52.76,
+    "vram_delta_mb": 3222,
+    "vram_total_mb": 7725
+  }
+}

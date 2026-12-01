@@ -32,6 +32,15 @@ class F5TTSEngine(TTSEngineBase):
             )
 
     def _load_model_sync(self) -> Any:
+        import soundfile as sf
+        import torch
+        import torchaudio
+
+        def _sf_load(uri: Any, *args: Any, **kwargs: Any) -> tuple[torch.Tensor, int]:
+            data, sr = sf.read(str(uri), dtype="float32", always_2d=True)
+            return torch.from_numpy(data.T.copy()), sr
+
+        torchaudio.load = _sf_load
         from f5_tts.api import F5TTS
 
         return F5TTS(

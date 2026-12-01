@@ -9,6 +9,9 @@ import sys
 
 import uvicorn
 
+import core
+sys.modules["src"] = core
+
 import config
 from src.core.orchestrator import ViLuluOrchestrator
 from src.telemetry.logger import get_logger

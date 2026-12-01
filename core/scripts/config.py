@@ -11,9 +11,9 @@ from pathlib import Path
 import yaml
 from dotenv import load_dotenv
 
-PROJECT_ROOT: Path = Path(__file__).resolve().parent
+PROJECT_ROOT: Path = Path(__file__).resolve().parent.parent.parent
 load_dotenv(PROJECT_ROOT / ".env")
-PERSONA_YAML_PATH: Path = PROJECT_ROOT / "persona_lulu.yaml"
+PERSONA_YAML_PATH: Path = PROJECT_ROOT / "assets" / "persona_lulu.yaml"
 _PERSONA_DATA: dict = yaml.safe_load(PERSONA_YAML_PATH.read_text(encoding="utf-8"))
 
 # ---------------------------------------------------------------------------
@@ -419,11 +419,11 @@ PIPER_MODEL_PATH: str = os.environ.get("VILULU_PIPER_MODEL", "")
 XTTS_API_URL: str = os.environ.get("VILULU_XTTS_URL", "http://127.0.0.1:8020/tts_stream")
 XTTS_SPEAKER_WAV: str = os.environ.get("VILULU_XTTS_SPEAKER", "")
 F5_TTS_MODEL_NAME: str = "F5TTS_v1_Base"
-F5_TTS_CKPT_PATH: Path = PROJECT_ROOT / "models" / "f5_tts_indo_v2.pt"
-F5_TTS_VOCAB_PATH: Path = PROJECT_ROOT / "models" / "vocab.txt"
-F5_TTS_REF_AUDIO_PATH: Path = PROJECT_ROOT / "models" / "ref_lulu.wav"
-F5_TTS_REF_TEXT: str = str(_TTS_DATA.get("ref_text") or "Halo Kak, aku Lulu! Selamat datang di live stream hari ini, yuk cek hadiah serunya!")
-F5_TTS_NFE_STEP: int = int(_TTS_DATA.get("nfe_step") or 16)
+F5_TTS_CKPT_PATH: Path = PROJECT_ROOT / "assets" / "models" / "f5_tts_indo_v2.pt"
+F5_TTS_VOCAB_PATH: Path = PROJECT_ROOT / "assets" / "models" / "vocab.txt"
+F5_TTS_REF_AUDIO_PATH: Path = PROJECT_ROOT / "assets" / "models" / "ref_lulu.wav"
+F5_TTS_REF_TEXT: str = str(_TTS_DATA.get("ref_text") or "Halo guys, selamat datang di stream aku hari ini! Jangan lupa di-like dan share ya.")
+F5_TTS_NFE_STEP: int = int(_TTS_DATA.get("nfe_step") or 32)
 F5_TTS_SPEED: float = float(_TTS_DATA.get("speed") or 1.05)
 
 # ---------------------------------------------------------------------------

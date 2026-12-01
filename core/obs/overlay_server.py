@@ -7,7 +7,7 @@ from typing import Any
 
 from fastapi import WebSocket
 
-from src.telemetry.logger import get_logger
+from core.telemetry.logger import get_logger
 
 _log = get_logger("obs.overlay_server")
 

@@ -5,8 +5,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
-import config
-from src.moderation.input_filter import ModerationDecision
+from core.scripts import config
+from core.moderation.input_filter import ModerationDecision
 
 _RUPIAH_RE = re.compile(r"\brp\.?\s*([0-9][0-9\.,]*)(?:\s*(rb|ribu|jt|juta))?", re.IGNORECASE)
 _THOUSAND_SHORTHAND_RE = re.compile(r"\b([0-9]+(?:[\.,][0-9]+)?)\s*(rb|ribu)\b", re.IGNORECASE)

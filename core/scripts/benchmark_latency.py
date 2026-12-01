@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import config
-from src.core.events import ChatEvent
-from src.core.orchestrator import ViLuluOrchestrator
+from core.scripts import config
+from core.engine.events import ChatEvent
+from core.engine.orchestrator import ViLuluOrchestrator
 
 
 async def run_benchmark(turns: int, live: bool) -> int:

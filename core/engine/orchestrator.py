@@ -7,21 +7,21 @@ import json
 import time
 from typing import Any
 
-import config
-from src.audio import AudioPhraseCache, AudioRouter, AdaptiveTextChunker, TTSEngineBase, create_tts_engine
-from src.core.chat_queue import ChatPriorityQueue
-from src.core.event_bus import EventBus
-from src.core.events import ChatEvent, QueuedTask, ToolCallRequest
-from src.core.idle_manager import IdleAutoPitchManager
-from src.core.state_manager import StateManager
-from src.llm import AsyncToolRouter, KVCachePromptBuilder, OllamaStreamingClient, SessionMemory
-from src.moderation import InputModerationFilter, OutputModerationGuard
-from src.obs import OverlayBroadcastHub
-from src.rag import CatalogSyncService, HybridCatalogRetriever, SemanticFAQCache
-from src.stream_bridge import MockChatBridge, StreamBridgeBase, TikTokChatBridge, create_stream_bridges
-from src.telemetry import LatencySpan, LatencyTracker, SessionAnalytics, SessionFileLogger, get_logger
-from src.telemetry.logger import StepTimer
-from src.tools import ExternalToolbox, ProductToolbox
+from core.scripts import config
+from core.audio import AudioPhraseCache, AudioRouter, AdaptiveTextChunker, TTSEngineBase, create_tts_engine
+from core.engine.chat_queue import ChatPriorityQueue
+from core.engine.event_bus import EventBus
+from core.engine.events import ChatEvent, QueuedTask, ToolCallRequest
+from core.engine.idle_manager import IdleAutoPitchManager
+from core.engine.state_manager import StateManager
+from core.llm import AsyncToolRouter, KVCachePromptBuilder, OllamaStreamingClient, SessionMemory
+from core.moderation import InputModerationFilter, OutputModerationGuard
+from core.obs import OverlayBroadcastHub
+from core.rag import CatalogSyncService, HybridCatalogRetriever, SemanticFAQCache
+from core.stream_bridge import MockChatBridge, StreamBridgeBase, TikTokChatBridge, create_stream_bridges
+from core.telemetry import LatencySpan, LatencyTracker, SessionAnalytics, SessionFileLogger, get_logger
+from core.telemetry.logger import StepTimer
+from core.tools import ExternalToolbox, ProductToolbox
 
 _log = get_logger("core.orchestrator")
 
@@ -257,6 +257,7 @@ class ViLuluOrchestrator:
                 task.whisper_instruction = whisper
 
             try:
+                self.state.is_generating_turn = True
                 self._active_turn_priority = task.priority
                 self._active_turn_task = asyncio.create_task(self.process_task(task))
                 await self._active_turn_task
@@ -268,6 +269,7 @@ class ViLuluOrchestrator:
             except Exception as exc:
                 _log.error("Unhandled error processing task %s: %s", task.task_id, exc, exc_info=True)
             finally:
+                self.state.is_generating_turn = False
                 self._active_turn_task = None
                 self._active_turn_priority = None
 
@@ -276,7 +278,10 @@ class ViLuluOrchestrator:
             await asyncio.sleep(config.IDLE_CHECK_INTERVAL_SECONDS)
             if not self.state.is_running:
                 break
-            self.idle_manager.maybe_enqueue_pitch(self.retriever.get_all_products())
+            self.idle_manager.maybe_enqueue_pitch(
+                self.retriever.get_all_products(),
+                recent_topic=self.memory.summary_text,
+            )
 
     async def _dashboard_loop(self) -> None:
         while self.state.is_running:

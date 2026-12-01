@@ -1,0 +1,42 @@
+{
+  "session_id": "session_20261201_130940",
+  "updated_at": "2026-12-01T13:10:27.577855+07:00",
+  "total_turns": 1,
+  "turns": [
+    {
+      "timestamp": "2026-12-01T13:10:27.577848+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Chat lagi sepi. Ngomong santai ke penonton secara luwes, ekspresif, dan boleh kasih opini pribadimu tentang topik ini: Sapa penonton yang baru mampir dan kasih opini seru soal figur atau seri Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) yang ada di etalase hari ini.. Dilarang pakai emoji. Jadilah host yang asyik diajak nongkrong.",
+      "lulu_reply": "Hai hai guys, selamat datang di live streaming aku hari ini! Bagi yang baru mampir, aku Lulu, host virtual yang siap nemenin kalian ngobrol santai sambil kepoin barang-barang keren di etalase. Ngomong-ngomong, nih aku mau bahas soal Ichiban Kuji Dragon Ball EX Fierce Battle! ! Tenkaichi Budōkai - Dragon Ball Z. Seri ini keren banget nih, apalagi Goku MASTERLISE-nya. Posenya keren abis, detailnya juga nggak main-main. Buat yang suka Dragon Ball, wajib banget punya koleksi ini! Mana nih yang jadi favorit kalian? Piccolo MASTERLISE atau Goku Last One Ver. MASTERLISE? Hmm, aku sih suka keduanya, tapi Goku Last One Ver. punya aura kuat banget yang bikin keren. Nah, kalian gimana? Ceritain deh favorit kalian di kolom chat!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1171.41,
+        "ttfa_ms": 5473.65,
+        "total_turn_ms": 31747.45,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.62,
+          "tts_first_chunk_ms": 3832.68
+        },
+        "marks": {
+          "ttft": 1171.41,
+          "ttfa": 5473.65,
+          "total_turn": 31747.45
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

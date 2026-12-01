@@ -6,8 +6,7 @@ import re
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
-import config
-
+from core.scripts import config
 _URL_RE = re.compile(r"(?:https?://|www\.)[^\s]+", re.IGNORECASE)
 _REPEATED_CHAR_RE = re.compile(rf"(.)\1{{{config.MODERATION_MAX_REPEATED_CHAR_RUN - 1},}}")
 _PROFANITY_PATTERNS = [

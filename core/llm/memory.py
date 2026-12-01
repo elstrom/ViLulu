@@ -5,9 +5,7 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass, field
 
-import config
-
-
+from core.scripts import config
 @dataclass
 class SessionMemory:
     """Maintains 8-12 recent turns and a concise summary to stay inside the 1.5K-3.5K token budget."""

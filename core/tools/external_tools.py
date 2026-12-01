@@ -9,9 +9,9 @@ from urllib.parse import urlparse
 import httpx
 from ddgs import DDGS
 
-import config
-from src.core.circuit_breaker import CircuitBreaker, CircuitOpenError
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.engine.circuit_breaker import CircuitBreaker, CircuitOpenError
+from core.telemetry.logger import get_logger
 
 _log = get_logger("tools.external")
 

@@ -6,8 +6,8 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
-import config
-from src.telemetry.logger import utc_now_iso
+from core.scripts import config
+from core.telemetry.logger import utc_now_iso
 
 
 @dataclass
@@ -40,11 +40,13 @@ class StateManager:
     is_muted: bool = False
     is_paused: bool = False
     is_speaking: bool = False
+    is_generating_turn: bool = False
     current_scene: str = config.OBS_SCENE_NAMES[0]
     current_expression: str = "happy"
     pending_whispers: list[str] = field(default_factory=list)
     pinned_banner: PinnedBannerState | None = None
     last_chat_activity_monotonic: float = field(default_factory=time.monotonic)
+    last_speech_finished_monotonic: float = 0.0
     has_viewer_activity: bool = False
     last_lulu_speech_text: str = ""
     component_health: dict[str, str] = field(
@@ -63,8 +65,19 @@ class StateManager:
         self.last_chat_activity_monotonic = time.monotonic()
         self.updated_at = utc_now_iso()
 
+    def mark_speech_finished(self) -> None:
+        """Record the exact timestamp when TTS audio playback finishes."""
+        now = time.monotonic()
+        self.last_speech_finished_monotonic = now
+        self.last_chat_activity_monotonic = now
+        self.updated_at = utc_now_iso()
+
+    def idle_reference_monotonic(self) -> float:
+        """Return the timestamp from which quiet/idle duration should be measured."""
+        return max(self.last_chat_activity_monotonic, self.last_speech_finished_monotonic)
+
     def audio_output_busy(self) -> bool:
-        return self.is_speaking
+        return self.is_speaking or self.is_generating_turn
 
     def set_health(self, component: str, status: str) -> None:
         self.component_health[component] = status
@@ -113,6 +126,7 @@ class StateManager:
             "is_muted": self.is_muted,
             "is_paused": self.is_paused,
             "is_speaking": self.is_speaking,
+            "is_generating_turn": self.is_generating_turn,
             "current_scene": self.current_scene,
             "current_expression": self.current_expression,
             "pending_whispers": list(self.pending_whispers),

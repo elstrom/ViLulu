@@ -1,7 +1,7 @@
 """Moderation package exports."""
 
-from src.moderation.input_filter import InputModerationFilter, ModerationDecision
-from src.moderation.output_guard import OutputModerationGuard, extract_mentioned_prices
+from core.moderation.input_filter import InputModerationFilter, ModerationDecision
+from core.moderation.output_guard import OutputModerationGuard, extract_mentioned_prices
 
 __all__ = [
     "InputModerationFilter",

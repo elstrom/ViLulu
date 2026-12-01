@@ -7,10 +7,10 @@ import time
 from collections.abc import Awaitable, Callable
 from typing import Any
 
-import config
-from src.core.events import ToolCallRequest, ToolExecutionResult
-from src.telemetry.analytics import SessionAnalytics
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.engine.events import ToolCallRequest, ToolExecutionResult
+from core.telemetry.analytics import SessionAnalytics
+from core.telemetry.logger import get_logger
 
 _log = get_logger("llm.tool_router")
 ToolHandler = Callable[[dict[str, Any]], Awaitable[dict[str, Any]]]

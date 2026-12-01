@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import config
-from src.rag import HybridCatalogRetriever, build_hybrid_index, load_catalog_products, save_hybrid_index
+from core.scripts import config
+from core.rag import HybridCatalogRetriever, build_hybrid_index, load_catalog_products, save_hybrid_index
 
 
 def main() -> int:

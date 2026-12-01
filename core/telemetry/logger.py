@@ -10,8 +10,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-import config
-
+from core.scripts import config
 _WIB_TZ = timezone(timedelta(hours=config.APP_HOST_TIMEZONE_OFFSET_HOURS))
 
 

@@ -859,3 +859,196 @@ Traceback (most recent call last):
 subprocess.CalledProcessError: Command '['C:\\Users\\danra\\AppData\\Roaming\\Python\\Python313\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe', '-hide_banner', '-loglevel', 'error', '-f', 'webm', '-i', 'pipe:0', '-f', 's16le', '-acodec', 'pcm_s16le', '-ac', '1', '-ar', '24000', 'pipe:1']' returned non-zero exit status 3199971767.
 [2026-11-30 23:43:30] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator stopped cleanly
 [2026-11-30 23:43:30] [INFO] [ViLulu.main] Shutting down ViLulu cleanly (Ctrl+C)
+[2026-12-01 12:44:21] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_124421
+[2026-12-01 12:44:31] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_124431
+[2026-12-01 12:44:39] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_124439
+[2026-12-01 12:44:49] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_124449
+[2026-12-01 12:45:21] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_124521
+[2026-12-01 12:45:47] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_124547
+[2026-12-01 12:45:47] [INFO] [ViLulu.rag.ingest] Saved hybrid catalog index (26 products) to C:\AI\ViLulu\data\vector_store\catalog_index.pkl
+[2026-12-01 12:45:47] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-01 12:45:47] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-01 12:45:48] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:8080/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-01 12:45:48] [INFO] [ViLulu.audio.phrase_cache] Loaded 13/13 pre-rendered audio phrases into RAM
+[2026-12-01 12:45:48] [INFO] [ViLulu.audio.router] AudioRouter active on device [3] Speakers (USB Audio and HID)
+[2026-12-01 12:45:48] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [3] Speakers (USB Audio and HID)
+[2026-12-01 12:45:48] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-01 12:45:48] [INFO] [ViLulu.stream_bridge.mock] MockChatBridge ready (manual/API/burst trigger mode)
+[2026-12-01 12:45:48] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator stopped cleanly
+[2026-12-01 12:46:31] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_124631
+[2026-12-01 12:46:31] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-01 12:46:31] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-01 12:46:31] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:8080/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-01 12:46:31] [INFO] [ViLulu.audio.phrase_cache] Loaded 13/13 pre-rendered audio phrases into RAM
+[2026-12-01 12:46:31] [INFO] [ViLulu.audio.router] AudioRouter active on device [3] Speakers (USB Audio and HID)
+[2026-12-01 12:46:31] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [3] Speakers (USB Audio and HID)
+[2026-12-01 12:46:31] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-01 12:46:31] [INFO] [ViLulu.stream_bridge.mock] MockChatBridge ready (manual/API/burst trigger mode)
+[2026-12-01 12:46:31] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator stopped cleanly
+[2026-12-01 13:00:36] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_130036
+[2026-12-01 13:00:36] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-01 13:00:36] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-01 13:00:36] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:8080/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-01 13:00:36] [INFO] [ViLulu.audio.phrase_cache] Loaded 13/13 pre-rendered audio phrases into RAM
+[2026-12-01 13:00:36] [INFO] [ViLulu.audio.router] AudioRouter active on device [3] Speakers (USB Audio and HID)
+[2026-12-01 13:00:36] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [3] Speakers (USB Audio and HID)
+[2026-12-01 13:00:36] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-01 13:00:36] [INFO] [ViLulu.stream_bridge.mock] MockChatBridge ready (manual/API/burst trigger mode)
+[2026-12-01 13:00:36] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator stopped cleanly
+[2026-12-01 13:01:00] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_130100
+[2026-12-01 13:01:00] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-01 13:01:00] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-01 13:01:00] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:8080/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-01 13:01:00] [INFO] [ViLulu.audio.phrase_cache] Loaded 13/13 pre-rendered audio phrases into RAM
+[2026-12-01 13:01:00] [INFO] [ViLulu.audio.router] AudioRouter active on device [3] Speakers (USB Audio and HID)
+[2026-12-01 13:01:00] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [3] Speakers (USB Audio and HID)
+[2026-12-01 13:01:01] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-01 13:01:01] [INFO] [ViLulu.stream_bridge.mock] MockChatBridge ready (manual/API/burst trigger mode)
+[2026-12-01 13:01:05] [INFO] [ViLulu.llm.ollama_client] Prewarmed gemma2:latest at https://eta.lulabid.com in 4278.3 ms
+[2026-12-01 13:01:10] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_130110
+[2026-12-01 13:01:10] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-01 13:01:10] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-01 13:01:11] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:8080/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-01 13:01:11] [INFO] [ViLulu.audio.phrase_cache] Loaded 13/13 pre-rendered audio phrases into RAM
+[2026-12-01 13:01:11] [INFO] [ViLulu.audio.router] AudioRouter active on device [3] Speakers (USB Audio and HID)
+[2026-12-01 13:01:11] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [3] Speakers (USB Audio and HID)
+[2026-12-01 13:01:11] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-01 13:01:11] [INFO] [ViLulu.stream_bridge.mock] MockChatBridge ready (manual/API/burst trigger mode)
+[2026-12-01 13:01:11] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator stopped cleanly
+[2026-12-01 13:01:16] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_130116
+[2026-12-01 13:01:16] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-01 13:01:16] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-01 13:01:16] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:8080/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-01 13:01:17] [INFO] [ViLulu.audio.phrase_cache] Loaded 13/13 pre-rendered audio phrases into RAM
+[2026-12-01 13:01:17] [INFO] [ViLulu.audio.router] AudioRouter active on device [3] Speakers (USB Audio and HID)
+[2026-12-01 13:01:17] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [3] Speakers (USB Audio and HID)
+[2026-12-01 13:01:17] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-01 13:01:17] [INFO] [ViLulu.stream_bridge.mock] MockChatBridge ready (manual/API/burst trigger mode)
+[2026-12-01 13:01:18] [INFO] [ViLulu.llm.ollama_client] Prewarmed gemma2:latest at https://eta.lulabid.com in 757.0 ms
+[2026-12-01 13:01:32] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-001 (Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:01:32] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+11.1ms | total 11.1ms) [task-000001] hits=5 faq=False
+[2026-12-01 13:01:32] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-01 13:01:52] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000001] RAG=11.1ms | TTFT=1437.02ms | TTS1=4769.8ms | TTFA=6609.6ms | Total=20535.27ms | Alert=red
+[2026-12-01 13:02:24] [INFO] [ViLulu.core.orchestrator] [DECISION: ANSWERED] P2 user=Tester mod=0.05 ms text='halo lulu'
+[2026-12-01 13:02:24] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+2.9ms | total 2.9ms) [task-000002] hits=0 faq=False
+[2026-12-01 13:02:31] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000002] RAG=2.9ms | TTFT=1445.56ms | TTS1=2728.5ms | TTFA=5009.83ms | Total=6772.93ms | Alert=red
+[2026-12-01 13:03:02] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-002 (Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:03:02] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.4ms | total 4.4ms) [task-000003] hits=5 faq=False
+[2026-12-01 13:03:17] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000003] RAG=4.4ms | TTFT=1721.58ms | TTS1=2244.5ms | TTFA=4432.46ms | Total=15103.07ms | Alert=red
+[2026-12-01 13:03:46] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-003 (Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:03:46] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.1ms | total 4.1ms) [task-000004] hits=5 faq=False
+[2026-12-01 13:04:04] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000004] RAG=4.1ms | TTFT=1916.44ms | TTS1=2568.4ms | TTFA=5217.36ms | Total=17884.7ms | Alert=red
+[2026-12-01 13:04:32] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-004 (World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:04:32] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.1ms | total 4.1ms) [task-000005] hits=5 faq=False
+[2026-12-01 13:04:55] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000005] RAG=4.0ms | TTFT=2332.83ms | TTS1=2280.9ms | TTFA=5333.4ms | Total=22497.45ms | Alert=red
+[2026-12-01 13:05:26] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-005 (DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:05:26] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.5ms | total 4.5ms) [task-000006] hits=5 faq=False
+[2026-12-01 13:05:44] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000006] RAG=4.5ms | TTFT=2573.51ms | TTS1=2259.3ms | TTFA=5482.88ms | Total=17532.33ms | Alert=red
+[2026-12-01 13:06:17] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-006 (Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:06:17] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+5.2ms | total 5.2ms) [task-000007] hits=5 faq=False
+[2026-12-01 13:06:30] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000007] RAG=5.2ms | TTFT=2838.22ms | TTS1=2828.6ms | TTFA=6933.12ms | Total=12785.15ms | Alert=red
+[2026-12-01 13:06:56] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-007 (Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:06:56] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+5.1ms | total 5.1ms) [task-000008] hits=5 faq=False
+[2026-12-01 13:07:09] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000008] RAG=5.1ms | TTFT=3019.11ms | TTS1=2454.0ms | TTFA=6363.17ms | Total=12722.69ms | Alert=red
+[2026-12-01 13:07:35] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-008 (Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:07:35] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.3ms | total 4.3ms) [task-000009] hits=5 faq=False
+[2026-12-01 13:07:48] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000009] RAG=4.2ms | TTFT=3236.88ms | TTS1=2097.6ms | TTFA=5829.74ms | Total=13834.01ms | Alert=red
+[2026-12-01 13:08:14] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-009 (Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:08:14] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.2ms | total 4.2ms) [task-000010] hits=5 faq=False
+[2026-12-01 13:08:16] [INFO] [ViLulu.main] Ctrl+R detected! Restarting ViLulu...
+[2026-12-01 13:08:16] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator stopped cleanly
+[2026-12-01 13:08:19] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_130819
+[2026-12-01 13:08:19] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-01 13:08:19] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-01 13:08:19] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:8080/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-01 13:08:19] [INFO] [ViLulu.audio.phrase_cache] Loaded 13/13 pre-rendered audio phrases into RAM
+[2026-12-01 13:08:19] [INFO] [ViLulu.audio.router] AudioRouter active on device [4] Headphones (realme Buds T200 Li
+[2026-12-01 13:08:19] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [4] Headphones (realme Buds T200 Li
+[2026-12-01 13:08:20] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-01 13:08:20] [INFO] [ViLulu.stream_bridge.mock] MockChatBridge ready (manual/API/burst trigger mode)
+[2026-12-01 13:08:21] [INFO] [ViLulu.llm.ollama_client] Prewarmed gemma2:latest at https://eta.lulabid.com in 1000.9 ms
+[2026-12-01 13:08:35] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-001 (Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:08:35] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+6.5ms | total 6.5ms) [task-000001] hits=5 faq=False
+[2026-12-01 13:08:37] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-01 13:08:55] [ERROR] [ViLulu.core.orchestrator] Unhandled error processing task task-000001: 
+Traceback (most recent call last):
+  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\AI\ViLulu\core\audio\f5_tts_engine.py", line 72, in synthesize_pcm
+    wav, sr = await asyncio.to_thread(_infer_sync)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\asyncio\threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 263, in _worker_loop
+    await self._active_turn_task
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 590, in process_task
+    await consumer
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 406, in _consume_tts_clauses
+    pcm = await task
+          ^^^^^^^^^^
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 367, in _synth_task
+    return await asyncio.wait_for(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 506, in wait_for
+    async with timeouts.timeout(timeout):
+               ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\asyncio\timeouts.py", line 116, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+[2026-12-01 13:09:36] [INFO] [ViLulu.main] Ctrl+R detected! Restarting ViLulu...
+[2026-12-01 13:09:37] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator stopped cleanly
+[2026-12-01 13:09:40] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_130940
+[2026-12-01 13:09:40] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-01 13:09:40] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-01 13:09:40] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:8080/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-01 13:09:40] [INFO] [ViLulu.audio.phrase_cache] Loaded 13/13 pre-rendered audio phrases into RAM
+[2026-12-01 13:09:40] [INFO] [ViLulu.audio.router] AudioRouter active on device [4] Headphones (realme Buds T200 Li
+[2026-12-01 13:09:40] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [4] Headphones (realme Buds T200 Li
+[2026-12-01 13:09:40] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-01 13:09:40] [INFO] [ViLulu.stream_bridge.mock] MockChatBridge ready (manual/API/burst trigger mode)
+[2026-12-01 13:09:41] [INFO] [ViLulu.llm.ollama_client] Prewarmed gemma2:latest at https://eta.lulabid.com in 950.8 ms
+[2026-12-01 13:09:55] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-001 (Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:09:55] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+5.6ms | total 5.6ms) [task-000001] hits=5 faq=False
+[2026-12-01 13:09:58] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-01 13:10:27] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000001] RAG=5.6ms | TTFT=1171.41ms | TTS1=3832.7ms | TTFA=5473.65ms | Total=31747.45ms | Alert=red
+[2026-12-01 13:13:52] [INFO] [ViLulu.main] Ctrl+R detected! Restarting ViLulu...
+[2026-12-01 13:13:52] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator stopped cleanly
+[2026-12-01 13:13:55] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_131355
+[2026-12-01 13:13:55] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-01 13:13:55] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-01 13:13:56] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:8080/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-01 13:13:56] [INFO] [ViLulu.audio.phrase_cache] Loaded 13/13 pre-rendered audio phrases into RAM
+[2026-12-01 13:13:56] [INFO] [ViLulu.audio.router] AudioRouter active on device [4] Headphones (realme Buds T200 Li
+[2026-12-01 13:13:56] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [4] Headphones (realme Buds T200 Li
+[2026-12-01 13:13:56] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-01 13:13:56] [INFO] [ViLulu.stream_bridge.mock] MockChatBridge ready (manual/API/burst trigger mode)
+[2026-12-01 13:13:57] [INFO] [ViLulu.llm.ollama_client] Prewarmed gemma2:latest at https://eta.lulabid.com in 852.9 ms
+[2026-12-01 13:14:11] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-001 (Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:14:11] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+7.8ms | total 7.8ms) [task-000001] hits=5 faq=False
+[2026-12-01 13:14:12] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-01 13:14:29] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000001] RAG=7.8ms | TTFT=1045.66ms | TTS1=3043.7ms | TTFA=4848.74ms | Total=17653.98ms | Alert=red
+[2026-12-01 13:15:06] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-002 (Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:15:06] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+6.0ms | total 6.0ms) [task-000002] hits=5 faq=False
+[2026-12-01 13:15:22] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000002] RAG=6.0ms | TTFT=1768.27ms | TTS1=2495.6ms | TTFA=5152.69ms | Total=16762.49ms | Alert=red
+[2026-12-01 13:15:59] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-003 (Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:15:59] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+5.1ms | total 5.1ms) [task-000003] hits=5 faq=False
+[2026-12-01 13:16:06] [INFO] [ViLulu.core.orchestrator] [DECISION: ANSWERED] P2 user=Tester mod=0.09 ms text='nyanyi dong lulu apa aja yang kamu bisa'
+[2026-12-01 13:16:12] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000003] RAG=5.1ms | TTFT=2024.31ms | TTS1=1861.9ms | TTFA=4305.39ms | Total=13386.38ms | Alert=red
+[2026-12-01 13:16:12] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+2.5ms | total 2.5ms) [task-000004] hits=0 faq=False
+[2026-12-01 13:16:25] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000004] RAG=2.5ms | TTFT=1756.84ms | TTS1=3600.8ms | TTFA=7043.93ms | Total=12452.93ms | Alert=red
+[2026-12-01 13:16:52] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-004 (World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:16:52] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+5.4ms | total 5.4ms) [task-000005] hits=5 faq=False
+[2026-12-01 13:17:08] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000005] RAG=5.4ms | TTFT=1696.76ms | TTS1=2497.6ms | TTFA=5141.54ms | Total=15931.79ms | Alert=red
+[2026-12-01 13:17:42] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-005 (DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-01 13:17:42] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.9ms | total 4.9ms) [task-000006] hits=5 faq=False
+[2026-12-01 13:17:55] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000006] RAG=4.9ms | TTFT=2116.9ms | TTS1=2368.9ms | TTFA=5321.2ms | Total=12933.9ms | Alert=red

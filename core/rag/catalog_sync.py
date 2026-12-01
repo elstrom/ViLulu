@@ -8,9 +8,9 @@ from typing import Any
 
 import httpx
 
-import config
-from src.rag.retriever import HybridCatalogRetriever
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.rag.retriever import HybridCatalogRetriever
+from core.telemetry.logger import get_logger
 
 _log = get_logger("rag.catalog_sync")
 

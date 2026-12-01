@@ -10,9 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import config
-
-
+from core.scripts import config
 def main() -> int:
     if not config.SESSION_LOG_FILE_PATH.exists():
         print(f"No session interaction log found at {config.SESSION_LOG_FILE_PATH} yet.")

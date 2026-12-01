@@ -6,9 +6,9 @@ import asyncio
 from abc import ABC, abstractmethod
 from collections.abc import Awaitable, Callable
 
-import config
-from src.core.events import ChatEvent
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.engine.events import ChatEvent
+from core.telemetry.logger import get_logger
 
 _log = get_logger("stream_bridge.base")
 ChatEventCallback = Callable[[ChatEvent], Awaitable[None]]

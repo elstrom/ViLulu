@@ -12,10 +12,10 @@ if str(ROOT) not in sys.path:
 
 import websockets
 
-import config
-from src.audio import find_preferred_output_device
-from src.llm import OllamaStreamingClient
-from src.rag import HybridCatalogRetriever
+from core.scripts import config
+from core.audio import find_preferred_output_device
+from core.llm import OllamaStreamingClient
+from core.rag import HybridCatalogRetriever
 
 
 async def check_tcp_ws(label: str, url: str, timeout: float) -> tuple[str, bool, str]:
@@ -53,7 +53,7 @@ async def main() -> int:
     print(f"[6] {obs_label}: ok={obs_ok} | {obs_msg}")
 
     cached_count = len(list(config.AUDIO_CACHE_DIR.glob("*.pcm"))) if config.AUDIO_CACHE_DIR.exists() else 0
-    from src.audio import AudioPhraseCache
+    from core.audio import AudioPhraseCache
     expected_phrase_count = len(AudioPhraseCache()._expected_phrases())
     print(f"[7] Pre-Rendered Audio Cache: {cached_count}/{expected_phrase_count} phrases ready in {config.AUDIO_CACHE_DIR}")
     live2d_files = list(config.LIVE2D_ASSETS_DIR.glob("*.moc3")) if config.LIVE2D_ASSETS_DIR.exists() else []

@@ -10,9 +10,9 @@ from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from typing import Any
 
-import config
-from src.core.events import ChatEvent, QueuedTask
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from .events import ChatEvent, QueuedTask
+from core.telemetry.logger import get_logger
 
 _log = get_logger("core.chat_queue")
 _NON_WORD_RE = re.compile(r"[^a-z0-9\s]+")

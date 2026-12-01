@@ -8,10 +8,10 @@ from typing import Any
 import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
 
-import config
-from src.rag.ingest import HybridCatalogIndex, build_hybrid_index, load_or_build_index
-from src.rag.schemas import ProductSchema, SearchHit
-from src.telemetry.logger import get_logger
+from core.scripts import config
+from core.rag.ingest import HybridCatalogIndex, build_hybrid_index, load_or_build_index
+from core.rag.schemas import ProductSchema, SearchHit
+from core.telemetry.logger import get_logger
 
 _log = get_logger("rag.retriever")
 _ETALASE_RE = re.compile(r"\b(?:etalase|et|no|nomor)\s*#?\s*(\d{1,3})\b", re.IGNORECASE)

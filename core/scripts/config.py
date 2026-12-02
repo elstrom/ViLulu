@@ -59,6 +59,19 @@ WEB_OVERLAY_DIR: Path = WEB_DIR / "overlay"
 WEB_DASHBOARD_DIR: Path = WEB_DIR / "dashboard"
 
 # ---------------------------------------------------------------------------
+# Core Engine & Local MCP Configuration
+# ---------------------------------------------------------------------------
+ENABLE_OLLAMA: bool = os.environ.get("VILULU_ENABLE_OLLAMA", "false").lower() == "true"
+USE_LOCAL_MCP: bool = os.environ.get("VILULU_USE_LOCAL_MCP", "true").lower() == "true"
+
+MCP_SERVERS: dict[str, str] = {
+    "vilulu": os.environ.get("VILULU_MCP_URL", "http://127.0.0.1:8085/sse"),
+    "windows_administrator": os.environ.get("WIN_ADMIN_MCP_URL", "http://127.0.0.1:8080/sse"),
+    "byflash": os.environ.get("BYFLASH_MCP_URL", "http://127.0.0.1:8081/sse"),
+    "bywinds": os.environ.get("BYWINDS_MCP_URL", "http://127.0.0.1:8082/sse"),
+}
+
+# ---------------------------------------------------------------------------
 # Ollama / LFM3 Core LLM Configuration
 # ---------------------------------------------------------------------------
 OLLAMA_BASE_URL: str = os.environ.get("VILULU_OLLAMA_BASE_URL", "https://eta.lulabid.com")
@@ -585,7 +598,7 @@ MOCK_STRESS_SAMPLE_MESSAGES: tuple[dict[str, str], ...] = (
 # Local Web Server (Overlay Browser Source & Operator Dashboard)
 # ---------------------------------------------------------------------------
 WEB_SERVER_HOST: str = os.environ.get("VILULU_WEB_HOST", "127.0.0.1")
-WEB_SERVER_PORT: int = int(os.environ.get("VILULU_WEB_PORT", "8080"))
+WEB_SERVER_PORT: int = int(os.environ.get("VILULU_WEB_PORT", "8088"))
 WEB_DASHBOARD_PUSH_INTERVAL_SECONDS: float = 0.5
 WEB_RECENT_CHAT_LOG_LIMIT: int = 50
 WEB_RECENT_AUDIT_LOG_LIMIT: int = 30

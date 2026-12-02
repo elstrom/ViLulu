@@ -1,0 +1,16 @@
+﻿duckduckgo-search
+beautifulsoup4
+python-dotenv
+fastapi
+httpx
+imageio-ffmpeg
+mcp
+numpy
+pydantic
+pytest
+scikit-learn
+scipy
+sounddevice
+uvicorn
+websockets
+pyyaml

@@ -1,0 +1,458 @@
+from __future__ import annotations
+
+from collections import deque
+import ctypes
+import json
+import os
+import socket
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+import webbrowser
+from datetime import timedelta
+from pathlib import Path
+
+import slint
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+for p in (str(ROOT_DIR), str(ROOT_DIR / "core"), str(ROOT_DIR / "core" / "scripts")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+from core.scripts import config
+from core.telemetry.logger import get_logger
+
+_log = get_logger("control_hub")
+SLINT_FILE = Path(__file__).resolve().parent / "app.slint"
+LOG_FILE = config.MAIN_LOG_FILE_PATH
+PUBLIC_TUNNEL_HOST = "delta.lulabid.com"
+PUBLIC_DASHBOARD_URL = f"https://{PUBLIC_TUNNEL_HOST}/dashboard"
+
+
+def bring_existing_window_to_front() -> bool:
+    """Cari dan tampilkan jendela ViLulu Control Hub yang sudah aktif agar tidak dobel."""
+    if sys.platform != "win32":
+        return False
+    try:
+        user32 = ctypes.windll.user32
+        target_hwnd = 0
+
+        WNDENUMPROC = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+
+        def _enum_cb(hwnd, _lparam):
+            nonlocal target_hwnd
+            if not user32.IsWindowVisible(hwnd):
+                return True
+            length = user32.GetWindowTextLengthW(hwnd)
+            if length <= 0:
+                return True
+            buf = ctypes.create_unicode_buffer(length + 1)
+            user32.GetWindowTextW(hwnd, buf, length + 1)
+            title = buf.value
+            if "ViLulu Control Hub" in title:
+                target_hwnd = hwnd
+                return False
+            return True
+
+        user32.EnumWindows(WNDENUMPROC(_enum_cb), 0)
+        if target_hwnd:
+            user32.ShowWindowAsync(target_hwnd, 9)  # SW_RESTORE
+            user32.SetForegroundWindow(target_hwnd)
+            return True
+    except Exception:
+        pass
+    return False
+
+
+class DashboardController:
+    def __init__(self, reloaded: bool = False) -> None:
+        self.ui = slint.load_file(str(SLINT_FILE)).MainWindow()
+        self.server_process: subprocess.Popen | None = None
+        self.tunnel_process: subprocess.Popen | None = None
+        self.is_running: bool = False
+        self.stopping_until: float = 0.0
+        self._stderr_tail: deque[str] = deque(maxlen=40)
+        self._last_probe_ts: float = 0.0
+
+        self.sync_info_ui()
+
+        self.ui.toggle_server = self.toggle_server
+        self.ui.reload_app = self.reload_app
+        self.ui.open_web_dashboard = self.open_web_dashboard
+
+        self.log_timer = slint.Timer()
+        self.log_timer.start(slint.TimerMode.Repeated, timedelta(milliseconds=200), self.refresh_state)
+
+        if reloaded:
+            self._clear_log_file()
+            self.ui.log_text = ""
+            self.check_existing_server(silent=True)
+        else:
+            self.check_existing_server(silent=False)
+            self.refresh_logs()
+            _log.info("ViLulu Control Hub ready. Port: %d", self._port())
+
+    def _port(self) -> int:
+        return int(config.WEB_SERVER_PORT)
+
+    def _gateway_url(self) -> str:
+        return f"http://{config.WEB_SERVER_HOST}:{self._port()}/dashboard"
+
+    def _clear_log_file(self) -> None:
+        try:
+            LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+            with open(LOG_FILE, "w", encoding="utf-8") as f:
+                f.write("")
+        except Exception:
+            pass
+
+    def is_port_in_use(self, port: int) -> bool:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.settimeout(0.25)
+            return s.connect_ex(("127.0.0.1", port)) == 0
+
+    def is_vilulu_server_running(self, port: int) -> bool:
+        if not self.is_port_in_use(port):
+            return False
+        try:
+            url = f"http://127.0.0.1:{port}/api/health"
+            with urllib.request.urlopen(url, timeout=0.35) as resp:
+                if resp.status != 200:
+                    return False
+                data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                return isinstance(data, dict) and "component_health" in data and "catalog_count" in data
+        except Exception:
+            return False
+
+    def is_tunnel_running(self) -> bool:
+        if self.tunnel_process is not None and self.tunnel_process.poll() is None:
+            return True
+        if sys.platform != "win32":
+            return False
+        try:
+            res = subprocess.run(
+                [
+                    "powershell",
+                    "-NoProfile",
+                    "-Command",
+                    f"if (Get-CimInstance Win32_Process -Filter \"Name='cloudflared.exe' AND CommandLine LIKE '%{PUBLIC_TUNNEL_HOST}%'\") {{ exit 0 }} else {{ exit 1 }}",
+                ],
+                capture_output=True,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            return res.returncode == 0
+        except Exception:
+            return False
+
+    def start_tunnel(self) -> None:
+        if self.is_tunnel_running():
+            _log.info("[TUNNEL] Cloudflare Tunnel (%s) sudah aktif.", PUBLIC_TUNNEL_HOST)
+            return
+        try:
+            tok_res = subprocess.run(
+                ["cloudflared", "tunnel", "token", PUBLIC_TUNNEL_HOST],
+                capture_output=True,
+                text=True,
+                timeout=8,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            token = (tok_res.stdout or "").strip().splitlines()[0].strip() if tok_res.returncode == 0 and tok_res.stdout else ""
+            if not token:
+                _log.warning("[TUNNEL_SKIP] Token cloudflared untuk %s tidak ditemukan.", PUBLIC_TUNNEL_HOST)
+                return
+            self.tunnel_process = subprocess.Popen(
+                [
+                    "cloudflared",
+                    "tunnel",
+                    "run",
+                    "--url",
+                    f"http://127.0.0.1:{self._port()}",
+                    "--token",
+                    token,
+                ],
+                cwd=str(ROOT_DIR),
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            _log.info("[TUNNEL_OK] Cloudflare Tunnel aktif -> %s", PUBLIC_DASHBOARD_URL)
+        except FileNotFoundError:
+            _log.warning("[TUNNEL_SKIP] Perintah cloudflared tidak ditemukan di PATH.")
+        except Exception as exc:
+            _log.error("[TUNNEL_ERROR] Gagal menjalankan cloudflared: %s", exc)
+
+    def stop_tunnel(self) -> None:
+        if self.tunnel_process is not None:
+            try:
+                subprocess.run(
+                    ["taskkill", "/F", "/T", "/PID", str(self.tunnel_process.pid)],
+                    capture_output=True,
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                )
+            except Exception:
+                pass
+            self.tunnel_process = None
+        if sys.platform == "win32":
+            ps_kill = (
+                f"Get-CimInstance Win32_Process -Filter \"Name='cloudflared.exe' AND CommandLine LIKE '%{PUBLIC_TUNNEL_HOST}%'\" | "
+                "ForEach-Object { taskkill /F /T /PID $_.ProcessId 2>$null }"
+            )
+            try:
+                subprocess.run(
+                    ["powershell", "-NoProfile", "-Command", ps_kill],
+                    capture_output=True,
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                )
+            except Exception:
+                pass
+
+    def _set_running_ui(self, running: bool) -> None:
+        self.is_running = running
+        if running:
+            self.ui.server_status = "RUNNING"
+            self.ui.button_label = "Stop Server"
+            self.ui.status_color = slint.Color("#10b981")
+            self.ui.button_color = slint.Color("#ef4444")
+        else:
+            self.ui.server_status = "STOPPED"
+            self.ui.button_label = "Start Server"
+            self.ui.status_color = slint.Color("#ef4444")
+            self.ui.button_color = slint.Color("#10b981")
+
+    def sync_info_ui(self) -> None:
+        self.ui.gateway_url = self._gateway_url()
+        self.ui.tunnel_url = PUBLIC_DASHBOARD_URL
+        self.ui.engine_info = f"LLM: {config.OLLAMA_MODEL_NAME} | TTS: {config.TTS_ACTIVE_ENGINE}"
+
+    def check_existing_server(self, silent: bool = False) -> None:
+        port = self._port()
+        if self.is_vilulu_server_running(port):
+            self._set_running_ui(True)
+            if not silent:
+                _log.info("[PORT_ACTIVE] Terdeteksi server ViLulu SUDAH BERJALAN di port %d.", port)
+                _log.info("[READY] ViLulu Live Agent SIAP! (Dashboard: %s | Public: %s)", self._gateway_url(), PUBLIC_DASHBOARD_URL)
+            if not self.is_tunnel_running():
+                threading.Thread(target=self.start_tunnel, daemon=True).start()
+        elif self.is_port_in_use(port) and not silent:
+            _log.warning("[PORT_CONFLICT] Port %d sedang dipakai aplikasi lain (bukan ViLulu).", port)
+
+    def open_web_dashboard(self) -> None:
+        url = self._gateway_url()
+        _log.info("[WEB_UI] Membuka %s", url)
+        webbrowser.open(url)
+
+    def toggle_server(self) -> None:
+        if not self.is_running:
+            self.start_server()
+        else:
+            self.stop_server()
+
+    def start_server(self) -> None:
+        port = self._port()
+        if self.is_running or self.is_vilulu_server_running(port):
+            self._set_running_ui(True)
+            _log.info("[PORT_ACTIVE] Server ViLulu sudah aktif pada port %d.", port)
+            return
+        if self.is_port_in_use(port):
+            _log.error("[PORT_CONFLICT] Port %d sedang dipakai aplikasi lain (bukan ViLulu).", port)
+            return
+
+        self.stopping_until = 0.0
+        self._stderr_tail.clear()
+        self._clear_log_file()
+
+        _log.info("[SERVER_START] Menyiapkan ViLulu pipeline pada 127.0.0.1:%d...", port)
+        self._set_running_ui(True)
+
+        python_exe = sys.executable
+        if python_exe.lower().endswith("pythonw.exe"):
+            cand = python_exe[:-11] + "python.exe"
+            if os.path.exists(cand):
+                python_exe = cand
+
+        cmd = [python_exe, str(ROOT_DIR / "main.py"), "--port", str(port)]
+
+        env_vars = os.environ.copy()
+        env_vars["PYTHONUNBUFFERED"] = "1"
+        existing_pp = env_vars.get("PYTHONPATH", "")
+        env_vars["PYTHONPATH"] = f"{ROOT_DIR / 'core' / 'scripts'};{ROOT_DIR / 'core'};{existing_pp}"
+
+        try:
+            proc = subprocess.Popen(
+                cmd,
+                cwd=str(ROOT_DIR),
+                env=env_vars,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            self.server_process = proc
+            _log.info("[SPAWN] ViLulu main.py berjalan (PID=%d) pada %s", proc.pid, self._gateway_url())
+        except Exception as exc:
+            self._set_running_ui(False)
+            _log.error("[SERVER_SPAWN_ERROR] Gagal menjalankan main.py: %s", exc)
+            return
+
+        def _drain_stderr() -> None:
+            if proc.stderr is None:
+                return
+            try:
+                for line in proc.stderr:
+                    clean = line.rstrip()
+                    if clean:
+                        self._stderr_tail.append(clean)
+            except Exception:
+                pass
+
+        threading.Thread(target=_drain_stderr, daemon=True).start()
+
+        def _startup_monitor() -> None:
+            self.start_tunnel()
+            for _ in range(60):
+                if proc.poll() is not None:
+                    return
+                if self.is_vilulu_server_running(port):
+                    _log.info("=" * 60)
+                    _log.info("[READY] ViLulu AI Live Stream Shopping Agent SIAP!")
+                    _log.info("   Dashboard  : %s", self._gateway_url())
+                    _log.info("   Public URL : %s", PUBLIC_DASHBOARD_URL)
+                    _log.info("   LLM / TTS  : %s | %s", config.OLLAMA_MODEL_NAME, config.TTS_ACTIVE_ENGINE)
+                    _log.info("=" * 60)
+                    return
+                time.sleep(0.5)
+            if proc.poll() is None:
+                _log.warning("[STARTUP_WAIT] Server masih inisialisasi pada port %d...", port)
+
+        threading.Thread(target=_startup_monitor, daemon=True).start()
+
+    def stop_server(self) -> None:
+        port = self._port()
+        if not self.is_running and self.server_process is None and not self.is_vilulu_server_running(port):
+            return
+
+        self.stopping_until = time.monotonic() + 3.0
+        _log.info("[SERVER_STOP] Menghentikan server ViLulu & Cloudflare Tunnel...")
+        self._set_running_ui(False)
+
+        proc = self.server_process
+        self.server_process = None
+
+        def _stop_worker() -> None:
+            if proc is not None:
+                try:
+                    if sys.platform == "win32":
+                        subprocess.run(
+                            ["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                            capture_output=True,
+                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                        )
+                    else:
+                        proc.terminate()
+                        proc.wait(timeout=2)
+                except Exception:
+                    try:
+                        proc.kill()
+                    except Exception:
+                        pass
+            if sys.platform == "win32":
+                ps_kill = (
+                    "Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" | "
+                    "Where-Object { $_.CommandLine -like '*ViLulu*' -and $_.CommandLine -like '*main.py*' } | "
+                    "ForEach-Object { taskkill /F /T /PID $_.ProcessId 2>$null }"
+                )
+                try:
+                    subprocess.run(
+                        ["powershell", "-NoProfile", "-Command", ps_kill],
+                        capture_output=True,
+                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                    )
+                except Exception:
+                    pass
+            self.stop_tunnel()
+
+        threading.Thread(target=_stop_worker, daemon=True).start()
+
+    def refresh_state(self) -> None:
+        self.refresh_logs()
+        if time.monotonic() < self.stopping_until:
+            return
+        port = self._port()
+
+        if self.server_process is not None:
+            poll_result = self.server_process.poll()
+            if poll_result is not None:
+                _log.warning("[SERVER_EXIT] Proses ViLulu berhenti (Exit Code: %s)", poll_result)
+                if poll_result != 0 and self._stderr_tail:
+                    for err_line in list(self._stderr_tail)[-15:]:
+                        _log.error("[STDERR] %s", err_line)
+                self.server_process = None
+                self._set_running_ui(False)
+            elif not self.is_running:
+                self._set_running_ui(True)
+        else:
+            now = time.monotonic()
+            if now - self._last_probe_ts < 1.5:
+                return
+            self._last_probe_ts = now
+            alive = self.is_vilulu_server_running(port)
+            if alive and not self.is_running:
+                self._set_running_ui(True)
+            elif not alive and self.is_running:
+                self._set_running_ui(False)
+
+    def refresh_logs(self) -> None:
+        try:
+            if LOG_FILE.exists():
+                content = LOG_FILE.read_text(encoding="utf-8", errors="ignore").replace("\x00", "")
+                lines = content.splitlines(keepends=True)
+                new_text = "".join(lines[-300:]) if len(lines) > 300 else content
+                if new_text != self.ui.log_text:
+                    if new_text:
+                        was_empty = not self.ui.log_text or "Klik 'Start Server'" in self.ui.log_text
+                        self.ui.log_text = new_text
+                        if was_empty:
+                            self.ui.scroll_to_bottom()
+                    elif self.ui.log_text and "Klik 'Start Server'" not in self.ui.log_text:
+                        self.ui.log_text = ""
+        except Exception:
+            pass
+
+    def reload_app(self) -> None:
+        try:
+            self.log_timer.stop()
+        except Exception:
+            pass
+        self._clear_log_file()
+        self.ui.log_text = ""
+
+        python_exe = sys.executable
+        if not python_exe.lower().endswith("pythonw.exe"):
+            pythonw = os.path.join(os.path.dirname(python_exe), "pythonw.exe")
+            if os.path.exists(pythonw):
+                python_exe = pythonw
+
+        creationflags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+        subprocess.Popen(
+            [python_exe, os.path.abspath(__file__), "--reloaded"],
+            cwd=str(ROOT_DIR),
+            creationflags=creationflags,
+            close_fds=True,
+        )
+        slint.quit_event_loop()
+        os._exit(0)
+
+    def run(self) -> None:
+        self.ui.run()
+
+
+if __name__ == "__main__":
+    reloaded = "--reloaded" in sys.argv
+    if not reloaded and bring_existing_window_to_front():
+        sys.exit(0)
+    controller = DashboardController(reloaded=reloaded)
+    controller.run()

@@ -1,0 +1,233 @@
+import { VerticalBox, HorizontalBox, TextEdit } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    title: "ViLulu Control Hub";
+    min-width: 720px;
+    min-height: 560px;
+    background: #0f172a;
+
+    in-out property <string> server_status: "STOPPED";
+    in-out property <string> button_label: "Start Server";
+    in-out property <color> status_color: #ef4444;
+    in-out property <color> button_color: #10b981;
+
+    in-out property <string> gateway_url: "http://127.0.0.1:8088/dashboard";
+    in-out property <string> tunnel_url: "https://delta.lulabid.com/dashboard";
+    in-out property <string> engine_info: "LLM: gemma2:latest | TTS: f5_tts";
+
+    in-out property <string> log_text: "ViLulu Ready. Klik 'Start Server' untuk mengaktifkan Live Agent & Cloudflare Tunnel...";
+
+    callback toggle_server();
+    callback reload_app();
+    callback open_web_dashboard();
+
+    public function scroll_to_bottom() {
+    }
+
+    VerticalBox {
+        padding: 20px;
+        spacing: 16px;
+
+        // Header Panel
+        HorizontalBox {
+            alignment: space-between;
+
+            VerticalBox {
+                spacing: 2px;
+                Text {
+                    text: "ViLulu - AI Live Stream Shopping Agent";
+                    font-size: 21px;
+                    font-weight: 700;
+                    color: #f8fafc;
+                }
+                Text {
+                    text: "Live Pipeline, Overlay & Cloudflare Tunnel Control Hub";
+                    font-size: 13px;
+                    color: #94a3b8;
+                }
+            }
+
+            HorizontalBox {
+                spacing: 12px;
+                alignment: center;
+
+                Rectangle {
+                    background: #1e293b;
+                    border-radius: 8px;
+                    height: 36px;
+                    width: 130px;
+
+                    HorizontalBox {
+                        alignment: center;
+                        spacing: 8px;
+                        Rectangle {
+                            width: 8px;
+                            height: 8px;
+                            border-radius: 4px;
+                            background: root.status_color;
+                            y: (parent.height - self.height) / 2;
+                        }
+                        Text {
+                            text: root.server_status;
+                            color: #f8fafc;
+                            font-weight: 700;
+                            font-size: 12px;
+                            vertical-alignment: center;
+                            horizontal-alignment: center;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Action Control Card
+        Rectangle {
+            background: #1e293b;
+            border-radius: 12px;
+            height: 100px;
+
+            HorizontalBox {
+                padding: 16px;
+                alignment: space-between;
+
+                VerticalBox {
+                    alignment: center;
+                    spacing: 4px;
+                    Text {
+                        text: "Dashboard: " + root.gateway_url;
+                        color: #38bdf8;
+                        font-size: 13px;
+                        font-weight: 600;
+                    }
+                    Text {
+                        text: "Public URL: " + root.tunnel_url;
+                        color: #a855f7;
+                        font-size: 12px;
+                        font-weight: 600;
+                    }
+                    Text {
+                        text: root.engine_info;
+                        color: #cbd5e1;
+                        font-size: 12px;
+                    }
+                }
+
+                HorizontalBox {
+                    spacing: 10px;
+                    alignment: center;
+
+                    // Reload Dashboard & Clear Log Button
+                    Rectangle {
+                        width: 48px;
+                        height: 48px;
+                        border-radius: 8px;
+                        border-width: 1px;
+                        border-color: reload-ta.has-hover ? #38bdf8 : #64748b;
+                        background: reload-ta.has-hover ? #334155 : #1e293b;
+
+                        Path {
+                            width: 20px;
+                            height: 20px;
+                            x: (parent.width - self.width) / 2;
+                            y: (parent.height - self.height) / 2;
+                            stroke: reload-ta.has-hover ? #7dd3fc : #38bdf8;
+                            stroke-width: 2.2px;
+
+                            MoveTo { x: 17; y: 10; }
+                            ArcTo { radius-x: 7.5; radius-y: 7.5; x: 10; y: 17.5; sweep: true; }
+                            ArcTo { radius-x: 7.5; radius-y: 7.5; x: 2.5; y: 10; sweep: true; }
+                            ArcTo { radius-x: 7.5; radius-y: 7.5; x: 10; y: 2.5; sweep: true; }
+                            LineTo { x: 14; y: 2.5; }
+                            LineTo { x: 12; y: 0.5; }
+                            MoveTo { x: 14; y: 2.5; }
+                            LineTo { x: 12; y: 4.5; }
+                        }
+
+                        reload-ta := TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => { root.reload_app(); }
+                        }
+                    }
+
+                    // Open Web UI Button
+                    Rectangle {
+                        width: 96px;
+                        height: 48px;
+                        border-radius: 8px;
+                        border-width: 1px;
+                        border-color: web-ta.has-hover ? #38bdf8 : #475569;
+                        background: web-ta.has-hover ? #1e293b : #0f172a;
+
+                        Text {
+                            text: "Web UI";
+                            color: web-ta.has-hover ? #ffffff : #e2e8f0;
+                            font-size: 13px;
+                            font-weight: 600;
+                            vertical-alignment: center;
+                            horizontal-alignment: center;
+                        }
+
+                        web-ta := TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => { root.open_web_dashboard(); }
+                        }
+                    }
+
+                    // Start/Stop Button
+                    Rectangle {
+                        width: 136px;
+                        height: 48px;
+                        border-radius: 8px;
+                        background: btn-ta.has-hover ? (root.server_status == "RUNNING" ? #dc2626 : #059669) : root.button_color;
+
+                        Text {
+                            text: root.button_label;
+                            color: #ffffff;
+                            font-size: 15px;
+                            font-weight: 700;
+                            vertical-alignment: center;
+                            horizontal-alignment: center;
+                        }
+
+                        btn-ta := TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => { root.toggle_server(); }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Live Log Header
+        HorizontalBox {
+            alignment: space-between;
+            padding: 0px;
+            Text {
+                text: "Live System Logs & Pipeline Telemetry (Realtime Stream):";
+                color: #e2e8f0;
+                font-size: 13px;
+                font-weight: 600;
+                vertical-alignment: center;
+            }
+        }
+
+        // Log Console
+        Rectangle {
+            background: #020617;
+            border-radius: 8px;
+            border-width: 1px;
+            border-color: #334155;
+            vertical-stretch: 1;
+            clip: true;
+
+            TextEdit {
+                text: root.log_text;
+                read-only: true;
+                font-family: "Consolas";
+                font-size: 12px;
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+}

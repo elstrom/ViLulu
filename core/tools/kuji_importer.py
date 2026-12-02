@@ -8,7 +8,7 @@ from typing import Any
 
 import httpx
 from bs4 import BeautifulSoup
-from ddgs import DDGS
+from duckduckgo_search import DDGS
 
 from core.scripts import config
 from core.telemetry.logger import get_logger

@@ -7,7 +7,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 import httpx
-from ddgs import DDGS
+from duckduckgo_search import DDGS
 
 from core.scripts import config
 from core.engine.circuit_breaker import CircuitBreaker, CircuitOpenError

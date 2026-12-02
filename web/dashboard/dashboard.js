@@ -725,6 +725,54 @@
     }
   };
 
+  let audioCtx = null;
+  let nextAudioTime = 0;
+
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  document.addEventListener("pointerdown", ensureAudioContext, { passive: true });
+
+  function _schedulePcm(ctx, b64, sampleRate) {
+    const bin = atob(b64);
+    const len = Math.floor(bin.length / 2);
+    if (len === 0) return;
+    const buf = ctx.createBuffer(1, len, sampleRate || 24000);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const lo = bin.charCodeAt(i * 2);
+      const hi = bin.charCodeAt(i * 2 + 1);
+      let s = (hi << 8) | lo;
+      if (s >= 0x8000) s -= 0x10000;
+      ch[i] = s / 32768;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(ctx.destination);
+    const now = ctx.currentTime;
+    if (nextAudioTime < now) nextAudioTime = now;
+    src.start(nextAudioTime);
+    nextAudioTime += buf.duration;
+  }
+
+  function playPcmBase64(b64, sampleRate) {
+    const ctx = ensureAudioContext();
+    if (!ctx || !b64) return;
+    if (ctx.state === "suspended") {
+      ctx.resume().then(() => _schedulePcm(ctx, b64, sampleRate)).catch(() => {});
+      return;
+    }
+    _schedulePcm(ctx, b64, sampleRate);
+  }
+
   function connectWS() {
     const proto = location.protocol === "https:" ? "wss:" : "ws:";
     const ws = new WebSocket(`${proto}//${location.host}/ws/dashboard`);
@@ -734,6 +782,8 @@
         const msg = JSON.parse(evt.data);
         if (msg.type === "dashboard_state") {
           renderDashboard(msg);
+        } else if (msg.type === "audio_pcm") {
+          playPcmBase64(msg.pcm_b64, msg.sample_rate);
         }
       } catch (err) {
         console.error("Dashboard WS parse error:", err);

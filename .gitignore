@@ -1,7 +1,17 @@
 # Large model weights & caches
-assets/models/*.pt
-assets/models/*.safetensors
-assets/models/*.bin
+**/*.pt
+**/*.pth
+**/*.ckpt
+**/*.safetensors
+**/*.bin
+**/*.onnx
+**/*.gguf
+**/*.ggml
+**/*.h5
+**/*.hdf5
+**/*.pb
+**/*.tflite
+**/*.mlmodel
 assets/models/.cache/
 
 # Python caches

@@ -71,6 +71,7 @@ class ViLuluOrchestrator:
         self.audio_router = audio_router or AudioRouter(self.state)
 
         self.overlay_hub = OverlayBroadcastHub()
+        self.audio_router.set_pcm_listener(self.overlay_hub.broadcast_audio_pcm)
 
         self.product_tools = ProductToolbox(self.retriever)
         self.external_tools = ExternalToolbox()

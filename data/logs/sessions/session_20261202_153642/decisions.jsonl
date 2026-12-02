@@ -1,0 +1,35 @@
+{"timestamp": "2026-12-02T15:39:55.281100+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "halo lulu, mau tanya2 kuji donk"}
+{"timestamp": "2026-12-02T15:40:17.777912+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "ada hadiah apa?"}
+{"timestamp": "2026-12-02T15:40:19.049263+07:00", "decision": "IGNORED", "reason": "too_short", "platform": "tiktok", "username": "Tester", "priority": null, "text": "?"}
+{"timestamp": "2026-12-02T15:40:20.049123+07:00", "decision": "IGNORED", "reason": "too_short", "platform": "tiktok", "username": "Tester", "priority": null, "text": "?"}
+{"timestamp": "2026-12-02T15:40:21.138988+07:00", "decision": "IGNORED", "reason": "too_short", "platform": "tiktok", "username": "Tester", "priority": null, "text": "?"}
+{"timestamp": "2026-12-02T15:40:52.307157+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "ga mau"}
+{"timestamp": "2026-12-02T15:41:11.163346+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "ngomong apa ga jelas :)"}
+{"timestamp": "2026-12-02T15:41:29.473051+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "kecepetan ngomongnya ga jelas"}
+{"timestamp": "2026-12-02T15:41:46.552372+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "ya kecepetan aja gmn ya..."}
+{"timestamp": "2026-12-02T15:42:09.351609+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "ngomongnya kaya robot :)"}
+{"timestamp": "2026-12-02T15:42:43.410214+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "ga ada videonya?"}
+{"timestamp": "2026-12-02T15:43:09.820644+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "keren terusss bosen"}
+{"timestamp": "2026-12-02T15:43:14.846185+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "pake kata lain dong"}
+{"timestamp": "2026-12-02T15:43:16.940026+07:00", "decision": "IGNORED", "reason": "cooldown_dropped", "platform": "tiktok", "username": "Tester", "priority": null, "text": "bisa?"}
+{"timestamp": "2026-12-02T15:43:17.781119+07:00", "decision": "IGNORED", "reason": "too_short", "platform": "tiktok", "username": "Tester", "priority": null, "text": "?"}
+{"timestamp": "2026-12-02T15:43:18.542244+07:00", "decision": "IGNORED", "reason": "too_short", "platform": "tiktok", "username": "Tester", "priority": null, "text": "?"}
+{"timestamp": "2026-12-02T15:43:29.801607+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "baca chatnya lama"}
+{"timestamp": "2026-12-02T15:43:40.533875+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "ga ush bales semua kali :)"}
+{"timestamp": "2026-12-02T15:43:52.852271+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "kalau banyak orang ngelag"}
+{"timestamp": "2026-12-02T15:44:06.753732+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "dan itu knapa pake kata keren terus..."}
+{"timestamp": "2026-12-02T15:44:20.894908+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "kerennya darimana?"}
+{"timestamp": "2026-12-02T15:44:26.661120+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "pake kata yang lain dong?"}
+{"timestamp": "2026-12-02T15:44:29.951852+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "bisa?"}
+{"timestamp": "2026-12-02T15:44:34.968663+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "koneksinya lancar sih"}
+{"timestamp": "2026-12-02T15:44:37.709261+07:00", "decision": "IGNORED", "reason": "cooldown_dropped", "platform": "tiktok", "username": "Tester", "priority": null, "text": "cuma lama bacanya"}
+{"timestamp": "2026-12-02T15:44:42.206890+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "keburu ada orang lain"}
+{"timestamp": "2026-12-02T15:44:47.922508+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "belajarnya cepetan dong"}
+{"timestamp": "2026-12-02T15:44:58.648531+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "dan jangan pake kata kerennn terus ngeganggu"}
+{"timestamp": "2026-12-02T15:45:00.629652+07:00", "decision": "IGNORED", "reason": "cooldown_dropped", "platform": "tiktok", "username": "Tester", "priority": null, "text": "point hadiahnya apa harusnya kuji aja"}
+{"timestamp": "2026-12-02T15:45:20.779759+07:00", "decision": "IGNORED", "reason": "too_short", "platform": "tiktok", "username": "Tester", "priority": null, "text": "?"}
+{"timestamp": "2026-12-02T15:45:25.299175+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "ga jelas"}
+{"timestamp": "2026-12-02T15:45:46.671849+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 1, "text": "harga kuji brp"}
+{"timestamp": "2026-12-02T15:45:48.178838+07:00", "decision": "IGNORED", "reason": "cooldown_dropped", "platform": "tiktok", "username": "Tester", "priority": null, "text": "tapi jangan pake kata keren semua wkwk"}
+{"timestamp": "2026-12-02T15:46:32.448766+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "lulu ga nyambung ih"}
+{"timestamp": "2026-12-02T15:46:48.666060+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 1, "text": "halo halo harganya kuji brp kok ga dijawab"}

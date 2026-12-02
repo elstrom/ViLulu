@@ -62,6 +62,6 @@ guardrails:
     '
 tts:
   speed: 0.5
-  nfe_step: 64
+  nfe_step: 14
   ref_text: Halo semuanya! Selamat datang di live shopping bareng aku, yuk kepoin
     hadiah keren hari ini!

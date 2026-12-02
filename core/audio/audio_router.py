@@ -51,6 +51,11 @@ class AudioRouter:
         self._pcm_queue: queue.Queue[tuple[bytes, asyncio.AbstractEventLoop | None, asyncio.Future[None] | None] | None] = queue.Queue()
         self._running: bool = False
         self._worker_thread: threading.Thread | None = None
+        self._pcm_listener: Any = None
+
+    def set_pcm_listener(self, listener: Any) -> None:
+        """Register an async callback(pcm_bytes, sample_rate) for browser audio streaming."""
+        self._pcm_listener = listener
 
     @property
     def device_name(self) -> str:
@@ -149,6 +154,8 @@ class AudioRouter:
         loop = asyncio.get_running_loop() if wait_finished else None
         fut = loop.create_future() if loop is not None else None
         self._pcm_queue.put((pcm_bytes, loop, fut))
+        if self._pcm_listener is not None:
+            await self._pcm_listener(pcm_bytes, config.AUDIO_SAMPLE_RATE)
         if fut is not None:
             await fut
 

@@ -108,6 +108,13 @@ def create_web_app(
 
     app = FastAPI(title=config.APP_TITLE, version=config.APP_VERSION, lifespan=lifespan)
 
+    @app.middleware("http")
+    async def _no_cache_dashboard_static(request, call_next):
+        response = await call_next(request)
+        if request.url.path.startswith("/dashboard-static"):
+            response.headers["Cache-Control"] = "no-store"
+        return response
+
     app.mount("/dashboard-static", StaticFiles(directory=str(config.WEB_DASHBOARD_DIR)), name="dashboard-static")
     app.mount("/assets", StaticFiles(directory=str(config.ASSETS_DIR)), name="assets")
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 from typing import Any
 
 from fastapi import WebSocket
@@ -66,4 +67,17 @@ class OverlayBroadcastHub:
         await self._broadcast(
             self._dashboard_clients,
             {"type": "dashboard_state", **payload},
+        )
+
+    async def broadcast_audio_pcm(self, pcm_bytes: bytes, sample_rate: int) -> None:
+        """Push synthesized PCM audio chunk to connected Operator Dashboards."""
+        if not self._dashboard_clients or not pcm_bytes:
+            return
+        await self._broadcast(
+            self._dashboard_clients,
+            {
+                "type": "audio_pcm",
+                "sample_rate": sample_rate,
+                "pcm_b64": base64.b64encode(pcm_bytes).decode("ascii"),
+            },
         )

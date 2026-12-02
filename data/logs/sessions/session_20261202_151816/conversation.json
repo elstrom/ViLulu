@@ -1,0 +1,77 @@
+{
+  "session_id": "session_20261202_151816",
+  "updated_at": "2026-12-02T15:20:19.250404+07:00",
+  "total_turns": 2,
+  "turns": [
+    {
+      "timestamp": "2026-12-02T15:19:12.425384+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Halo Kak! Wah, Goku MASTERLISE nih, keren banget! Kamu suka karakter Goku gak? Aku sih suka banget dengan energi dan semangatnya, selalu bikin semangat buat ngegas!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1385.71,
+        "ttfa_ms": 1209.8,
+        "total_turn_ms": 39919.35,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.37,
+          "tts_first_chunk_ms": 17031.53
+        },
+        "marks": {
+          "ttfa": 1209.8,
+          "ttft": 1385.71,
+          "total_turn": 39919.35
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T15:20:19.250398+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Yahh, seru nih! Produk-produk Dragon Ball makin keren-keren, apalagi Goku MASTERLISE, langsung pengen di koleksi! Kalian suka karakter Dragon Ball yang mana sih? Ceritain aja, aku mau tau!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1592.39,
+        "ttfa_ms": 1213.46,
+        "total_turn_ms": 44264.51,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.79,
+          "tts_first_chunk_ms": 25415.94
+        },
+        "marks": {
+          "ttfa": 1213.46,
+          "ttft": 1592.39,
+          "total_turn": 44264.51
+        },
+        "alert_level": "green"
+      }
+    }
+  ]
+}

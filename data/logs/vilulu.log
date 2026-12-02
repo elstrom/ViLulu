@@ -1,160 +1,238 @@
-[2026-12-01 17:07:45] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261201_170745
-[2026-12-01 17:07:45] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
-[2026-12-01 17:07:45] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
-[2026-12-01 17:07:45] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:8080/dashboard (Tekan Ctrl+R untuk Restart)
-[2026-12-01 17:07:46] [INFO] [ViLulu.audio.phrase_cache] Loaded 6/6 pre-rendered audio phrases into RAM
-[2026-12-01 17:07:46] [INFO] [ViLulu.audio.router] AudioRouter active on device [4] Headphones (realme Buds T200 Li
-[2026-12-01 17:07:46] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [4] Headphones (realme Buds T200 Li
-[2026-12-01 17:07:46] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
-[2026-12-01 17:07:46] [INFO] [ViLulu.stream_bridge.mock] MockChatBridge ready (manual/API/burst trigger mode)
-[2026-12-01 17:07:47] [INFO] [ViLulu.llm.ollama_client] Prewarmed gemma2:latest at https://eta.lulabid.com in 933.1 ms
-[2026-12-01 17:07:48] [INFO] [ViLulu.audio.fish_speech] Starting Fish Speech API server on 127.0.0.1:8021...
-[2026-12-01 17:08:01] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-001 (Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-01 17:08:01] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+3.4ms | total 3.4ms) [task-000001] hits=5 faq=False
-[2026-12-01 17:08:09] [INFO] [ViLulu.audio.fish_speech] FishSpeechEngine server ready at 127.0.0.1:8021
-[2026-12-01 17:08:09] [INFO] [ViLulu.audio.fish_speech] FishSpeechEngine connected to existing server at 127.0.0.1:8021
-[2026-12-01 17:08:09] [INFO] [ViLulu.audio.fish_speech] FishSpeechEngine connected to existing server at 127.0.0.1:8021
-[2026-12-01 17:08:22] [INFO] [ViLulu.audio.fish_speech] FishSpeechEngine server ready at 127.0.0.1:8021
-[2026-12-01 17:08:27] [INFO] [ViLulu.audio.fish_speech] FishSpeechEngine server ready at 127.0.0.1:8021
-[2026-12-01 17:09:04] [ERROR] [ViLulu.core.orchestrator] Unhandled error processing task task-000001: 
+[2026-12-02 16:56:09] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261202_165609
+[2026-12-02 16:56:09] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-02 16:56:09] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-02 16:56:09] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:8080/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-02 16:56:09] [INFO] [ViLulu.audio.phrase_cache] Loaded 6/6 pre-rendered audio phrases into RAM
+[2026-12-02 16:56:09] [INFO] [ViLulu.audio.router] AudioRouter active on device [4] Headphones (realme Buds T200 Li
+[2026-12-02 16:56:09] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-02 16:56:09] [INFO] [ViLulu.stream_bridge.mock] MockChatBridge ready (manual/API/burst trigger mode)
+[2026-12-02 16:56:10] [INFO] [ViLulu.llm.ollama_client] Prewarmed gemma2:latest at https://eta.lulabid.com in 979.7 ms
+[2026-12-02 16:56:24] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-001 (Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-02 16:56:24] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+3.5ms | total 3.5ms) [task-000001] hits=5 faq=False
+[2026-12-02 16:56:25] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-02 16:56:44] [ERROR] [ViLulu.core.orchestrator] Unhandled error processing task task-000001: [WinError 127] The specified procedure could not be found
 Traceback (most recent call last):
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 264, in _worker_loop
+    await self._active_turn_task
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 556, in process_task
+    await consumer
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 405, in _consume_tts_clauses
+    await first_stream_task
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 341, in _stream_clause_audio
+    await asyncio.wait_for(_consume_engine(active_engine), timeout=config.TTS_REQUEST_TIMEOUT_MS / 1000.0)
   File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 507, in wait_for
     return await fut
            ^^^^^^^^^
-  File "C:\AI\ViLulu\core\audio\fish_speech_engine.py", line 144, in synthesize_pcm
-    resp = await self._client.post(config.FISH_SPEECH_API_URL, json=payload)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpx\_client.py", line 1859, in post
-    return await self.request(
-           ^^^^^^^^^^^^^^^^^^^
-    ...<13 lines>...
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 319, in _consume_engine
+    async for pcm_chunk in engine.stream_pcm(text):
+    ...<9 lines>...
+        await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=False)
+  File "C:\AI\ViLulu\core\audio\tts_base.py", line 61, in stream_pcm
+    pcm = await self.synthesize_pcm(text)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AI\ViLulu\core\audio\f5_tts_engine.py", line 84, in synthesize_pcm
+    wav, sr = await asyncio.to_thread(_infer_sync)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\asyncio\threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\AI\ViLulu\core\audio\f5_tts_engine.py", line 72, in _infer_sync
+    wav, sr, _ = self._model.infer(
+                 ~~~~~~~~~~~~~~~~~^
+        ref_file=str(config.F5_TTS_REF_AUDIO_PATH),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        progress=None,
+        ^^^^^^^^^^^^^^
     )
     ^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpx\_client.py", line 1540, in request
-    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpx\_client.py", line 1629, in send
-    response = await self._send_handling_auth(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<4 lines>...
-    )
+  File "C:\Users\danra\miniconda3\Lib\site-packages\f5_tts\api.py", line 113, in infer
+    ref_file, ref_text = preprocess_ref_audio_text(ref_file, ref_text, show_info=show_info)
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\f5_tts\infer\utils_infer.py", line 356, in preprocess_ref_audio_text
+    ref_text = transcribe(ref_audio)
+  File "C:\Users\danra\miniconda3\Lib\site-packages\f5_tts\infer\utils_infer.py", line 171, in transcribe
+    return asr_pipe(
+           ~~~~~~~~^
+        ref_audio,
+        ^^^^^^^^^^
+    ...<3 lines>...
+        return_timestamps=False,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )["text"].strip()
     ^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
-    response = await self._send_handling_redirects(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\transformers\pipelines\automatic_speech_recognition.py", line 266, in __call__
+    return super().__call__(inputs, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\transformers\pipelines\base.py", line 1266, in __call__
+    return next(
+        iter(
+    ...<3 lines>...
+        )
+    )
+  File "C:\Users\danra\miniconda3\Lib\site-packages\transformers\pipelines\pt_utils.py", line 126, in __next__
+    item = next(self.iterator)
+  File "C:\Users\danra\miniconda3\Lib\site-packages\transformers\pipelines\pt_utils.py", line 271, in __next__
+    processed = self.infer(next(self.iterator), **self.params)
+                           ~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torch\utils\data\dataloader.py", line 708, in __next__
+    data = self._next_data()
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torch\utils\data\dataloader.py", line 764, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 33, in fetch
+    data.append(next(self.dataset_iter))
+                ~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\transformers\pipelines\pt_utils.py", line 188, in __next__
+    processed = next(self.subiterator)
+  File "C:\Users\danra\miniconda3\Lib\site-packages\transformers\pipelines\automatic_speech_recognition.py", line 386, in preprocess
+    import torchcodec
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torchcodec\__init__.py", line 13, in <module>
+    from . import decoders, encoders, samplers, transforms  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torchcodec\decoders\__init__.py", line 7, in <module>
+    from .._core import AudioStreamMetadata, VideoStreamMetadata
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torchcodec\_core\__init__.py", line 8, in <module>
+    from ._metadata import (
+    ...<5 lines>...
+    )
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torchcodec\_core\_metadata.py", line 16, in <module>
+    from torchcodec._core.ops import (
     ...<3 lines>...
     )
-    ^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
-    response = await self._send_single_request(request)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
-    response = await transport.handle_async_request(request)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
-    resp = await self._pool.handle_async_request(req)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
-    raise exc from None
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
-    response = await connection.handle_async_request(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        pool_request.request
-        ^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpcore\_async\connection.py", line 103, in handle_async_request
-    return await self._connection.handle_async_request(request)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpcore\_async\http11.py", line 136, in handle_async_request
-    raise exc
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpcore\_async\http11.py", line 106, in handle_async_request
-    ) = await self._receive_response_headers(**kwargs)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpcore\_async\http11.py", line 177, in _receive_response_headers
-    event = await self._receive_event(timeout=timeout)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpcore\_async\http11.py", line 217, in _receive_event
-    data = await self._network_stream.read(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        self.READ_NUM_BYTES, timeout=timeout
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpcore\_backends\anyio.py", line 35, in read
-    return await self._stream.receive(max_bytes=max_bytes)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\anyio\_backends\_asyncio.py", line 1254, in receive
-    await self._protocol.read_event.wait()
-  File "C:\Users\danra\miniconda3\Lib\asyncio\locks.py", line 213, in wait
-    await fut
-asyncio.exceptions.CancelledError
-
-The above exception was the direct cause of the following exception:
-
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torchcodec\_core\ops.py", line 35, in <module>
+    load_image_library()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torchcodec\_internally_replaced_utils.py", line 71, in load_image_library
+    torch.ops.load_library(image_library_path)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torch\_ops.py", line 1357, in load_library
+    ctypes.CDLL(path)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\ctypes\__init__.py", line 361, in __init__
+    self._handle = self._load_library(name, mode, handle, winmode)
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\ctypes\__init__.py", line 379, in _load_library
+    return _LoadLibrary(self._name, winmode)
+OSError: [WinError 127] The specified procedure could not be found
+[2026-12-02 16:56:59] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-002 (Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-02 16:56:59] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+3.2ms | total 3.2ms) [task-000002] hits=5 faq=False
+[2026-12-02 16:57:19] [ERROR] [ViLulu.core.orchestrator] Unhandled error processing task task-000002: [WinError 127] The specified procedure could not be found
 Traceback (most recent call last):
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 263, in _worker_loop
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 264, in _worker_loop
     await self._active_turn_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 555, in process_task
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 556, in process_task
     await consumer
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 406, in _consume_tts_clauses
-    pcm = await task
-          ^^^^^^^^^^
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 367, in _synth_task
-    return await asyncio.wait_for(
-           ^^^^^^^^^^^^^^^^^^^^^^^
-    ...<2 lines>...
-    )
-    ^
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 506, in wait_for
-    async with timeouts.timeout(timeout):
-               ~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\asyncio\timeouts.py", line 116, in __aexit__
-    raise TimeoutError from exc_val
-TimeoutError
-[2026-12-01 17:09:05] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-002 (Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-01 17:09:05] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.7ms | total 4.7ms) [task-000002] hits=5 faq=False
-[2026-12-01 17:09:21] [INFO] [ViLulu.audio.fish_speech] FishSpeechEngine server ready at 127.0.0.1:8021
-[2026-12-01 17:09:21] [INFO] [ViLulu.audio.fish_speech] FishSpeechEngine connected to existing server at 127.0.0.1:8021
-[2026-12-01 17:09:36] [INFO] [ViLulu.audio.fish_speech] FishSpeechEngine server ready at 127.0.0.1:8021
-[2026-12-01 17:09:43] [ERROR] [ViLulu.core.orchestrator] Unhandled error processing task task-000002: Server error '500 Internal Server Error' for url 'http://127.0.0.1:8021/v1/tts'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
-Traceback (most recent call last):
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 263, in _worker_loop
-    await self._active_turn_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 555, in process_task
-    await consumer
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 406, in _consume_tts_clauses
-    pcm = await task
-          ^^^^^^^^^^
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 367, in _synth_task
-    return await asyncio.wait_for(
-           ^^^^^^^^^^^^^^^^^^^^^^^
-    ...<2 lines>...
-    )
-    ^
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 405, in _consume_tts_clauses
+    await first_stream_task
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 341, in _stream_clause_audio
+    await asyncio.wait_for(_consume_engine(active_engine), timeout=config.TTS_REQUEST_TIMEOUT_MS / 1000.0)
   File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 507, in wait_for
     return await fut
            ^^^^^^^^^
-  File "C:\AI\ViLulu\core\audio\fish_speech_engine.py", line 145, in synthesize_pcm
-    resp.raise_for_status()
-    ~~~~~~~~~~~~~~~~~~~~~^^
-  File "C:\Users\danra\miniconda3\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
-    raise HTTPStatusError(message, request=request, response=self)
-httpx.HTTPStatusError: Server error '500 Internal Server Error' for url 'http://127.0.0.1:8021/v1/tts'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
-[2026-12-01 17:10:03] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-003 (Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-01 17:10:03] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+3.0ms | total 3.0ms) [task-000003] hits=5 faq=False
-[2026-12-01 17:10:28] [INFO] [ViLulu.audio.fish_speech] Fish Speech server stopped
-[2026-12-01 17:10:28] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator stopped cleanly
-[2026-12-01 17:10:28] [INFO] [ViLulu.main] Shutting down ViLulu cleanly (Ctrl+C)
-[2026-12-01 17:12:10] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
-[2026-12-01 17:12:20] [INFO] [ViLulu.audio.fish_speech] Starting Fish Speech API server on 127.0.0.1:8021...
-[2026-12-01 17:12:42] [INFO] [ViLulu.audio.fish_speech] FishSpeechEngine server ready at 127.0.0.1:8021
-[2026-12-01 17:13:05] [INFO] [ViLulu.audio.fish_speech] Fish Speech server stopped
-[2026-12-01 18:03:51] [INFO] [ViLulu.audio.fish_speech] Starting Fish Speech API server on 127.0.0.1:8021...
-[2026-12-01 18:04:14] [INFO] [ViLulu.audio.fish_speech] FishSpeechEngine server ready at 127.0.0.1:8021
-[2026-12-01 18:04:14] [INFO] [ViLulu.audio.fish_speech] Fish Speech server stopped
-[2026-12-01 18:04:34] [INFO] [ViLulu.audio.fish_speech] Starting Fish Speech API server on 127.0.0.1:8021...
-[2026-12-01 18:04:55] [INFO] [ViLulu.audio.fish_speech] FishSpeechEngine server ready at 127.0.0.1:8021
-[2026-12-01 18:05:16] [INFO] [ViLulu.audio.fish_speech] Fish Speech server stopped
+  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 319, in _consume_engine
+    async for pcm_chunk in engine.stream_pcm(text):
+    ...<9 lines>...
+        await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=False)
+  File "C:\AI\ViLulu\core\audio\tts_base.py", line 61, in stream_pcm
+    pcm = await self.synthesize_pcm(text)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AI\ViLulu\core\audio\f5_tts_engine.py", line 84, in synthesize_pcm
+    wav, sr = await asyncio.to_thread(_infer_sync)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\asyncio\threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\AI\ViLulu\core\audio\f5_tts_engine.py", line 72, in _infer_sync
+    wav, sr, _ = self._model.infer(
+                 ~~~~~~~~~~~~~~~~~^
+        ref_file=str(config.F5_TTS_REF_AUDIO_PATH),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        progress=None,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\f5_tts\api.py", line 113, in infer
+    ref_file, ref_text = preprocess_ref_audio_text(ref_file, ref_text, show_info=show_info)
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\f5_tts\infer\utils_infer.py", line 356, in preprocess_ref_audio_text
+    ref_text = transcribe(ref_audio)
+  File "C:\Users\danra\miniconda3\Lib\site-packages\f5_tts\infer\utils_infer.py", line 171, in transcribe
+    return asr_pipe(
+           ~~~~~~~~^
+        ref_audio,
+        ^^^^^^^^^^
+    ...<3 lines>...
+        return_timestamps=False,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )["text"].strip()
+    ^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\transformers\pipelines\automatic_speech_recognition.py", line 266, in __call__
+    return super().__call__(inputs, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\transformers\pipelines\base.py", line 1266, in __call__
+    return next(
+        iter(
+    ...<3 lines>...
+        )
+    )
+  File "C:\Users\danra\miniconda3\Lib\site-packages\transformers\pipelines\pt_utils.py", line 126, in __next__
+    item = next(self.iterator)
+  File "C:\Users\danra\miniconda3\Lib\site-packages\transformers\pipelines\pt_utils.py", line 271, in __next__
+    processed = self.infer(next(self.iterator), **self.params)
+                           ~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torch\utils\data\dataloader.py", line 708, in __next__
+    data = self._next_data()
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torch\utils\data\dataloader.py", line 764, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 33, in fetch
+    data.append(next(self.dataset_iter))
+                ~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\transformers\pipelines\pt_utils.py", line 188, in __next__
+    processed = next(self.subiterator)
+  File "C:\Users\danra\miniconda3\Lib\site-packages\transformers\pipelines\automatic_speech_recognition.py", line 386, in preprocess
+    import torchcodec
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torchcodec\__init__.py", line 13, in <module>
+    from . import decoders, encoders, samplers, transforms  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torchcodec\decoders\__init__.py", line 7, in <module>
+    from .._core import AudioStreamMetadata, VideoStreamMetadata
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torchcodec\_core\__init__.py", line 8, in <module>
+    from ._metadata import (
+    ...<5 lines>...
+    )
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torchcodec\_core\_metadata.py", line 16, in <module>
+    from torchcodec._core.ops import (
+    ...<3 lines>...
+    )
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torchcodec\_core\ops.py", line 35, in <module>
+    load_image_library()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torchcodec\_internally_replaced_utils.py", line 71, in load_image_library
+    torch.ops.load_library(image_library_path)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\site-packages\torch\_ops.py", line 1357, in load_library
+    ctypes.CDLL(path)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\ctypes\__init__.py", line 361, in __init__
+    self._handle = self._load_library(name, mode, handle, winmode)
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danra\miniconda3\Lib\ctypes\__init__.py", line 379, in _load_library
+    return _LoadLibrary(self._name, winmode)
+OSError: [WinError 127] The specified procedure could not be found
+[2026-12-02 16:57:34] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-003 (Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-02 16:57:34] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+2.6ms | total 2.6ms) [task-000003] hits=5 faq=False
+[2026-12-02 16:57:37] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] Ollama endpoint error (ConnectTimeout('')); skipping hardcoded text fallback
+[2026-12-02 16:57:37] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000003] RAG=2.6ms | TTFT=Nonems | TTS1=0.0ms | TTFA=1207.55ms | Total=3007.37ms | Alert=green
+[2026-12-02 16:58:10] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-004 (World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-02 16:58:10] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+3.4ms | total 3.4ms) [task-000004] hits=5 faq=False
+[2026-12-02 16:58:13] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] Ollama endpoint error (ConnectTimeout('')); skipping hardcoded text fallback
+[2026-12-02 16:58:13] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000004] RAG=3.4ms | TTFT=Nonems | TTS1=0.0ms | TTFA=1210.94ms | Total=3021.2ms | Alert=green
+[2026-12-02 16:58:45] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-005 (DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-02 16:58:45] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.0ms | total 4.0ms) [task-000005] hits=5 faq=False
+[2026-12-02 16:58:45] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] Ollama endpoint error (ConnectError('[Errno 11001] getaddrinfo failed')); skipping hardcoded text fallback
+[2026-12-02 16:58:45] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000005] RAG=4.0ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=6.08ms | Alert=unknown

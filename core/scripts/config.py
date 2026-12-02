@@ -428,7 +428,7 @@ CHUNKER_MAX_CLAUSE_WORDS: int = 26
 CHUNKER_HARD_DELIMITERS: tuple[str, ...] = (".", "!", "?", "\n")
 CHUNKER_SOFT_DELIMITERS: tuple[str, ...] = (",", ";", ":")
 
-TTS_ACTIVE_ENGINE: str = os.environ.get("VILULU_TTS_ENGINE", "fish_speech")
+TTS_ACTIVE_ENGINE: str = os.environ.get("VILULU_TTS_ENGINE", "f5_tts")
 TTS_FALLBACK_ENGINE: str = ""
 TTS_CHUNK_TIMEOUT_MS: float = 60000.0
 TTS_REQUEST_TIMEOUT_MS: float = 60000.0
@@ -451,7 +451,7 @@ MODELS_DIR: Path = ASSETS_DIR / "models" if (ASSETS_DIR / "models").exists() els
 F5_TTS_CKPT_PATH: Path = MODELS_DIR / "f5_tts_indo_v2.pt"
 F5_TTS_VOCAB_PATH: Path = MODELS_DIR / "vocab.txt"
 F5_TTS_REF_AUDIO_PATH: Path = MODELS_DIR / "ref_lulu.wav"
-F5_TTS_REF_TEXT: str = str(_TTS_DATA.get("ref_text") or "Halo Kak, aku Lulu! Selamat datang di live stream hari ini, yuk cek hadiah serunya!")
+F5_TTS_REF_TEXT: str = "Do art streams? Hmm, kalian ngeliat cover-ku kan? Itu..."
 F5_TTS_NFE_STEP: int = int(_TTS_DATA.get("nfe_step") or 32)
 F5_TTS_SPEED: float = float(_TTS_DATA.get("speed") or 1.05)
 
@@ -485,7 +485,7 @@ AUDIO_PREFERRED_DEVICE_KEYWORDS: tuple[str, ...] = (
     "CABLE Input",
     "VB-Audio",
 )
-AUDIO_PLAYBACK_ENABLED: bool = os.environ.get("VILULU_AUDIO_PLAYBACK", "true").lower() == "true"
+AUDIO_PLAYBACK_ENABLED: bool = os.environ.get("VILULU_AUDIO_PLAYBACK", "false").lower() == "true"
 AUDIO_PLAY_BANNER_SFX: bool = True
 
 # ---------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-"""FastAPI web server hosting the OBS Browser Source Overlay and Operator Control Panel."""
+﻿"""FastAPI web server hosting the OBS Browser Source Overlay and Operator Control Panel."""
 
 from __future__ import annotations
 
@@ -279,7 +279,6 @@ def create_web_app(
         import librosa
         import numpy as np
         import soundfile as sf
-        from f5_tts.infer.utils_infer import transcribe
         from core.audio.tts_base import decode_audio_bytes_to_pcm
 
         try:
@@ -299,7 +298,26 @@ def create_web_app(
             detected_text = ref_text.strip()
             if not detected_text:
                 try:
-                    detected_text = await asyncio.to_thread(transcribe, str(config.F5_TTS_REF_AUDIO_PATH), "id")
+                    import torch
+                    from transformers import WhisperForConditionalGeneration, WhisperProcessor
+
+                    def _transcribe_wav(wav_path: str) -> str:
+                        audio_arr, sr = sf.read(wav_path, dtype="float32")
+                        if getattr(audio_arr, "ndim", 1) > 1:
+                            audio_arr = audio_arr.mean(axis=-1)
+                        if sr != 16000:
+                            audio_arr = librosa.resample(audio_arr, orig_sr=sr, target_sr=16000)
+                        model_id = "openai/whisper-large-v3-turbo"
+                        proc = WhisperProcessor.from_pretrained(model_id, local_files_only=True)
+                        mdl = WhisperForConditionalGeneration.from_pretrained(model_id, local_files_only=True).to("cuda")
+                        inputs = proc(audio_arr, sampling_rate=16000, return_tensors="pt").input_features.to(device="cuda", dtype=mdl.dtype)
+                        with torch.no_grad():
+                            pred_ids = mdl.generate(inputs, language="indonesian", task="transcribe")
+                        return proc.batch_decode(pred_ids, skip_special_tokens=True)[0].strip()
+
+                    detected_text = await asyncio.to_thread(_transcribe_wav, str(config.F5_TTS_REF_AUDIO_PATH))
+                    if not detected_text:
+                        detected_text = config.F5_TTS_REF_TEXT
                 except Exception as e:
                     _log.warning("Auto-transcribe fallback: %s", e)
                     detected_text = config.F5_TTS_REF_TEXT
@@ -356,6 +374,8 @@ def create_web_app(
     @app.post("/api/control/pause")
     async def post_pause(req: PauseRequest) -> dict[str, Any]:
         orchestrator.state.is_paused = req.paused
+        if not req.paused:
+            orchestrator.idle_manager.reset_cooldown()
         return {"ok": True, "is_paused": orchestrator.state.is_paused}
 
     @app.post("/api/control/clear_queue")

@@ -1,0 +1,42 @@
+{
+  "session_id": "session_20261203_193855",
+  "updated_at": "2026-12-03T19:39:50.531218+07:00",
+  "total_turns": 1,
+  "turns": [
+    {
+      "timestamp": "2026-12-03T19:39:50.531113+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Udah jam setengah delapan lewat tujuh menit nih, di malam Kamis... waktunya makin malam ya, pas banget buat nyantai sejenak melepas lelah setelah seharian beraktivitas. Gimana kabarnya kalian yang baru join, atau yang udah nongkrong dari tadi? Udah pada makan malam, lagi rebahan, atau mungkin masih lanjut beresin kerjaan dan tugas? Yuk, ramaikan chatnya... mau cerita keseruan hari ini, curhat tipis, atau ngobrolin hal random, langsung aja ketik di komen ya! Aku siap nemenin ngobrol santai kok.",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1563.54,
+        "ttfa_ms": 6909.87,
+        "total_turn_ms": 39546.42,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.77,
+          "tts_first_chunk_ms": 5346.18
+        },
+        "marks": {
+          "ttft": 1563.54,
+          "ttfa": 6909.87,
+          "total_turn": 39546.42
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

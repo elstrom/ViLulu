@@ -1,0 +1,281 @@
+{
+  "session_id": "session_20261203_185227",
+  "updated_at": "2026-12-03T18:57:07.900775+07:00",
+  "total_turns": 8,
+  "turns": [
+    {
+      "timestamp": "2026-12-03T18:52:58.249105+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Udah menjelang jam tujuh malam nih, di malam Kamis... suasananya mulai adem ya, pas banget buat nyantai sebentar setelah seharian beraktivitas. Gimana kabarnya kalian yang lagi nongkrong di sini? Udah pada makan malam, lagi rebahan, atau mungkin masih lanjut ngerjain tugas dan kerjaan? Yuk, ramaikan chatnya... mau cerita hari ini, ngobrolin hal random, atau sekadar nyapa, langsung aja tulis di komen ya! Aku siap nemenin ngobrol santai kok.",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 9920.73,
+        "ttfa_ms": 1210.24,
+        "total_turn_ms": 15034.62,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.83,
+          "tts_first_chunk_ms": 5023.08
+        },
+        "marks": {
+          "ttfa": 1210.24,
+          "ttft": 9920.73,
+          "total_turn": 15034.62
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T18:53:32.666128+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah menjelang jam tujuh malam nih, di malam Kamis... suasananya mulai adem ya, pas banget buat nyantai sebentar setelah seharian beraktivitas. Gimana kabarnya kalian yang baru join, atau yang udah nongkrong dari tadi? Udah pada makan malam, lagi rebahan, atau mungkin masih lanjut ngerjain tugas dan kerjaan? Yuk, ramaikan chatnya... mau cerita hari ini, ngobrolin hal random, atau sekadar nyapa, langsung aja tulis di komen ya! Aku siap nemenin ngobrol santai kok.",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 9538.64,
+        "ttfa_ms": 1207.14,
+        "total_turn_ms": 14195.44,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.51,
+          "tts_first_chunk_ms": 4553.06
+        },
+        "marks": {
+          "ttfa": 1207.14,
+          "ttft": 9538.64,
+          "total_turn": 14195.44
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T18:54:22.285687+07:00",
+      "task_id": "task-000003",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah jam tujuh kurang nih, di malam Kamis... udaranya udah mulai malam dan enak banget buat santai sebentar, melepas lelah setelah seharian beraktivitas. Gimana kabarnya kalian yang baru join, atau yang udah stay dari tadi? Udah pada makan malam, lagi rebahan, atau mungkin masih lanjut beresin kerjaan dan tugas? Yuk, ramaikan chatnya... mau cerita keseruan hari ini, curhat tipis, atau ngobrolin hal random, langsung aja ketik di komen ya! Aku siap nemenin ngobrol santai kok.",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 23895.68,
+        "ttfa_ms": 1215.31,
+        "total_turn_ms": 28595.32,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.79,
+          "tts_first_chunk_ms": 4595.64
+        },
+        "marks": {
+          "ttfa": 1215.31,
+          "ttft": 23895.68,
+          "total_turn": 28595.32
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T18:54:52.207988+07:00",
+      "task_id": "task-000004",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah jam tujuh kurang lima nih, di malam Kamis... suasananya udah mulai malam dan enak banget buat santai sebentar, ngilangin penat setelah seharian beraktivitas. Gimana kabarnya kalian yang baru mampir, atau yang udah nongkrong dari tadi? Udah pada makan malam, lagi rebahan, atau mungkin masih lanjut beresin kerjaan dan tugas? Yuk, ramaikan chatnya... mau cerita keseruan hari ini, curhat tipis, atau sekadar nyapa, langsung aja tulis di komen ya! Aku siap nemenin ngobrol santai kok.",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000004",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 9487.59,
+        "ttfa_ms": 1214.78,
+        "total_turn_ms": 14217.24,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.27,
+          "tts_first_chunk_ms": 4625.23
+        },
+        "marks": {
+          "ttfa": 1214.78,
+          "ttft": 9487.59,
+          "total_turn": 14217.24
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T18:55:27.283284+07:00",
+      "task_id": "task-000005",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Jam tujuh kurang lima nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000005",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 13232.01,
+        "ttfa_ms": 1208.0,
+        "total_turn_ms": 14059.83,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.96,
+          "tts_first_chunk_ms": 822.9
+        },
+        "marks": {
+          "ttfa": 1208.0,
+          "ttft": 13232.01,
+          "total_turn": 14059.83
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T18:56:02.862942+07:00",
+      "task_id": "task-000007",
+      "priority": 1,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "pakai tool mu untuk seraching ke internet lalu nyanyi lagu wali apa aja dong",
+      "lulu_reply": "Udah jam tujuh kurang lima nih,",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000007",
+        "priority": 1,
+        "source": "chat",
+        "ttft_ms": 8132.44,
+        "ttfa_ms": 1217.51,
+        "total_turn_ms": 9148.87,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.09,
+          "tts_first_chunk_ms": 1009.11
+        },
+        "marks": {
+          "ttfa": 1217.51,
+          "ttft": 8132.44,
+          "total_turn": 9148.87
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T18:56:38.426212+07:00",
+      "task_id": "task-000008",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Wah, lagu Wali nih... asyik banget tuh! Lagu-lagunya Wali kan gampang banget nyantol di kepala, liriknya membumi, dan sering ngangkat cerita sehari-hari... mulai dari kisah cinta, perjuangan hidup, sampai pengingat yang kena banget di hati. Misalnya kayak lagu Cari Jodoh, atau Yank yang udah familiar banget di telinga banyak orang. Kalau suruh nyanyi penuh di sini, aku nggak bisa nampilin lirik lengkapnya ya Kak... tapi sepenggal bait ikonik dari Cari Jodoh kayak, \"Aku bukan Bang Toyib yang pulang tak pasti, tapi aku ini suamimu yang selalu menanti\", pasti udah sering bikin auto ikut nyanyi! Kalau Kakak mau cari lirik lengkap lagu-lagu Wali yang lain, bisa langsung cek aja lewat pencarian Google ya. Ngomong-ngomong, lagu Wali favorit Kakak judulnya apa nih? Coba drop di chat... siapa tahu kita bisa seru-seruan bahas lagunya!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000008",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6717.86,
+        "ttfa_ms": 1212.11,
+        "total_turn_ms": 14665.48,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.51,
+          "tts_first_chunk_ms": 7764.0
+        },
+        "marks": {
+          "ttfa": 1212.11,
+          "ttft": 6717.86,
+          "total_turn": 14665.48
+        },
+        "alert_level": "green"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T18:57:07.900751+07:00",
+      "task_id": "task-000009",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah jam tujuh kurang tiga menit nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000009",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 7886.17,
+        "ttfa_ms": 1207.1,
+        "total_turn_ms": 8830.16,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.17,
+          "tts_first_chunk_ms": 937.04
+        },
+        "marks": {
+          "ttfa": 1207.1,
+          "ttft": 7886.17,
+          "total_turn": 8830.16
+        },
+        "alert_level": "green"
+      }
+    }
+  ]
+}

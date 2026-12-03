@@ -1,0 +1,532 @@
+{
+  "session_id": "session_20261203_185850",
+  "updated_at": "2026-12-03T19:07:27.881698+07:00",
+  "total_turns": 15,
+  "turns": [
+    {
+      "timestamp": "2026-12-03T18:59:15.829510+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Hampir jam tujuh malam nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 8008.86,
+        "ttfa_ms": 9552.19,
+        "total_turn_ms": 9556.86,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.36,
+          "tts_first_chunk_ms": 1543.2
+        },
+        "marks": {
+          "ttft": 8008.86,
+          "ttfa": 9552.19,
+          "total_turn": 9556.86
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T18:59:48.992666+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Hampir jam tujuh malam nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6583.36,
+        "ttfa_ms": 7437.19,
+        "total_turn_ms": 7443.34,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.96,
+          "tts_first_chunk_ms": 853.72
+        },
+        "marks": {
+          "ttft": 6583.36,
+          "ttfa": 7437.19,
+          "total_turn": 7443.34
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T19:00:24.200097+07:00",
+      "task_id": "task-000003",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Jam tujuh kurang satu menit nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6580.48,
+        "ttfa_ms": 7360.26,
+        "total_turn_ms": 7367.43,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.69,
+          "tts_first_chunk_ms": 779.67
+        },
+        "marks": {
+          "ttft": 6580.48,
+          "ttfa": 7360.26,
+          "total_turn": 7367.43
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T19:00:59.530819+07:00",
+      "task_id": "task-000004",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah jam tujuh malam pas nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000004",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6726.01,
+        "ttfa_ms": 7474.95,
+        "total_turn_ms": 7479.81,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.53,
+          "tts_first_chunk_ms": 748.81
+        },
+        "marks": {
+          "ttft": 6726.01,
+          "ttfa": 7474.95,
+          "total_turn": 7479.81
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T19:01:34.550051+07:00",
+      "task_id": "task-000005",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah jam tujuh malam pas nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000005",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6593.37,
+        "ttfa_ms": 7338.99,
+        "total_turn_ms": 7345.32,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.5,
+          "tts_first_chunk_ms": 745.51
+        },
+        "marks": {
+          "ttft": 6593.37,
+          "ttfa": 7338.99,
+          "total_turn": 7345.32
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T19:02:09.888211+07:00",
+      "task_id": "task-000006",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah lewat jam tujuh malam nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000006",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6627.79,
+        "ttfa_ms": 7412.85,
+        "total_turn_ms": 7421.35,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.5,
+          "tts_first_chunk_ms": 784.98
+        },
+        "marks": {
+          "ttft": 6627.79,
+          "ttfa": 7412.85,
+          "total_turn": 7421.35
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T19:02:46.932178+07:00",
+      "task_id": "task-000007",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah lewat jam tujuh malam nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000007",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 8404.41,
+        "ttfa_ms": 9173.2,
+        "total_turn_ms": 9178.77,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.06,
+          "tts_first_chunk_ms": 768.67
+        },
+        "marks": {
+          "ttft": 8404.41,
+          "ttfa": 9173.2,
+          "total_turn": 9178.77
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T19:03:23.113410+07:00",
+      "task_id": "task-000008",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah lewat jam tujuh nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000008",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 9176.28,
+        "ttfa_ms": 10060.92,
+        "total_turn_ms": 10064.97,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.6,
+          "tts_first_chunk_ms": 884.53
+        },
+        "marks": {
+          "ttft": 9176.28,
+          "ttfa": 10060.92,
+          "total_turn": 10064.97
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T19:03:55.978990+07:00",
+      "task_id": "task-000009",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah lewat jam tujuh nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000009",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6716.28,
+        "ttfa_ms": 7621.1,
+        "total_turn_ms": 7626.66,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.73,
+          "tts_first_chunk_ms": 904.75
+        },
+        "marks": {
+          "ttft": 6716.28,
+          "ttfa": 7621.1,
+          "total_turn": 7626.66
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T19:04:31.087602+07:00",
+      "task_id": "task-000010",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah lewat jam tujuh malam nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000010",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6609.03,
+        "ttfa_ms": 7379.16,
+        "total_turn_ms": 7384.56,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.96,
+          "tts_first_chunk_ms": 770.0
+        },
+        "marks": {
+          "ttft": 6609.03,
+          "ttfa": 7379.16,
+          "total_turn": 7384.56
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T19:05:06.512450+07:00",
+      "task_id": "task-000011",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah lewat jam tujuh malam nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000011",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6627.15,
+        "ttfa_ms": 7423.33,
+        "total_turn_ms": 7428.69,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.04,
+          "tts_first_chunk_ms": 796.08
+        },
+        "marks": {
+          "ttft": 6627.15,
+          "ttfa": 7423.33,
+          "total_turn": 7428.69
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T19:05:41.939042+07:00",
+      "task_id": "task-000012",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah jam tujuh lewat lima menit nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000012",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6680.39,
+        "ttfa_ms": 7538.36,
+        "total_turn_ms": 7546.89,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.33,
+          "tts_first_chunk_ms": 857.88
+        },
+        "marks": {
+          "ttft": 6680.39,
+          "ttfa": 7538.36,
+          "total_turn": 7546.89
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T19:06:17.363207+07:00",
+      "task_id": "task-000013",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah jam tujuh lewat lima menit nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000013",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6614.67,
+        "ttfa_ms": 7662.28,
+        "total_turn_ms": 7668.66,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.26,
+          "tts_first_chunk_ms": 1047.52
+        },
+        "marks": {
+          "ttft": 6614.67,
+          "ttfa": 7662.28,
+          "total_turn": 7668.66
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T19:06:52.522319+07:00",
+      "task_id": "task-000014",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah jam tujuh lewat enam menit nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000014",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6641.13,
+        "ttfa_ms": 7464.68,
+        "total_turn_ms": 7470.8,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.37,
+          "tts_first_chunk_ms": 823.45
+        },
+        "marks": {
+          "ttft": 6641.13,
+          "ttfa": 7464.68,
+          "total_turn": 7470.8
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T19:07:27.881691+07:00",
+      "task_id": "task-000015",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Udah jam tujuh lewat enam nih,",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000015",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6674.18,
+        "ttfa_ms": 7520.28,
+        "total_turn_ms": 7529.04,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.8,
+          "tts_first_chunk_ms": 845.98
+        },
+        "marks": {
+          "ttft": 6674.18,
+          "ttfa": 7520.28,
+          "total_turn": 7529.04
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

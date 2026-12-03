@@ -14,7 +14,7 @@ from core.engine.event_bus import EventBus
 from core.engine.events import ChatEvent, QueuedTask, ToolCallRequest
 from core.engine.idle_manager import IdleAutoPitchManager
 from core.engine.state_manager import StateManager
-from core.llm import AsyncToolRouter, KVCachePromptBuilder, OllamaStreamingClient, SessionMemory
+from core.llm import AsyncToolRouter, GeminiWebRelayClient, KVCachePromptBuilder, OllamaStreamingClient, SessionMemory
 from core.moderation import InputModerationFilter, OutputModerationGuard
 from core.obs import OverlayBroadcastHub
 from core.rag import CatalogSyncService, HybridCatalogRetriever, SemanticFAQCache
@@ -58,7 +58,12 @@ class ViLuluOrchestrator:
 
         self.memory = SessionMemory()
         self.prompt_builder = KVCachePromptBuilder()
-        self.ollama = ollama_client or OllamaStreamingClient()
+        if ollama_client is not None:
+            self.ollama = ollama_client
+        elif config.LLM_PROVIDER == 'gemini_web':
+            self.ollama = GeminiWebRelayClient()
+        else:
+            self.ollama = OllamaStreamingClient()
         self.tool_router = AsyncToolRouter(self.analytics)
 
         self.tts_engine = tts_engine or create_tts_engine(config.TTS_ACTIVE_ENGINE)
@@ -202,17 +207,6 @@ class ViLuluOrchestrator:
             self.analytics.record_accepted()
             self.session_logger.log_decision("ANSWERED", "queued", event.platform, event.username, clean_event.text, task.priority if task else None)
             _log.info("[DECISION: ANSWERED] P%s user=%s mod=%.2f ms text='%s'", task.priority if task else "?", event.username, mod_ms, clean_event.text[:60])
-            # Barge-In: interrupt active P3 idle pitch immediately when P1 buyer question arrives
-            if (
-                task is not None
-                and task.priority == config.PRIORITY_BUY_INTENT
-                and self._active_turn_priority == config.PRIORITY_IDLE_PITCH
-                and self._active_turn_task is not None
-                and not self._active_turn_task.done()
-            ):
-                _log.info("[BARGE-IN] P1 buyer chat interrupted active P3 idle pitch!")
-                self._active_turn_task.cancel()
-                self.audio_router.flush_pending()
         elif status == "deduplicated":
             self.analytics.record_accepted()
             self.analytics.record_deduplicated()
@@ -240,8 +234,8 @@ class ViLuluOrchestrator:
 
     async def _worker_loop(self) -> None:
         while self.state.is_running:
-            if self.state.is_paused:
-                await asyncio.sleep(0.2)
+            if self.state.is_paused or self.state.is_speaking:
+                await asyncio.sleep(0.15)
                 continue
             has_item = await self.queue.wait_for_item(timeout_seconds=0.5)
             if not has_item or self.state.is_paused:
@@ -326,7 +320,7 @@ class ViLuluOrchestrator:
                     if span.ttfa_ms is None:
                         span.mark_ttfa()
                 emitted_any = True
-                await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=False)
+                await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=True)
 
         if self.fallback_tts is not None:
             try:
@@ -403,14 +397,18 @@ class ViLuluOrchestrator:
 
             if first_stream_task is not None:
                 await first_stream_task
-            for _, task in pending_tasks:
-                pcm = await task
+            for clause_text, task in pending_tasks:
+                try:
+                    pcm = await task
+                except Exception as exc:
+                    _log.warning("TTS clause synthesis failed (%r) for: %s", exc, clause_text[:60])
+                    continue
                 if pcm:
                     if not first_audio_event.is_set():
                         first_audio_event.set()
                         if span.ttfa_ms is None:
                             span.mark_ttfa()
-                    await self.audio_router.enqueue_pcm(pcm, wait_finished=False)
+                    await self.audio_router.enqueue_pcm(pcm, wait_finished=True)
         finally:
             if first_stream_task is not None and not first_stream_task.done():
                 first_stream_task.cancel()
@@ -483,8 +481,9 @@ class ViLuluOrchestrator:
                                     span.mark_ttft()
                                 first_token_event.set()
                                 round_text_parts.append(ev.text)
-                                for ready_clause in chunker.feed(ev.text):
-                                    await clause_queue.put(ready_clause)
+                                if not config.TTS_WHOLE_RESPONSE_MODE:
+                                    for ready_clause in chunker.feed(ev.text):
+                                        await clause_queue.put(ready_clause)
                             elif ev.kind == "tool_call":
                                 if span.ttft_ms is None:
                                     span.mark_ttft()
@@ -502,14 +501,19 @@ class ViLuluOrchestrator:
                         first_token_event.set()
                         break
 
-                    tail = chunker.flush()
-                    if tail and not pending_data_calls:
-                        await clause_queue.put(tail)
+                    if config.TTS_WHOLE_RESPONSE_MODE:
+                        full_round_text = " ".join("".join(round_text_parts).split())
+                        if full_round_text and not pending_data_calls:
+                            await clause_queue.put(full_round_text)
+                    else:
+                        tail = chunker.flush()
+                        if tail and not pending_data_calls:
+                            await clause_queue.put(tail)
 
                     if not pending_data_calls:
                         break
 
-                    if any(c.name == "web_search" for c in pending_data_calls):
+                    if config.AUDIO_BRIDGE_ENABLED and any(c.name == "web_search" for c in pending_data_calls):
                         bridge_pcm = self.phrase_cache.get_bridge_hum_pcm()
                         if bridge_pcm and not first_audio_event.is_set():
                             first_audio_event.set()

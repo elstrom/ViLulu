@@ -1,0 +1,263 @@
+{
+  "session_id": "session_20261203_201822",
+  "updated_at": "2026-12-03T20:24:50.574096+07:00",
+  "total_turns": 8,
+  "turns": [
+    {
+      "timestamp": "2026-12-03T20:19:02.157508+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Kalau lagi nunggu chat masuk gini, aku suka mikir... kira-kira pada lagi ngapain ya di balik layar? Ada yang sambil nyemil, lagi santai di sofa, atau mungkin baru aja kelar beresin kerjaan? Yuk, sapa-sapa aja di kolom komentar... cerita hal ringan atau lempar pertanyaan random juga boleh banget kok!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1688.15,
+        "ttfa_ms": 4990.66,
+        "total_turn_ms": 24782.09,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.99,
+          "tts_first_chunk_ms": 3302.33
+        },
+        "marks": {
+          "ttft": 1688.15,
+          "ttfa": 4990.66,
+          "total_turn": 24782.09
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T20:19:40.094468+07:00",
+      "task_id": "task-000002",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "woi",
+      "lulu_reply": "Ngomong-ngomong soal hiburan pas lagi gabut, kalian tipe yang suka nonton ulang anime lawas buat nostalgia, atau selalu ngejar judul-judul terbaru yang lagi rame dibahas orang? Kadang nonton ulang adegan berantem epik dari anime zaman dulu tuh bikin semangat balik lagi lho... rasanya kayak dibawa balik ke masa kecil pas pulang sekolah langsung duduk manis depan TV! Kalau kalian punya judul anime favorit sepanjang masa, coba drop di kolom komentar dong, siapa tahu selera kita sama!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 1547.64,
+        "ttfa_ms": 6151.73,
+        "total_turn_ms": 37934.99,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.43,
+          "tts_first_chunk_ms": 4603.87
+        },
+        "marks": {
+          "ttft": 1547.64,
+          "ttfa": 6151.73,
+          "total_turn": 37934.99
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T20:20:36.152745+07:00",
+      "task_id": "task-000009",
+      "priority": 1,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "cara beli itu produknya gimana",
+      "lulu_reply": "Gampang banget, Kak Tester! Tinggal klik aja ikon keranjang kuning di pojok kiri bawah layar live ini... nanti langsung muncul daftar etalase produknya. Kakak tinggal pilih aja figur atau seri mana yang diincer, masukin ke keranjang, terus langsung checkout dan selesaikan pembayarannya deh! Kebetulan stoknya masing-masing cuma satu nih... jadi kalau udah sreg sama salah satunya, mending buruan diamanin sebelum disamber orang lain! Ada etalase tertentu yang mau aku bantu spill detailnya dulu nggak, Kak?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000009",
+        "priority": 1,
+        "source": "chat",
+        "ttft_ms": 18092.98,
+        "ttfa_ms": 22825.16,
+        "total_turn_ms": 56056.06,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.0,
+          "tts_first_chunk_ms": 4732.02
+        },
+        "marks": {
+          "ttft": 18092.98,
+          "ttfa": 22825.16,
+          "total_turn": 56056.06
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T20:21:15.713230+07:00",
+      "task_id": "task-000012",
+      "priority": 1,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "naruto harga berapaan",
+      "lulu_reply": "Gampang banget, Kak Tester! Tinggal klik aja ikon keranjang kuning di pojok kiri bawah layar live ini... nanti langsung muncul daftar etalase produknya. Kakak tinggal pilih aja figur atau seri mana yang diincer, masukin ke keranjang, terus langsung checkout dan selesaikan pembayarannya deh! Kebetulan stoknya masing-masing cuma satu nih... jadi kalau udah sreg sama salah satunya, mending buruan diamanin sebelum disamber orang lain! Ada etalase tertentu yang mau aku bantu spill detailnya dulu nggak, Kak?",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-016",
+        "PRD-015",
+        "PRD-017"
+      ],
+      "latency": {
+        "turn_id": "task-000012",
+        "priority": 1,
+        "source": "chat",
+        "ttft_ms": 1535.06,
+        "ttfa_ms": 6325.76,
+        "total_turn_ms": 39557.81,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.03,
+          "tts_first_chunk_ms": 4790.51
+        },
+        "marks": {
+          "ttft": 1535.06,
+          "ttfa": 6325.76,
+          "total_turn": 39557.81
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T20:22:00.537192+07:00",
+      "task_id": "task-000017",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "jelasin ichiban dong apaan tuh",
+      "lulu_reply": "Wah, untuk seri Naruto Shippuden Bonds of the Ninja ini... di catatan aku harganya masih tertulis nol rupiah nih, Kak Tester! Kayaknya harganya belum di-update atau mungkin lagi disiapin buat sistem gacha kuji gitu ya. Tapi itemnya keren-keren banget lho... ada Naruto Uzumaki Figure di etalase sebelas, Gaara Figure di etalase tiga belas, terus ada Art Tumbler, Rubber Coaster, sama Clear Poster juga! Coba Kakak intip langsung di keranjang kuning aja ya, siapa tahu harga pastinya udah muncul di layar Kakak! Ngomong-ngomong, Kakak lebih ngincer figur Naruto atau Gaara nih?",
+      "product_ids": [
+        "PRD-007",
+        "PRD-015",
+        "PRD-001",
+        "PRD-005",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000017",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 1514.94,
+        "ttfa_ms": 7029.89,
+        "total_turn_ms": 44816.21,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.74,
+          "tts_first_chunk_ms": 5514.79
+        },
+        "marks": {
+          "ttft": 1514.94,
+          "ttfa": 7029.89,
+          "total_turn": 44816.21
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T20:22:48.790153+07:00",
+      "task_id": "task-000018",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "日本語で話してよ",
+      "lulu_reply": "Oh, jadi Ichiban Kuji itu sistem undian berhadiah resmi dari Jepang, Kak Tester! Serunya tuh nggak ada yang namanya zonk... setiap tiket yang dibeli pasti dapat hadiah langsung, mulai dari pernak-pernik keren kayak coaster atau tumbler, sampai hadiah utama berupa figur karakter yang detailnya juara banget! Nah, kalau di toko kita ini, item-item hadiahnya udah langsung dipajang per etalase... jadi Kakak nggak perlu nebak-nebak lagi, tinggal pilih aja figur atau merchandise incaran yang masih ready stok! Gimana, seru banget kan sistemnya?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000018",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 1568.15,
+        "ttfa_ms": 6468.18,
+        "total_turn_ms": 41998.94,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.29,
+          "tts_first_chunk_ms": 4899.89
+        },
+        "marks": {
+          "ttft": 1568.15,
+          "ttfa": 6468.18,
+          "total_turn": 41998.94
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T20:23:37.166427+07:00",
+      "task_id": "task-000020",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "『ナルト』をガチャなしで直接購入できる？ それとも他のものを売って手に入れるしかない？ 『崩壊インパクト』シリーズが欲しいんだ",
+      "lulu_reply": "Ehhh, tiba-tiba minta ngomong pakai bahasa Jepang nih, Kak Tester... wkwkwk! Kaget aku! Hmm, kalau cuma sapaan singkat kayak konbanwa, genki desu ka, atau arigatou gozaimasu sih aku masih bisa dikit-dikit... tapi kalau disuruh ngobrol panjang lebar full bahasa Jepang, wah bisa-bisa lidahku langsung keseleo nih! Mending kita lanjut ngobrol pakai bahasa Indonesia aja ya, biar makin asyik dan nggak salah paham! Emang Kakak jago bahasa Jepang ya, atau lagi iseng ngetes aku lagi nih?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000020",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 3206.12,
+        "ttfa_ms": 7841.0,
+        "total_turn_ms": 39494.98,
+        "durations_ms": {
+          "hybrid_rag_ms": 1.96,
+          "tts_first_chunk_ms": 4634.72
+        },
+        "marks": {
+          "ttft": 3206.12,
+          "ttfa": 7841.0,
+          "total_turn": 39494.98
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T20:24:50.574087+07:00",
+      "task_id": "task-000021",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce B",
+      "lulu_reply": "Wah, ternyata bahasa Jepangnya lancar banget nih, Kak Tester... mantap! Jadi intinya Kakak nanya apakah Naruto bisa langsung dibeli tanpa undian, atau harus jual barang lain dulu buat dapetinnya, terus Kakak juga nyari seri Houkai Impact ya? Kalau di sini sih, item seri Naruto Shippuden Bonds of the Ninja bisa langsung dipilih di etalase lewat keranjang kuning tanpa harus undi-undi lagi... nggak perlu jual barang lain juga kok! Nah, kalau seri Houkai Impact, maaf banget nih Kak, seri itu belum ada dan belum masuk ke toko kita sekarang. Yang lagi ready cuma seri Dragon Ball EX Fierce Battle Tenkaichi Budokai, Naruto Shippuden Bonds of the Ninja, sama Saint Seiya Gold Saints Arc aja nih. Gimana, Kakak masih mau cek-cek koleksi yang ada nggak?",
+      "product_ids": [
+        "PRD-007",
+        "PRD-005",
+        "PRD-001",
+        "PRD-015",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000021",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 1628.45,
+        "ttfa_ms": 8516.59,
+        "total_turn_ms": 57566.54,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.23,
+          "tts_first_chunk_ms": 6887.89
+        },
+        "marks": {
+          "ttft": 1628.45,
+          "ttfa": 8516.59,
+          "total_turn": 57566.54
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

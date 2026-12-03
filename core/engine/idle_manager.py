@@ -28,6 +28,12 @@ class IdleAutoPitchManager:
         self._template_cursor: int = 0
         self._last_pitch_at: float = 0.0
 
+    def reset_cooldown(self) -> None:
+        """Reset idle timers so auto-pitch can resume promptly after unpausing."""
+        self._last_pitch_at = 0.0
+        self._state.last_speech_finished_monotonic = 0.0
+        self._state.last_chat_activity_monotonic = 0.0
+
     def maybe_enqueue_pitch(self, products: list[dict[str, Any]], recent_topic: str = "") -> bool:
         """Check idle duration (counted after TTS/audio finishes) and enqueue a P3 pitch task if eligible."""
         if not config.IDLE_AUTO_PITCH_ENABLED:

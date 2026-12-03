@@ -473,6 +473,12 @@
       const res = await apiPost("/api/control/pause", { paused: !isPaused });
       isPaused = Boolean(res.is_paused);
       btnPauseLabel.textContent = isPaused ? "Lanjut Live" : "Pause Live";
+      if (!isPaused) {
+        const ctx = ensureAudioContext();
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+      }
       updateStatusBadge();
     } catch (err) {
       console.error("Gagal mengubah pause:", err);
@@ -758,7 +764,9 @@
     src.buffer = buf;
     src.connect(ctx.destination);
     const now = ctx.currentTime;
-    if (nextAudioTime < now) nextAudioTime = now;
+    if (nextAudioTime < now || nextAudioTime - now > 1.0) {
+      nextAudioTime = now;
+    }
     src.start(nextAudioTime);
     nextAudioTime += buf.duration;
   }
@@ -767,7 +775,10 @@
     const ctx = ensureAudioContext();
     if (!ctx || !b64) return;
     if (ctx.state === "suspended") {
-      ctx.resume().then(() => _schedulePcm(ctx, b64, sampleRate)).catch(() => {});
+      ctx.resume().then(() => {
+        nextAudioTime = ctx.currentTime;
+        _schedulePcm(ctx, b64, sampleRate);
+      }).catch(() => {});
       return;
     }
     _schedulePcm(ctx, b64, sampleRate);

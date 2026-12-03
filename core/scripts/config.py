@@ -1,4 +1,4 @@
-"""Centralized configuration for Project ViLulu.
+﻿"""Centralized configuration for Project ViLulu.
 
 All project-wide parameters, constants, rules, mappings, endpoints, thresholds,
 and persona definitions live exclusively in this single configuration module.
@@ -47,6 +47,7 @@ AUDIT_LOG_FILE_PATH: Path = LOGS_DIR / "moderation_audit.jsonl"
 SESSION_LOG_FILE_PATH: Path = LOGS_DIR / "session_interactions.jsonl"
 TELEMETRY_LOG_FILE_PATH: Path = LOGS_DIR / "latency_telemetry.jsonl"
 ANALYTICS_LOG_FILE_PATH: Path = LOGS_DIR / "analytics_events.jsonl"
+CLOUDFLARED_LOG_FILE_PATH: Path = LOGS_DIR / "cloudflared.log"
 VTS_TOKEN_FILE_PATH: Path = DATA_DIR / "vts_token.txt"
 
 LIVE2D_ASSETS_DIR: Path = ASSETS_DIR / "live2d"
@@ -62,6 +63,14 @@ WEB_DASHBOARD_DIR: Path = WEB_DIR / "dashboard"
 # Core Engine & Local MCP Configuration
 # ---------------------------------------------------------------------------
 ENABLE_OLLAMA: bool = os.environ.get("VILULU_ENABLE_OLLAMA", "false").lower() == "true"
+LLM_PROVIDER: str = os.environ.get("VILULU_LLM_PROVIDER", "gemini_web").strip().lower()
+WMB_RELAY_BASE_URL: str = os.environ.get("VILULU_WMB_RELAY_URL", "http://127.0.0.1:8099")
+WMB_RELAY_TIMEOUT_SECONDS: float = float(os.environ.get("VILULU_WMB_RELAY_TIMEOUT", "90.0"))
+WMB_RELAY_TAB_TARGET: str = os.environ.get("VILULU_WMB_RELAY_TAB_TARGET", "").strip()
+CLOUDFLARE_TUNNEL_HOST: str = os.environ.get("VILULU_CLOUDFLARE_HOST", "delta.lulabid.com").strip()
+CLOUDFLARE_TUNNEL_NAME: str = os.environ.get("VILULU_CLOUDFLARE_TUNNEL", "delta.lulabid.com").strip()
+CLOUDFLARE_TUNNEL_TOKEN: str = os.environ.get("VILULU_CLOUDFLARE_TOKEN", "").strip()
+CLOUDFLARE_TUNNEL_TIMEOUT_SECONDS: int = int(os.environ.get("VILULU_CLOUDFLARE_TIMEOUT", "15"))
 USE_LOCAL_MCP: bool = os.environ.get("VILULU_USE_LOCAL_MCP", "true").lower() == "true"
 
 MCP_SERVERS: dict[str, str] = {
@@ -87,7 +96,7 @@ OLLAMA_USE_HTTP2: bool = True
 OLLAMA_CONNECT_TIMEOUT_SECONDS: float = 3.0
 OLLAMA_READ_TIMEOUT_SECONDS: float = 12.0
 OLLAMA_FIRST_TOKEN_SOFT_TIMEOUT_SECONDS: float = 1.2
-AUDIO_BRIDGE_ENABLED: bool = True
+AUDIO_BRIDGE_ENABLED: bool = False
 OLLAMA_MAX_CONNECTIONS: int = 16
 OLLAMA_MAX_KEEPALIVE_CONNECTIONS: int = 8
 OLLAMA_TEMPERATURE: float = 0.7
@@ -443,6 +452,7 @@ CHUNKER_SOFT_DELIMITERS: tuple[str, ...] = (",", ";", ":")
 
 TTS_ACTIVE_ENGINE: str = os.environ.get("VILULU_TTS_ENGINE", "f5_tts")
 TTS_FALLBACK_ENGINE: str = ""
+TTS_WHOLE_RESPONSE_MODE: bool = os.environ.get("VILULU_TTS_WHOLE_RESPONSE", "true").lower() == "true"
 TTS_CHUNK_TIMEOUT_MS: float = 60000.0
 TTS_REQUEST_TIMEOUT_MS: float = 60000.0
 TTS_PRONUNCIATION_MAP: dict[str, str] = {
@@ -463,10 +473,10 @@ F5_TTS_MODEL_NAME: str = "F5TTS_v1_Base"
 MODELS_DIR: Path = ASSETS_DIR / "models" if (ASSETS_DIR / "models").exists() else PROJECT_ROOT / "models"
 F5_TTS_CKPT_PATH: Path = MODELS_DIR / "f5_tts_indo_v2.pt"
 F5_TTS_VOCAB_PATH: Path = MODELS_DIR / "vocab.txt"
-F5_TTS_REF_AUDIO_PATH: Path = MODELS_DIR / "ref_lulu.wav"
-F5_TTS_REF_TEXT: str = "Do art streams? Hmm, kalian ngeliat cover-ku kan? Itu..."
-F5_TTS_NFE_STEP: int = int(_TTS_DATA.get("nfe_step") or 32)
-F5_TTS_SPEED: float = float(_TTS_DATA.get("speed") or 1.05)
+F5_TTS_REF_AUDIO_PATH: Path = Path(str(_TTS_DATA.get("ref_audio") or (MODELS_DIR / "ref_lulu.wav")))
+F5_TTS_REF_TEXT: str = str(_TTS_DATA.get("ref_text") or "Halo semuanya! Selamat datang di live shopping bareng aku, yuk kepoin hadiah keren hari ini!")
+F5_TTS_NFE_STEP: int = int(_TTS_DATA.get("nfe_step") or 16)
+F5_TTS_SPEED: float = float(_TTS_DATA.get("speed") or 1.0)
 
 FISH_SPEECH_DIR: Path = Path(os.environ.get("VILULU_FISH_SPEECH_DIR", r"C:\AI\fish-speech"))
 FISH_SPEECH_PYTHON_EXE: Path = FISH_SPEECH_DIR / ".venv" / "Scripts" / "python.exe"

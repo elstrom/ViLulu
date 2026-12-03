@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-03T19:12:36.860562+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "nyanyi dong lulu"}
+{"timestamp": "2026-12-03T19:12:46.328829+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "sebut aku"}
+{"timestamp": "2026-12-03T19:13:04.173384+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "absen min"}
+{"timestamp": "2026-12-03T19:13:34.436701+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "jualan apa min"}
+{"timestamp": "2026-12-03T19:13:37.355606+07:00", "decision": "IGNORED", "reason": "cooldown_dropped", "platform": "tiktok", "username": "Tester", "priority": null, "text": "kuji apaan min"}
+{"timestamp": "2026-12-03T19:13:40.446075+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "kamu siapa min"}

@@ -1,0 +1,35 @@
+[2026-12-03 20:32:42] [INFO] [ViLulu.control_hub] [SERVER_START] Menyiapkan ViLulu pipeline pada 127.0.0.1:8088...
+[2026-12-03 20:32:42] [INFO] [ViLulu.control_hub] [SPAWN] ViLulu main.py berjalan (PID=22504) pada http://127.0.0.1:8088/dashboard
+[2026-12-03 20:32:45] [INFO] [ViLulu.control_hub] [TUNNEL_OK] Cloudflare Tunnel aktif -> https://delta.lulabid.com/dashboard (log: cloudflared.log)
+[2026-12-03 20:32:45] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261203_203245
+[2026-12-03 20:32:45] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-03 20:32:45] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-03 20:32:45] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:8088/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-03 20:32:45] [INFO] [ViLulu.audio.phrase_cache] Loaded 6/6 pre-rendered audio phrases into RAM
+[2026-12-03 20:32:45] [INFO] [ViLulu.audio.router] AudioRouter active on device [4] Headphones (realme Buds T200 Li
+[2026-12-03 20:32:45] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-03 20:32:45] [INFO] [ViLulu.stream_bridge.mock] MockChatBridge ready (manual/API/burst trigger mode)
+[2026-12-03 20:32:46] [INFO] [ViLulu.control_hub] ============================================================
+[2026-12-03 20:32:46] [INFO] [ViLulu.control_hub] [READY] ViLulu AI Live Stream Shopping Agent SIAP!
+[2026-12-03 20:32:46] [INFO] [ViLulu.control_hub]    Dashboard  : http://127.0.0.1:8088/dashboard
+[2026-12-03 20:32:46] [INFO] [ViLulu.control_hub]    Public URL : https://delta.lulabid.com/dashboard
+[2026-12-03 20:32:46] [INFO] [ViLulu.control_hub]    LLM / TTS  : gemma2:latest | f5_tts
+[2026-12-03 20:32:46] [INFO] [ViLulu.control_hub] ============================================================
+[2026-12-03 20:33:01] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-001 (Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-03 20:33:01] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+6.2ms | total 6.2ms) [task-000001] hits=5 faq=False
+[2026-12-03 20:33:01] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-03 20:33:35] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000001] RAG=6.2ms | TTFT=1690.79ms | TTS1=4765.4ms | TTFA=6456.4ms | Total=34447.26ms | Alert=red
+[2026-12-03 20:34:22] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-002 (Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-03 20:34:22] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+2.9ms | total 2.9ms) [task-000002] hits=5 faq=False
+[2026-12-03 20:34:43] [INFO] [ViLulu.core.orchestrator] [DECISION: ANSWERED] P1 user=Tester mod=0.08 ms text='kak itu naruto bisa langsung ku beli aja gak tanpa gacha kuj'
+[2026-12-03 20:35:52] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] Ollama endpoint error (RuntimeError('Gemini Web relay error: relay timeout after 90.0s')); skipping hardcoded text fallback
+[2026-12-03 20:35:52] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000002] RAG=2.9ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=90009.03ms | Alert=unknown
+[2026-12-03 20:36:08] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-003 (Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-03 20:36:08] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+3.4ms | total 3.4ms) [task-000004] hits=5 faq=False
+[2026-12-03 20:37:01] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000004] RAG=3.4ms | TTFT=23557.78ms | TTS1=3401.9ms | TTFA=26959.93ms | Total=52604.72ms | Alert=red
+[2026-12-03 20:37:17] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-004 (World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-03 20:37:17] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+3.9ms | total 3.9ms) [task-000005] hits=5 faq=False
+[2026-12-03 20:38:01] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000005] RAG=3.9ms | TTFT=1598.47ms | TTS1=5204.2ms | TTFA=6802.92ms | Total=44098.57ms | Alert=red
+[2026-12-03 20:38:16] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-005 (DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-03 20:38:16] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+6.4ms | total 6.4ms) [task-000006] hits=5 faq=False
+[2026-12-03 20:39:55] [INFO] [ViLulu.control_hub] [SERVER_STOP] Menghentikan server ViLulu & Cloudflare Tunnel...

@@ -26,25 +26,29 @@ class KVCachePromptBuilder:
         speakers = ", ".join(task.usernames)
         sections: list[str] = []
         if memory.summary_text:
-            sections.append(f"[Ringkasan Sesi Sebelumnya]\n{memory.summary_text}")
+            sections.append(f"[Previous Session Summary]\n{memory.summary_text}")
         if rag_context:
-            sections.append(f"[Katalog Produk (Gunakan HANYA jika penonton bertanya tentang produk/barang)]\n{rag_context}")
+            sections.append(f"[Product Catalog (Use ONLY if the viewer explicitly asks about products/items)]\n{rag_context}")
         if faq_hint:
-            sections.append(f"[Referensi FAQ]\n{faq_hint}")
+            sections.append(f"[FAQ Reference]\n{faq_hint}")
         if task.whisper_instruction:
-            sections.append(f"[Arahan Operator Live]\n{task.whisper_instruction}")
+            sections.append(f"[Live Operator Instruction]\n{task.whisper_instruction}")
 
         if task.merged_count > 1:
             sections.append(
-                f"[Pertanyaan Gabungan dari {task.merged_count} penonton ({speakers})]\n"
+                f"[Combined Viewer Questions from {task.merged_count} viewers ({speakers})]\n"
                 f"{task.combined_text}"
             )
         else:
-            sections.append(f"[Pesan Penonton ({speakers}) | {task.platform} | {task.event_type}]\n{task.combined_text}")
+            sections.append(f"[Viewer Message ({speakers}) | {task.platform} | {task.event_type}]\n{task.combined_text}")
 
         sections.append(
-            f"Jawab sekarang kepada {speakers} dengan gaya santai, luwes, ekspresif, dan senatural mungkin layaknya streamer beneran. "
-            "PENTING: Jangan gunakan emoji apapun! Jawab bebas sesuai konteks pertanyaan penonton tanpa dibatasi; jangan jualan atau menyebut produk jika penonton tidak bertanya soal produk."
+            f"Reply directly to {speakers} right now in a relaxed, expressive, natural live-streamer style, matching the exact question/topic in the viewer message above. "
+            "Respond in the language the viewer expects or uses (defaulting to natural casual Indonesian if unspecified, or Japanese/English if requested or spoken by the viewer). "
+            "IMPORTANT: Never use any emojis! Avoid repetitive or monotonous openings (such as always mentioning the current time or day). Write cleanly like a spoken script. "
+            "Use proper punctuation (commas, periods, exclamation marks, question marks, or ellipses '...') for natural breathing pauses and intonation in F5-TTS. "
+            "Do not restrict response length; answer completely according to context, and never sell or mention products unless the viewer asked about products. "
+            "MANDATORY: On the very last line after your complete reply, output exact text [END_OF_REPLY] on a new line."
         )
         messages.append({"role": "user", "content": "\n\n".join(sections)})
         return messages

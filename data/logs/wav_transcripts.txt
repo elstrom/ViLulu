@@ -1,0 +1,7 @@
+ref_lulu - kasat.wav => ERR: [WinError 127] The specified procedure could not be found
+ref_lulu.wav => ERR: [WinError 127] The specified procedure could not be found
+zeta_1.wav => ERR: [WinError 127] The specified procedure could not be found
+zeta_2.wav => ERR: [WinError 127] The specified procedure could not be found
+zeta_3.wav => ERR: [WinError 127] The specified procedure could not be found
+zeta_4.wav => ERR: [WinError 127] The specified procedure could not be found
+zeta_5.wav => ERR: [WinError 127] The specified procedure could not be found

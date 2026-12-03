@@ -1,4 +1,4 @@
-import { VerticalBox, HorizontalBox, TextEdit } from "std-widgets.slint";
+import { VerticalBox, HorizontalBox, LineEdit, ScrollView } from "std-widgets.slint";
 
 export component MainWindow inherits Window {
     title: "ViLulu Control Hub";
@@ -14,6 +14,7 @@ export component MainWindow inherits Window {
     in-out property <string> gateway_url: "http://127.0.0.1:8088/dashboard";
     in-out property <string> tunnel_url: "https://delta.lulabid.com/dashboard";
     in-out property <string> engine_info: "LLM: gemma2:latest | TTS: f5_tts";
+    in-out property <string> gemini_tab_target: "";
 
     in-out property <string> log_text: "ViLulu Ready. Klik 'Start Server' untuk mengaktifkan Live Agent & Cloudflare Tunnel...";
 
@@ -198,6 +199,34 @@ export component MainWindow inherits Window {
             }
         }
 
+        // Gemini Relay Tab Target
+        Rectangle {
+            background: #1e293b;
+            border-radius: 10px;
+            height: 52px;
+
+            HorizontalBox {
+                padding-left: 16px;
+                padding-right: 16px;
+                spacing: 12px;
+                alignment: stretch;
+
+                Text {
+                    text: "Gemini Tab (URL / ID):";
+                    color: #e2e8f0;
+                    font-size: 13px;
+                    font-weight: 600;
+                    vertical-alignment: center;
+                }
+
+                LineEdit {
+                    text <=> root.gemini_tab_target;
+                    placeholder-text: "Auto (kosong) atau isi URL Gemini / Tab ID";
+                    horizontal-stretch: 1;
+                }
+            }
+        }
+
         // Live Log Header
         HorizontalBox {
             alignment: space-between;
@@ -220,13 +249,20 @@ export component MainWindow inherits Window {
             vertical-stretch: 1;
             clip: true;
 
-            TextEdit {
-                text: root.log_text;
-                read-only: true;
-                font-family: "Consolas";
-                font-size: 12px;
+            ScrollView {
                 width: 100%;
                 height: 100%;
+
+                Text {
+                    text: root.log_text;
+                    color: #cbd5e1;
+                    font-family: "Consolas";
+                    font-size: 12px;
+                    wrap: word-wrap;
+                    width: parent.width - 16px;
+                    x: 8px;
+                    y: 8px;
+                }
             }
         }
     }

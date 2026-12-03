@@ -27,7 +27,9 @@ from core.telemetry.logger import get_logger
 _log = get_logger("control_hub")
 SLINT_FILE = Path(__file__).resolve().parent / "app.slint"
 LOG_FILE = config.MAIN_LOG_FILE_PATH
-PUBLIC_TUNNEL_HOST = "delta.lulabid.com"
+TUNNEL_LOG_FILE = config.CLOUDFLARED_LOG_FILE_PATH
+PUBLIC_TUNNEL_HOST = config.CLOUDFLARE_TUNNEL_HOST
+PUBLIC_TUNNEL_NAME = config.CLOUDFLARE_TUNNEL_NAME
 PUBLIC_DASHBOARD_URL = f"https://{PUBLIC_TUNNEL_HOST}/dashboard"
 
 
@@ -71,6 +73,7 @@ class DashboardController:
         self.ui = slint.load_file(str(SLINT_FILE)).MainWindow()
         self.server_process: subprocess.Popen | None = None
         self.tunnel_process: subprocess.Popen | None = None
+        self._tunnel_log_handle = None
         self.is_running: bool = False
         self.stopping_until: float = 0.0
         self._stderr_tail: deque[str] = deque(maxlen=40)
@@ -146,22 +149,52 @@ class DashboardController:
         except Exception:
             return False
 
+    def _append_tunnel_log(self, message: str) -> None:
+        try:
+            TUNNEL_LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+            ts = time.strftime("%Y-%m-%d %H:%M:%S")
+            with open(TUNNEL_LOG_FILE, "a", encoding="utf-8") as fh:
+                fh.write(f"[{ts}] {message}\n")
+        except Exception as exc:
+            _log.warning("[TUNNEL_LOG_ERROR] Gagal menulis %s: %s", TUNNEL_LOG_FILE, exc)
+
     def start_tunnel(self) -> None:
         if self.is_tunnel_running():
             _log.info("[TUNNEL] Cloudflare Tunnel (%s) sudah aktif.", PUBLIC_TUNNEL_HOST)
+            self._append_tunnel_log(f"[INFO] Tunnel sudah aktif untuk {PUBLIC_TUNNEL_HOST}.")
             return
         try:
-            tok_res = subprocess.run(
-                ["cloudflared", "tunnel", "token", PUBLIC_TUNNEL_HOST],
-                capture_output=True,
-                text=True,
-                timeout=8,
-                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-            )
-            token = (tok_res.stdout or "").strip().splitlines()[0].strip() if tok_res.returncode == 0 and tok_res.stdout else ""
+            token = config.CLOUDFLARE_TUNNEL_TOKEN
             if not token:
-                _log.warning("[TUNNEL_SKIP] Token cloudflared untuk %s tidak ditemukan.", PUBLIC_TUNNEL_HOST)
-                return
+                tok_res = subprocess.run(
+                    ["cloudflared", "tunnel", "token", PUBLIC_TUNNEL_NAME],
+                    capture_output=True,
+                    text=True,
+                    timeout=config.CLOUDFLARE_TUNNEL_TIMEOUT_SECONDS,
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                )
+                if tok_res.returncode == 0 and tok_res.stdout:
+                    token = tok_res.stdout.strip().splitlines()[0].strip()
+                if not token:
+                    err_detail = (tok_res.stderr or tok_res.stdout or "no output").strip()
+                    self._append_tunnel_log(
+                        f"[ERROR] Gagal mengambil token tunnel '{PUBLIC_TUNNEL_NAME}' (rc={tok_res.returncode}): {err_detail}"
+                    )
+                    _log.warning(
+                        "[TUNNEL_SKIP] Token cloudflared untuk %s gagal diambil (lihat %s).",
+                        PUBLIC_TUNNEL_HOST,
+                        TUNNEL_LOG_FILE.name,
+                    )
+                    return
+
+            TUNNEL_LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+            if self._tunnel_log_handle is not None:
+                try:
+                    self._tunnel_log_handle.close()
+                except Exception:
+                    pass
+            self._tunnel_log_handle = open(TUNNEL_LOG_FILE, "a", encoding="utf-8")
+            self._append_tunnel_log(f"[INFO] Menjalankan cloudflared tunnel untuk {PUBLIC_TUNNEL_HOST} -> 127.0.0.1:{self._port()}")
             self.tunnel_process = subprocess.Popen(
                 [
                     "cloudflared",
@@ -173,14 +206,16 @@ class DashboardController:
                     token,
                 ],
                 cwd=str(ROOT_DIR),
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
+                stdout=self._tunnel_log_handle,
+                stderr=subprocess.STDOUT,
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
-            _log.info("[TUNNEL_OK] Cloudflare Tunnel aktif -> %s", PUBLIC_DASHBOARD_URL)
+            _log.info("[TUNNEL_OK] Cloudflare Tunnel aktif -> %s (log: %s)", PUBLIC_DASHBOARD_URL, TUNNEL_LOG_FILE.name)
         except FileNotFoundError:
+            self._append_tunnel_log("[ERROR] Perintah cloudflared tidak ditemukan di PATH.")
             _log.warning("[TUNNEL_SKIP] Perintah cloudflared tidak ditemukan di PATH.")
         except Exception as exc:
+            self._append_tunnel_log(f"[ERROR] Gagal menjalankan cloudflared: {exc}")
             _log.error("[TUNNEL_ERROR] Gagal menjalankan cloudflared: %s", exc)
 
     def stop_tunnel(self) -> None:
@@ -194,6 +229,12 @@ class DashboardController:
             except Exception:
                 pass
             self.tunnel_process = None
+        if self._tunnel_log_handle is not None:
+            try:
+                self._tunnel_log_handle.close()
+            except Exception:
+                pass
+            self._tunnel_log_handle = None
         if sys.platform == "win32":
             ps_kill = (
                 f"Get-CimInstance Win32_Process -Filter \"Name='cloudflared.exe' AND CommandLine LIKE '%{PUBLIC_TUNNEL_HOST}%'\" | "
@@ -224,6 +265,7 @@ class DashboardController:
     def sync_info_ui(self) -> None:
         self.ui.gateway_url = self._gateway_url()
         self.ui.tunnel_url = PUBLIC_DASHBOARD_URL
+        self.ui.gemini_tab_target = os.environ.get("VILULU_WMB_RELAY_TAB_TARGET", "").strip()
         self.ui.engine_info = f"LLM: {config.OLLAMA_MODEL_NAME} | TTS: {config.TTS_ACTIVE_ENGINE}"
 
     def check_existing_server(self, silent: bool = False) -> None:
@@ -276,6 +318,7 @@ class DashboardController:
 
         env_vars = os.environ.copy()
         env_vars["PYTHONUNBUFFERED"] = "1"
+        env_vars["VILULU_WMB_RELAY_TAB_TARGET"] = str(self.ui.gemini_tab_target or "").strip()
         existing_pp = env_vars.get("PYTHONPATH", "")
         env_vars["PYTHONPATH"] = f"{ROOT_DIR / 'core' / 'scripts'};{ROOT_DIR / 'core'};{existing_pp}"
 

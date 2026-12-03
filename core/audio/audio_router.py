@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import queue
 import threading
+import time
 import wave
 from typing import Any
 
@@ -151,6 +152,8 @@ class AudioRouter:
             return
         if self._state.is_muted:
             return
+        t_start = time.monotonic()
+        duration_s = len(pcm_bytes) / float(config.AUDIO_SAMPLE_RATE * 2 * config.AUDIO_CHANNELS)
         loop = asyncio.get_running_loop() if wait_finished else None
         fut = loop.create_future() if loop is not None else None
         self._pcm_queue.put((pcm_bytes, loop, fut))
@@ -158,6 +161,10 @@ class AudioRouter:
             await self._pcm_listener(pcm_bytes, config.AUDIO_SAMPLE_RATE)
         if fut is not None:
             await fut
+        if wait_finished:
+            remaining_s = (duration_s + 0.5) - (time.monotonic() - t_start)
+            if remaining_s > 0:
+                await asyncio.sleep(remaining_s)
 
     def flush_pending(self) -> int:
         """Drop queued unspoken PCM chunks immediately (Emergency Mute)."""

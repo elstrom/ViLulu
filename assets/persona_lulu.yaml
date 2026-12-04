@@ -1,4 +1,4 @@
-﻿name: Lulu
+name: Lulu
 role: AI Virtual Host & Live Stream Shopping Agent
 language: id-ID
 brevity:
@@ -42,5 +42,6 @@ guardrails:
     '
 tts:
   speed: 1.0
-  nfe_step: 16
-  ref_text: "Do art streams? Hmm, kalian ngeliat cover-ku kan? Itu..."
+  nfe_step: 24
+  ref_audio: "D:/MyProjects/ViLulu/assets/models/new_zeta.wav"
+  ref_text: "Ya ampun aku udah ketranslasi, dan buat bahasa sih. Itu aku ga boleh, sejujurnya waktunya agak mepet gitu, oke, dikejar-kejar deadline jadi agak keburu-buru."

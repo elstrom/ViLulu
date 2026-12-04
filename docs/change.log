@@ -1,0 +1,55 @@
+=== VILULU AI AGENT ARCHITECTURE - DEVELOPMENT & DEBUG CHANGE LOG ===
+Tanggal: 4 Desember 2026
+Lokasi Project: D:\MyProjects\ViLulu
+
+--------------------------------------------------------------------------------
+1. ANOMALI & BUG FIXING (CORE ENGINE & AGENT COORDINATOR)
+--------------------------------------------------------------------------------
+- File: core/agent/coordinator.py
+  * Read-Only SQL Guard: Menerapkan regex validation (FORBIDDEN_SQL_PATTERN) untuk memblokir sintaks destruktif (INSERT, UPDATE, DELETE, DROP, ALTER, dll). Hanya mengizinkan query awal SELECT, PRAGMA, atau WITH.
+  * Async Timeout Guard: Membungkus eksekusi query SQLite dengan `asyncio.wait_for(..., timeout=2.0)` agar query berat tidak membuat antrian background hang.
+  * Explicit Feedback Handling: Mengembalikan struktur status eksplisit saat query menghasilkan 0 items (e.g., "Data tidak ditemukan / hasil query kosong") agar LLM tidak mengalami manipulasi/halusinasi saat menyusun respons.
+
+--------------------------------------------------------------------------------
+2. QUEUE & STATE MANAGEMENT ENGINE
+--------------------------------------------------------------------------------
+- File: core/agent/queue_manager.py & core/db/admin_db.py
+  * Admin DB Schema: Inisialisasi tabel `pending_queue`, `system_state`, `viewer_memory`, dan `sql_logs` pada data/admin.db.
+  * Capacity Guard: Pembatasan antrian maksimal 2 pertanyaan (`max_queue_size=2`). Jika antrian melebihi kapasitas, pertanyaan tertua otomatis diubah statusnya menjadi 'skipped'.
+  * State Sync: Implementasi `is_speaking()` dan `update_background_speaking_state()` untuk memantau flag `is_speaking_background` di system_state.
+
+--------------------------------------------------------------------------------
+3. AUTO MEMORY & FACT STORE (VIEWER PREFERENCE)
+--------------------------------------------------------------------------------
+- File: core/db/admin_db.py & data/instructions/tools_guide.txt
+  * Tabel `viewer_memory`: Struktur kolom (id, viewer_name, fact_key, fact_value, updated_at) dengan constraint UNIQUE(viewer_name, fact_key).
+  * Dynamic Instruction Update: Menambahkan dokumentasi skema `viewer_memory` ke file `tools_guide.txt` sehingga LLM bisa mengenali dan memicu query ingatan penonton via tag <sql>.
+
+--------------------------------------------------------------------------------
+4. WEBSOCKET LIP-SYNC & LIVE2D VISUAL ENGINE
+--------------------------------------------------------------------------------
+- File: core/agent/live2d_bridge.py
+  * Websocket Server: Berjalan pada ws://127.0.0.1:8765.
+  * RMS Amplitude Normalization: Menghitung volume amplitude dari stream chunk PCM 16-bit F5-TTS dan dikonversi ke skala 0.0 - 1.0 (frame rate 40ms).
+  * Auto Mouth Close: Mengirimkan event 'mouth_open: 0.0' otomatis saat stream audio selesai.
+
+- File: web/live2d_viewer.html
+  * Render Engine: Integrasi PixiJS v6, Live2D Cubism Core SDK v4, dan pixi-live2d-display.
+  * Parameter Binding: Menghubungkan WebSocket payload `mouth_open` langsung ke parameter Live2D `ParamMouthOpenY` dan `ParamMouthForm` per frame ticker.
+  * Idle Physics: Menerapkan sinyal sinus otomatis untuk `ParamBreath` (napas halus) serta micro-swaying pada `ParamAngleZ` dan `ParamBodyAngleZ`.
+  * Fallback & Reconnect: Mekanisme auto-reconnect WebSocket tiap 2 detik jika bridge terputus.
+
+--------------------------------------------------------------------------------
+5. INTEGRATION TESTING & END-TO-END RUNNER
+--------------------------------------------------------------------------------
+- File: main_agent.py & core/scripts/test_coordinator.py
+  * Simulasi End-to-End Chat: Memverifikasi alur penerimaan chat penonton -> pemicu [TooLs] -> dual-tag parsing (<speak> & <sql>) -> background execution -> logging ke admin.db.
+  * Verifikasi Pengujian: Seluruh suite test lulus 100% tanpa error.
+
+================================================================================
+CATATAN UNTUK DEBUG BESOK:
+- Jalankan WebSocket Bridge di Python: python core/agent/live2d_bridge.py
+- Buka Viewer di Browser / OBS Browser Source: D:/MyProjects/ViLulu/web/live2d_viewer.html
+- Masukkan file export Cubism visual ViLulu ke path: D:/MyProjects/ViLulu/web/assets/model/lulu.model3.json
+- Eksekusi simulasi agent lengkap: python main_agent.py
+================================================================================

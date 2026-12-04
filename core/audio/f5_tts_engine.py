@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import io
+import re
 from typing import Any
 
 import numpy as np
@@ -15,6 +16,70 @@ from core.audio.tts_base import TTSEngineBase
 from core.telemetry.logger import get_logger
 
 _log = get_logger("audio.f5_tts")
+
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+_CLAUSE_SPLIT_RE = re.compile(r"(?<=[,;:])\s+")
+_MIN_STANDALONE_WORDS = 3
+
+
+def _split_text_segments(text: str, max_words: int) -> list[str]:
+    """Split sanitized text into sentence/clause segments bounded by max_words for stable F5-TTS."""
+    stripped = " ".join(text.split()).strip()
+    if not stripped:
+        return []
+    limit = max(4, int(max_words))
+    raw_sentences = [s.strip() for s in _SENTENCE_SPLIT_RE.split(stripped) if s.strip()]
+
+    expanded: list[str] = []
+    for sentence in raw_sentences:
+        words = sentence.split()
+        if len(words) <= limit:
+            expanded.append(sentence)
+            continue
+        clauses = [c.strip() for c in _CLAUSE_SPLIT_RE.split(sentence) if c.strip()]
+        buf: list[str] = []
+        buf_words = 0
+        for clause in clauses:
+            c_words = clause.split()
+            if len(c_words) > limit:
+                if buf:
+                    expanded.append(" ".join(buf))
+                    buf, buf_words = [], 0
+                for i in range(0, len(c_words), limit):
+                    expanded.append(" ".join(c_words[i : i + limit]))
+            elif buf and buf_words + len(c_words) > limit:
+                expanded.append(" ".join(buf))
+                buf = [clause]
+                buf_words = len(c_words)
+            else:
+                buf.append(clause)
+                buf_words += len(c_words)
+        if buf:
+            expanded.append(" ".join(buf))
+
+    merged: list[str] = []
+    for seg in expanded:
+        seg_words = len(seg.split())
+        if merged and (seg_words <= _MIN_STANDALONE_WORDS or len(merged[-1].split()) <= _MIN_STANDALONE_WORDS):
+            if len(merged[-1].split()) + seg_words <= limit:
+                merged[-1] = f"{merged[-1]} {seg}"
+                continue
+        merged.append(seg)
+    return merged
+
+
+def _apply_edge_fade(wav: np.ndarray, sample_rate: int, fade_ms: int) -> np.ndarray:
+    """Apply short linear fade-in and fade-out to prevent hard cuts or clicks between segments."""
+    if len(wav) < 4 or fade_ms <= 0:
+        return wav
+    fade_samples = min(int(round(sample_rate * fade_ms / 1000.0)), len(wav) // 4)
+    if fade_samples <= 1:
+        return wav
+    out = wav.copy()
+    ramp = np.linspace(0.0, 1.0, fade_samples, dtype=np.float32)
+    out[:fade_samples] *= ramp
+    out[-fade_samples:] *= ramp[::-1]
+    return out
 
 
 class F5TTSEngine(TTSEngineBase):
@@ -59,38 +124,69 @@ class F5TTSEngine(TTSEngineBase):
                 self._model = await asyncio.to_thread(self._load_model_sync)
                 _log.info("F5TTSEngine warmed up on %s", getattr(self._model, "device", "unknown"))
 
+    @staticmethod
+    def _to_target_mono(wav: np.ndarray, sr: int) -> np.ndarray:
+        """Convert audio array to mono float32 resampled at AUDIO_SAMPLE_RATE."""
+        mono = wav.mean(axis=-1) if wav.ndim > 1 else wav
+        mono = np.asarray(mono, dtype=np.float32)
+        if sr != config.AUDIO_SAMPLE_RATE and len(mono) > 0:
+            ratio = config.AUDIO_SAMPLE_RATE / float(sr)
+            new_len = max(1, int(round(len(mono) * ratio)))
+            mono = np.interp(
+                np.linspace(0.0, len(mono) - 1, new_len),
+                np.arange(len(mono)),
+                mono,
+            ).astype(np.float32)
+        return mono
+
     async def synthesize_pcm(self, text: str) -> bytes:
-        """Synthesize text with F5-TTS and return 24kHz mono int16 PCM bytes."""
+        """Synthesize text with F5-TTS (sentence-split with smooth fades & pauses) as 24kHz mono int16 PCM."""
         clean = sanitize_for_tts(text)
         if not clean:
             return b""
         if self._model is None:
             await self.warm_up()
 
-        def _infer_sync() -> tuple[np.ndarray, int]:
+        max_words = getattr(config, "F5_TTS_MAX_WORDS_PER_SEGMENT", 14)
+        pause_ms = getattr(config, "F5_TTS_SEGMENT_PAUSE_MS", 100)
+        fade_ms = getattr(config, "F5_TTS_SEGMENT_FADE_MS", 15)
+        segments = _split_text_segments(clean, max_words=max_words)
+        if not segments:
+            return b""
+
+        def _infer_segments_sync() -> list[tuple[np.ndarray, int]]:
+            outputs: list[tuple[np.ndarray, int]] = []
             with contextlib.redirect_stdout(io.StringIO()):
-                wav, sr, _ = self._model.infer(
-                    ref_file=str(config.F5_TTS_REF_AUDIO_PATH),
-                    ref_text=config.F5_TTS_REF_TEXT,
-                    gen_text=clean,
-                    nfe_step=config.F5_TTS_NFE_STEP,
-                    speed=config.F5_TTS_SPEED,
-                    show_info=lambda *_args, **_kwargs: None,
-                    progress=None,
-                )
-            return np.asarray(wav, dtype=np.float32), int(sr)
+                for seg in segments:
+                    wav, sr, _ = self._model.infer(
+                        ref_file=str(config.F5_TTS_REF_AUDIO_PATH),
+                        ref_text=config.F5_TTS_REF_TEXT,
+                        gen_text=seg,
+                        nfe_step=config.F5_TTS_NFE_STEP,
+                        speed=config.F5_TTS_SPEED,
+                        show_info=lambda *_args, **_kwargs: None,
+                        progress=None,
+                    )
+                    outputs.append((np.asarray(wav, dtype=np.float32), int(sr)))
+            return outputs
 
         async with self._lock:
-            wav, sr = await asyncio.to_thread(_infer_sync)
-        if wav.ndim > 1:
-            wav = wav.mean(axis=-1)
-        if sr != config.AUDIO_SAMPLE_RATE and len(wav) > 0:
-            ratio = config.AUDIO_SAMPLE_RATE / float(sr)
-            new_len = max(1, int(round(len(wav) * ratio)))
-            wav = np.interp(
-                np.linspace(0.0, len(wav) - 1, new_len),
-                np.arange(len(wav)),
-                wav,
-            ).astype(np.float32)
-        pcm = np.clip(wav * 32767.0, -32768.0, 32767.0).astype(np.int16)
+            raw_segments = await asyncio.to_thread(_infer_segments_sync)
+
+        pause_samples = max(0, int(round(config.AUDIO_SAMPLE_RATE * pause_ms / 1000.0)))
+        silence = np.zeros(pause_samples, dtype=np.float32) if pause_samples > 0 else None
+        stitched: list[np.ndarray] = []
+        for raw_wav, sr in raw_segments:
+            mono = self._to_target_mono(raw_wav, sr)
+            if len(mono) == 0:
+                continue
+            mono = _apply_edge_fade(mono, config.AUDIO_SAMPLE_RATE, fade_ms)
+            if stitched and silence is not None:
+                stitched.append(silence)
+            stitched.append(mono)
+
+        if not stitched:
+            return b""
+        full_wav = stitched[0] if len(stitched) == 1 else np.concatenate(stitched)
+        pcm = np.clip(full_wav * 32767.0, -32768.0, 32767.0).astype(np.int16)
         return pcm.tobytes()

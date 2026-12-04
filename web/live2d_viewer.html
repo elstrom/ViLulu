@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ViLulu Live2D Viewer - PIXI & Cubism SDK</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0e0e14;
+      color: #ffffff;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    #canvas-container {
+      position: relative;
+      width: 700px;
+      height: 900px;
+      background: radial-gradient(circle at center, #1e1e2d 0%, #09090d 100%);
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+      overflow: hidden;
+    }
+    #status-overlay {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #ff4757;
+    }
+    .status-dot.connected {
+      background-color: #2ed573;
+    }
+    #meter-container {
+      position: absolute;
+      bottom: 24px;
+      left: 10%;
+      width: 80%;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.08);
+      height: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+      backdrop-filter: blur(4px);
+    }
+    #mouth-meter {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #48dbfb, #ff6b6b);
+      transition: width 0.04s ease-out;
+    }
+    #canvas-render {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+
+  <!-- PixiJS v6 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/6.5.9/browser/pixi.min.js"></script>
+  <!-- Live2D Cubism Core SDK v4 -->
+  <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+  <!-- pixi-live2d-display -->
+  <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display/dist/index.min.js"></script>
+</head>
+<body>
+
+  <div id="canvas-container">
+    <div id="status-overlay">
+      <span id="dot" class="status-dot"></span>
+      <span id="status-text">Connecting WebSocket...</span>
+    </div>
+    
+    <canvas id="canvas-render"></canvas>
+    
+    <div id="meter-container">
+      <div id="mouth-meter"></div>
+    </div>
+  </div>
+
+  <script>
+    const { Live2DModel } = PIXI.live2d;
+
+    const statusDot = document.getElementById('dot');
+    const statusText = document.getElementById('status-text');
+    const mouthMeter = document.getElementById('mouth-meter');
+
+    let currentModel = null;
+    let targetMouthOpen = 0;
+    let targetMouthForm = 0;
+
+    // 1. Initialize PIXI Application
+    const app = new PIXI.Application({
+      view: document.getElementById('canvas-render'),
+      width: 700,
+      height: 900,
+      transparent: true,
+      autoStart: true
+    });
+
+    // Path model3.json hasil export Cubism SDK kamu
+    // Taruh folder model kamu di D:/MyProjects/ViLulu/web/assets/model/xxx.model3.json
+    const MODEL_PATH = './assets/model/lulu.model3.json';
+
+    async function loadLive2DModel() {
+      try {
+        console.log('Loading Live2D model from:', MODEL_PATH);
+        currentModel = await Live2DModel.from(MODEL_PATH, { autoInteract: false });
+        
+        app.stage.addChild(currentModel);
+
+        // Auto Scale & Center Position
+        currentModel.x = app.renderer.width / 2;
+        currentModel.y = app.renderer.height / 2;
+        currentModel.anchor.set(0.5, 0.5);
+        currentModel.scale.set(0.25);
+
+        // Setup idle animation / motion if available
+        if (currentModel.internalModel.motionManager) {
+          currentModel.internalModel.motionManager.startRandomMotion('Idle');
+        }
+
+        console.log('Live2D Model Loaded Successfully!');
+      } catch (err) {
+        console.warn('Model file not found at default path. Placeholder mode active.', err.message);
+      }
+    }
+
+    loadLive2DModel();
+
+    // 2. PIXI Ticker Loop for Physics, Breathing, Blink, and Lip-Sync Update
+    let time = 0;
+    app.ticker.add((delta) => {
+      time += 0.05 * delta;
+
+      if (currentModel && currentModel.internalModel && currentModel.internalModel.coreModel) {
+        const core = currentModel.internalModel.coreModel;
+
+        // A. Real-time Lip Sync parameter override
+        core.setParameterValueById('ParamMouthOpenY', targetMouthOpen);
+        core.setParameterValueById('ParamMouthForm', targetMouthForm);
+
+        // B. Idle Breathing Physics (Smooth Sine Wave)
+        const breathVal = (Math.sin(time * 1.5) + 1) / 2;
+        core.setParameterValueById('ParamBreath', breathVal);
+
+        // C. Subtle Idle Body & Head Swaying
+        core.setParameterValueById('ParamAngleZ', Math.sin(time * 0.8) * 2.5);
+        core.setParameterValueById('ParamBodyAngleZ', Math.cos(time * 0.5) * 1.5);
+      }
+    });
+
+    // 3. Connect to Python WebSocket Bridge (ws://127.0.0.1:8765)
+    function connectWebSocket() {
+      const ws = new WebSocket('ws://127.0.0.1:8765');
+
+      ws.onopen = () => {
+        statusDot.classList.add('connected');
+        statusText.innerText = 'Live2D Bridge Connected';
+      };
+
+      ws.onclose = () => {
+        statusDot.classList.remove('connected');
+        statusText.innerText = 'Reconnecting in 2s...';
+        setTimeout(connectWebSocket, 2000);
+      };
+
+      ws.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          if (data.type === 'lip_sync') {
+            targetMouthOpen = data.payload.mouth_open || 0;
+            targetMouthForm = data.payload.mouth_form || 0;
+            
+            // Update UI Meter Bar
+            mouthMeter.style.width = (targetMouthOpen * 100) + '%';
+          }
+        } catch (err) {
+          console.error('Error parsing WebSocket message:', err);
+        }
+      };
+    }
+
+    connectWebSocket();
+  </script>
+</body>
+</html>

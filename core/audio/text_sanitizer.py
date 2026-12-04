@@ -34,8 +34,29 @@ def _format_rupiah_spoken(match: re.Match[str]) -> str:
     return f"{val} rupiah"
 
 
+_PHONETIC_CACHE_KEYS: tuple[str, ...] | None = None
+_PHONETIC_RE: re.Pattern[str] | None = None
+_PHONETIC_LOOKUP: dict[str, str] = {}
+
+
+def _apply_phonetic_map(text: str) -> str:
+    """Replace common English/Japanese livestream loanwords with Indonesian phonetic spelling."""
+    global _PHONETIC_CACHE_KEYS, _PHONETIC_RE, _PHONETIC_LOOKUP
+    phonetic_map: dict[str, str] = getattr(config, "TTS_PHONETIC_MAP", {})
+    if not phonetic_map:
+        return text
+    keys = tuple(phonetic_map.keys())
+    if _PHONETIC_CACHE_KEYS != keys or _PHONETIC_RE is None:
+        sorted_keys = sorted(phonetic_map.keys(), key=len, reverse=True)
+        pattern = r"\b(" + "|".join(re.escape(k) for k in sorted_keys) + r")\b"
+        _PHONETIC_RE = re.compile(pattern, re.IGNORECASE)
+        _PHONETIC_LOOKUP = {k.lower(): v for k, v in phonetic_map.items()}
+        _PHONETIC_CACHE_KEYS = keys
+    return _PHONETIC_RE.sub(lambda m: _PHONETIC_LOOKUP[m.group(0).lower()], text)
+
+
 def sanitize_for_tts(text: str) -> str:
-    """Normalize Indonesian prices, units, abbreviations, and symbols before TTS."""
+    """Normalize Indonesian prices, units, abbreviations, loanwords, and symbols before TTS."""
     cleaned = _URL_RE.sub("", text)
     cleaned = _MARKDOWN_RE.sub("", cleaned)
     cleaned = _EMOJI_AND_SYMBOLS_RE.sub("", cleaned)
@@ -46,4 +67,5 @@ def sanitize_for_tts(text: str) -> str:
     cleaned = _UNIT_GR_RE.sub(r"\1 gram", cleaned)
     for token, spoken in config.TTS_PRONUNCIATION_MAP.items():
         cleaned = re.sub(rf"\b{re.escape(token)}\b", spoken, cleaned)
+    cleaned = _apply_phonetic_map(cleaned)
     return " ".join(cleaned.split()).strip()

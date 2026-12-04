@@ -464,6 +464,90 @@ TTS_PRONUNCIATION_MAP: dict[str, str] = {
     "USB-C": "U S B C",
     "OBS": "layar siaran",
 }
+TTS_PHONETIC_MAP: dict[str, str] = {
+    "limited edition": "limited edisyen",
+    "rubber coaster": "raber koster",
+    "live shopping": "laif syoping",
+    "action figure": "eksyen figyur",
+    "acrylic stand": "akrilik sten",
+    "bubble wrap": "babel rep",
+    "best seller": "bes seler",
+    "free ongkir": "fri ongkir",
+    "live stream": "laif strim",
+    "round plate": "raun plet",
+    "merchandise": "mercendais",
+    "collectible": "kolektibel",
+    "collection": "koleksyen",
+    "flash sale": "flesh sel",
+    "art stream": "art strim",
+    "masterlise": "masterlais",
+    "blind box": "blain boks",
+    "check out": "cek aut",
+    "pre-order": "pri order",
+    "pre order": "pri order",
+    "thank you": "tengkyu",
+    "exclusive": "eksklusif",
+    "character": "karakter",
+    "streaming": "striming",
+    "unboxing": "anboksing",
+    "official": "ofisyel",
+    "original": "orijinal",
+    "sold out": "sold aut",
+    "last one": "las wan",
+    "checkout": "cek aut",
+    "discount": "diskon",
+    "cashback": "kesbek",
+    "paylater": "pei leter",
+    "shipping": "syiping",
+    "wishlist": "wislis",
+    "voucher": "focer",
+    "tumbler": "tambler",
+    "coaster": "koster",
+    "acrylic": "akrilik",
+    "display": "displei",
+    "special": "spesyel",
+    "request": "rikues",
+    "quality": "kualiti",
+    "packing": "peking",
+    "welcome": "welkam",
+    "figure": "figyur",
+    "stream": "strim",
+    "follow": "folo",
+    "review": "rifyu",
+    "random": "rendem",
+    "update": "apdet",
+    "series": "seris",
+    "design": "disain",
+    "detail": "ditel",
+    "cancel": "kensel",
+    "refund": "rifan",
+    "bestie": "besti",
+    "please": "plis",
+    "thanks": "tengs",
+    "ready": "redi",
+    "merch": "merc",
+    "prize": "prais",
+    "stock": "stok",
+    "share": "syer",
+    "gacha": "gaca",
+    "cover": "kafer",
+    "color": "kaler",
+    "style": "stail",
+    "sorry": "sori",
+    "live": "laif",
+    "sale": "sel",
+    "like": "laik",
+    "gift": "gif",
+    "chat": "cet",
+    "link": "ling",
+    "cart": "kart",
+    "size": "sais",
+    "cute": "kyut",
+    "cool": "kul",
+    "nice": "nais",
+    "guys": "gais",
+    "bye": "bai",
+}
 _TTS_DATA: dict = _PERSONA_DATA.get("tts") or {}
 PIPER_BINARY_PATH: str = os.environ.get("VILULU_PIPER_BIN", "")
 PIPER_MODEL_PATH: str = os.environ.get("VILULU_PIPER_MODEL", "")
@@ -475,8 +559,11 @@ F5_TTS_CKPT_PATH: Path = MODELS_DIR / "f5_tts_indo_v2.pt"
 F5_TTS_VOCAB_PATH: Path = MODELS_DIR / "vocab.txt"
 F5_TTS_REF_AUDIO_PATH: Path = Path(str(_TTS_DATA.get("ref_audio") or (MODELS_DIR / "ref_lulu.wav")))
 F5_TTS_REF_TEXT: str = str(_TTS_DATA.get("ref_text") or "Halo semuanya! Selamat datang di live shopping bareng aku, yuk kepoin hadiah keren hari ini!")
-F5_TTS_NFE_STEP: int = int(_TTS_DATA.get("nfe_step") or 16)
+F5_TTS_NFE_STEP: int = int(_TTS_DATA.get("nfe_step") or 24)
 F5_TTS_SPEED: float = float(_TTS_DATA.get("speed") or 1.0)
+F5_TTS_MAX_WORDS_PER_SEGMENT: int = int(_TTS_DATA.get("max_words_per_segment") or 14)
+F5_TTS_SEGMENT_PAUSE_MS: int = int(_TTS_DATA.get("segment_pause_ms") or 100)
+F5_TTS_SEGMENT_FADE_MS: int = int(_TTS_DATA.get("segment_fade_ms") or 15)
 
 FISH_SPEECH_DIR: Path = Path(os.environ.get("VILULU_FISH_SPEECH_DIR", r"C:\AI\fish-speech"))
 FISH_SPEECH_PYTHON_EXE: Path = FISH_SPEECH_DIR / ".venv" / "Scripts" / "python.exe"

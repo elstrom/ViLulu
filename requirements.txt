@@ -14,3 +14,4 @@ sounddevice
 uvicorn
 websockets
 pyyaml
+TikTokLive>=7.0.1

@@ -1,4 +1,4 @@
-"""VTube Studio Public WebSocket API client with token auth and exponential backoff."""
+'''VTube Studio Public WebSocket API client: single reader task, requestID routing, batched parameter injection.'''
 
 from __future__ import annotations
 
@@ -13,11 +13,13 @@ from core.scripts import config
 from core.engine.state_manager import StateManager
 from core.telemetry.logger import get_logger
 
-_log = get_logger("avatar.vts")
+_log = get_logger('avatar.vts')
+
+_RECOVERABLE = (ConnectionError, TimeoutError, WebSocketException, ValueError)
 
 
 class VTSClient:
-    """Persistent WebSocket client driving VTube Studio Live2D expressions and motions."""
+    '''Persistent WebSocket client. One reader task routes each response to its waiting request.'''
 
     def __init__(self, state: StateManager) -> None:
         self._state = state
@@ -26,106 +28,145 @@ class VTSClient:
         self._authenticated: bool = False
         self._token: str = config.VTS_AUTH_TOKEN
         if not self._token and config.VTS_TOKEN_FILE_PATH.exists():
-            self._token = config.VTS_TOKEN_FILE_PATH.read_text(encoding="utf-8").strip()
+            self._token = config.VTS_TOKEN_FILE_PATH.read_text(encoding='utf-8').strip()
         self._hotkey_ids: dict[str, str] = {}
         self._req_seq: int = 0
         self._runner_task: asyncio.Task[None] | None = None
+        self._reader_task: asyncio.Task[None] | None = None
+        self._pending: dict[str, asyncio.Future[dict[str, Any]]] = {}
         self._send_lock = asyncio.Lock()
 
     def _next_id(self) -> str:
         self._req_seq += 1
-        return f"vts_{self._req_seq}"
+        return f'vts_{self._req_seq}'
 
-    async def _request(self, message_type: str, data: dict[str, Any] | None = None) -> dict[str, Any]:
-        """Send one VTS JSON API request and read its matching response."""
-        if self._ws is None:
-            raise ConnectionError("VTS WebSocket is not connected")
-        payload = {
-            "apiName": "VTubeStudioPublicAPI",
-            "apiVersion": "1.0",
-            "requestID": self._next_id(),
-            "messageType": message_type,
-            "data": data or {},
+    def _envelope(self, message_type: str, data: dict[str, Any] | None = None) -> dict[str, Any]:
+        return {
+            'apiName': 'VTubeStudioPublicAPI',
+            'apiVersion': '1.0',
+            'requestID': self._next_id(),
+            'messageType': message_type,
+            'data': data or {},
         }
+
+    async def _send(self, payload: dict[str, Any]) -> None:
+        if self._ws is None:
+            raise ConnectionError('VTS WebSocket is not connected')
         async with self._send_lock:
             await self._ws.send(json.dumps(payload))
-            raw = await asyncio.wait_for(self._ws.recv(), timeout=config.VTS_CONNECT_TIMEOUT_SECONDS)
-        return json.loads(raw)
+
+    async def _request(self, message_type: str, data: dict[str, Any] | None = None) -> dict[str, Any]:
+        '''Send one request and wait for the response that carries the same requestID.'''
+        payload = self._envelope(message_type, data)
+        req_id = str(payload['requestID'])
+        fut: asyncio.Future[dict[str, Any]] = asyncio.get_running_loop().create_future()
+        self._pending[req_id] = fut
+        try:
+            await self._send(payload)
+            return await asyncio.wait_for(fut, timeout=config.VTS_CONNECT_TIMEOUT_SECONDS)
+        finally:
+            self._pending.pop(req_id, None)
+
+    async def _reader(self, ws: Any) -> None:
+        '''The only place that calls recv(). Unmatched messages (e.g. parameter injection replies) are dropped.'''
+        while True:
+            raw = await ws.recv()
+            try:
+                msg = json.loads(raw)
+            except ValueError:
+                continue
+            fut = self._pending.get(str(msg.get('requestID', '')))
+            if fut is not None and not fut.done():
+                fut.set_result(msg)
+
+    def _teardown_socket(self) -> None:
+        '''Sync cleanup run whenever the socket is gone: stop the reader and fail requests still waiting.'''
+        if self._reader_task is not None:
+            self._reader_task.cancel()
+            self._reader_task = None
+        for fut in list(self._pending.values()):
+            if not fut.done():
+                fut.set_exception(ConnectionError('VTS connection closed'))
+        self._pending.clear()
+        self._ws = None
+        self._authenticated = False
 
     async def _authenticate_and_sync_hotkeys(self) -> None:
-        """Authenticate using configured token (or request one) and cache model hotkeys."""
+        '''Authenticate using configured token (or request one) and cache model hotkeys.'''
         if not self._token:
             tok_resp = await self._request(
-                "AuthenticationTokenRequest",
+                'AuthenticationTokenRequest',
                 {
-                    "pluginName": config.VTS_PLUGIN_NAME,
-                    "pluginDeveloper": config.VTS_PLUGIN_DEVELOPER,
+                    'pluginName': config.VTS_PLUGIN_NAME,
+                    'pluginDeveloper': config.VTS_PLUGIN_DEVELOPER,
                 },
             )
-            self._token = str(tok_resp.get("data", {}).get("authenticationToken", ""))
+            self._token = str(tok_resp.get('data', {}).get('authenticationToken', ''))
             if self._token:
                 config.VTS_TOKEN_FILE_PATH.parent.mkdir(parents=True, exist_ok=True)
-                config.VTS_TOKEN_FILE_PATH.write_text(self._token, encoding="utf-8")
-                _log.info("Saved persistent VTube Studio auth token to %s", config.VTS_TOKEN_FILE_PATH)
+                config.VTS_TOKEN_FILE_PATH.write_text(self._token, encoding='utf-8')
+                _log.info('Saved persistent VTube Studio auth token to %s', config.VTS_TOKEN_FILE_PATH)
 
         if not self._token:
-            raise PermissionError("VTube Studio did not return an authenticationToken")
+            raise PermissionError('VTube Studio did not return an authenticationToken')
 
         auth_resp = await self._request(
-            "AuthenticationRequest",
+            'AuthenticationRequest',
             {
-                "pluginName": config.VTS_PLUGIN_NAME,
-                "pluginDeveloper": config.VTS_PLUGIN_DEVELOPER,
-                "authenticationToken": self._token,
+                'pluginName': config.VTS_PLUGIN_NAME,
+                'pluginDeveloper': config.VTS_PLUGIN_DEVELOPER,
+                'authenticationToken': self._token,
             },
         )
-        if not auth_resp.get("data", {}).get("authenticated", False):
-            raise PermissionError(f"VTS auth failed: {auth_resp}")
+        if not auth_resp.get('data', {}).get('authenticated', False):
+            raise PermissionError(f'VTS auth failed: {auth_resp}')
 
         self._authenticated = True
-        hk_resp = await self._request("HotkeysInCurrentModelRequest", {})
+        hk_resp = await self._request('HotkeysInCurrentModelRequest', {})
         self._hotkey_ids.clear()
-        for hk in hk_resp.get("data", {}).get("availableHotkeys", []):
-            name = str(hk.get("name", "")).strip()
-            hid = str(hk.get("hotkeyID", "")).strip()
+        for hk in hk_resp.get('data', {}).get('availableHotkeys', []):
+            name = str(hk.get('name', '')).strip()
+            hid = str(hk.get('hotkeyID', '')).strip()
             if name and hid:
                 self._hotkey_ids[name] = hid
-        _log.info("Authenticated VTube Studio (%d hotkeys cached)", len(self._hotkey_ids))
+        _log.info('Authenticated VTube Studio (%d hotkeys cached)', len(self._hotkey_ids))
 
     async def _connection_loop(self) -> None:
         delay = config.VTS_RECONNECT_INITIAL_SECONDS
         while self._running:
             try:
-                self._state.set_health("vts", "connecting")
+                self._state.set_health('vts', 'connecting')
                 async with websockets.connect(
                     config.VTS_WS_URL,
                     open_timeout=config.VTS_CONNECT_TIMEOUT_SECONDS,
                 ) as ws:
                     self._ws = ws
+                    self._reader_task = asyncio.create_task(self._reader(ws), name='vts_reader')
                     await self._authenticate_and_sync_hotkeys()
-                    self._state.set_health("vts", "connected")
+                    self._state.set_health('vts', 'connected')
                     delay = config.VTS_RECONNECT_INITIAL_SECONDS
                     while self._running:
                         await asyncio.sleep(2.0)
-                        await self._request("APIStateRequest", {})
+                        await self._request('APIStateRequest', {})
             except asyncio.CancelledError:
                 raise
-            except (OSError, TimeoutError, WebSocketException, PermissionError, ValueError) as exc:
-                self._ws = None
-                self._authenticated = False
-                self._state.set_health("vts", "disconnected")
-                _log.debug("VTS connection unavailable (%s); retry in %.1fs", exc, delay)
+            except (OSError, TimeoutError, WebSocketException, PermissionError, ValueError, ConnectionError) as exc:
+                self._teardown_socket()
+                self._state.set_health('vts', 'disconnected')
+                _log.debug('VTS connection unavailable (%s); retry in %.1fs', exc, delay)
                 await asyncio.sleep(delay)
                 delay = min(config.VTS_RECONNECT_MAX_SECONDS, delay * config.VTS_RECONNECT_MULTIPLIER)
+            finally:
+                self._teardown_socket()
 
     def start(self) -> None:
-        """Start background VTS WebSocket connection & auto-reconnect manager."""
+        '''Start background VTS WebSocket connection and auto-reconnect manager.'''
         if not self._running:
             self._running = True
-            self._runner_task = asyncio.create_task(self._connection_loop(), name="vts_ws")
+            self._runner_task = asyncio.create_task(self._connection_loop(), name='vts_ws')
 
     async def stop(self) -> None:
-        """Disconnect cleanly and cancel reconnect loop."""
+        '''Disconnect cleanly and cancel reconnect loop.'''
         self._running = False
         if self._runner_task is not None:
             self._runner_task.cancel()
@@ -138,18 +179,43 @@ class VTSClient:
             try:
                 await self._ws.close()
             except WebSocketException as exc:
-                _log.debug("Error closing VTS socket: %s", exc)
-            self._ws = None
-        self._state.set_health("vts", "disconnected")
+                _log.debug('Error closing VTS socket: %s', exc)
+        self._teardown_socket()
+        self._state.set_health('vts', 'disconnected')
 
     async def trigger_hotkey(self, hotkey_name: str) -> bool:
-        """Trigger a VTube Studio hotkey by mapped name or cached hotkeyID."""
+        '''Trigger a VTube Studio hotkey by mapped name or cached hotkeyID.'''
         if not self._authenticated or self._ws is None:
             return False
         hotkey_id = self._hotkey_ids.get(hotkey_name, hotkey_name)
         try:
-            resp = await self._request("HotkeyTriggerRequest", {"hotkeyID": hotkey_id})
-            return resp.get("messageType") == "HotkeyTriggerResponse"
-        except (ConnectionError, TimeoutError, WebSocketException, ValueError) as exc:
-            _log.warning("VTS trigger_hotkey(%s) failed: %s", hotkey_name, exc)
+            resp = await self._request('HotkeyTriggerRequest', {'hotkeyID': hotkey_id})
+            return resp.get('messageType') == 'HotkeyTriggerResponse'
+        except _RECOVERABLE as exc:
+            _log.warning('VTS trigger_hotkey(%s) failed: %s', hotkey_name, exc)
+            return False
+
+    async def inject_mouth_open(self, value: float) -> bool:
+        '''Legacy single-parameter injection. MotionDirector.send_parameters should be used instead.'''
+        return await self.send_parameters({'ParamMouthOpenY': max(0.0, min(1.0, float(value)))})
+
+    async def send_parameters(self, values: dict[str, float]) -> bool:
+        '''Fire-and-forget batched injection: one InjectParameterDataRequest carries all parameters for a tick.
+
+        Replies are not awaited. The reader task discards them because no request is waiting on their requestID.
+        '''
+        if not self._authenticated or self._ws is None:
+            return False
+        payload = self._envelope(
+            'InjectParameterDataRequest',
+            {
+                'faceFound': True,
+                'parameterValues': [{'id': name, 'value': float(val)} for name, val in values.items()],
+            },
+        )
+        try:
+            await self._send(payload)
+            return True
+        except _RECOVERABLE as exc:
+            _log.debug('VTS parameter injection failed: %s', exc)
             return False

@@ -1,0 +1,1183 @@
+{
+  "current_scene": "Main Host",
+  "current_program_scene": "Main Host",
+  "scene_order": [
+    {
+      "name": "Main Host"
+    },
+    {
+      "name": "Product Table Cam"
+    },
+    {
+      "name": "Product Spotlight"
+    },
+    {
+      "name": "Flash Sale"
+    },
+    {
+      "name": "BRB Screen"
+    }
+  ],
+  "name": "ViLulu_LiveShopping_9x16",
+  "sources": [
+    {
+      "id": "wasapi_input_capture",
+      "versioned_id": "wasapi_input_capture",
+      "name": "Lulu_TTS_VBCable",
+      "uuid": "29858c55-0b48-4953-8441-0ddaffbfee5b",
+      "settings": {
+        "device_id": "CABLE Output (VB-Audio Virtual Cable)",
+        "use_device_timing": false
+      },
+      "mixers": 1,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "filters": []
+    },
+    {
+      "id": "ffmpeg_source",
+      "versioned_id": "ffmpeg_source",
+      "name": "SFX_Banner_Pop",
+      "uuid": "340ef493-d8a3-4165-9535-5c1a11574b1c",
+      "settings": {
+        "local_file": "C:/AI/ViLulu/assets/sfx/banner_pop.wav",
+        "looping": false,
+        "restart_on_activate": true,
+        "close_when_inactive": true
+      },
+      "mixers": 2,
+      "sync": 0,
+      "flags": 0,
+      "volume": 0.65,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "monitoring_type": 0
+    },
+    {
+      "id": "dshow_input",
+      "versioned_id": "dshow_input",
+      "name": "Lulu_Cam_Meja",
+      "uuid": "e650eb17-5cac-4e62-960c-123fcca33199",
+      "settings": {
+        "video_device_id": "LRCP USB2.0",
+        "resolution": "1920x1080",
+        "hw_decode": true,
+        "flip_vertically": false,
+        "flip_horizontally": false,
+        "deactivate_when_not_visible": true
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": true
+    },
+    {
+      "id": "text_gdiplus",
+      "versioned_id": "text_gdiplus_v3",
+      "name": "Camera_Offline_Placeholder",
+      "uuid": "ebe0c87d-b3be-47f6-8f32-1ea6cbf9d0a9",
+      "settings": {
+        "text": "📷 Kamera Meja Belum Terhubung\nPeriksa kabel USB kamera LRCP USB2.0",
+        "font": {
+          "face": "Segoe UI",
+          "size": 52,
+          "style": "Bold"
+        },
+        "align": "center",
+        "valign": "center",
+        "extents": true,
+        "extents_w": 1080,
+        "extents_h": 1920,
+        "extents_wrap": true,
+        "color": 4294967295,
+        "bk_color": 4279242768,
+        "bk_opacity": 255
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": true
+    },
+    {
+      "id": "game_capture",
+      "versioned_id": "game_capture",
+      "name": "Lulu_Avatar_VTubeStudio",
+      "uuid": "f0cddc75-7c6f-4ab8-8489-7a8852e9dba4",
+      "settings": {
+        "capture_mode": "window",
+        "window": "VTube Studio:UnityWndClass:VTube Studio.exe",
+        "allow_transparency": true,
+        "limit_framerate": true,
+        "capture_cursor": false,
+        "anti_cheat_hook": true
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": true
+    },
+    {
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "name": "Lulu_Avatar_WebFallback",
+      "uuid": "014c70b6-2452-437f-afb2-68e1e1b5f264",
+      "settings": {
+        "url": "http://127.0.0.1:8090/live2d_viewer.html",
+        "width": 1080,
+        "height": 1920,
+        "fps": 60,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "shutdown": false,
+        "restart_when_active": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": true
+    },
+    {
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "name": "ViLulu_Promo_Overlay",
+      "uuid": "fbdbba94-9c0b-434b-8be1-b684051ca3c8",
+      "settings": {
+        "url": "http://127.0.0.1:8090/overlay",
+        "width": 1080,
+        "height": 1920,
+        "fps": 60,
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
+        "shutdown": false,
+        "restart_when_active": false,
+        "webpage_control_level": 1
+      },
+      "mixers": 2,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false
+    },
+    {
+      "id": "color_source",
+      "versioned_id": "color_source_v3",
+      "name": "Stage_Backdrop_Gradient",
+      "uuid": "d3247fc0-da03-4f86-b434-8b3826b0511b",
+      "settings": {
+        "color": 4280424235,
+        "width": 1080,
+        "height": 1920
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": true
+    },
+    {
+      "id": "image_source",
+      "versioned_id": "image_source",
+      "name": "Spotlight_Product_Frame",
+      "uuid": "0d14157a-9fbd-4053-a88e-b4a440c1d512",
+      "settings": {
+        "file": "C:/AI/ViLulu/assets/overlay_media/default_product.svg"
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": true
+    },
+    {
+      "id": "text_gdiplus",
+      "versioned_id": "text_gdiplus_v3",
+      "name": "FlashSale_Ticker_Text",
+      "uuid": "bda3d8d0-89ca-4e4e-9f43-ddace64760de",
+      "settings": {
+        "text": "⚡ FLASH SALE LIVE! Cek Etalase Sekarang — Stok Terbatas! ⚡",
+        "font": {
+          "face": "Segoe UI",
+          "size": 44,
+          "style": "Bold"
+        },
+        "color": 4294967295,
+        "bk_color": 4279834879,
+        "bk_opacity": 210
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": true
+    },
+    {
+      "id": "text_gdiplus",
+      "versioned_id": "text_gdiplus_v3",
+      "name": "BRB_Status_Text",
+      "uuid": "91e755e4-446c-4ec1-b4b8-7ee312fc217a",
+      "settings": {
+        "text": "Lulu Sebentar Ya Kak! ☕\nSiaran Live Shopping Segera Kembali...",
+        "font": {
+          "face": "Segoe UI",
+          "size": 54,
+          "style": "Bold"
+        },
+        "align": "center",
+        "valign": "center",
+        "color": 4294967295
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": true
+    },
+    {
+      "id": "scene",
+      "versioned_id": "scene",
+      "name": "Main Host",
+      "uuid": "da9d63e9-bb15-446c-98a2-397d1948e737",
+      "settings": {
+        "id_counter": 7,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Stage_Backdrop_Gradient",
+            "source_uuid": "d3247fc0-da03-4f86-b434-8b3826b0511b",
+            "id": 1,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Lulu_TTS_VBCable",
+            "source_uuid": "29858c55-0b48-4953-8441-0ddaffbfee5b",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "SFX_Banner_Pop",
+            "source_uuid": "340ef493-d8a3-4165-9535-5c1a11574b1c",
+            "id": 3,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Lulu_Avatar_WebFallback",
+            "source_uuid": "014c70b6-2452-437f-afb2-68e1e1b5f264",
+            "id": 4,
+            "visible": false,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 40.0,
+              "y": 180.0
+            },
+            "scale": {
+              "x": 0.92,
+              "y": 0.92
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Lulu_Avatar_VTubeStudio",
+            "source_uuid": "f0cddc75-7c6f-4ab8-8489-7a8852e9dba4",
+            "id": 5,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 40.0,
+              "y": 180.0
+            },
+            "scale": {
+              "x": 0.92,
+              "y": 0.92
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "ViLulu_Promo_Overlay",
+            "source_uuid": "fbdbba94-9c0b-434b-8be1-b684051ca3c8",
+            "id": 6,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false
+    },
+    {
+      "id": "scene",
+      "versioned_id": "scene",
+      "name": "Product Table Cam",
+      "uuid": "3d535a6e-d436-4067-a6ff-a4c515c29d46",
+      "settings": {
+        "id_counter": 9,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Stage_Backdrop_Gradient",
+            "source_uuid": "d3247fc0-da03-4f86-b434-8b3826b0511b",
+            "id": 1,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Camera_Offline_Placeholder",
+            "source_uuid": "ebe0c87d-b3be-47f6-8f32-1ea6cbf9d0a9",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Lulu_Cam_Meja",
+            "source_uuid": "e650eb17-5cac-4e62-960c-123fcca33199",
+            "id": 3,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 3,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 1080,
+              "y": 1920
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Lulu_Avatar_WebFallback",
+            "source_uuid": "014c70b6-2452-437f-afb2-68e1e1b5f264",
+            "id": 4,
+            "visible": false,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 40.0,
+              "y": 1240.0
+            },
+            "scale": {
+              "x": 0.42,
+              "y": 0.42
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Lulu_Avatar_VTubeStudio",
+            "source_uuid": "f0cddc75-7c6f-4ab8-8489-7a8852e9dba4",
+            "id": 5,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 40.0,
+              "y": 1240.0
+            },
+            "scale": {
+              "x": 0.42,
+              "y": 0.42
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Lulu_TTS_VBCable",
+            "source_uuid": "29858c55-0b48-4953-8441-0ddaffbfee5b",
+            "id": 6,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "SFX_Banner_Pop",
+            "source_uuid": "340ef493-d8a3-4165-9535-5c1a11574b1c",
+            "id": 7,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "ViLulu_Promo_Overlay",
+            "source_uuid": "fbdbba94-9c0b-434b-8be1-b684051ca3c8",
+            "id": 8,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false
+    },
+    {
+      "id": "scene",
+      "versioned_id": "scene",
+      "name": "Product Spotlight",
+      "uuid": "0c1d1167-61c6-493b-b1ee-6eae04dff041",
+      "settings": {
+        "id_counter": 8,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Stage_Backdrop_Gradient",
+            "source_uuid": "d3247fc0-da03-4f86-b434-8b3826b0511b",
+            "id": 1,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Lulu_TTS_VBCable",
+            "source_uuid": "29858c55-0b48-4953-8441-0ddaffbfee5b",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "SFX_Banner_Pop",
+            "source_uuid": "340ef493-d8a3-4165-9535-5c1a11574b1c",
+            "id": 3,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Lulu_Avatar_WebFallback",
+            "source_uuid": "014c70b6-2452-437f-afb2-68e1e1b5f264",
+            "id": 4,
+            "visible": false,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 460.0,
+              "y": 820.0
+            },
+            "scale": {
+              "x": 0.58,
+              "y": 0.58
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Spotlight_Product_Frame",
+            "source_uuid": "0d14157a-9fbd-4053-a88e-b4a440c1d512",
+            "id": 5,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 140.0,
+              "y": 220.0
+            },
+            "scale": {
+              "x": 1.25,
+              "y": 1.25
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Lulu_Avatar_VTubeStudio",
+            "source_uuid": "f0cddc75-7c6f-4ab8-8489-7a8852e9dba4",
+            "id": 6,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 460.0,
+              "y": 820.0
+            },
+            "scale": {
+              "x": 0.58,
+              "y": 0.58
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "ViLulu_Promo_Overlay",
+            "source_uuid": "fbdbba94-9c0b-434b-8be1-b684051ca3c8",
+            "id": 7,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false
+    },
+    {
+      "id": "scene",
+      "versioned_id": "scene",
+      "name": "Flash Sale",
+      "uuid": "9259a3a1-6582-4512-9371-5dd981823c45",
+      "settings": {
+        "id_counter": 8,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Stage_Backdrop_Gradient",
+            "source_uuid": "d3247fc0-da03-4f86-b434-8b3826b0511b",
+            "id": 1,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Lulu_TTS_VBCable",
+            "source_uuid": "29858c55-0b48-4953-8441-0ddaffbfee5b",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "SFX_Banner_Pop",
+            "source_uuid": "340ef493-d8a3-4165-9535-5c1a11574b1c",
+            "id": 3,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Lulu_Avatar_WebFallback",
+            "source_uuid": "014c70b6-2452-437f-afb2-68e1e1b5f264",
+            "id": 4,
+            "visible": false,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 60.0,
+              "y": 260.0
+            },
+            "scale": {
+              "x": 0.85,
+              "y": 0.85
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "FlashSale_Ticker_Text",
+            "source_uuid": "bda3d8d0-89ca-4e4e-9f43-ddace64760de",
+            "id": 5,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 60.0,
+              "y": 90.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "Lulu_Avatar_VTubeStudio",
+            "source_uuid": "f0cddc75-7c6f-4ab8-8489-7a8852e9dba4",
+            "id": 6,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 60.0,
+              "y": 260.0
+            },
+            "scale": {
+              "x": 0.85,
+              "y": 0.85
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "ViLulu_Promo_Overlay",
+            "source_uuid": "fbdbba94-9c0b-434b-8be1-b684051ca3c8",
+            "id": 7,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false
+    },
+    {
+      "id": "scene",
+      "versioned_id": "scene",
+      "name": "BRB Screen",
+      "uuid": "1dc01735-28fc-4082-b963-a8fe4323cf4f",
+      "settings": {
+        "id_counter": 3,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Stage_Backdrop_Gradient",
+            "source_uuid": "d3247fc0-da03-4f86-b434-8b3826b0511b",
+            "id": 1,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          },
+          {
+            "name": "BRB_Status_Text",
+            "source_uuid": "91e755e4-446c-4ec1-b4b8-7ee312fc217a",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 120.0,
+              "y": 820.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false
+    }
+  ],
+  "transitions": [
+    {
+      "id": "fade_transition",
+      "name": "Smooth Fade",
+      "settings": {}
+    }
+  ],
+  "current_transition": "Smooth Fade",
+  "transition_duration": 250
+}

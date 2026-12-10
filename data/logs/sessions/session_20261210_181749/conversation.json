@@ -1,0 +1,112 @@
+{
+  "session_id": "session_20261210_181749",
+  "updated_at": "2026-12-10T18:20:33.594192+07:00",
+  "total_turns": 3,
+  "turns": [
+    {
+      "timestamp": "2026-12-10T18:18:43.367899+07:00",
+      "task_id": "task-000001",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Wah, pada lagi santai banget ya kayaknya? Sini-sini merapat, jangan cuma jadi silent reader aja dong... Kalian lagi pada ngapain nih? Lagi rebahan, sambil ngopi, atau lagi nungguin sesuatu? Cerita dong di kolom chat, biar obrolan kita makin seru dan rame!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000001",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3381.92,
+        "ttfa_ms": 15812.89,
+        "total_turn_ms": 38855.62,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.23,
+          "tts_first_chunk_ms": 12430.76
+        },
+        "marks": {
+          "ttft": 3381.92,
+          "ttfa": 15812.89,
+          "total_turn": 38855.62
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-10T18:19:39.198762+07:00",
+      "task_id": "task-000002",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Eh, masih pada betah jadi penonton setia di balik layar nih? Sini-sini keluar dulu, ngobrol bareng aku! Kalian biasanya kalau lagi santai kayak gini lebih milih rebahan sambil scroll medsos, atau maraton nonton series favorit? Yuk, spill kebiasaan santai kalian di chat!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000002",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3339.97,
+        "ttfa_ms": 14955.39,
+        "total_turn_ms": 40743.38,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.93,
+          "tts_first_chunk_ms": 11615.11
+        },
+        "marks": {
+          "ttft": 3339.97,
+          "ttfa": 14955.39,
+          "total_turn": 40743.38
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-10T18:20:33.594163+07:00",
+      "task_id": "task-000003",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Masih belum ada yang bersuara nih... Lagi pada asyik apa sih di balik layar? Coba deh kasih tanda kehidupan di kolom komentar, mau say hi kek, mau curhat dikit kek, atau lempar tebak-tebakan receh juga ayo! Aku siap nemenin obrolan santai kalian kapan aja.",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000003",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3785.04,
+        "ttfa_ms": 15180.69,
+        "total_turn_ms": 39085.93,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.6,
+          "tts_first_chunk_ms": 11395.39
+        },
+        "marks": {
+          "ttft": 3785.04,
+          "ttfa": 15180.69,
+          "total_turn": 39085.93
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

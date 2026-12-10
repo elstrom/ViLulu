@@ -557,7 +557,14 @@ F5_TTS_MODEL_NAME: str = "F5TTS_v1_Base"
 MODELS_DIR: Path = ASSETS_DIR / "models" if (ASSETS_DIR / "models").exists() else PROJECT_ROOT / "models"
 F5_TTS_CKPT_PATH: Path = MODELS_DIR / "f5_tts_indo_v2.pt"
 F5_TTS_VOCAB_PATH: Path = MODELS_DIR / "vocab.txt"
-F5_TTS_REF_AUDIO_PATH: Path = Path(str(_TTS_DATA.get("ref_audio") or (MODELS_DIR / "ref_lulu.wav")))
+_configured_ref_audio = Path(str(_TTS_DATA.get("ref_audio") or ""))
+if not _configured_ref_audio.is_absolute():
+    _configured_ref_audio = PROJECT_ROOT / _configured_ref_audio
+F5_TTS_REF_AUDIO_PATH: Path = (
+    _configured_ref_audio
+    if _configured_ref_audio.exists()
+    else MODELS_DIR / "new_zeta.wav"
+)
 F5_TTS_REF_TEXT: str = str(_TTS_DATA.get("ref_text") or "Halo semuanya! Selamat datang di live shopping bareng aku, yuk kepoin hadiah keren hari ini!")
 F5_TTS_NFE_STEP: int = int(_TTS_DATA.get("nfe_step") or 24)
 F5_TTS_SPEED: float = float(_TTS_DATA.get("speed") or 1.0)
@@ -653,6 +660,7 @@ OBS_RECONNECT_MAX_SECONDS: float = 30.0
 OBS_RECONNECT_MULTIPLIER: float = 2.0
 OBS_SCENE_NAMES: tuple[str, ...] = (
     "Main Host",
+    "Product Table Cam",
     "Product Spotlight",
     "Flash Sale",
     "BRB Screen",
@@ -663,7 +671,7 @@ OVERLAY_MAX_PIN_DURATION_SECONDS: int = 120
 # ---------------------------------------------------------------------------
 # Stream Chat Bridge Configuration (TikTok, YouTube, Twitch, Mock)
 # ---------------------------------------------------------------------------
-STREAM_ACTIVE_PLATFORMS: tuple[str, ...] = ("mock",)
+STREAM_ACTIVE_PLATFORMS: tuple[str, ...] = ("tiktok",)
 TIKTOK_UNIQUE_ID: str = os.environ.get("VILULU_TIKTOK_UNIQUE_ID", "")
 TIKTOK_POLL_INTERVAL_SECONDS: float = 2.0
 TIKTOK_LIKE_BURST_THRESHOLD: int = 15
@@ -699,3 +707,4 @@ WEB_SERVER_PORT: int = int(os.environ.get("VILULU_WEB_PORT", "8088"))
 WEB_DASHBOARD_PUSH_INTERVAL_SECONDS: float = 0.5
 WEB_RECENT_CHAT_LOG_LIMIT: int = 50
 WEB_RECENT_AUDIT_LOG_LIMIT: int = 30
+

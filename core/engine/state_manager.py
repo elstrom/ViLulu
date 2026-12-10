@@ -51,7 +51,7 @@ class StateManager:
     last_lulu_speech_text: str = ""
     component_health: dict[str, str] = field(
         default_factory=lambda: {
-            "ollama": "initializing",
+            "llm": "initializing",
             "rag": "initializing",
             "audio": "initializing",
             "vts": "disconnected",

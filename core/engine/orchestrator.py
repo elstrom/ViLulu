@@ -9,6 +9,10 @@ from typing import Any
 
 from core.scripts import config
 from core.audio import AudioPhraseCache, AudioRouter, AdaptiveTextChunker, TTSEngineBase, create_tts_engine
+from core.avatar import VTSClient
+from core.obs import OBSClient
+from core.tools import AvatarToolbox, OBSToolbox
+from core.agent.live2d_bridge import broadcast_event, calculate_rms_amplitude
 from core.engine.chat_queue import ChatPriorityQueue
 from core.engine.event_bus import EventBus
 from core.engine.events import ChatEvent, QueuedTask, ToolCallRequest
@@ -59,11 +63,11 @@ class ViLuluOrchestrator:
         self.memory = SessionMemory()
         self.prompt_builder = KVCachePromptBuilder()
         if ollama_client is not None:
-            self.ollama = ollama_client
+            self.llm = ollama_client
         elif config.LLM_PROVIDER == 'gemini_web':
-            self.ollama = GeminiWebRelayClient()
+            self.llm = GeminiWebRelayClient()
         else:
-            self.ollama = OllamaStreamingClient()
+            self.llm = OllamaStreamingClient()
         self.tool_router = AsyncToolRouter(self.analytics)
 
         self.tts_engine = tts_engine or create_tts_engine(config.TTS_ACTIVE_ENGINE)
@@ -74,9 +78,20 @@ class ViLuluOrchestrator:
         )
         self.phrase_cache = AudioPhraseCache()
         self.audio_router = audio_router or AudioRouter(self.state)
+        self.vts_client = VTSClient(self.state)
+        from core.avatar.motion_director import MotionDirector
+        self.motion_director = MotionDirector(self.vts_client)
+        self.obs_client = OBSClient(self.state)
 
         self.overlay_hub = OverlayBroadcastHub()
-        self.audio_router.set_pcm_listener(self.overlay_hub.broadcast_audio_pcm)
+        async def _audio_listener(pcm_bytes: bytes, sample_rate: int) -> None:
+            await self.overlay_hub.broadcast_audio_pcm(pcm_bytes, sample_rate)
+            amplitude = calculate_rms_amplitude(pcm_bytes)
+            await broadcast_event("lip_sync", {"mouth_open": amplitude, "mouth_form": 0.0})
+            if self._enable_external_ws:
+                self.motion_director.feed_pcm(pcm_bytes, sample_rate)
+
+        self.audio_router.set_pcm_listener(_audio_listener)
 
         self.product_tools = ProductToolbox(self.retriever)
         self.external_tools = ExternalToolbox()
@@ -103,6 +118,12 @@ class ViLuluOrchestrator:
         self.tool_router.register("web_search", self.external_tools.web_search)
         self.tool_router.register("search_anime", self.external_tools.search_anime)
         self.tool_router.register("curl_request", self.external_tools.curl_request)
+        self.avatar_tools = AvatarToolbox(self.state, self.vts_client)
+        self.obs_tools = OBSToolbox(self.retriever, self.state, self.obs_client, self.overlay_hub)
+        self.tool_router.register("trigger_expression", self.avatar_tools.trigger_expression)
+        self.tool_router.register("play_animation", self.avatar_tools.play_animation)
+        self.tool_router.register("change_obs_scene", self.obs_tools.change_obs_scene)
+        self.tool_router.register("pin_product_banner", self.obs_tools.pin_product_banner)
 
     async def start(self, start_workers: bool = True, wait_warmup: bool = False) -> None:
         """Start background services, caches, bridges, and main pipeline worker."""
@@ -114,16 +135,20 @@ class ViLuluOrchestrator:
         self.phrase_cache.load_from_disk()
         self.audio_router.start()
         self.catalog_sync.start()
+        if self._enable_external_ws:
+            self.vts_client.start()
+            self.motion_director.start()
+            self.obs_client.start()
 
-        ok, latency_ms, _models = await self.ollama.check_health()
+        ok, latency_ms, _models = await self.llm.check_health()
         if ok:
-            self.state.set_health("ollama", f"connected ({latency_ms} ms)")
+            self.state.set_health("llm", f"{config.LLM_PROVIDER} connected ({latency_ms} ms)")
             if wait_warmup:
-                await self._prewarm_ollama_safe()
+                await self._prewarm_llm_safe()
             else:
-                asyncio.create_task(self._prewarm_ollama_safe(), name="ollama_prewarm")
+                asyncio.create_task(self._prewarm_llm_safe(), name="llm_prewarm")
         else:
-            self.state.set_health("ollama", "unreachable")
+            self.state.set_health("llm", f"{config.LLM_PROVIDER} unreachable")
 
         if wait_warmup:
             await self.tts_engine.warm_up()
@@ -142,13 +167,13 @@ class ViLuluOrchestrator:
             self._dashboard_push_task = asyncio.create_task(self._dashboard_loop(), name="dashboard_push")
         _log.info("%s orchestrator started", config.APP_TITLE)
 
-    async def _prewarm_ollama_safe(self) -> None:
+    async def _prewarm_llm_safe(self) -> None:
         try:
-            ms = await self.ollama.prewarm()
-            self.state.set_health("ollama", f"warm ({ms} ms)")
+            ms = await self.llm.prewarm()
+            self.state.set_health("llm", f"{config.LLM_PROVIDER} warm ({ms} ms)")
         except Exception as exc:
-            _log.warning("Ollama prewarm warning: %s", exc)
-            self.state.set_health("ollama", "degraded")
+            _log.warning("LLM prewarm warning (%s): %s", config.LLM_PROVIDER, exc)
+            self.state.set_health("llm", f"{config.LLM_PROVIDER} degraded")
 
     async def stop(self) -> None:
         """Gracefully stop workers, bridges, WebSocket clients, and audio router."""
@@ -166,12 +191,16 @@ class ViLuluOrchestrator:
 
         for bridge in self.bridges.values():
             await bridge.stop()
+        if self._enable_external_ws:
+            await self.motion_director.stop()
+            await self.vts_client.stop()
+            await self.obs_client.stop()
         await self.catalog_sync.stop()
         await self.audio_router.stop()
         await self.tts_engine.aclose()
         if self.fallback_tts is not None:
             await self.fallback_tts.aclose()
-        await self.ollama.aclose()
+        await self.llm.aclose()
         _log.info("%s orchestrator stopped cleanly", config.APP_TITLE)
 
     async def ingest_event(self, event: ChatEvent) -> dict[str, Any]:
@@ -475,12 +504,13 @@ class ViLuluOrchestrator:
                     round_all_calls: list[ToolCallRequest] = []
 
                     try:
-                        async for ev in self.ollama.stream_chat(messages, config.TOOLS_SCHEMA):
+                        async for ev in self.llm.stream_chat(messages, config.TOOLS_SCHEMA):
                             if ev.kind == "token":
                                 if span.ttft_ms is None:
                                     span.mark_ttft()
                                 first_token_event.set()
                                 round_text_parts.append(ev.text)
+                                self.motion_director.feed_text("".join(round_text_parts))
                                 if not config.TTS_WHOLE_RESPONSE_MODE:
                                     for ready_clause in chunker.feed(ev.text):
                                         await clause_queue.put(ready_clause)
@@ -497,7 +527,7 @@ class ViLuluOrchestrator:
                                     else:
                                         pending_data_calls.append(tc)
                     except Exception as llm_exc:
-                        _log.error("[FALLBACK] Ollama endpoint error (%r); skipping hardcoded text fallback", llm_exc)
+                        _log.error("[FALLBACK] %s backend error (%r); skipping hardcoded text fallback", config.LLM_PROVIDER, llm_exc)
                         first_token_event.set()
                         break
 

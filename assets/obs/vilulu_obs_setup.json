@@ -1,0 +1,85 @@
+{
+  "project": "ViLulu",
+  "version": "1.0.0",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "aspect_ratio": "9:16"
+  },
+  "websocket": {
+    "url": "ws://127.0.0.1:4455",
+    "host": "127.0.0.1",
+    "port": 4455,
+    "password_configured": false,
+    "password_written_to_disk": false,
+    "note": "Samakan port dan password dengan OBS: Tools > WebSocket Server Settings. Jika VILULU_OBS_WS_PASSWORD diisi, aktifkan Enable Authentication di OBS dan ketik password yang sama; file ini sengaja tidak menyimpan password.",
+    "scenes": [
+      "Main Host",
+      "Product Table Cam",
+      "Product Spotlight",
+      "Flash Sale",
+      "BRB Screen"
+    ]
+  },
+  "camera": {
+    "source_name": "Lulu_Cam_Meja",
+    "device_name": "LRCP USB2.0",
+    "scene": "Product Table Cam",
+    "source_resolution": "1920x1080",
+    "transform": {
+      "mode": "bounds_scale_outer_cover",
+      "bounds_type": 3,
+      "bounds_width": 1080,
+      "bounds_height": 1920,
+      "bounds_align": "center"
+    },
+    "fallback": {
+      "placeholder_source": "Camera_Offline_Placeholder",
+      "note": "Placeholder berada di belakang kamera; otomatis terlihat jika LRCP USB2.0 tidak terdeteksi."
+    },
+    "deactivate_when_not_visible": true
+  },
+  "overlay": {
+    "browser_source_name": "ViLulu_Promo_Overlay",
+    "url": "http://127.0.0.1:8090/overlay",
+    "default_pin_duration_seconds": 20,
+    "max_pin_duration_seconds": 120
+  },
+  "audio_routing": {
+    "tts_capture_source": "Lulu_TTS_VBCable",
+    "preferred_keywords": [
+      "CABLE Input",
+      "VB-Audio"
+    ],
+    "tts_sample_rate": 24000,
+    "obs_sample_rate": 48000,
+    "monitoring": "off",
+    "filters": "none",
+    "note": "ViLulu memutar TTS 24 kHz mono ke CABLE Input; OBS hanya menangkap CABLE Output tanpa filter dan tanpa monitoring agar tidak dobel/pecah. Set format CABLE Input & CABLE Output di Windows ke 48000 Hz.",
+    "track_1": "Lulu Voice Only (Stream + LipSync Isolated)",
+    "track_2": "Overlay & Banner SFX"
+  },
+  "avatar": {
+    "renderer": "vtube_studio",
+    "vts_ws_url": "ws://127.0.0.1:8001",
+    "fallback_source": "Lulu_Avatar_WebFallback",
+    "fallback_note": "Jika window VTube Studio belum siap, aktifkan Lulu_Avatar_WebFallback di panel Sources (posisinya tepat di bawah VTS).",
+    "expressions": {
+      "happy": "Expr_Happy",
+      "surprised": "Expr_Surprised",
+      "thinking": "Expr_Thinking",
+      "explaining": "Expr_Explaining"
+    },
+    "motions": {
+      "wave_hand": "Motion_WaveHand",
+      "point_banner": "Motion_PointBanner",
+      "nod_agree": "Motion_NodAgree",
+      "heart_pose": "Motion_HeartPose"
+    }
+  },
+  "chat_bridge": {
+    "tiktok_enabled": true,
+    "tiktok_unique_id_configured": true
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "server_enabled": true,
+  "server_port": 4455,
+  "server_password": "",
+  "auth_required": false,
+  "alerts_enabled": false
+}

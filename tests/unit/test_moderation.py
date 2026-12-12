@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import time
 
-import config
-from src.moderation import InputModerationFilter, OutputModerationGuard
+from core.scripts import config
+from core.moderation import InputModerationFilter, OutputModerationGuard
 
 
 def test_input_filter_allows_valid_buyer_queries_under_5ms() -> None:

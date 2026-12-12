@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 import pytest
 
-import config
-from src.audio.text_sanitizer import sanitize_for_tts
-from src.stream_bridge.tiktok_client import TikTokChatBridge
-from src.telemetry.session_logger import SessionFileLogger
+from core.scripts import config
+from core.audio.text_sanitizer import sanitize_for_tts
+from core.stream_bridge.tiktok_client import TikTokChatBridge
+from core.telemetry.session_logger import SessionFileLogger
 
 
 def test_tts_text_sanitizer_normalizes_rupiah_units_and_abbreviations() -> None:

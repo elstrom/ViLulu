@@ -1,367 +1,199 @@
-[2026-12-10 19:01:09] [INFO] [ViLulu.control_hub] [SERVER_START] Menyiapkan ViLulu pipeline pada 127.0.0.1:8090...
-[2026-12-10 19:01:09] [INFO] [ViLulu.control_hub] [SPAWN] ViLulu main.py berjalan (PID=30820) pada http://127.0.0.1:8090/dashboard
-[2026-12-10 19:01:13] [INFO] [ViLulu.control_hub] [TUNNEL_OK] Cloudflare Tunnel aktif -> https://delta.lulabid.com/dashboard (log: cloudflared.log)
-[2026-12-10 19:01:18] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261210_190118
-[2026-12-10 19:01:18] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
-[2026-12-10 19:01:18] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
-[2026-12-10 19:01:18] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:8090/dashboard (Tekan Ctrl+R untuk Restart)
-[2026-12-10 19:01:18] [INFO] [ViLulu.audio.phrase_cache] Loaded 6/6 pre-rendered audio phrases into RAM
-[2026-12-10 19:01:18] [INFO] [ViLulu.audio.router] AudioRouter active on device [5] CABLE Input (VB-Audio Virtual C
-[2026-12-10 19:01:18] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [5] CABLE Input (VB-Audio Virtual C
-[2026-12-10 19:01:18] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
-[2026-12-10 19:01:18] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:01:18] [INFO] [ViLulu.obs.client] Connected & identified with OBS WebSocket v5 at ws://127.0.0.1:4455
-[2026-12-10 19:01:18] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:01:19] [INFO] [ViLulu.control_hub] ============================================================
-[2026-12-10 19:01:19] [INFO] [ViLulu.control_hub] [READY] ViLulu AI Live Stream Shopping Agent SIAP!
-[2026-12-10 19:01:19] [INFO] [ViLulu.control_hub]    Dashboard  : http://127.0.0.1:8090/dashboard
-[2026-12-10 19:01:19] [INFO] [ViLulu.control_hub]    Public URL : https://delta.lulabid.com/dashboard
-[2026-12-10 19:01:19] [INFO] [ViLulu.control_hub]    LLM / TTS  : gemma2:latest | f5_tts
-[2026-12-10 19:01:19] [INFO] [ViLulu.control_hub] ============================================================
-[2026-12-10 19:01:19] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 1.0s
-[2026-12-10 19:01:20] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:01:21] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 2.0s
-[2026-12-10 19:01:23] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:01:23] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 4.0s
-[2026-12-10 19:01:27] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:01:28] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 8.0s
-[2026-12-10 19:01:34] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-001 (Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-10 19:01:34] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+5.3ms | total 5.3ms) [task-000001] hits=5 faq=False
-[2026-12-10 19:01:36] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:01:37] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 16.0s
-[2026-12-10 19:01:40] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
-[2026-12-10 19:02:21] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:02:21] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000001] RAG=5.3ms | TTFT=3721.48ms | TTS1=13891.0ms | TTFA=17612.63ms | Total=46799.17ms | Alert=red
-[2026-12-10 19:02:21] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:02:36] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-002 (Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-10 19:02:36] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+8.1ms | total 8.1ms) [task-000002] hits=5 faq=False
-[2026-12-10 19:02:51] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:02:52] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:03:25] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:03:25] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000002] RAG=8.1ms | TTFT=4422.46ms | TTS1=12479.7ms | TTFA=16902.44ms | Total=49402.69ms | Alert=red
-[2026-12-10 19:03:26] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:03:40] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-003 (Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-10 19:03:40] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+6.7ms | total 6.7ms) [task-000003] hits=5 faq=False
-[2026-12-10 19:03:56] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:03:56] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:04:46] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:04:46] [ERROR] [ViLulu.core.orchestrator] Unhandled error processing task task-000003: 
-Traceback (most recent call last):
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 507, in wait_for
-    return await fut
-           ^^^^^^^^^
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 352, in _consume_engine
-    await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=True)
-  File "C:\AI\ViLulu\core\audio\audio_router.py", line 163, in enqueue_pcm
-    await fut
-asyncio.exceptions.CancelledError
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 287, in _worker_loop
-    await self._active_turn_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 590, in process_task
-    await consumer
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 428, in _consume_tts_clauses
-    await first_stream_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 364, in _stream_clause_audio
-    await asyncio.wait_for(_consume_engine(active_engine), timeout=config.TTS_REQUEST_TIMEOUT_MS / 1000.0)
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 506, in wait_for
-    async with timeouts.timeout(timeout):
-               ~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\asyncio\timeouts.py", line 116, in __aexit__
-    raise TimeoutError from exc_val
-TimeoutError
-[2026-12-10 19:04:46] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:04:47] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-004 (World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-10 19:04:47] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.8ms | total 4.8ms) [task-000004] hits=5 faq=False
-[2026-12-10 19:04:49] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:05:28] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:05:28] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000004] RAG=4.8ms | TTFT=3120.67ms | TTS1=13742.6ms | TTFA=16863.38ms | Total=40903.21ms | Alert=red
-[2026-12-10 19:05:28] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:05:29] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:05:43] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-005 (DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-10 19:05:43] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+3.9ms | total 3.9ms) [task-000005] hits=5 faq=False
-[2026-12-10 19:05:58] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:05:59] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:06:30] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:06:30] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000005] RAG=3.9ms | TTFT=3659.14ms | TTS1=12472.6ms | TTFA=16131.95ms | Total=47537.48ms | Alert=red
-[2026-12-10 19:06:31] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:06:31] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:06:45] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-006 (Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-10 19:06:45] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.8ms | total 4.8ms) [task-000006] hits=5 faq=False
-[2026-12-10 19:07:01] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:07:01] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:07:46] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:07:46] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000006] RAG=4.8ms | TTFT=5023.15ms | TTS1=14604.8ms | TTFA=19628.11ms | Total=60457.31ms | Alert=red
-[2026-12-10 19:07:47] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:07:47] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:08:01] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-007 (Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-10 19:08:01] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+6.4ms | total 6.4ms) [task-000007] hits=5 faq=False
-[2026-12-10 19:08:17] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:08:42] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000007] RAG=6.4ms | TTFT=3970.11ms | TTS1=11990.6ms | TTFA=15960.86ms | Total=40647.51ms | Alert=red
-[2026-12-10 19:08:42] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:08:43] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:08:57] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-008 (Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-10 19:08:57] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+3.5ms | total 3.5ms) [task-000008] hits=5 faq=False
-[2026-12-10 19:09:12] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:09:12] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:09:50] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:09:50] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000008] RAG=3.5ms | TTFT=3780.8ms | TTS1=14256.1ms | TTFA=18037.08ms | Total=53394.76ms | Alert=red
-[2026-12-10 19:09:51] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:09:51] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:10:05] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-009 (Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-10 19:10:05] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+7.3ms | total 7.3ms) [task-000009] hits=5 faq=False
-[2026-12-10 19:10:21] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:10:21] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:10:49] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000009] RAG=7.3ms | TTFT=3853.82ms | TTS1=12466.4ms | TTFA=16320.99ms | Total=43697.23ms | Alert=red
-[2026-12-10 19:10:50] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:10:51] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:10:52] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:11:04] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-010 (Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-10 19:11:04] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.1ms | total 4.1ms) [task-000010] hits=5 faq=False
-[2026-12-10 19:11:49] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:11:49] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000010] RAG=4.1ms | TTFT=3449.98ms | TTS1=12033.6ms | TTFA=15483.78ms | Total=45208.99ms | Alert=red
-[2026-12-10 19:11:50] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:11:50] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:12:04] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-011 (Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
-[2026-12-10 19:12:04] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+5.6ms | total 5.6ms) [task-000011] hits=5 faq=False
-[2026-12-10 19:12:20] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:12:20] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:13:10] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:13:10] [ERROR] [ViLulu.core.orchestrator] Unhandled error processing task task-000011: 
-Traceback (most recent call last):
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 507, in wait_for
-    return await fut
-           ^^^^^^^^^
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 352, in _consume_engine
-    await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=True)
-  File "C:\AI\ViLulu\core\audio\audio_router.py", line 163, in enqueue_pcm
-    await fut
-asyncio.exceptions.CancelledError
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 287, in _worker_loop
-    await self._active_turn_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 590, in process_task
-    await consumer
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 428, in _consume_tts_clauses
-    await first_stream_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 364, in _stream_clause_audio
-    await asyncio.wait_for(_consume_engine(active_engine), timeout=config.TTS_REQUEST_TIMEOUT_MS / 1000.0)
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 506, in wait_for
-    async with timeouts.timeout(timeout):
-               ~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\asyncio\timeouts.py", line 116, in __aexit__
-    raise TimeoutError from exc_val
-TimeoutError
-[2026-12-10 19:13:10] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:13:11] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-012 (Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
-[2026-12-10 19:13:11] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.3ms | total 4.3ms) [task-000012] hits=5 faq=False
-[2026-12-10 19:13:11] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:14:02] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:14:02] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000012] RAG=4.3ms | TTFT=3517.77ms | TTS1=14851.1ms | TTFA=18369.07ms | Total=51073.14ms | Alert=red
-[2026-12-10 19:14:03] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:14:17] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-013 (Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
-[2026-12-10 19:14:17] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+5.1ms | total 5.1ms) [task-000013] hits=5 faq=False
-[2026-12-10 19:14:19] [INFO] [ViLulu.core.orchestrator] [DECISION: ANSWERED] P2 user=Tester mod=0.11 ms text='hai lulu kamu siapa'
-[2026-12-10 19:14:33] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:14:33] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:14:58] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000013] RAG=5.1ms | TTFT=3409.23ms | TTS1=14211.9ms | TTFA=17621.34ms | Total=41216.84ms | Alert=red
-[2026-12-10 19:15:03] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:15:04] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:15:13] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-014 (Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
-[2026-12-10 19:15:13] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.4ms | total 4.4ms) [task-000015] hits=5 faq=False
-[2026-12-10 19:15:20] [INFO] [ViLulu.core.orchestrator] [DECISION: ANSWERED] P2 user=Tester mod=0.13 ms text='jualan apa'
-[2026-12-10 19:15:56] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:15:56] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000015] RAG=4.4ms | TTFT=3570.34ms | TTS1=12498.7ms | TTFA=16069.18ms | Total=42414.36ms | Alert=red
-[2026-12-10 19:15:56] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:16:10] [INFO] [ViLulu.core.orchestrator] [DECISION: ANSWERED] P2 user=Tester mod=0.08 ms text='naruto dong'
-[2026-12-10 19:16:10] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+2.8ms | total 2.8ms) [task-000017] hits=5 faq=False
-[2026-12-10 19:16:26] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:16:27] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:19:19] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:19:19] [ERROR] [ViLulu.core.orchestrator] Unhandled error processing task task-000017: 
-Traceback (most recent call last):
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 507, in wait_for
-    return await fut
-           ^^^^^^^^^
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 352, in _consume_engine
-    await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=True)
-  File "C:\AI\ViLulu\core\audio\audio_router.py", line 163, in enqueue_pcm
-    await fut
-asyncio.exceptions.CancelledError
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 287, in _worker_loop
-    await self._active_turn_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 590, in process_task
-    await consumer
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 428, in _consume_tts_clauses
-    await first_stream_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 364, in _stream_clause_audio
-    await asyncio.wait_for(_consume_engine(active_engine), timeout=config.TTS_REQUEST_TIMEOUT_MS / 1000.0)
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 506, in wait_for
-    async with timeouts.timeout(timeout):
-               ~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\asyncio\timeouts.py", line 116, in __aexit__
-    raise TimeoutError from exc_val
-TimeoutError
-[2026-12-10 19:19:19] [INFO] [ViLulu.core.orchestrator] [DECISION: ANSWERED] P2 user=Tester mod=0.06 ms text='ini toko apa'
-[2026-12-10 19:19:19] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+3.6ms | total 3.6ms) [task-000018] hits=0 faq=False
-[2026-12-10 19:19:20] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:19:22] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:19:31] [INFO] [ViLulu.core.orchestrator] [DECISION: ANSWERED] P2 user=Tester mod=0.11 ms text='ini toko apa, jualana pa, dan kuji itu apa'
-[2026-12-10 19:20:35] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:20:35] [ERROR] [ViLulu.core.orchestrator] Unhandled error processing task task-000018: 
-Traceback (most recent call last):
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 507, in wait_for
-    return await fut
-           ^^^^^^^^^
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 352, in _consume_engine
-    await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=True)
-  File "C:\AI\ViLulu\core\audio\audio_router.py", line 163, in enqueue_pcm
-    await fut
-asyncio.exceptions.CancelledError
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 287, in _worker_loop
-    await self._active_turn_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 590, in process_task
-    await consumer
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 428, in _consume_tts_clauses
-    await first_stream_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 364, in _stream_clause_audio
-    await asyncio.wait_for(_consume_engine(active_engine), timeout=config.TTS_REQUEST_TIMEOUT_MS / 1000.0)
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 506, in wait_for
-    async with timeouts.timeout(timeout):
-               ~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\asyncio\timeouts.py", line 116, in __aexit__
-    raise TimeoutError from exc_val
-TimeoutError
-[2026-12-10 19:20:36] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-015 (Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
-[2026-12-10 19:20:36] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+6.9ms | total 6.9ms) [task-000020] hits=5 faq=False
-[2026-12-10 19:20:38] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:20:40] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:21:45] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:21:45] [ERROR] [ViLulu.core.orchestrator] Unhandled error processing task task-000020: 
-Traceback (most recent call last):
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 507, in wait_for
-    return await fut
-           ^^^^^^^^^
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 352, in _consume_engine
-    await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=True)
-  File "C:\AI\ViLulu\core\audio\audio_router.py", line 163, in enqueue_pcm
-    await fut
-asyncio.exceptions.CancelledError
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 287, in _worker_loop
-    await self._active_turn_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 590, in process_task
-    await consumer
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 428, in _consume_tts_clauses
-    await first_stream_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 364, in _stream_clause_audio
-    await asyncio.wait_for(_consume_engine(active_engine), timeout=config.TTS_REQUEST_TIMEOUT_MS / 1000.0)
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 506, in wait_for
-    async with timeouts.timeout(timeout):
-               ~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\asyncio\timeouts.py", line 116, in __aexit__
-    raise TimeoutError from exc_val
-TimeoutError
-[2026-12-10 19:21:46] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:21:46] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-016 (Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
-[2026-12-10 19:21:46] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.3ms | total 4.3ms) [task-000021] hits=5 faq=False
-[2026-12-10 19:21:46] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:22:43] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:22:43] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000021] RAG=4.3ms | TTFT=4142.51ms | TTS1=12354.3ms | TTFA=16496.96ms | Total=56214.63ms | Alert=red
-[2026-12-10 19:22:43] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:22:44] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:22:58] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-017 (Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
-[2026-12-10 19:22:58] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+6.7ms | total 6.7ms) [task-000022] hits=5 faq=False
-[2026-12-10 19:23:13] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:23:14] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:24:08] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:24:08] [ERROR] [ViLulu.core.orchestrator] Unhandled error processing task task-000022: 
-Traceback (most recent call last):
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 507, in wait_for
-    return await fut
-           ^^^^^^^^^
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 352, in _consume_engine
-    await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=True)
-  File "C:\AI\ViLulu\core\audio\audio_router.py", line 163, in enqueue_pcm
-    await fut
-asyncio.exceptions.CancelledError
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 287, in _worker_loop
-    await self._active_turn_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 590, in process_task
-    await consumer
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 428, in _consume_tts_clauses
-    await first_stream_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 364, in _stream_clause_audio
-    await asyncio.wait_for(_consume_engine(active_engine), timeout=config.TTS_REQUEST_TIMEOUT_MS / 1000.0)
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 506, in wait_for
-    async with timeouts.timeout(timeout):
-               ~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\asyncio\timeouts.py", line 116, in __aexit__
-    raise TimeoutError from exc_val
-TimeoutError
-[2026-12-10 19:24:09] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> The requested TikTok LIVE user '@lwskuji' is offline.); reconnecting in 30.0s
-[2026-12-10 19:24:09] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-018 (Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
-[2026-12-10 19:24:09] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+5.1ms | total 5.1ms) [task-000023] hits=5 faq=False
-[2026-12-10 19:24:09] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:25:05] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:25:05] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000023] RAG=5.1ms | TTFT=5955.28ms | TTS1=13715.3ms | TTFA=19670.78ms | Total=55587.44ms | Alert=red
-[2026-12-10 19:25:06] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:25:20] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-019 (Gemini Saga Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya))
-[2026-12-10 19:25:20] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+3.7ms | total 3.7ms) [task-000024] hits=5 faq=False
-[2026-12-10 19:25:36] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:25:36] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:26:30] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-10 19:26:30] [ERROR] [ViLulu.core.orchestrator] Unhandled error processing task task-000024: 
-Traceback (most recent call last):
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 507, in wait_for
-    return await fut
-           ^^^^^^^^^
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 352, in _consume_engine
-    await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=True)
-  File "C:\AI\ViLulu\core\audio\audio_router.py", line 163, in enqueue_pcm
-    await fut
-asyncio.exceptions.CancelledError
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 287, in _worker_loop
-    await self._active_turn_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 590, in process_task
-    await consumer
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 428, in _consume_tts_clauses
-    await first_stream_task
-  File "C:\AI\ViLulu\core\engine\orchestrator.py", line 364, in _stream_clause_audio
-    await asyncio.wait_for(_consume_engine(active_engine), timeout=config.TTS_REQUEST_TIMEOUT_MS / 1000.0)
-  File "C:\Users\danra\miniconda3\Lib\asyncio\tasks.py", line 506, in wait_for
-    async with timeouts.timeout(timeout):
-               ~~~~~~~~~~~~~~~~^^^^^^^^^
-  File "C:\Users\danra\miniconda3\Lib\asyncio\timeouts.py", line 116, in __aexit__
-    raise TimeoutError from exc_val
-TimeoutError
-[2026-12-10 19:26:31] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-10 19:26:31] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-020 (Pegasus Seiya Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya))
-[2026-12-10 19:26:31] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.0ms | total 4.0ms) [task-000025] hits=5 faq=False
-[2026-12-10 19:26:31] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-10 19:27:06] [INFO] [ViLulu.control_hub] [SERVER_STOP] Menghentikan server ViLulu & Cloudflare Tunnel...
+[2026-12-12 22:51:37] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-12 22:51:49] [INFO] [ViLulu.avatar.vts] VTS custom tracking inputs ready (6/6 active, 0 newly created)
+[2026-12-12 22:51:50] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
+[2026-12-12 23:02:09] [INFO] [ViLulu.avatar.vts] VTS custom tracking inputs ready (6/6 active, 0 newly created)
+[2026-12-12 23:02:09] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
+[2026-12-12 23:02:44] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-12 23:03:55] [INFO] [ViLulu.avatar.vts] VTS custom tracking inputs ready (6/6 active, 0 newly created)
+[2026-12-12 23:03:55] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
+[2026-12-12 23:06:25] [INFO] [ViLulu.avatar.vts] VTS custom tracking inputs ready (6/6 active, 0 newly created)
+[2026-12-12 23:06:25] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
+[2026-12-12 23:06:55] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-12 23:07:54] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-12 23:12:52] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-12 23:14:02] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-12 23:15:14] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-12 23:15:24] [WARNING] [ViLulu.audio.f5_tts] F5-TTS: ujung audio terpotong pada 4.19s, ulang dengan fix_duration 19.10s
+[2026-12-12 23:15:34] [WARNING] [ViLulu.audio.f5_tts] F5-TTS: ujung audio terpotong pada 15.29s, ulang dengan fix_duration 34.09s
+[2026-12-12 23:15:52] [INFO] [ViLulu.audio.f5_tts] F5-TTS: kalimat utuh setelah durasi diperpanjang ke 34.09s
+[2026-12-12 23:16:45] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-12 23:16:55] [WARNING] [ViLulu.audio.f5_tts] F5-TTS: ujung audio terpotong pada 4.19s, ulang dengan speed 0.85
+[2026-12-12 23:17:03] [INFO] [ViLulu.audio.f5_tts] F5-TTS: kalimat utuh setelah speed 0.85 (4.91s)
+[2026-12-12 23:17:33] [INFO] [ViLulu.avatar.vts] VTS custom tracking inputs ready (6/6 active, 0 newly created)
+[2026-12-12 23:17:33] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
+[2026-12-12 23:18:03] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-12 23:18:15] [WARNING] [ViLulu.audio.f5_tts] F5-TTS: ujung audio terpotong pada 2.37s, ulang dengan speed 0.85
+[2026-12-12 23:18:19] [WARNING] [ViLulu.audio.f5_tts] F5-TTS: ujung audio terpotong pada 2.78s, ulang dengan speed 0.72
+[2026-12-12 23:18:23] [INFO] [ViLulu.audio.f5_tts] F5-TTS: kalimat utuh setelah speed 0.72 (3.29s)
+[2026-12-12 23:38:42] [INFO] [ViLulu.audio.f5_tts] F5TTSEngine warmed up on cuda
+[2026-12-12 23:38:56] [WARNING] [ViLulu.audio.f5_tts] F5-TTS: ujung audio terpotong pada 8.46s, ulang dengan speed 0.85
+[2026-12-12 23:39:09] [INFO] [ViLulu.audio.f5_tts] F5-TTS: kalimat utuh setelah speed 0.85 (9.93s)
+[2026-12-13 00:49:52] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: D:\MyProjects\ViLulu\data\logs\sessions\session_20261213_004952
+[2026-12-13 00:49:52] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-13 00:49:52] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-13 00:49:54] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:2090/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-13 00:49:54] [INFO] [ViLulu.audio.phrase_cache] Loaded 6/6 pre-rendered audio phrases into RAM
+[2026-12-13 00:49:54] [INFO] [ViLulu.audio.router] AudioRouter active on device [5] CABLE In 16ch (VB-Audio Virtual
+[2026-12-13 00:49:54] [INFO] [ViLulu.agent.live2d_bridge] Starting Live2D WebSocket Bridge on ws://127.0.0.1:8765
+[2026-12-13 00:49:54] [INFO] [ViLulu.agent.live2d_bridge] Live2D WebSocket Bridge ready
+[2026-12-13 00:49:54] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [5] CABLE In 16ch (VB-Audio Virtual
+[2026-12-13 00:49:56] [WARNING] [ViLulu.core.llm.gemini_web] relay health gagal: ConnectError -> http://127.0.0.1:8199/relay/status (All connection attempts failed)
+[2026-12-13 00:49:56] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-13 00:49:57] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:49:57] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (Expecting value: line 1 column 1 (char 0)); reconnecting in 1.0s
+[2026-12-13 00:50:00] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:50:01] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (Expecting value: line 1 column 1 (char 0)); reconnecting in 2.0s
+[2026-12-13 00:50:03] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:50:04] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (Expecting value: line 1 column 1 (char 0)); reconnecting in 4.0s
+[2026-12-13 00:50:07] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-001 (Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-13 00:50:07] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+13.2ms | total 13.2ms) [task-000001] hits=5 faq=False
+[2026-12-13 00:50:07] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4773 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:50:08] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:50:09] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (Expecting value: line 1 column 1 (char 0)); reconnecting in 8.0s
+[2026-12-13 00:50:09] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:50:09] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:50:09] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000001] RAG=13.2ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2060.46ms | Alert=unknown
+[2026-12-13 00:50:17] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:50:17] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (Expecting value: line 1 column 1 (char 0)); reconnecting in 16.0s
+[2026-12-13 00:50:34] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:50:34] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (Expecting value: line 1 column 1 (char 0)); reconnecting in 30.0s
+[2026-12-13 00:50:43] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-002 (Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-13 00:50:43] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+7.5ms | total 7.5ms) [task-000002] hits=5 faq=False
+[2026-12-13 00:50:43] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:50:45] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:50:45] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:50:45] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000002] RAG=7.5ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2029.45ms | Alert=unknown
+[2026-12-13 00:51:05] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:51:05] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (Expecting value: line 1 column 1 (char 0)); reconnecting in 30.0s
+[2026-12-13 00:51:18] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-003 (Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-13 00:51:18] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+9.5ms | total 9.5ms) [task-000003] hits=5 faq=False
+[2026-12-13 00:51:18] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:51:20] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:51:20] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:51:20] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000003] RAG=9.5ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2031.78ms | Alert=unknown
+[2026-12-13 00:51:36] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:51:37] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:51:54] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-004 (World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-13 00:51:54] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+8.0ms | total 8.0ms) [task-000004] hits=5 faq=False
+[2026-12-13 00:51:54] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:51:56] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:51:56] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:51:56] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000004] RAG=8.0ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2029.86ms | Alert=unknown
+[2026-12-13 00:52:07] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:52:08] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:52:29] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-005 (DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-13 00:52:29] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+7.5ms | total 7.5ms) [task-000005] hits=5 faq=False
+[2026-12-13 00:52:29] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:52:31] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:52:31] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:52:31] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000005] RAG=7.5ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2027.08ms | Alert=unknown
+[2026-12-13 00:52:39] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:52:39] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:53:05] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-006 (Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-13 00:53:05] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+8.1ms | total 8.1ms) [task-000006] hits=5 faq=False
+[2026-12-13 00:53:05] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:53:07] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:53:07] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:53:07] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000006] RAG=8.1ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2044.6ms | Alert=unknown
+[2026-12-13 00:53:10] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:53:11] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:53:40] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-007 (Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-13 00:53:40] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+7.9ms | total 7.9ms) [task-000007] hits=5 faq=False
+[2026-12-13 00:53:40] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:53:41] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:53:42] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:53:42] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:53:42] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:53:42] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000007] RAG=7.9ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2028.0ms | Alert=unknown
+[2026-12-13 00:54:13] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:54:14] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:54:16] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-008 (Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-13 00:54:16] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+7.8ms | total 7.8ms) [task-000008] hits=5 faq=False
+[2026-12-13 00:54:16] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:54:18] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:54:18] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:54:18] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000008] RAG=7.8ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2039.94ms | Alert=unknown
+[2026-12-13 00:54:44] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:54:45] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:54:51] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-009 (Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-13 00:54:51] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+7.8ms | total 7.8ms) [task-000009] hits=5 faq=False
+[2026-12-13 00:54:51] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:54:53] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:54:53] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:54:53] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000009] RAG=7.8ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2041.21ms | Alert=unknown
+[2026-12-13 00:55:16] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:55:16] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:55:27] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-010 (Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
+[2026-12-13 00:55:27] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+10.9ms | total 10.9ms) [task-000010] hits=5 faq=False
+[2026-12-13 00:55:27] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:55:29] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:55:29] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:55:29] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000010] RAG=10.9ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2043.39ms | Alert=unknown
+[2026-12-13 00:55:47] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:55:47] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (Expecting value: line 1 column 1 (char 0)); reconnecting in 30.0s
+[2026-12-13 00:56:02] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-011 (Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
+[2026-12-13 00:56:02] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+7.9ms | total 7.9ms) [task-000011] hits=5 faq=False
+[2026-12-13 00:56:02] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:56:04] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:56:04] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:56:04] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000011] RAG=7.9ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2039.13ms | Alert=unknown
+[2026-12-13 00:56:18] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:56:19] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:56:37] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-012 (Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
+[2026-12-13 00:56:37] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+7.6ms | total 7.6ms) [task-000012] hits=5 faq=False
+[2026-12-13 00:56:37] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:56:39] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:56:39] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:56:39] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000012] RAG=7.6ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2054.16ms | Alert=unknown
+[2026-12-13 00:56:49] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:56:50] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:57:13] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-013 (Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
+[2026-12-13 00:57:13] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+10.7ms | total 10.7ms) [task-000013] hits=5 faq=False
+[2026-12-13 00:57:13] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:57:15] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:57:15] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:57:15] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000013] RAG=10.7ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2043.55ms | Alert=unknown
+[2026-12-13 00:57:21] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:57:21] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:57:48] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-014 (Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
+[2026-12-13 00:57:48] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+7.6ms | total 7.6ms) [task-000014] hits=5 faq=False
+[2026-12-13 00:57:48] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:57:50] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:57:50] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:57:50] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000014] RAG=7.6ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2041.78ms | Alert=unknown
+[2026-12-13 00:57:52] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:57:53] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:58:24] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:58:24] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-015 (Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
+[2026-12-13 00:58:24] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+14.2ms | total 14.2ms) [task-000015] hits=5 faq=False
+[2026-12-13 00:58:24] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:58:24] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:58:26] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:58:26] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:58:26] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000015] RAG=14.2ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2049.17ms | Alert=unknown
+[2026-12-13 00:58:55] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:58:56] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 00:58:59] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-016 (Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto))
+[2026-12-13 00:58:59] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+8.7ms | total 8.7ms) [task-000016] hits=5 faq=False
+[2026-12-13 00:58:59] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4512 karakter ke http://127.0.0.1:8199/relay/chat
+[2026-12-13 00:59:01] [ERROR] [ViLulu.core.llm.gemini_web] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+[2026-12-13 00:59:01] [ERROR] [ViLulu.core.orchestrator] [FALLBACK] gemini_web backend error (ConnectError('All connection attempts failed')); skipping hardcoded text fallback
+[2026-12-13 00:59:01] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000016] RAG=8.7ms | TTFT=Nonems | TTS1=0.0ms | TTFA=Nonems | Total=2032.69ms | Alert=unknown
+[2026-12-13 00:59:26] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-13 00:59:27] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-13 01:21:11] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-001 (Serum Vit C)
+[2026-12-13 01:21:12] [WARNING] [ViLulu.core.circuit_breaker] Circuit 'test_api' failure #1: RuntimeError('boom')
+[2026-12-13 01:21:12] [WARNING] [ViLulu.core.circuit_breaker] Circuit 'test_api' failure #2: RuntimeError('boom')
+[2026-12-13 01:21:12] [WARNING] [ViLulu.core.circuit_breaker] Circuit 'test_api' failure #3: RuntimeError('boom')
+[2026-12-13 01:21:12] [ERROR] [ViLulu.core.circuit_breaker] Circuit 'test_api' OPEN for 20.0s
+[2026-12-13 01:21:12] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\Users\danra\AppData\Local\Temp\pytest-of-danra\pytest-2\test_session_file_logger_write0\session_20261213_012112
+[2026-12-13 01:21:12] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\Users\danra\AppData\Local\Temp\pytest-of-danra\pytest-2\test_tiktok_bridge_handles_gif0\session_20261213_012112
+[2026-12-13 01:21:12] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-13 01:21:13] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-13 01:21:13] [INFO] [ViLulu.avatar.vts] VTS custom tracking inputs ready (6/6 active, 5 newly created)
+[2026-12-13 01:21:23] [INFO] [ViLulu.avatar.vts] VTS custom tracking inputs ready (6/6 active, 5 newly created)
+[2026-12-13 01:21:23] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-001 (Serum Vit C)
+[2026-12-13 01:21:23] [WARNING] [ViLulu.core.circuit_breaker] Circuit 'test_api' failure #1: RuntimeError('boom')
+[2026-12-13 01:21:23] [WARNING] [ViLulu.core.circuit_breaker] Circuit 'test_api' failure #2: RuntimeError('boom')
+[2026-12-13 01:21:23] [WARNING] [ViLulu.core.circuit_breaker] Circuit 'test_api' failure #3: RuntimeError('boom')
+[2026-12-13 01:21:23] [ERROR] [ViLulu.core.circuit_breaker] Circuit 'test_api' OPEN for 20.0s

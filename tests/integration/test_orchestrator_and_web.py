@@ -8,10 +8,10 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from src.audio import TTSEngineBase
-from src.core import ChatEvent, ToolCallRequest
-from src.core.orchestrator import ViLuluOrchestrator
-from src.llm import OllamaStreamEvent
+from core.audio import TTSEngineBase
+from core.engine import ChatEvent, ToolCallRequest
+from core.engine.orchestrator import ViLuluOrchestrator
+from core.llm import OllamaStreamEvent
 from web.server import create_web_app
 
 

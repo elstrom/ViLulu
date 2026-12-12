@@ -1,0 +1,7 @@
+{
+  "name": "web-mcp-bridge",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Extension MV3 que conecta ChatGPT, Gemini y Claude Web con servidores MCP locales."
+}

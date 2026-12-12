@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from core.scripts import config
+from core.audio.arbotts_engine import ArboTTSEngine
 from core.audio.audio_router import AudioRouter, find_preferred_output_device
 from core.audio.f5_tts_engine import F5TTSEngine
 from core.audio.fish_speech_engine import FishSpeechEngine
@@ -17,6 +18,7 @@ def create_tts_engine(engine_name: str) -> TTSEngineBase:
     """Instantiate the configured TTS engine cleanly without scattered fallback logic."""
     mapping: dict[str, type[TTSEngineBase]] = {
         "f5_tts": F5TTSEngine,
+        "arbotts_nina": ArboTTSEngine,
         "fish_speech": FishSpeechEngine,
         "piper": PiperTTSEngine,
         "xtts": XTTSEngine,

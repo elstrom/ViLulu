@@ -227,63 +227,38 @@ Roadmap inti 8 minggu dari dokumen awal diperluas secara end-to-end dengan menam
 Struktur direktori berikut menerapkan prinsip pemisahan tanggung jawab (separation of concerns) yang ketat. Seluruh konfigurasi persona, aturan moderasi, pemetaan hotkey avatar, dan definisi tool dipisahkan dari logika program sehingga tim operasional dapat mengubah gaya jualan atau katalog produk tanpa menyentuh inti sistem.
 
 ```text
-project-lulu/
-├── .env.example                 # Template kredensial (URL Ollama, token VTS, sandi OBS, API keys)
+ViLulu/
+├── .env.example                 # Template kredensial (URL LLM, token VTS, sandi OBS, API keys)
 ├── README.md                    # Panduan arsitektur ringkas & prosedur menjalankan sistem
-├── pyproject.toml               # Daftar dependensi & standar kualitas proyek
-├── docker-compose.yml           # Opsional: layanan pendukung (Vector DB / Redis bila skala besar)
-├── main.py                      # Titik masuk tunggal untuk memulai seluruh pipeline asinkron
+├── requirements.txt             # Daftar dependensi Python proyek
+├── run_vilulu.bat               # Skrip batch peluncuran Windows dengan auto-restart
+├── main.py                      # Titik masuk tunggal untuk memulai FastAPI server + ViLuluOrchestrator
+├── main_agent.py                # Standalone CLI simulator untuk pipeline chat queue & test
 │
-├── config/                      # Seluruh konfigurasi deklaratif (tanpa hardcode di logika inti)
-│   ├── settings.py              # Pemetaan variabel lingkungan & batas timeout performa
-│   ├── persona_lulu.yaml        # System prompt, tone jualan, aturan singkat 2–4 kalimat
-│   ├── tools_schema.json        # Skema JSON resmi Native Function Calling Ollama (LFM3)
-│   ├── moderation_rules.yaml    # Daftar kata kasar, pola spam, whitelist URL, cooldown user
-│   └── avatar_mapping.yaml      # Pemetaan emosi/animasi ke hotkey VTS & daftar scene OBS
+├── core/                        # Otak utama & sub-sistem (agent, audio, avatar, db, engine, llm, moderation, obs, rag, stream_bridge, telemetry, tools)
+│   ├── agent/                   # Coordinator, live2d_bridge, queue_manager
+│   ├── audio/                   # Audio router, F5-TTS, Fish Speech, Piper, XTTS, chunker, sanitizer
+│   ├── avatar/                  # VTS client, lipsync, motion director, godot client
+│   ├── db/                      # Database init & connection (vilulu.db, admin.db)
+│   ├── engine/                  # Orchestrator, chat queue, event bus, circuit breaker, state manager
+│   ├── llm/                     # Ollama client, Gemini web relay, MCP client, prompt builder, memory
+│   ├── moderation/              # Input filter & output guard
+│   ├── obs/                     # OBS client & overlay server
+│   ├── rag/                     # Hybrid catalog retriever, FAQ cache, catalog sync
+│   ├── stream_bridge/           # TikTokLive, YouTube, Twitch, & Mock bridge clients
+│   ├── telemetry/               # Analytics, latency tracker, structured logger
+│   └── tools/                   # Product tools, FAQ tools, Kuji importer, OBS & avatar tools
 │
-├── src/                         # Kode sumber inti berbasis arsitektur pipelined asinkron
-│   ├── core/                    # Otak orkestrasi: orchestrator, event_bus, chat_queue,
-│   │                            # idle_manager, state_manager, dan circuit_breaker
-│   ├── stream_bridge/           # Konektor chat teks murni: base, tiktok_client,
-│   │                            # youtube_client, twitch_client, dan mock_client (uji beban)
-│   ├── moderation/              # Keamanan dua arah: input_filter (pre-LLM) & output_guard (post-LLM)
-│   ├── llm/                     # Core Intelligence: ollama_client (keep-alive & streaming),
-│   │                            # prompt_builder (KV-Cache prefix), memory (sliding window), tool_router
-│   ├── rag/                     # Pengetahuan produk: ingest, retriever (in-memory hybrid),
-│   │                            # catalog_sync (background mirror), faq_cache, schemas
-│   ├── tools/                   # Eksekutor tool: product_tools, external_tools,
-│   │                            # obs_tools, dan avatar_tools
-│   ├── audio/                   # Jalur suara: tts_base, edge_tts_engine, piper_engine,
-│   │                            # xtts_engine, text_chunker, phrase_cache, audio_router (VB-Cable)
-│   ├── avatar/                  # Kontrol visual: vts_client (utama) & godot_client (alternatif)
-│   ├── obs/                     # Kontrol siaran: obs_client (WS v5) & overlay_server (banner WS)
-│   └── telemetry/               # Pemantauan: latency_tracker (TTFT/TTFA), analytics, structured logger
+├── web/                         # Antarmuka web server & dashboard
+│   ├── server.py                # FastAPI web app & dashboard routes
+│   └── static/                  # Static assets untuk web dashboard
 │
-├── web/                         # Antarmuka ringan berbasis web lokal
-│   ├── overlay/                 # OBS Browser Source transparan (pop-up banner pin produk & timer)
-│   └── dashboard/               # Panel operator live (monitor antrean, KPI real-time, tombol darurat)
-│
-├── data/                        # Penyimpanan data lokal (di-ignore Git kecuali file contoh)
-│   ├── catalog/                 # Snapshot katalog produk terstruktur (JSON/SQLite)
-│   ├── vector_store/            # Indeks lokal RAG siap muat ke RAM
-│   ├── datasets/                # Dataset dialog live streamer untuk fine-tuning LFM3
-│   ├── audio_cache/             # File audio pra-render untuk frasa sapaan & transisi (0 ms)
-│   └── logs/                    # Log sesi siaran & laporan harian metrik latensi/konversi
-│
-├── assets/                      # Aset statis karakter & media siaran
-│   ├── live2d/                  # Paket model rig Live2D Lulu (.moc3, tekstur, fisika)
-│   ├── overlay_media/           # Ikon promo, badge diskon, placeholder foto produk
-│   └── sfx/                     # Efek suara ringan (ting/pop) saat banner muncul di OBS
-│
-├── scripts/                     # Utilitas operasional & diagnostik pra-siaran
-│   ├── check_environment.py     # Verifikasi 1-klik: Ollama, VB-Cable, VTS WS, dan OBS WS
-│   ├── seed_catalog.py          # Memuat & mengindeks katalog produk ke RAG
-│   ├── warm_audio_cache.py      # Membangun seluruh file audio frasa cache sebelum live
-│   ├── benchmark_latency.py     # Uji beban & pelaporan persentil latensi (P50/P95/P99)
-│   └── prepare_finetune.py      # Kurasi log percakapan menjadi dataset fine-tuning
-│
-├── tests/                       # Pengujian otomatis terstruktur (unit/, integration/, e2e/)
-└── docs/                        # Dokumentasi arsitektur, panduan setup OBS/VTS & SOP Live Ops
+├── dashboard/                   # Dashboard operator & web UI kustom
+├── data/                        # Penyimpanan data SQLite, cache audio, dan admin db
+├── assets/                      # Aset statis karakter (Live2D), overlay media, & SFX
+├── scripts/                     # Utilitas operasional & benchmark latensi
+├── tests/                       # Pengujian otomatis terstruktur
+└── docs/                        # Dokumentasi arsitektur & SOP Live Ops
 ```
 
 ### 7.1 Ringkasan Fungsi dan Alasan Desain per Direktori Utama

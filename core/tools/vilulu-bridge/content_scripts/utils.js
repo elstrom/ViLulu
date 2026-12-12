@@ -1,0 +1,370 @@
+
+
+(() => {
+  'use strict';
+  const WMB = (globalThis.WMB = globalThis.WMB || {});
+  WMB.VERSION = '1.8.1';
+  if (typeof WMB.t !== 'function') WMB.t = (key) => key;
+
+  const nativeSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  WMB.bg = async (message) => {
+    try { return await globalThis.chrome?.runtime?.sendMessage(message); } catch { return null; }
+  };
+
+  WMB.isBackground = () => typeof document !== 'undefined' && (document.hidden || !document.hasFocus());
+
+  WMB.sleep = async (ms) => {
+    if (!WMB.isBackground() || !globalThis.chrome?.runtime?.sendMessage) return nativeSleep(ms);
+    const started = Date.now();
+    await Promise.race([
+      WMB.bg({ type: 'SLEEP', ms }),
+      nativeSleep(ms + 3000),
+    ]);
+
+    const left = ms - (Date.now() - started);
+    if (left > 20) await nativeSleep(left);
+  };
+
+  WMB.extensionAlive = () => !globalThis.chrome?.runtime || Boolean(globalThis.chrome.runtime.id);
+
+  WMB.waitFor = async (fn, { timeout = 3000, interval = 100 } = {}) => {
+    const end = Date.now() + timeout;
+    while (Date.now() < end) {
+      const value = fn();
+      if (value) return value;
+      await WMB.sleep(interval);
+    }
+    return fn() || null;
+  };
+
+  WMB.hash = (input) => {
+    const text = String(input ?? '');
+    let h = 5381;
+    for (let i = 0; i < text.length; i += 1) h = ((h << 5) + h + text.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  };
+
+  WMB.isVisible = (el) => Boolean(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+
+  WMB.firstVisible = (selectors, root = document, { loose = false } = {}) => {
+    for (const selector of selectors) {
+      try {
+        for (const el of root.querySelectorAll(selector)) if (WMB.isVisible(el)) return el;
+      } catch {  }
+    }
+
+    if (loose) {
+      for (const selector of selectors) {
+        try { const el = root.querySelector(selector); if (el) return el; } catch {  }
+      }
+    }
+    return null;
+  };
+
+  WMB.exists = (selectors, root = document) => {
+    for (const selector of selectors) {
+      try { if (root.querySelector(selector)) return true; } catch {  }
+    }
+    return false;
+  };
+
+  WMB.allMatches = (selectors, root = document) => {
+    for (const selector of selectors) {
+      try {
+        const found = Array.from(root.querySelectorAll(selector));
+        if (found.length) return found;
+      } catch {  }
+    }
+    return [];
+  };
+
+  function findBalancedEnd(text, start) {
+    let depth = 0;
+    let inString = false;
+    for (let i = start; i < text.length; i += 1) {
+      const ch = text[i];
+      if (inString) {
+        if (ch === '\\') i += 1;
+        else if (ch === '"') inString = false;
+      } else if (ch === '"') inString = true;
+      else if (ch === '{') depth += 1;
+      else if (ch === '}' && --depth === 0) return i;
+    }
+    return -1;
+  }
+
+  function scanCalls(text) {
+    const calls = [];
+    const marker = '"mcp_call"';
+    let from = 0;
+    for (;;) {
+      const at = text.indexOf(marker, from);
+      if (at === -1) break;
+      from = at + marker.length;
+      const start = text.lastIndexOf('{', at);
+      if (start === -1) continue;
+      const end = findBalancedEnd(text, start);
+      if (end === -1) continue;
+      try {
+        const call = JSON.parse(text.slice(start, end + 1))?.mcp_call;
+        if (call && typeof call.name === 'string' && call.name) {
+          let args = call.arguments;
+          if (typeof args === 'string') { try { args = JSON.parse(args); } catch { args = {}; } }
+          calls.push({
+            server: typeof call.server === 'string' ? call.server : null,
+            name: call.name,
+            arguments: args && typeof args === 'object' && !Array.isArray(args) ? args : {},
+          });
+          from = end + 1;
+        }
+      } catch {  }
+    }
+    return calls;
+  }
+
+  WMB.extractMcpCalls = (rawText) => {
+    const raw = String(rawText).replace(/[\u00a0\u200b\u2028\u2029]/g, ' ');
+    const calls = scanCalls(raw);
+    if (calls.length || !raw.includes('mcp_call')) return calls;
+
+    return scanCalls(raw.replace(/[“”„‟″]/g, '"'));
+  };
+
+  const EXT = {
+    'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg',
+    'audio/wav': 'wav', 'audio/mpeg': 'mp3', 'audio/ogg': 'ogg', 'application/pdf': 'pdf', 'application/json': 'json', 'text/plain': 'txt',
+  };
+  const kb = (bytes) => `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  const cleanB64 = (data) => String(data).replace(/^data:[^,]*,/, '').replace(/\s+/g, '');
+  const sameJson = (a, b) => { try { return JSON.stringify(JSON.parse(a)) === JSON.stringify(b); } catch { return false; } };
+
+  WMB.parseResult = (result, base = WMB.t('ut.base')) => {
+    const parts = [];
+    const files = [];
+    const attach = (data, mime, label) => {
+      const mimeType = mime || 'application/octet-stream';
+      const b64 = cleanB64(data);
+      const ext = EXT[mimeType] ?? (mimeType.split('/')[1] ?? 'bin').split(/[+;]/)[0];
+      const file = { name: `${base}_${files.length + 1}.${ext}`, mime: mimeType, b64, bytes: Math.floor((b64.length * 3) / 4) };
+      files.push(file);
+      parts.push({ file, label });
+    };
+
+    let textParts = 0;
+    for (const item of result?.content ?? []) {
+      if (item.type === 'text') { parts.push(item.text ?? ''); textParts += 1; }
+      else if ((item.type === 'image' || item.type === 'audio') && typeof item.data === 'string') attach(item.data, item.mimeType, WMB.t(item.type === 'image' ? 'ut.image' : 'ut.audio'));
+      else if (item.type === 'resource' && item.resource) {
+        const { uri = '', text, blob, mimeType } = item.resource;
+        if (typeof text === 'string') parts.push(`${WMB.t('ut.resourcePart', { uri })}\n${text}`);
+        else if (typeof blob === 'string') attach(blob, mimeType, WMB.t('ut.resource', { uri }).trim());
+        else parts.push(JSON.stringify(item));
+      } else if (item.type === 'resource_link') {
+        parts.push(WMB.t('ut.link', { text: [item.uri, item.name, item.description].filter(Boolean).join(' · ') }));
+      } else parts.push(JSON.stringify(item));
+    }
+    const structured = result?.structuredContent;
+    if (structured !== undefined && structured !== null) {
+      const duplicated = (result.content ?? []).some((c) => c.type === 'text' && sameJson(c.text, structured));
+      if (!duplicated) parts.push(JSON.stringify(structured, null, 2));
+    }
+    return { parts, files, hasText: textParts > 0 };
+  };
+
+  WMB.renderParts = (parts, attached = true) => parts
+    .map((p) => (typeof p === 'string' ? p
+      : WMB.t(attached ? 'ut.attached' : 'ut.notAttached', { label: p.label, name: p.file.name, mime: p.file.mime, size: kb(p.file.bytes) })))
+    .join('\n');
+
+  WMB.formatToolResult = ({ server, name, status, text }) => `[MCP_RESULT server="${server}" tool="${name}" status="${status}"]\n${text ?? ''}\n[/MCP_RESULT]`;
+
+  const PREVIEW_CHARS = 1500;
+
+  WMB.planResult = (result, { server, name, status, maxChars = 12000 }) => {
+    const base = `${server}_${name}`.replace(/[^\w.-]+/g, '_').slice(0, 40);
+    const { parts, files } = WMB.parseResult(result, base);
+    const full = WMB.renderParts(parts, true);
+    let overflow = null;
+    if (full.length > maxChars) {
+      overflow = { name: `${base}${WMB.t('ut.fullSuffix')}.txt`, mime: 'text/plain', text: full, bytes: full.length, overflow: true };
+      files.push(overflow);
+    }
+    const build = (attached) => {
+      let text = WMB.renderParts(parts, attached);
+      if (overflow && attached) {
+        text = `${text.slice(0, PREVIEW_CHARS)}\n…\n${WMB.t('ut.overflow', { n: full.length, name: overflow.name })}`;
+      }
+      return WMB.formatToolResult({ server, name, status, text });
+    };
+    return { files, build };
+  };
+
+  const dom = (WMB.dom = {});
+
+  dom.getText = (el) => ('value' in el ? el.value : (el.innerText || el.textContent || ''));
+
+  const STALE_BLOCK = /\[MCP_RESULT\b[\s\S]*?\[\/MCP_RESULT\]/g;
+  const STALE_LINE = /^[ \t]*\[WMB\][^\n]*$/gm;
+
+  dom.hasStale = (text) => /\[MCP_RESULT\b|\[\/MCP_RESULT\]|^[ \t]*\[WMB\]/m.test(String(text ?? ''));
+
+  dom.stripStale = (text) => String(text ?? '').replace(STALE_BLOCK, '').replace(STALE_LINE, '').replace(/\n{3,}/g, '\n\n').trim();
+
+  dom.fileFrom = ({ name, mime, b64, text }) => {
+    if (b64 === undefined) return new File([text ?? ''], name, { type: mime });
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+    return new File([bytes], name, { type: mime });
+  };
+
+  dom.download = (file) => {
+    const url = URL.createObjectURL(file);
+    const link = Object.assign(document.createElement('a'), { href: url, download: file.name });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  };
+
+  dom.setText = async (el, text, { append = true } = {}) => {
+    el.focus();
+
+    if (el instanceof HTMLTextAreaElement || el instanceof HTMLInputElement) {
+      const proto = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      const setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
+      const previous = append ? el.value : '';
+      setter.call(el, previous ? `${previous}\n\n${text}` : text);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.setSelectionRange?.(el.value.length, el.value.length);
+      return true;
+    }
+
+    if (el.hasAttribute?.('data-lexical-editor')) return dom.setTextLexical(el, text, { append });
+
+    const selection = getSelection();
+    const selectAll = () => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      if (append) range.collapse(false);
+      selection.removeAllRanges();
+      selection.addRange(range);
+    };
+
+    selectAll();
+    if (!append) document.execCommand('delete');
+    const hadText = dom.getText(el).trim().length > 0;
+    const before = dom.getText(el).length;
+
+    if (append && hadText) {
+      document.execCommand('insertLineBreak');
+      document.execCommand('insertLineBreak');
+    }
+
+    const rows = text.split('\n');
+    for (let i = 0; i < rows.length; i += 1) {
+      if (i > 0) document.execCommand('insertLineBreak');
+      if (rows[i]) document.execCommand('insertText', false, rows[i]);
+      if (rows.length > 60 && i % 25 === 24) await WMB.sleep(0);
+    }
+    await WMB.sleep(50);
+    if (dom.getText(el).length > before) return true;
+
+    try {
+      const data = new DataTransfer();
+      data.setData('text/plain', text);
+      el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+      await WMB.sleep(80);
+      if (dom.getText(el).length > before) return true;
+    } catch {  }
+
+    el.textContent = append && hadText ? `${dom.getText(el)}\n\n${text}` : text;
+    el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: text }));
+    return dom.getText(el).length > before;
+  };
+
+  dom.setTextLexical = async (el, text, { append = true } = {}) => {
+    const norm = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
+    const previous = append ? dom.getText(el).trim() : '';
+    const full = previous ? `${previous}\n\n${text}` : String(text ?? '');
+    const want = norm(full);
+    const selection = getSelection();
+    const empty = () => !dom.getText(el).trim();
+    const intact = () => {
+      const got = norm(dom.getText(el));
+      return got.length >= want.length * 0.98 && got.length <= want.length * 1.02
+        && got.startsWith(want.slice(0, 40)) && got.endsWith(want.slice(-40));
+    };
+    const selectAll = async () => {
+      el.focus();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      await WMB.sleep(80);
+    };
+    const wipe = async () => {
+      await selectAll();
+      document.execCommand('delete');
+      await WMB.sleep(80);
+      if (empty()) return true;
+      await selectAll();
+      el.dispatchEvent(new InputEvent('beforeinput', { inputType: 'deleteContentBackward', bubbles: true, cancelable: true }));
+      await WMB.sleep(80);
+      return empty();
+    };
+    const paste = async (value) => {
+      await selectAll();
+      const data = new DataTransfer();
+      data.setData('text/plain', value);
+      el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+      await WMB.sleep(200);
+    };
+
+    await wipe();
+    await paste(full);
+    if (intact()) return true;
+
+    await wipe();
+    await selectAll();
+    document.execCommand('insertText', false, full);
+    await WMB.sleep(200);
+    if (intact()) return true;
+
+    await wipe();
+    if (previous) await paste(previous);
+    return false;
+  };
+
+  dom.clear = async (el) => {
+    el.focus();
+    if (el instanceof HTMLTextAreaElement || el instanceof HTMLInputElement) {
+      const proto = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, '');
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      return !el.value;
+    }
+    const selection = getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    document.execCommand('delete');
+    await WMB.sleep(40);
+    if (dom.getText(el).trim()) {
+      el.textContent = '';
+      el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'deleteContent' }));
+    }
+    return !dom.getText(el).trim();
+  };
+
+  dom.purgeStale = async (el) => {
+    const current = dom.getText(el);
+    if (!dom.hasStale(current)) return false;
+    const keep = dom.stripStale(current);
+    await dom.clear(el);
+    if (keep) await dom.setText(el, keep, { append: false });
+    return true;
+  };
+})();

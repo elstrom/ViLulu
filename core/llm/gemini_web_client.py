@@ -44,10 +44,11 @@ class GeminiWebRelayClient:
                 tabs = int(data.get("gemini_tabs") or 0)
                 label = f"gemini-web (tabs={tabs})" if ready else "gemini-web (waiting tab/ext)"
                 return True, latency_ms, [label]
+            _log.warning("relay health: HTTP %s dari %s/relay/status", resp.status_code, self.base_url)
             return False, latency_ms, []
         except Exception as exc:
             latency_ms = round((time.perf_counter() - t0) * 1000.0, 1)
-            _log.warning("Web MCP Bridge relay health check failed: %s", exc)
+            _log.warning("relay health gagal: %s -> %s/relay/status (%s)", type(exc).__name__, self.base_url, exc)
             return False, latency_ms, []
 
     async def prewarm(self) -> float:
@@ -101,14 +102,22 @@ class GeminiWebRelayClient:
         if not prompt:
             return
 
-        resp = await self._client.post(
-            "/relay/chat",
-            json=self._build_relay_payload(prompt),
-        )
-        data = resp.json()
+        payload = self._build_relay_payload(prompt)
+        _log.info("relay chat: kirim %d karakter ke %s/relay/chat", len(prompt), self.base_url)
+        try:
+            resp = await self._client.post("/relay/chat", json=payload)
+        except Exception as exc:
+            _log.error("relay chat gagal konek: %s -> %s (%s)", type(exc).__name__, self.base_url, exc)
+            raise
+        try:
+            data = resp.json()
+        except Exception:
+            data = {}
         if resp.status_code != 200 or not data.get("ok"):
             err = data.get("error") or f"HTTP {resp.status_code}"
+            _log.error("relay chat ditolak (%s): %s", resp.status_code, str(data)[:300])
             raise RuntimeError(f"Gemini Web relay error: {err}")
+        _log.info("relay chat: balasan %d karakter diterima", len(str(data.get('text') or '')))
 
         full_text = str(data.get("text") or "").replace("[END_OF_REPLY]", "").strip()
         if not full_text:

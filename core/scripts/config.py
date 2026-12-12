@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 
 # Root proyek ViLulu (3 tingkat di atas core/scripts/config.py)
 PROJECT_ROOT: Path = Path(__file__).resolve().parent.parent.parent
-load_dotenv(PROJECT_ROOT / ".env")
+load_dotenv(PROJECT_ROOT / ".env", override=True)
 
 ASSETS_DIR: Path = PROJECT_ROOT / "assets"
 PERSONA_YAML_PATH: Path = ASSETS_DIR / "persona_lulu.yaml"
@@ -51,6 +51,12 @@ CLOUDFLARED_LOG_FILE_PATH: Path = LOGS_DIR / "cloudflared.log"
 VTS_TOKEN_FILE_PATH: Path = DATA_DIR / "vts_token.txt"
 
 LIVE2D_ASSETS_DIR: Path = ASSETS_DIR / "live2d"
+LIVE2D_MODEL_PATH: str = os.environ.get(
+    "VILULU_LIVE2D_MODEL", "assets/live2d/vtuber/v1.0/lulu.model3.json"
+)
+LIVE2D_BRIDGE_ENABLED: bool = os.environ.get("VILULU_LIVE2D_BRIDGE", "true").lower() == "true"
+LIVE2D_BRIDGE_HOST: str = os.environ.get("VILULU_LIVE2D_HOST", "127.0.0.1")
+LIVE2D_BRIDGE_PORT: int = int(os.environ.get("VILULU_LIVE2D_PORT", "8765"))
 OVERLAY_MEDIA_DIR: Path = ASSETS_DIR / "overlay_media"
 SFX_ASSETS_DIR: Path = ASSETS_DIR / "sfx"
 BANNER_SFX_FILE_PATH: Path = SFX_ASSETS_DIR / "banner_pop.wav"
@@ -73,12 +79,7 @@ CLOUDFLARE_TUNNEL_TOKEN: str = os.environ.get("VILULU_CLOUDFLARE_TOKEN", "").str
 CLOUDFLARE_TUNNEL_TIMEOUT_SECONDS: int = int(os.environ.get("VILULU_CLOUDFLARE_TIMEOUT", "15"))
 USE_LOCAL_MCP: bool = os.environ.get("VILULU_USE_LOCAL_MCP", "true").lower() == "true"
 
-MCP_SERVERS: dict[str, str] = {
-    "vilulu": os.environ.get("VILULU_MCP_URL", "http://127.0.0.1:8085/sse"),
-    "windows_administrator": os.environ.get("WIN_ADMIN_MCP_URL", "http://127.0.0.1:8080/sse"),
-    "byflash": os.environ.get("BYFLASH_MCP_URL", "http://127.0.0.1:8081/sse"),
-    "bywinds": os.environ.get("BYWINDS_MCP_URL", "http://127.0.0.1:8082/sse"),
-}
+MCP_SERVERS: dict[str, str] = {}
 
 # ---------------------------------------------------------------------------
 # Ollama / LFM3 Core LLM Configuration
@@ -450,7 +451,8 @@ CHUNKER_MAX_CLAUSE_WORDS: int = 26
 CHUNKER_HARD_DELIMITERS: tuple[str, ...] = (".", "!", "?", "\n")
 CHUNKER_SOFT_DELIMITERS: tuple[str, ...] = (",", ";", ":")
 
-TTS_ACTIVE_ENGINE: str = os.environ.get("VILULU_TTS_ENGINE", "f5_tts")
+# Default Nina (arbotts, GPU). F5-TTS tetap bisa lewat VILULU_TTS_ENGINE=f5_tts.
+TTS_ACTIVE_ENGINE: str = os.environ.get("VILULU_TTS_ENGINE", "arbotts_nina")
 TTS_FALLBACK_ENGINE: str = ""
 TTS_WHOLE_RESPONSE_MODE: bool = os.environ.get("VILULU_TTS_WHOLE_RESPONSE", "true").lower() == "true"
 TTS_CHUNK_TIMEOUT_MS: float = 60000.0
@@ -654,6 +656,19 @@ GODOT_WS_URL: str = os.environ.get("VILULU_GODOT_WS_URL", "ws://127.0.0.1:8095")
 # ---------------------------------------------------------------------------
 OBS_WS_URL: str = os.environ.get("VILULU_OBS_WS_URL", "ws://127.0.0.1:4455")
 OBS_WS_PASSWORD: str = os.environ.get("VILULU_OBS_WS_PASSWORD", "")
+
+def _obs_password_from_appdata() -> str:
+    """Ambil password WebSocket dari konfigurasi OBS sendiri supaya tidak perlu diisi manual."""
+    try:
+        import json as _json
+        cfg = Path(os.path.expandvars(r"%APPDATA%\obs-studio\plugin_config\obs-websocket\config.json"))
+        return str(_json.loads(cfg.read_text(encoding="utf-8")).get("server_password") or "")
+    except Exception:
+        return ""
+
+
+if not OBS_WS_PASSWORD:
+    OBS_WS_PASSWORD = _obs_password_from_appdata()
 OBS_CONNECT_TIMEOUT_SECONDS: float = 2.0
 OBS_RECONNECT_INITIAL_SECONDS: float = 1.0
 OBS_RECONNECT_MAX_SECONDS: float = 30.0
@@ -703,7 +718,8 @@ MOCK_STRESS_SAMPLE_MESSAGES: tuple[dict[str, str], ...] = (
 # Local Web Server (Overlay Browser Source & Operator Dashboard)
 # ---------------------------------------------------------------------------
 WEB_SERVER_HOST: str = os.environ.get("VILULU_WEB_HOST", "127.0.0.1")
-WEB_SERVER_PORT: int = int(os.environ.get("VILULU_WEB_PORT", "8088"))
+# Default 2090 (8090 dipakai proyek web-mcp-bridge lain). Bridge 8198/8199 tidak diubah.
+WEB_SERVER_PORT: int = int(os.environ.get("VILULU_WEB_PORT", "2090"))
 WEB_DASHBOARD_PUSH_INTERVAL_SECONDS: float = 0.5
 WEB_RECENT_CHAT_LOG_LIMIT: int = 50
 WEB_RECENT_AUDIT_LOG_LIMIT: int = 30

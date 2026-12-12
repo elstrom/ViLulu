@@ -6,11 +6,11 @@ import asyncio
 
 import pytest
 
-import config
-from src.audio import AdaptiveTextChunker
-from src.core import CircuitBreaker, CircuitOpenError
-from src.llm import SessionMemory
-from src.obs import compute_obs_v5_auth
+from core.scripts import config
+from core.audio import AdaptiveTextChunker
+from core.engine import CircuitBreaker, CircuitOpenError
+from core.llm import SessionMemory
+from core.obs import compute_obs_v5_auth
 
 
 def test_adaptive_text_chunker_flushes_first_clause_quickly() -> None:

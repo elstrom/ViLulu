@@ -53,10 +53,15 @@ class AudioRouter:
         self._running: bool = False
         self._worker_thread: threading.Thread | None = None
         self._pcm_listener: Any = None
+        self._on_flush: Any = None
 
     def set_pcm_listener(self, listener: Any) -> None:
         """Register an async callback(pcm_bytes, sample_rate) for browser audio streaming."""
         self._pcm_listener = listener
+
+    def set_on_flush(self, callback: Any) -> None:
+        """Register a callback invoked when queued audio is flushed."""
+        self._on_flush = callback
 
     @property
     def device_name(self) -> str:
@@ -162,9 +167,18 @@ class AudioRouter:
         if fut is not None:
             await fut
         if wait_finished:
-            remaining_s = (duration_s + 0.5) - (time.monotonic() - t_start)
+            remaining_s = duration_s - (time.monotonic() - t_start)
             if remaining_s > 0:
                 await asyncio.sleep(remaining_s)
+
+    async def wait_until_idle(self) -> None:
+        # Tunggu sampai semua PCM yang sudah masuk antrian selesai diputar.
+        if not self._running:
+            return
+        loop = asyncio.get_running_loop()
+        fut = loop.create_future()
+        self._pcm_queue.put((bytes(), loop, fut))
+        await fut
 
     def flush_pending(self) -> int:
         """Drop queued unspoken PCM chunks immediately (Emergency Mute)."""
@@ -182,6 +196,11 @@ class AudioRouter:
             dropped += 1
         self._state.is_speaking = False
         self._state.mark_speech_finished()
+        if self._on_flush is not None:
+            try:
+                self._on_flush()
+            except Exception as exc:
+                _log.debug("on_flush callback error: %s", exc)
         return dropped
 
     async def play_sfx_chime(self) -> None:

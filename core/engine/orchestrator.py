@@ -12,7 +12,13 @@ from core.audio import AudioPhraseCache, AudioRouter, AdaptiveTextChunker, TTSEn
 from core.avatar import VTSClient
 from core.obs import OBSClient
 from core.tools import AvatarToolbox, OBSToolbox
-from core.agent.live2d_bridge import broadcast_event, calculate_rms_amplitude
+from core.agent.live2d_bridge import (
+    WebBridgeSink,
+    start_bridge_task,
+    stop_bridge_server,
+)
+from core.avatar.lipsync import analyze_pcm_frames
+from core.avatar.motion_director import CompositeSink, MotionDirector
 from core.engine.chat_queue import ChatPriorityQueue
 from core.engine.event_bus import EventBus
 from core.engine.events import ChatEvent, QueuedTask, ToolCallRequest
@@ -28,6 +34,14 @@ from core.telemetry.logger import StepTimer
 from core.tools import ExternalToolbox, ProductToolbox
 
 _log = get_logger("core.orchestrator")
+
+
+def _split_first_sentence(text: str) -> tuple[str, str]:
+    # Pisah kalimat pertama (diakhiri . ! ? lalu spasi) dari sisa teks.
+    for idx, ch in enumerate(text):
+        if ch in '.!?' and idx + 1 < len(text) and text[idx + 1] == ' ':
+            return text[: idx + 1], text[idx + 2 :]
+    return text, ''
 
 
 class ViLuluOrchestrator:
@@ -79,19 +93,23 @@ class ViLuluOrchestrator:
         self.phrase_cache = AudioPhraseCache()
         self.audio_router = audio_router or AudioRouter(self.state)
         self.vts_client = VTSClient(self.state)
-        from core.avatar.motion_director import MotionDirector
-        self.motion_director = MotionDirector(self.vts_client)
+        self.web_sink = WebBridgeSink()
+        self.motion_director = MotionDirector(CompositeSink(self.vts_client, self.web_sink))
         self.obs_client = OBSClient(self.state)
 
         self.overlay_hub = OverlayBroadcastHub()
+
         async def _audio_listener(pcm_bytes: bytes, sample_rate: int) -> None:
             await self.overlay_hub.broadcast_audio_pcm(pcm_bytes, sample_rate)
-            amplitude = calculate_rms_amplitude(pcm_bytes)
-            await broadcast_event("lip_sync", {"mouth_open": amplitude, "mouth_form": 0.0})
-            if self._enable_external_ws:
-                self.motion_director.feed_pcm(pcm_bytes, sample_rate)
+            if not pcm_bytes:
+                return
+            # Analyze the chunk once, then schedule the frame timeline so the mouth
+            # follows each syllable instead of holding one level for the whole clause.
+            frames = analyze_pcm_frames(pcm_bytes, sample_rate)
+            self.motion_director.feed_frames(frames)
 
         self.audio_router.set_pcm_listener(_audio_listener)
+        self.audio_router.set_on_flush(self.motion_director.clear_timeline)
 
         self.product_tools = ProductToolbox(self.retriever)
         self.external_tools = ExternalToolbox()
@@ -130,6 +148,11 @@ class ViLuluOrchestrator:
         if self.state.is_running:
             return
         self.state.is_running = True
+        # TTS warm-up dijadwalkan paling awal, sebelum cek LLM dan bridge, supaya tidak menunggu setup LLM.
+        if wait_warmup:
+            await self.tts_engine.warm_up()
+        else:
+            asyncio.create_task(self.tts_engine.warm_up(), name="tts_warmup")
         self.state.set_health("rag", f"ready ({len(self.retriever.get_all_products())} items)")
 
         self.phrase_cache.load_from_disk()
@@ -137,8 +160,13 @@ class ViLuluOrchestrator:
         self.catalog_sync.start()
         if self._enable_external_ws:
             self.vts_client.start()
-            self.motion_director.start()
             self.obs_client.start()
+        # The motion director drives both VTube Studio and the browser viewer, so it
+        # always runs; only the sinks are optional.
+        self.motion_director.start()
+        if config.LIVE2D_BRIDGE_ENABLED:
+            await start_bridge_task(config.LIVE2D_BRIDGE_HOST, config.LIVE2D_BRIDGE_PORT)
+            self.state.set_health("avatar", f"live2d bridge ws://{config.LIVE2D_BRIDGE_HOST}:{config.LIVE2D_BRIDGE_PORT}")
 
         ok, latency_ms, _models = await self.llm.check_health()
         if ok:
@@ -149,11 +177,6 @@ class ViLuluOrchestrator:
                 asyncio.create_task(self._prewarm_llm_safe(), name="llm_prewarm")
         else:
             self.state.set_health("llm", f"{config.LLM_PROVIDER} unreachable")
-
-        if wait_warmup:
-            await self.tts_engine.warm_up()
-        else:
-            asyncio.create_task(self.tts_engine.warm_up(), name="tts_warmup")
 
         if start_workers:
             for bridge in self.bridges.values():
@@ -191,8 +214,10 @@ class ViLuluOrchestrator:
 
         for bridge in self.bridges.values():
             await bridge.stop()
+        await self.motion_director.stop()
+        if config.LIVE2D_BRIDGE_ENABLED:
+            await stop_bridge_server()
         if self._enable_external_ws:
-            await self.motion_director.stop()
             await self.vts_client.stop()
             await self.obs_client.stop()
         await self.catalog_sync.stop()
@@ -349,7 +374,7 @@ class ViLuluOrchestrator:
                     if span.ttfa_ms is None:
                         span.mark_ttfa()
                 emitted_any = True
-                await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=True)
+                await self.audio_router.enqueue_pcm(pcm_chunk, wait_finished=False)
 
         if self.fallback_tts is not None:
             try:
@@ -437,7 +462,8 @@ class ViLuluOrchestrator:
                         first_audio_event.set()
                         if span.ttfa_ms is None:
                             span.mark_ttfa()
-                    await self.audio_router.enqueue_pcm(pcm, wait_finished=True)
+                    await self.audio_router.enqueue_pcm(pcm, wait_finished=False)
+            await self.audio_router.wait_until_idle()
         finally:
             if first_stream_task is not None and not first_stream_task.done():
                 first_stream_task.cancel()
@@ -534,7 +560,10 @@ class ViLuluOrchestrator:
                     if config.TTS_WHOLE_RESPONSE_MODE:
                         full_round_text = " ".join("".join(round_text_parts).split())
                         if full_round_text and not pending_data_calls:
-                            await clause_queue.put(full_round_text)
+                            first_part, rest_part = _split_first_sentence(full_round_text)
+                            await clause_queue.put(first_part)
+                            if rest_part:
+                                await clause_queue.put(rest_part)
                     else:
                         tail = chunker.flush()
                         if tail and not pending_data_calls:

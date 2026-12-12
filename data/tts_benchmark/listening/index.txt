@@ -1,0 +1,10 @@
+01 | 01_kalimat_pendek_titik.wav | Halo, nama saya Nina.
+02 | 02_kalimat_pendek_tanpa_titik.wav | Halo, nama saya Nina
+03 | 03_tanya.wav | Apakah produk ini masih tersedia hari ini?
+04 | 04_seru.wav | Wah, harganya murah sekali!
+05 | 05_kalimat_sedang_titik.wav | Senang sekali bertemu dengan Anda, silakan dilihat-lihat dulu produk kami yang baru datang minggu ini.
+06 | 06_kalimat_sedang_tanpa_titik.wav | Senang sekali bertemu dengan Anda, silakan dilihat-lihat dulu produk kami yang baru datang minggu ini
+07 | 07_angka_harga.wav | Harga sepatu ini Rp89.000, diskon sampai 30 persen.
+08 | 08_paragraf_2_kalimat.wav | Selamat datang di toko kami. Hari ini ada promo besar untuk semua kategori.
+09 | 09_paragraf_4_kalimat.wav | Selamat datang di live shopping hari ini. Kami punya banyak produk baru yang sayang untuk dilewatkan. Kalau Anda tertarik, cukup tulis nama produknya di kolom chat. Terima kasih sudah menonton sampai sini.
+10 | 10_paragraf_panjang.wav | Selamat malam semuanya, terima kasih sudah bergabung di sesi live hari ini. Malam ini kita akan membahas beberapa produk pilihan yang paling banyak ditanyakan minggu ini. Yang pertama adalah tas ransel ringan dengan bahan tahan air, cocok untuk kerja maupun jalan-jalan akhir pekan. Kedua, ada sepatu lari yang nyaman dipakai seharian, dengan harga yang tetap terjangkau. Kalau ada pertanyaan tentang ukuran atau pengiriman, silakan tulis di kolom chat, saya akan bantu jawab satu per satu. Jangan lupa ikuti akun kami supaya tidak ketinggalan promo berikutnya.

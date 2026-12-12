@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import time
 
-import config
-from src.core import ChatEvent, ChatPriorityQueue, IdleAutoPitchManager, StateManager
+from core.scripts import config
+from core.engine import ChatEvent, ChatPriorityQueue, IdleAutoPitchManager, StateManager
 
 
 def test_priority_queue_orders_p1_buy_intent_before_p2_engagement() -> None:

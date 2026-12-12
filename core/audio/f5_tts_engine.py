@@ -154,7 +154,20 @@ class F5TTSEngine(TTSEngineBase):
         if not segments:
             return b""
 
-        def _infer_segments_sync() -> list[tuple[np.ndarray, int]]:
+        try:
+            import soundfile as _sf
+
+            ref_seconds = float(_sf.info(str(config.F5_TTS_REF_AUDIO_PATH)).duration)
+        except Exception:
+            ref_seconds = 0.0
+        ref_words = max(1, len(str(config.F5_TTS_REF_TEXT).split()))
+        sec_per_word = (ref_seconds / ref_words) if ref_seconds > 0 else 0.42
+        sec_per_word = min(0.90, max(0.25, sec_per_word))
+
+        pause_samples = max(0, int(round(config.AUDIO_SAMPLE_RATE * pause_ms / 1000.0)))
+        silence = np.zeros(pause_samples, dtype=np.float32) if pause_samples > 0 else None
+
+        def _infer(speed: float) -> list[tuple[np.ndarray, int]]:
             outputs: list[tuple[np.ndarray, int]] = []
             with contextlib.redirect_stdout(io.StringIO()):
                 for seg in segments:
@@ -163,30 +176,52 @@ class F5TTSEngine(TTSEngineBase):
                         ref_text=config.F5_TTS_REF_TEXT,
                         gen_text=seg,
                         nfe_step=config.F5_TTS_NFE_STEP,
-                        speed=config.F5_TTS_SPEED,
+                        speed=speed,
                         show_info=lambda *_args, **_kwargs: None,
                         progress=None,
                     )
                     outputs.append((np.asarray(wav, dtype=np.float32), int(sr)))
             return outputs
 
+        def _stitch(raw_segments: list[tuple[np.ndarray, int]]) -> np.ndarray:
+            stitched: list[np.ndarray] = []
+            for raw_wav, sr in raw_segments:
+                mono = self._to_target_mono(raw_wav, sr)
+                if len(mono) == 0:
+                    continue
+                mono = _apply_edge_fade(mono, config.AUDIO_SAMPLE_RATE, fade_ms)
+                if stitched and silence is not None:
+                    stitched.append(silence)
+                stitched.append(mono)
+            if not stitched:
+                return np.zeros(0, dtype=np.float32)
+            return stitched[0] if len(stitched) == 1 else np.concatenate(stitched)
+
+        def _tail_cut(wave_data: np.ndarray) -> bool:
+            """True kalau 120 ms terakhir masih bersuara: tanda kalimat terpotong."""
+            window = int(0.12 * config.AUDIO_SAMPLE_RATE)
+            if len(wave_data) < window * 2:
+                return False
+            tail = wave_data[-window:]
+            return float(np.sqrt((tail * tail).mean())) > 0.02
+
+        full_wav = np.zeros(0, dtype=np.float32)
         async with self._lock:
-            raw_segments = await asyncio.to_thread(_infer_segments_sync)
+            speed = float(config.F5_TTS_SPEED)
+            for attempt in range(3):
+                raw_segments = await asyncio.to_thread(_infer, speed)
+                full_wav = _stitch(raw_segments)
+                if len(full_wav) == 0 or not _tail_cut(full_wav):
+                    if attempt:
+                        _log.info("F5-TTS: kalimat utuh setelah speed %.2f (%.2fs)", speed, len(full_wav) / config.AUDIO_SAMPLE_RATE)
+                    break
+                speed = round(speed * 0.85, 3)
+                _log.warning("F5-TTS: ujung audio terpotong pada %.2fs, ulang dengan speed %.2f",
+                             len(full_wav) / config.AUDIO_SAMPLE_RATE, speed)
+            else:
+                _log.warning("F5-TTS: setelah 3 percobaan ujung audio masih terpotong")
 
-        pause_samples = max(0, int(round(config.AUDIO_SAMPLE_RATE * pause_ms / 1000.0)))
-        silence = np.zeros(pause_samples, dtype=np.float32) if pause_samples > 0 else None
-        stitched: list[np.ndarray] = []
-        for raw_wav, sr in raw_segments:
-            mono = self._to_target_mono(raw_wav, sr)
-            if len(mono) == 0:
-                continue
-            mono = _apply_edge_fade(mono, config.AUDIO_SAMPLE_RATE, fade_ms)
-            if stitched and silence is not None:
-                stitched.append(silence)
-            stitched.append(mono)
-
-        if not stitched:
+        if len(full_wav) == 0:
             return b""
-        full_wav = stitched[0] if len(stitched) == 1 else np.concatenate(stitched)
         pcm = np.clip(full_wav * 32767.0, -32768.0, 32767.0).astype(np.int16)
         return pcm.tobytes()

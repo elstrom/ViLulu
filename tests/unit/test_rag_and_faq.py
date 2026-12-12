@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import time
 
-import config
-from src.rag import HybridCatalogRetriever, SemanticFAQCache
+from core.scripts import config
+from core.rag import HybridCatalogRetriever, SemanticFAQCache
 
 
 def test_hybrid_rag_exact_and_semantic_search_under_80ms() -> None:

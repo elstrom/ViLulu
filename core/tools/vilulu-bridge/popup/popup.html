@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Bridge ViLulu</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="../shared/i18n.js"></script>
+</head>
+<body>
+  <header class="top">
+    <img src="../icons/icon48.png" alt="" width="32" height="32" class="brand-icon">
+    <div class="brand-meta">
+      <div class="brand-row">
+        <h1>Bridge ViLulu</h1>
+        <span id="version" class="version"></span>
+      </div>
+      <div class="status-inline">
+        <i id="master-dot" class="dot" aria-hidden="true"></i>
+        <span id="master-label" class="state">Aktif</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="theme-btn" type="button" class="icon-btn" aria-label="Tema"></button>
+      <label class="switch big" data-i18n-title="p.master.title" title="Nyalakan atau matikan seluruh bridge">
+        <input type="checkbox" id="master" data-i18n-aria="p.master.aria" aria-label="Aktifkan bridge">
+        <span></span>
+      </label>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" data-i18n-aria="p.tabs.aria" aria-label="Bagian">
+    <i class="tab-ink" aria-hidden="true"></i>
+    <button role="tab" data-tab="servers" aria-selected="true"><span data-i18n="p.tab.servers">Server</span></button>
+    <button role="tab" data-tab="history" aria-selected="false"><span data-i18n="p.tab.history">Riwayat</span></button>
+    <button role="tab" data-tab="settings" aria-selected="false"><span data-i18n="p.tab.settings">Pengaturan</span></button>
+  </nav>
+
+  <main id="main">
+    <section id="tab-servers">
+      <div class="card bridge-card">
+        <div class="bridge-row">
+          <div class="bridge-status">
+            <i id="bridge-dot" class="dot" aria-hidden="true"></i>
+            <div class="bridge-text">
+              <strong id="bridge-title">Memeriksa bridge…</strong>
+              <small id="bridge-sub" class="muted"></small>
+            </div>
+          </div>
+          <div class="bridge-controls">
+            <button id="toggle-bridge" type="button" class="soft small" disabled><i class="ico" data-ico="power"></i><span>Nyalakan</span></button>
+            <button id="restart-bridge" type="button" class="soft small"><i class="ico" data-ico="refresh"></i><span>Mulai ulang</span></button>
+          </div>
+        </div>
+        <p id="config-error" class="callout bad" hidden></p>
+        <p id="offline-hint" class="callout warn" hidden></p>
+        <div class="bridge-foot">
+          <button id="open-config" type="button" class="link cfg"><i class="ico" data-ico="file"></i><span data-i18n="p.bridge.openConfig">Buka servers.json</span></button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="grp" data-i18n="p.srv.sectionTitle">Daftar Server</h2>
+      </div>
+
+      <p id="warning" class="callout warn" hidden></p>
+      <ul id="server-list" class="server-list"></ul>
+      <div id="empty" class="empty" hidden>
+        <i class="ico empty-ico" data-ico="server" aria-hidden="true"></i>
+        <strong data-i18n="p.srv.emptyTitle">Belum ada server MCP</strong>
+        <p data-i18n-html="p.srv.empty">Tambahkan konfigurasi server MCP di <code>server/servers.json</code> lalu simpan agar muncul otomatis di sini.</p>
+      </div>
+    </section>
+
+    <section id="tab-history" hidden>
+      <div class="section-head first">
+        <h2 class="grp" data-i18n="p.hs.title">Panggilan terakhir</h2>
+        <button id="clear-history" class="link" type="button" data-i18n="p.hs.clear">Bersihkan</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+      <div id="history-empty" class="empty" hidden>
+        <i class="ico empty-ico" data-ico="history" aria-hidden="true"></i>
+        <strong data-i18n="p.hs.emptyTitle">Belum ada riwayat</strong>
+        <p data-i18n="p.hs.empty">Eksekusi tool dari chat AI akan tampil di sini.</p>
+      </div>
+    </section>
+
+    <section id="tab-settings" hidden>
+      <div class="section-head first">
+        <h2 class="grp" data-i18n="p.set.g.look">Tampilan</h2>
+      </div>
+      <div class="card group">
+        <label class="setting">
+          <span class="txt">
+            <strong data-i18n="p.set.theme">Tema</strong>
+            <small data-i18n="p.set.themeD">Terang sebagai default, gelap opsional.</small>
+          </span>
+          <select id="set-theme">
+            <option value="light" data-i18n="p.set.themeLight">Terang</option>
+            <option value="dark" data-i18n="p.set.themeDark">Gelap</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="section-head">
+        <h2 class="grp" data-i18n="p.set.g.servers">Server</h2>
+      </div>
+      <div class="card group">
+        <label class="setting">
+          <span class="txt">
+            <strong data-i18n="p.set.discover">Deteksi server otomatis</strong>
+            <small data-i18n="p.set.discoverD"></small>
+          </span>
+          <span class="switch"><input type="checkbox" id="set-autoDiscover"><span></span></span>
+        </label>
+        <label class="setting">
+          <span class="txt">
+            <strong data-i18n="p.set.enableDisc">Aktifkan server terdeteksi</strong>
+            <small data-i18n="p.set.enableDiscD"></small>
+          </span>
+          <span class="switch"><input type="checkbox" id="set-autoEnableDiscovered"><span></span></span>
+        </label>
+        <div class="setting action-row">
+          <span class="txt">
+            <strong data-i18n="p.set.discoverNow">Pindai sekarang</strong>
+          </span>
+          <button type="button" id="discover-now" class="soft small"><i class="ico" data-ico="refresh"></i><span data-i18n="p.set.discoverNow">Pindai sekarang</span></button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="grp" data-i18n="p.set.g.chat">Chat</h2>
+      </div>
+      <div class="card group">
+        <label class="setting">
+          <span class="txt">
+            <strong data-i18n="p.set.autoInject">Sisipkan instruksi otomatis</strong>
+            <small data-i18n="p.set.autoInjectD"></small>
+          </span>
+          <span class="switch"><input type="checkbox" id="set-autoInject"><span></span></span>
+        </label>
+        <label class="setting">
+          <span class="txt">
+            <strong data-i18n="p.set.autoSend">Kirim hasil otomatis</strong>
+            <small data-i18n="p.set.autoSendD"></small>
+          </span>
+          <span class="switch"><input type="checkbox" id="set-autoSend"><span></span></span>
+        </label>
+        <label class="setting">
+          <span class="txt">
+            <strong data-i18n="p.set.reminder">Pengingat tool AI</strong>
+            <small data-i18n="p.set.reminderD"></small>
+          </span>
+          <span class="switch"><input type="checkbox" id="set-reminder"><span></span></span>
+        </label>
+        <label class="setting">
+          <span class="txt">
+            <strong data-i18n="p.set.focus">Bangunkan tab macet</strong>
+            <small data-i18n="p.set.focusD"></small>
+          </span>
+          <span class="switch"><input type="checkbox" id="set-focusFallback"><span></span></span>
+        </label>
+      </div>
+
+      <div class="section-head">
+        <h2 class="grp" data-i18n="p.set.g.limits">Batas</h2>
+      </div>
+      <div class="card group">
+        <label class="setting">
+          <span class="txt">
+            <strong data-i18n="p.set.descriptions">Deskripsi tool</strong>
+            <small data-i18n="p.set.descriptionsD"></small>
+          </span>
+          <select id="set-descriptionMode">
+            <option value="compact" data-i18n="p.set.descCompact">Ringkas</option>
+            <option value="full" data-i18n="p.set.descFull">Penuh</option>
+            <option value="custom" data-i18n="p.set.descCustom">Kustom</option>
+          </select>
+        </label>
+        <label class="setting" id="row-toolDescriptionLimit" hidden>
+          <span class="txt">
+            <strong data-i18n="p.set.toolLimit">Batas deskripsi tool</strong>
+            <small data-i18n="p.set.descLimitD"></small>
+          </span>
+          <input type="number" id="set-toolDescriptionLimit" min="0" max="9007199254740991" step="1" required>
+        </label>
+        <label class="setting" id="row-parameterDescriptionLimit" hidden>
+          <span class="txt">
+            <strong data-i18n="p.set.parameterLimit">Batas deskripsi parameter</strong>
+            <small data-i18n="p.set.descLimitD"></small>
+          </span>
+          <input type="number" id="set-parameterDescriptionLimit" min="0" max="9007199254740991" step="1" required>
+        </label>
+        <label class="setting">
+          <span class="txt">
+            <strong data-i18n="p.set.reinject">Kirim ulang tiap N pesan</strong>
+            <small data-i18n="p.set.reinjectD"></small>
+          </span>
+          <input type="number" id="set-reinjectEvery" min="0" max="100" step="1">
+        </label>
+        <label class="setting">
+          <span class="txt">
+            <strong data-i18n="p.set.maxChars">Maksimal karakter hasil</strong>
+            <small data-i18n="p.set.maxCharsD"></small>
+          </span>
+          <input type="number" id="set-maxResultChars" min="500" max="100000" step="500">
+        </label>
+        <label class="setting">
+          <span class="txt">
+            <strong data-i18n="p.set.delay">Jeda respons (detik)</strong>
+            <small data-i18n="p.set.delayD"></small>
+          </span>
+          <input type="number" id="set-responseDelaySec" min="0" max="60" step="0.5">
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-foot">
+    <span id="version-line"></span>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

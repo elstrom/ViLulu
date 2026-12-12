@@ -1355,3 +1355,9 @@
 2026-12-10T12:01:15Z INF Registered tunnel connection connIndex=2 connection=8ec10f05-f715-4298-b19b-22f70da3f4ca event=0 ip=198.41.200.233 location=sin24 protocol=quic
 2026-12-10T12:01:16Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=3 event=0 ip=198.41.192.57
 2026-12-10T12:01:16Z INF Registered tunnel connection connIndex=3 connection=deaa5823-c549-4d5c-9644-6e6dc2a8a314 event=0 ip=198.41.192.57 location=cgk02 protocol=quic
+[2026-12-12 17:13:02] [ERROR] Perintah cloudflared tidak ditemukan di PATH.
+[2026-12-12 21:18:45] [ERROR] Perintah cloudflared tidak ditemukan di PATH.
+[2026-12-12 21:45:46] [ERROR] Perintah cloudflared tidak ditemukan di PATH.
+[2026-12-12 21:47:00] [ERROR] Perintah cloudflared tidak ditemukan di PATH.
+[2026-12-12 22:05:33] [ERROR] Perintah cloudflared tidak ditemukan di PATH.
+[2026-12-12 22:10:41] [ERROR] Perintah cloudflared tidak ditemukan di PATH.

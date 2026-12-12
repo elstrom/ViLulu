@@ -1,6 +1,5 @@
 """Avatar package exports."""
 
-from core.avatar.godot_client import GodotClient
-from core.avatar.vts_client import VTSClient
+from core.avatar.vts_client import VTSClient, map_cubism_to_vts
 
-__all__ = ["GodotClient", "VTSClient"]
+__all__ = ["VTSClient", "map_cubism_to_vts"]

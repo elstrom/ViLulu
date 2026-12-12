@@ -21,3 +21,9 @@ assets/live2d/video
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.vscode/
+
+# Runtime logs & local tokens
+data/logs/*.log
+data/vts_token.txt
+tmp/

@@ -30,6 +30,13 @@ class AvatarToolbox:
             return {"ok": False, "error": f"Unsupported emotion '{emotion}'"}
         self._state.current_expression = emotion
         sent = await self._avatar_client.trigger_hotkey(hotkey)
+        # Mirror the expression to the browser Live2D viewer (no-op without clients).
+        try:
+            from core.agent.live2d_bridge import broadcast_event
+
+            await broadcast_event("expression", {"emotion": emotion})
+        except Exception as exc:
+            _log.debug("expression broadcast skipped: %s", exc)
         return {"ok": True, "emotion": emotion, "hotkey": hotkey, "sent": sent}
 
     async def play_animation(self, args: dict[str, Any]) -> dict[str, Any]:

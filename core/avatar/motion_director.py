@@ -1,4 +1,9 @@
-'''Procedural Live2D motion director: TTS prosody and text cues into spring-smoothed VTS parameters.'''
+"""Procedural Live2D motion director.
+
+Turns TTS prosody (per-frame lip-sync timeline), text cues and idle noise into
+spring-smoothed Live2D parameters. One tick loop drives every output sink
+(VTube Studio and the web Live2D viewer) so both avatars stay in sync.
+"""
 
 from __future__ import annotations
 
@@ -8,22 +13,20 @@ import time
 from collections import deque
 from typing import Protocol
 
-import numpy as np
-
+from core.avatar.lipsync import F0_MAX, F0_MIN, LipFrame, analyze_pcm_frames
 from core.telemetry.logger import get_logger
 
 _log = get_logger('avatar.motion')
 
-TICK_HZ = 30.0
-SYNC_DELAY_S = 0.12
+TICK_HZ = 40.0
+# Small lead so parameter changes land on the audio buffer, not after it.
+SYNC_DELAY_S = 0.10
 SILENCE_TIMEOUT_S = 0.35
-F0_MIN = 80.0
-F0_MAX = 400.0
 TEXT_DECAY_TAU_S = 1.5
 
 
 class ParamSink(Protocol):
-    async def send_parameters(self, values: dict[str, float]) -> None: ...
+    async def send_parameters(self, values: dict[str, float]) -> object: ...
 
 
 class _Spring:
@@ -47,23 +50,32 @@ class _Spring:
         return self.x
 
 
-# name: (omega, lo, hi)
+# name: (omega, lo, hi). Only parameters that exist in lulu.cdi3.json.
 _PARAM_SPECS = {
-    'ParamMouthOpenY': (25.0, 0.0, 1.0),
+    'ParamMouthOpenY': (20.0, 0.0, 1.0),
+    'ParamMouthForm': (12.0, -1.0, 1.0),
     'ParamAngleX': (6.0, -30.0, 30.0),
     'ParamAngleY': (6.0, -30.0, 30.0),
     'ParamAngleZ': (5.0, -30.0, 30.0),
     'ParamEyeBallX': (8.0, -1.0, 1.0),
     'ParamEyeBallY': (8.0, -1.0, 1.0),
-    'ParamEyeSmile': (5.0, 0.0, 1.0),
+    'ParamEyeLSmile': (5.0, 0.0, 1.0),
+    'ParamEyeRSmile': (5.0, 0.0, 1.0),
     'ParamBrowLY': (6.0, -1.0, 1.0),
     'ParamBrowRY': (6.0, -1.0, 1.0),
+    'ParamCheek': (4.0, 0.0, 1.0),
     'ParamBodyAngleX': (3.0, -10.0, 10.0),
+    'ParamBodyAngleY': (3.0, -10.0, 10.0),
+    'ParamBodyAngleZ': (3.0, -10.0, 10.0),
+    'ParamBreath': (2.0, 0.0, 1.0),
 }
 
 
-def _estimate_f0(x: np.ndarray, sample_rate: int) -> float:
-    '''Estimate pitch with autocorrelation; returns 0.0 when the chunk is unvoiced.'''
+def _estimate_f0(x, sample_rate: int) -> float:
+    '''Deprecated shim kept for callers of the old API; use lipsync.analyze_pcm_frames.'''
+    import numpy as np
+
+    x = np.asarray(x, dtype=np.float32)
     x = x - x.mean()
     if x.size < 64 or float(np.max(np.abs(x))) < 1e-3:
         return 0.0
@@ -81,27 +93,33 @@ def _estimate_f0(x: np.ndarray, sample_rate: int) -> float:
 
 
 def analyze_pcm(pcm_bytes: bytes, sample_rate: int) -> tuple[float, float]:
-    '''Return (rms in 0..1, f0 in Hz or 0.0) for mono int16 PCM.'''
-    samples = np.frombuffer(pcm_bytes, dtype=np.int16).astype(np.float32) / 32768.0
-    if samples.size == 0:
+    '''Return (mean openness 0..1, mean f0 Hz or 0.0) for one PCM chunk.'''
+    frames = analyze_pcm_frames(pcm_bytes, sample_rate)
+    if not frames:
         return 0.0, 0.0
-    rms = float(np.sqrt(np.mean(samples * samples)))
-    return rms, _estimate_f0(samples, sample_rate)
+    voiced = [f for f in frames if f.f0 > 0.0]
+    mean_open = sum(f.open for f in frames) / len(frames)
+    mean_f0 = sum(f.f0 for f in voiced) / len(voiced) if voiced else 0.0
+    return mean_open, mean_f0
 
 
 class MotionDirector:
-    '''Blends TTS prosody and text cues into smoothed Live2D parameter targets at a fixed tick rate.'''
+    '''Blends lip-sync frames and text cues into smoothed Live2D parameters at a fixed tick rate.'''
 
     def __init__(self, sink: ParamSink) -> None:
         self._sink = sink
         self._springs = {name: _Spring(*spec) for name, spec in _PARAM_SPECS.items()}
-        self._samples: deque[tuple[float, float, float]] = deque(maxlen=512)
-        self._cur: tuple[float, float] = (0.0, 0.0)
+        # (ts, open, form, energy, f0) absolute monotonic timestamps
+        self._timeline: deque[tuple[float, float, float, float, float]] = deque(maxlen=4096)
+        self._timeline_end_ts = 0.0
+        self._cur: tuple[float, float, float, float, float] = (0.0, 0.0, 0.0, 0.0, 0.0)
         self._cur_ts = 0.0
         self._pitch_ema = 0.0
+        self._energy_ema = 0.0
         self._text: dict[str, float] = {'brow': 0.0, 'tilt': 0.0, 'pitch': 0.0, 'smile': 0.0, 'energy': 0.0}
         self._t0 = time.monotonic()
         self._task: asyncio.Task[None] | None = None
+        self.last_values: dict[str, float] = {}
 
     @property
     def running(self) -> bool:
@@ -120,13 +138,30 @@ class MotionDirector:
                 pass
             self._task = None
 
-    def feed_pcm(self, pcm_bytes: bytes, sample_rate: int) -> None:
-        '''Called when a TTS chunk is enqueued. The sample is shown SYNC_DELAY_S later to match playback latency.'''
+    def clear_timeline(self) -> None:
+        '''Drop any queued lip-sync frames immediately (used on mute/flush).'''
+        self._timeline.clear()
+        self._timeline_end_ts = 0.0
+        self._cur = (0.0, 0.0, 0.0, 0.0, 0.0)
+        self._cur_ts = 0.0
+
+    def feed_frames(self, frames: list[LipFrame], start_ts: float | None = None) -> None:
+        '''Schedule an analyzed chunk sequentially after any queued audio.'''
+        if not frames:
+            return
         now = time.monotonic()
-        rms, f0 = analyze_pcm(pcm_bytes, sample_rate)
-        self._samples.append((now + SYNC_DELAY_S, rms, f0))
+        base_start = (start_ts if start_ts is not None else now) + SYNC_DELAY_S
+        start = max(base_start, self._timeline_end_ts) if start_ts is None else base_start
+        frame_step = (frames[1].t - frames[0].t) if len(frames) > 1 else 0.04
+        for frame in frames:
+            self._timeline.append((start + frame.t, frame.open, frame.form, frame.energy, frame.f0))
+        self._timeline_end_ts = start + frames[-1].t + frame_step
         if not self.running:
             self.start()
+
+    def feed_pcm(self, pcm_bytes: bytes, sample_rate: int, start_ts: float | None = None) -> None:
+        '''Analyze a raw PCM chunk and schedule it. Kept as the simple entry point.'''
+        self.feed_frames(analyze_pcm_frames(pcm_bytes, sample_rate), start_ts=start_ts)
 
     def feed_text(self, text: str) -> None:
         '''Set text-cue biases from punctuation and simple keywords. No LLM and no tags are needed.'''
@@ -150,38 +185,62 @@ class MotionDirector:
         for key in bias:
             self._text[key] = min(1.0, max(-1.0, bias[key]))
 
-    def _current_sample(self, now: float) -> tuple[float, float]:
-        while self._samples and self._samples[0][0] <= now:
-            ts, rms, f0 = self._samples.popleft()
-            self._cur = (rms, f0)
-            self._cur_ts = ts
+    def _sample_at(self, now: float) -> tuple[float, float, float, float]:
+        '''Interpolate the lip-sync timeline at `now`; returns (open, form, energy, f0).'''
+        while self._timeline and self._timeline[0][0] <= now:
+            self._cur = self._timeline.popleft()
+            self._cur_ts = self._cur[0]
+        open_v, form_v, energy_v, f0_v = self._cur[1], self._cur[2], self._cur[3], self._cur[4]
+        if self._timeline:
+            nxt = self._timeline[0]
+            span = nxt[0] - self._cur_ts
+            if span > 1e-4:
+                k = min(1.0, max(0.0, (now - self._cur_ts) / span))
+                open_v += (nxt[1] - open_v) * k
+                form_v += (nxt[2] - form_v) * k
+                energy_v += (nxt[3] - energy_v) * k
+                if nxt[4] > 0.0 and f0_v > 0.0:
+                    f0_v += (nxt[4] - f0_v) * k
         if now - self._cur_ts > SILENCE_TIMEOUT_S:
-            return 0.0, 0.0
-        return self._cur
+            return 0.0, 0.0, 0.0, 0.0
+        return open_v, form_v, energy_v, f0_v
 
-    def _targets(self, rms: float, f0: float, now: float) -> dict[str, float]:
-        mouth = min(1.0, rms * 5.0)
+    def _targets(self, open_v: float, form_v: float, energy_v: float, f0_v: float, now: float) -> dict[str, float]:
+        mouth = min(1.0, max(0.0, open_v))
+        self._energy_ema += 0.15 * (energy_v - self._energy_ema)
+        energy = self._energy_ema
+
         pitch_norm = 0.0
-        if f0 > 0.0:
+        if f0_v > 0.0:
             if self._pitch_ema <= 0.0:
-                self._pitch_ema = f0
-            self._pitch_ema += 0.02 * (f0 - self._pitch_ema)
-            pitch_norm = max(-1.0, min(1.0, (f0 - self._pitch_ema) / self._pitch_ema * 4.0))
+                self._pitch_ema = f0_v
+            self._pitch_ema += 0.05 * (f0_v - self._pitch_ema)
+            pitch_norm = max(-1.0, min(1.0, (f0_v - self._pitch_ema) / self._pitch_ema * 4.0))
+
         t = now - self._t0
         idle_a = 0.5 * math.sin(2 * math.pi * 0.23 * t) + 0.5 * math.sin(2 * math.pi * 0.11 * t + 1.3)
         idle_b = math.sin(2 * math.pi * 0.17 * t + 0.7)
+        idle_c = math.sin(2 * math.pi * 0.09 * t + 2.1)
         tx = self._text
+        smile = max(0.0, min(1.0, tx['smile'] + 0.15 * energy))
+        breath = 0.5 + 0.5 * math.sin(2 * math.pi * 0.21 * t)
         return {
             'ParamMouthOpenY': mouth,
-            'ParamAngleX': 6.0 * pitch_norm + 3.0 * idle_a,
-            'ParamAngleY': -6.0 * tx['pitch'] + 2.0 * idle_b,
+            'ParamMouthForm': max(-1.0, min(1.0, form_v * (0.4 + 0.6 * mouth))),
+            'ParamAngleX': 7.0 * pitch_norm + 4.0 * idle_a,
+            'ParamAngleY': -5.0 * tx['pitch'] + 3.0 * energy + 2.0 * idle_b,
             'ParamAngleZ': 8.0 * tx['tilt'] + 3.0 * idle_a,
-            'ParamEyeBallX': 0.3 * idle_a,
-            'ParamEyeBallY': 0.2 * idle_b,
-            'ParamEyeSmile': tx['smile'],
+            'ParamEyeBallX': 0.35 * idle_a,
+            'ParamEyeBallY': 0.25 * idle_b,
+            'ParamEyeLSmile': smile,
+            'ParamEyeRSmile': smile,
             'ParamBrowLY': 0.7 * tx['brow'] + 0.3 * mouth,
             'ParamBrowRY': 0.7 * tx['brow'] + 0.3 * mouth,
-            'ParamBodyAngleX': 4.0 * pitch_norm + 2.0 * idle_b,
+            'ParamCheek': 0.35 * smile,
+            'ParamBodyAngleX': 5.0 * pitch_norm + 3.0 * energy + 2.0 * idle_b,
+            'ParamBodyAngleY': 2.0 * idle_c,
+            'ParamBodyAngleZ': 3.0 * tx['tilt'] + 2.0 * idle_a,
+            'ParamBreath': breath,
         }
 
     def _decay_text(self, dt: float) -> None:
@@ -192,16 +251,35 @@ class MotionDirector:
     async def _run(self) -> None:
         period = 1.0 / TICK_HZ
         last = time.monotonic()
+        next_deadline = last + period
         while True:
-            await asyncio.sleep(period)
+            await asyncio.sleep(max(0.0, next_deadline - time.monotonic()))
             now = time.monotonic()
             dt = min(0.1, now - last)
             last = now
-            rms, f0 = self._current_sample(now)
-            targets = self._targets(rms, f0, now)
+            next_deadline += period
+            if next_deadline < now:  # fell behind: resync instead of bursting
+                next_deadline = now + period
+            open_v, form_v, energy_v, f0_v = self._sample_at(now)
+            targets = self._targets(open_v, form_v, energy_v, f0_v, now)
             values = {name: spring.step(targets[name], dt) for name, spring in self._springs.items()}
             self._decay_text(dt)
+            self.last_values = values
             try:
                 await self._sink.send_parameters(values)
             except Exception as exc:  # keep the tick loop alive on transient send errors
                 _log.debug('motion send failed: %s', exc)
+
+
+class CompositeSink:
+    '''Fan-out sink: drive several avatar backends from one motion tick.'''
+
+    def __init__(self, *sinks: ParamSink) -> None:
+        self._sinks = [s for s in sinks if s is not None]
+
+    async def send_parameters(self, values: dict[str, float]) -> None:
+        for sink in self._sinks:
+            try:
+                await sink.send_parameters(values)
+            except Exception as exc:
+                _log.debug('sink %s failed: %s', type(sink).__name__, exc)

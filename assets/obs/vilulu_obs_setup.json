@@ -42,7 +42,7 @@
   },
   "overlay": {
     "browser_source_name": "ViLulu_Promo_Overlay",
-    "url": "http://127.0.0.1:8090/overlay",
+    "url": "http://127.0.0.1:2090/overlay",
     "default_pin_duration_seconds": 20,
     "max_pin_duration_seconds": 120
   },

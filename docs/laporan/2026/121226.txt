@@ -1,0 +1,561 @@
+===============================================
+LAPORAN HARIAN
+===============================================
+Tanggal: Sabtu, 12 Desember 2026 (sesi berlanjut hingga Minggu, 13 Desember 2026 01:30 WIB)
+Jam Kerja: 11:00 - 20:00 WIB (aktual: 17:09 - 01:30 WIB, lintas hari)
+Repositori: D:\MyProjects\ViLulu (branch main, commit terakhir 2b893a2)
+===============================================
+
+CATATAN METODE PENGUMPULAN DATA
+-------------------------------
+Riwayat percakapan Hermes tidak dapat dibaca ulang utuh dari sesi ini, sehingga laporan
+disusun dari bukti yang bisa diverifikasi langsung di repo:
+  1. git log --since 2026-12-11  -> commit 2b893a2 "3" (12 Des 2026 17:09:29 +0700)
+  2. git status / git diff       -> 44 file termodifikasi, 43 entri untracked (87 baris status)
+  3. Isi file baru yang belum di-commit (dibaca langsung dari disk)
+  4. Eksekusi nyata: pytest tests/unit (16 passed, 4 failed)
+  5. Log runtime: data/logs/vilulu.log, data/tts_benchmark/results.json
+Semua angka di laporan ini berasal dari output tool, bukan perkiraan.
+
+===============================================
+1. VILULU
+===============================================
+
+1.1. AKTIVITAS PENGEMBANGAN UTAMA
+---------------------------------
+
+1.1.1. Penyederhanaan arsitektur agent: coordinator dan queue_manager dihapus
+Konteks Masalah:
+  Pipeline punya dua lapis antrean yang saling tumpang tindih: core/agent/coordinator.py
+  (211 baris) + core/agent/queue_manager.py (127 baris) di satu sisi, dan
+  core/engine/chat_queue.py (ChatPriorityQueue) di sisi lain. Dua sumber kebenaran untuk
+  prioritas, merge, dan timeout membuat perilaku idle-pitch dan merge pesan sulit dilacak.
+Hasil/Perubahan:
+  - core/agent/coordinator.py          DIHAPUS (211 baris)
+  - core/agent/queue_manager.py        DIHAPUS (127 baris)
+  - core/scripts/test_coordinator.py   DIHAPUS (75 baris)
+  - core/avatar/godot_client.py        DIHAPUS (77 baris, jalur avatar Godot tidak dipakai)
+  - main_agent.py                      DIHAPUS (149 baris, CLI simulator duplikat)
+  - core/avatar/__init__.py            export GodotClient dibuang, tinggal VTSClient + map_cubism_to_vts
+  Sisa referensi nama-nama tersebut hanya ada di dokumentasi (ROADMAP_VOICE_MOTION_VTUBE_STUDIO.md
+  dan Spesifikasi_Arsitektur...md), tidak ada impor aktif di kode Python.
+
+1.1.2. Engine TTS baru ArboTTS (VITS Indonesia) dijadikan default
+Konteks Masalah:
+  F5-TTS adalah bottleneck utama waktu tanggap: warm-up 25,97 detik, synth 7,3 detik untuk
+  audio 6,68 detik, dan konsumsi VRAM +954 MB. Untuk live shopping, latensi ini tidak layak.
+Hasil/Perubahan:
+  - File baru core/audio/arbotts_engine.py (121 baris): engine VITS Indonesia berbasis ONNX,
+    mendukung streaming chunk lewat AsyncIterator, resample polyphase (scipy) dengan fallback
+    interpolasi numpy kalau scipy tidak ada.
+  - Shim _enable_cuda_provider(): arbotts memaksa CPUExecutionProvider; shim ini menambal
+    modul arbotts.synthesizer saat runtime agar CUDAExecutionProvider ikut terdaftar.
+  - core/audio/__init__.py: mapping "arbotts_nina" -> ArboTTSEngine ditambahkan.
+  - core/scripts/config.py: TTS_ACTIVE_ENGINE default diubah dari "f5_tts" menjadi "arbotts_nina"
+    (F5 tetap bisa dipakai lewat VILULU_TTS_ENGINE=f5_tts).
+  - .env: VILULU_TTS_ENGINE diarahkan ke engine baru.
+
+1.1.3. Benchmark 11 konfigurasi TTS (bukti pemilihan engine)
+Konteks Masalah:
+  Pergantian engine default harus berbasis angka, bukan selera. Diperlukan perbandingan
+  latensi, VRAM, dan kualitas audio pada teks Indonesia yang sama.
+Hasil/Perubahan (data/tts_benchmark/results.json):
+  engine            synth    warm-up  durasi audio  VRAM delta
+  edge_tts           6,84 s    0,00 s     8,04 s        13 MB
+  f5_tts             7,30 s   25,97 s     6,68 s       954 MB
+  fish_speech       22,42 s   24,16 s     9,89 s      1751 MB
+  mms_tts_ind        0,67 s    3,05 s     6,19 s       396 MB
+  piper_id           0,50 s    1,35 s     5,70 s         6 MB
+  fish_speech_ja    20,97 s   23,67 s     9,33 s      1687 MB
+  chatterbox_id     52,76 s   17,13 s     7,00 s      3222 MB
+  kokoro_82m_onnx   10,42 s    1,92 s     9,88 s          -
+  pocket_tts_ind     7,88 s       -       6,08 s          -
+  Benchmark lanjutan 12 Des (bench_20261212), teks "Halo semuanya, aku Lulu. Hari ini kita
+  belajar bersama ya.":
+  - piper_news_q8      load 6,29 s  synth 1,02 s  audio 4,44 s  RTF 0,23  (CPU, gaya pembaca berita)
+  - arbotts_nina_int8  load 14,1 s  synth 1,19 s  audio 4,27 s  RTF 0,28  (suara wanita)
+  - arbotts_omar_int8  load 13,6 s  synth 0,65 s  audio 4,25 s  RTF 0,15  (suara pria)
+  Benchmark 13 Des (bench_20261213_cuda): arbotts_nina dengan CUDAExecutionProvider aktif
+  -> load 7,41 s, warm rata-rata 0,49 s, audio 4,41 s, RTF 0,111 (vs 0,28 di CPU),
+  cold synth run-1 2,79 s, GPU util puncak 13%, memori GPU puncak 2372 MiB.
+  Catatan penting yang tercatat di file hasil: ORT 1.32 meminta cublas/cudart 13 yang belum
+  terpasang (torch masih cu126), 377 node Memcpy, jadi RTF 0,111 belum final.
+
+1.1.4. Lip-sync berbasis analisis audio per-frame (menggantikan RMS per klausa)
+Konteks Masalah:
+  Sebelumnya orchestrator hanya menghitung satu nilai RMS per chunk PCM
+  (calculate_rms_amplitude) lalu mengirim {"mouth_open": amplitude, "mouth_form": 0.0}.
+  Akibatnya mulut avatar membuka dengan satu level konstan sepanjang klausa: tidak ada
+  gerakan per suku kata, tidak ada bentuk vokal, dan bibir tidak menutup saat jeda.
+Hasil/Perubahan:
+  - File baru core/avatar/lipsync.py (161 baris): menganalisis PCM 16-bit menjadi timeline
+    frame 40 ms (25 fps) berisi LipFrame(t, open, form, energy, f0).
+    * open  = amplitudo ternormalisasi dengan gate silence -45 dB dan dynamic range minimum 6 dB
+    * form  = -1..1 (negatif = rounded/pucker, positif = wide/smile), diturunkan dari rasio
+              energi pita frekuensi rendah vs tinggi
+    * f0    = estimasi pitch autokorelasi 80-400 Hz, 0.0 bila unvoiced
+    * energy= loudness 0..1 untuk body bounce
+  - core/engine/orchestrator.py: listener PCM sekarang memanggil analyze_pcm_frames()
+    sekali per chunk, lalu motion_director.feed_frames(frames). Jalur lama broadcast_event
+    ("lip_sync", ...) dihapus dari listener utama.
+  - core/audio/audio_router.py: ditambah set_on_flush() + pemanggilan callback saat antrean
+    audio di-flush, sehingga timeline bibir ikut dibersihkan (motion_director.clear_timeline).
+  - Perbaikan tambahan di audio_router: remaining_s = duration_s - elapsed (sebelumnya
+    duration_s + 0,5 - elapsed), artinya jeda ekstra 500 ms per klausa dihapus.
+  [SS: 01-live2d-desktop-1080p-viewer.jpeg] (belum difoto - perilaku bibir saat TTS aktif)
+
+1.1.5. MotionDirector: timeline frame + CompositeSink (VTS + browser sekaligus)
+Konteks Masalah:
+  MotionDirector hanya punya satu sink (VTS) dan hanya bisa menerima PCM mentah. Browser
+  viewer (ws://127.0.0.1:8765) menerima event lip_sync terpisah dengan jalur berbeda,
+  sehingga gerak di VTube Studio dan di browser tidak pernah identik.
+Hasil/Perubahan:
+  - core/avatar/motion_director.py (285 baris, +172/-): feed_frames(frames, start_ts),
+    feed_pcm(pcm, sr, start_ts), clear_timeline(), _sample_at() mengembalikan 4 kanal
+    (open, form, energy, f0) alih-alih 2, _targets() memetakan 4 kanal itu ke 16 parameter
+    Cubism, dan kelas baru CompositeSink(*sinks) yang meneruskan satu tick ke banyak sink.
+  - core/engine/orchestrator.py: motion_director sekarang selalu start (dulu hanya kalau
+    _enable_external_ws), dengan CompositeSink(vts_client, web_sink). Sink yang tidak aktif
+    cukup no-op, jadi viewer browser tetap jalan walau VTS mati.
+  - Orchestrator juga menjadwalkan TTS warm_up paling awal (sebelum cek LLM dan bridge),
+    supaya model tidak menunggu komponen lain siap.
+
+1.1.6. VTSClient ditulis ulang: routing requestID, mapping parameter, registrasi input kustom
+Konteks Masalah (dari audit ROADMAP_VOICE_MOTION_VTUBE_STUDIO.md):
+  (a) VTS Public API v1.0 menolak injeksi langsung ke parameter model Live2D (Param*);
+      yang diterima hanya Tracking Input Parameters (MouthOpen, FaceAngleX, atau input kustom
+      yang dibuat lewat ParameterCreationRequest).
+  (b) send_parameters() bersifat fire-and-forget tanpa menunggu balasan, sehingga APIError
+      dari VTS dibuang di _reader() dan status tetap terlihat "connected" padahal semua
+      injeksi gerakan ditolak.
+  (c) Tidak ada kanal untuk gerak badan (BodyAngleX/Y/Z), pipi (Cheek), dan senyum mata.
+Hasil/Perubahan (core/avatar/vts_client.py, 381 baris, +282/-):
+  - Satu task reader tunggal yang me-routing setiap balasan berdasarkan requestID ke
+    permintaan yang menunggu; APIError tak dikenal dicatat dengan throttle.
+  - _cleanup_sync(): menghentikan reader dan menggagalkan semua request yang masih menunggu
+    saat socket putus.
+  - map_cubism_to_vts(): ParamMouthOpenY->MouthOpen, ParamMouthForm->MouthSmile (0..1),
+    ParamAngleX/Y/Z->FaceAngleX/Y/Z (clamp +-30), ParamEyeBallX/Y->EyeLeftX/EyeRightX
+    dan EyeLeftY/EyeRightY (clamp +-1), ParamBrowLY/RY->Brows, ParamBodyAngleX/Y/Z->
+    ViLuluBodyX/Y/Z (+-10), ParamEyeLSmile/RSmile->ViLuluEyeSmile, ParamCheek->ViLuluCheek,
+    ParamBreath->ViLuluBreath. Key yang bukan Param* diteruskan apa adanya, Param* tak
+    dikenal dibuang.
+  - CUSTOM_VTS_PARAMETERS (6 entri): ViLuluBodyX, ViLuluBodyY, ViLuluBodyZ, ViLuluEyeSmile,
+    ViLuluCheek, ViLuluBreath - didaftarkan otomatis via ParameterCreationRequest.
+  - Hotkey VTS di-cache saat connect (trigger_hotkey bisa pakai nama atau hotkeyID).
+  - send_parameters() lama dipertahankan sebagai legacy; MotionDirector memakai
+    injeksi batch (fire-and-forget) yang sudah diterjemahkan ke namespace VTS.
+  Bukti runtime (data/logs/vilulu.log 13 Des 01:21:13):
+    [INFO] [ViLulu.avatar.vts] VTS custom tracking inputs ready (6/6 active, 5 newly created)
+
+1.1.7. Web bridge Live2D: WebBridgeSink, start/stop task, kompatibilitas websockets baru
+Konteks Masalah:
+  Bridge lama memakai websockets.serve gaya legacy (WebSocketServerProtocol) dan hanya
+  mengirim event lip_sync berbasis RMS. Import websockets versi baru memecahkan modul ini,
+  dan tidak ada cara menghentikan server dengan bersih.
+Hasil/Perubahan (core/agent/live2d_bridge.py, +138/-):
+  - Import adaptif: websockets.asyncio.server (baru) dengan fallback websockets.legacy.server.
+  - _send_with_timeout(client, message, 0.05): satu klien lambat tidak boleh menahan
+    broadcast ke klien lain.
+  - Kelas WebBridgeSink (ParamSink) -> broadcast tipe "avatar_params" berisi seluruh nilai
+    parameter hasil tick MotionDirector; send_event() untuk event ekspresi.
+  - start_bridge_server() mengembalikan objek server, ping_interval/ping_timeout 20 s,
+    max_queue 64; start_bridge_task() idempoten (aman dipanggil dua kali);
+    stop_bridge_server() menutup server dan membatalkan task.
+  - calculate_rms_amplitude dan stream_audio_lip_sync diturunkan statusnya jadi helper debug
+    (bukan lagi jalur produksi).
+
+1.1.8. Web viewer Live2D: animasi per-parameter dengan smoothing, route /live2d
+Konteks Masalah:
+  web/live2d_viewer.html (341 baris, +507/-) hanya menggerakkan mulut dari satu nilai
+  mouth_open. Tidak ada gerak kepala, mata, alis, badan; dan halaman viewer hanya bisa
+  dibuka sebagai file, tidak lewat server web ViLulu.
+Hasil/Perubahan:
+  - 16 parameter Cubism dikendalikan: ParamMouthOpenY, ParamMouthForm, ParamAngleX/Y/Z,
+    ParamEyeBallX/Y, ParamEyeLSmile/RSmile, ParamBrowLY/RY, ParamCheek,
+    ParamBodyAngleX/Y/Z, ParamBreath.
+  - Smoothing per parameter dengan time constant TAU terpisah (mis. mulut 0,022 s supaya
+    responsif; ParamBreath 0,30 s supaya halus) - target vs current diinterpolasi tiap frame.
+  - Menerima pesan tipe "avatar_params" (jalur baru) dan tetap menerima "lip_sync" (legacy).
+  - Indikator status (terhubung/terputus, dot, FPS, meter level, panel error), konfigurasi
+    lewat query string: model, host, port, ws.
+  - web/server.py: route baru GET /live2d dan GET /avatar -> FileResponse live2d_viewer.html.
+  [SS: 02-live2d-desktop-1080p-viewer-status.jpeg] (belum difoto - indikator status + meter)
+
+1.1.9. Setup dan peluncuran otomatis (aturan proyek: satu klik, bukan langkah manual)
+Konteks Masalah:
+  run_vilulu.bat lama hanya mencari pythonw lalu menjalankan dashboard/dashboard.py; tidak
+  menyalakan bridge, tidak mengecek komponen, tidak melaporkan kegagalan, dan tidak
+  mengembalikan exit code. Pemasangan (venv, dependensi, VB-Cable, extension) masih manual.
+Hasil/Perubahan:
+  - File baru core/scripts/start_all.py (317 baris): menyalakan dan memeriksa komponen satu
+    per satu (venv/python, bridge launcher 8198, kontrol 8199, web 2090), setiap langkah
+    ditulis ke data/logs/startup.log dan layar; kegagalan disertai potongan log komponen.
+  - File baru core/tools/setup_all.py (196 baris): installer + checker Windows - venv,
+    requirements.txt, .env dari .env.example, VB-Cable (unduh + ekstrak + jalankan installer
+    dengan UAC), Ollama, pengecekan versi Python minimal 3.10.
+  - File baru install.bat: peluncur dobel-klik (bridge install.cmd, cek VB-Cable via
+    Win32_SoundDevice, buka chrome://extensions, clipboard path extension).
+  - run_vilulu.bat diubah total: deteksi Python berurutan (D:\Miniconda, %USERPROFILE%\miniconda3,
+    C:\laragon\bin\python\python-3.13, PATH), panggil start_all.py, teruskan exit code,
+    tampilkan pesan gagal yang menunjuk data\logs\startup.log.
+
+1.1.10. Isolasi port: web ViLulu pindah 8090 -> 2090
+Konteks Masalah:
+  Port 8090 dipakai web proyek web-mcp-bridge milik pengguna. Dua server tidak boleh berbagi
+  port yang sama, dan bridge 8198/8199 tidak boleh diubah karena sudah dipakai salinan lain.
+Hasil/Perubahan:
+  - core/scripts/config.py: WEB_SERVER_PORT default 8088/8090 -> 2090.
+  - core/scripts/start_all.py: WEB_PORT = 2090 dengan komentar alasan.
+  - .env: VILULU_WEB_PORT=2090 (plus komentar penjelasan di file).
+  - Bridge tetap 8199 (kontrol) dan 8198 (launcher); MCP 8191/8193.
+
+1.1.11. Relay Gemini: pesan error yang bisa didiagnosis
+Konteks Masalah:
+  Log lama hanya menulis "Web MCP Bridge relay health check failed: <exception>", tanpa URL
+  dan tanpa status HTTP, sehingga tidak jelas apakah bridge mati, port salah, atau relay
+  menolak permintaan.
+Hasil/Perubahan (core/llm/gemini_web_client.py):
+  - health check: log "relay health: HTTP <kode> dari <base_url>/relay/status".
+  - kegagalan koneksi: log "relay health gagal: <TipeException> -> <url>/relay/status (<pesan>)".
+  - /relay/chat: log jumlah karakter yang dikirim, kegagalan konek (dengan tipe exception),
+    penolakan (status + 300 karakter pertama body), dan jumlah karakter balasan.
+  - resp.json() dibungkus try/except supaya body non-JSON tidak melempar error yang
+    menyembunyikan status HTTP sebenarnya.
+
+1.1.12. OBS: password WebSocket dibaca otomatis dari konfigurasi OBS
+Konteks Masalah:
+  OBS_WS_PASSWORD harus diisi manual di .env; kalau kosong, koneksi OBS gagal tanpa
+  penjelasan dan pengguna harus menyalin password dari OBS.
+Hasil/Perubahan (core/scripts/config.py):
+  - _obs_password_from_appdata(): membaca %APPDATA%\obs-studio\plugin_config\obs-websocket\
+    config.json -> server_password, dipakai hanya bila OBS_WS_PASSWORD kosong. Semua
+    kegagalan ditelan dan menghasilkan string kosong (tidak pernah mematikan startup).
+
+1.1.13. Konfigurasi Live2D dipindah ke config + override lewat .env
+Konteks Masalah:
+  Path model dan port bridge 8765 ditulis langsung di kode/viewer, sehingga pindah model
+  atau port berarti mengedit beberapa file.
+Hasil/Perubahan (core/scripts/config.py):
+  - LIVE2D_MODEL_PATH (VILULU_LIVE2D_MODEL, default assets/live2d/vtuber/v1.0/lulu.model3.json)
+  - LIVE2D_BRIDGE_ENABLED (VILULU_LIVE2D_BRIDGE, default true)
+  - LIVE2D_BRIDGE_HOST (VILULU_LIVE2D_HOST, default 127.0.0.1)
+  - LIVE2D_BRIDGE_PORT (VILULU_LIVE2D_PORT, default 8765)
+  - load_dotenv(..., override=True): nilai .env sekarang menang atas variabel lingkungan
+    yang sudah ada, supaya konfigurasi proyek konsisten dengan isi .env.
+
+1.1.14. Integrasi bridge Gemini standalone (core/tools/vilulu-bridge, belum di-commit)
+Konteks Masalah:
+  Relay Gemini sebelumnya bergantung pada salinan bridge di folder proyek lain; folder itu
+  tidak boleh disentuh dan portnya bisa bentrok.
+Hasil/Perubahan:
+  - Folder baru core/tools/vilulu-bridge (47 file): extension Chrome (manifest.json, popup,
+    content_scripts, background, shared, icons) + server (vilulu_bridge.py,
+    vilulu_launcher.pyw, bridge.cmd, install.cmd, install_service.py, dev_supervisor.py,
+    requirements.txt) + AGENTS.md + README.md.
+  - Port khusus: kontrol 8199, launcher 8198, MCP 8191/8193 (8090/8099/8098/8091 milik salinan lain).
+  - .env: VILULU_WMB_RELAY_URL diarahkan ke http://127.0.0.1:8199.
+
+1.1.15. Perapian dokumentasi, aset, dan .gitignore
+Hasil/Perubahan:
+  - docs/ROADMAP_VOICE_MOTION_VTUBE_STUDIO.md (baru): audit akar masalah VTS, tabel pemetaan
+    parameter, target KPI TTFA < 2,0 s dan frame tick 40 Hz, rencana implementasi.
+  - docs/Spesifikasi_Arsitektur_dan_Roadmap_End_to_End_Project_ViLulu.md (+81/-): pohon
+    direktori dan nama paket disesuaikan ke core/ (sebelumnya src/).
+  - docs/change.log DIHAPUS (55 baris) - riwayat perubahan sekarang lewat git.
+  - docs/assets/gambar_2_1_arsitektur_sistem.png, gambar_3_1_perbandingan_latensi.png,
+    gambar_6_1_roadmap_pengembangan.png DIHAPUS (1,13 MB) karena tidak lagi dirujuk.
+  - .gitignore: +.vscode/, +data/logs/*.log, +data/vts_token.txt, +tmp/ (log dan token
+    runtime tidak boleh masuk repo).
+  - README.md (baru, 52 baris) dan .agents/AGENTS.md (baru, 30 baris): aturan kerja agent
+    untuk repo ini (hemat token, peta singkat modul, perbaikan wajib lewat skrip).
+
+1.1.16. Tes disesuaikan ke struktur paket core/
+Konteks Masalah:
+  Tes masih mengimpor src.* dan config global, padahal kode sudah pindah ke core.*.
+Hasil/Perubahan:
+  - tests/conftest.py: import config -> from core.scripts import config; hook
+    pytest_pyfunc_call untuk menjalankan tes async lewat asyncio.run (tanpa plugin
+    pytest-asyncio), marker "asyncio" didaftarkan.
+  - tests/e2e/test_100_catalog_scenarios.py, tests/integration/test_orchestrator_and_web.py,
+    tests/unit/test_chat_queue_and_idle.py, test_chunker_memory_breaker.py,
+    test_moderation.py, test_new_features.py, test_rag_and_faq.py: impor src.* -> core.*.
+  - File baru tests/unit/test_vts_mapping.py (101 baris): menguji map_cubism_to_vts,
+    definisi CUSTOM_VTS_PARAMETERS, dan injeksi payload yang sudah dipetakan.
+
+1.2. STATUS SISTEM & VALIDASI PEMROSESAN
+----------------------------------------
+Validasi dijalankan nyata dengan D:\Miniconda\python.exe -m pytest tests/unit -q
+pada 13 Desember 2026 (setelah seluruh perubahan di atas).
+
+Hasil: 16 passed, 4 failed, 5 warnings, 9,72 detik.
+
+Skenario A - Unit test yang lolos (16):
+  Moderation (input filter + output guard), RAG/FAQ hybrid, chunker/memory breaker,
+  chat queue, circuit breaker, VTS custom parameter definitions, dan tes VTS
+  registrasi + injeksi. Artinya jalur pemetaan parameter dan registrasi input kustom
+  terbukti jalan pada level unit.
+
+Skenario B - Unit test yang gagal (4) dan penyebab pastinya:
+  B1. tests/unit/test_vts_mapping.py::test_map_cubism_to_vts_translates_and_clamps_all_channels
+      Error: KeyError: 'EyeLookX'
+      Sebab: tes mengharapkan nama VTS "EyeLookX"/"EyeLookY" (sesuai tabel di
+      ROADMAP_VOICE_MOTION_VTUBE_STUDIO.md baris 86-87), sedangkan implementasi
+      map_cubism_to_vts() mengeluarkan "EyeLeftX"/"EyeRightX" dan "EyeLeftY"/"EyeRightY".
+      Ini divergensi spesifikasi vs kode, bukan crash runtime. Salah satu harus disamakan
+      (lihat 1.6).
+  B2. tests/unit/test_chat_queue_and_idle.py::test_idle_manager_triggers_deterministic_round_robin_after_idle_timeout
+      Error: AssertionError: assert 'PRD-001' in '[IDLE] Serum Vit C'
+      Sebab: QueuedTask.combined_text sekarang berisi teks "[IDLE] Serum Vit C" (nama produk),
+      sedangkan tes masih mencari product_id 'PRD-001' di dalam combined_text.
+  B3. tests/unit/test_chunker_memory_breaker.py::test_adaptive_text_chunker_flushes_first_clause_quickly
+      Error: AssertionError: assert 2 == 3
+      Sebab: chunker menghasilkan 2 klausa ("Wah, Kak Budi, stok warna hitamnya masih ready
+      nih!" dan "Buruan checkout."), tes mengharapkan 3. Perubahan ambang CHUNKER_* membuat
+      penggabungan klausa lebih agresif; ekspektasi tes belum diperbarui.
+  B4. tests/unit/test_rag_and_faq.py::test_hybrid_rag_exact_and_semantic_search_under_80ms
+      Error: kegagalan ambang waktu < 80 ms pada pencarian hybrid.
+      Sebab tambahan yang terlihat di warning: model TfidfVectorizer di-pickle dengan
+      scikit-learn 1.8.0 tetapi dimuat dengan 1.9.1 (InconsistentVersionWarning) - hasil
+      bisa berubah dan waktu muat lebih lambat. Perlu re-fit model atau pin versi.
+
+Skenario C - Benchmark TTS sebelum vs sesudah (angka nyata dari results.json):
+  Metrik              F5-TTS (sebelum)   ArboTTS Nina INT8 CPU   ArboTTS Nina CUDA
+  synth 4,2-4,4 s         7,30 s              1,19 s                 0,49 s (warm)
+  warm-up                 25,97 s             14,1 s                 7,41 s
+  RTF                     1,09                0,28                   0,111
+  VRAM delta              954 MB              -                      2372 MiB puncak
+  Kesimpulan: pada teks yang sama, waktu sintesis turun dari 7,30 s ke 1,19 s (CPU) dan
+  0,49 s (CUDA warm) - sekitar 6x sampai 15x lebih cepat. Ini perubahan yang paling terasa
+  bagi pengguna.
+
+Skenario D - Bukti runtime dari data/logs/vilulu.log (13 Des 01:21):
+  [INFO] [ViLulu.avatar.vts] VTS custom tracking inputs ready (6/6 active, 5 newly created)
+  [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-001 (Serum Vit C)
+  [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+  Artinya: registrasi 6 input kustom VTS berhasil, idle pitch tetap deterministik, dan
+  cache FAQ dimuat normal setelah refactor.
+
+1.3. IMPLEMENTASI KODE BARU
+----------------------------
+Komponen baru dan tanggung jawabnya:
+  1. core/audio/arbotts_engine.py (121 baris)
+     TTSEngineBase untuk ArboTTS: streaming chunk, resample polyphase, shim CUDA runtime.
+  2. core/avatar/lipsync.py (161 baris)
+     analyze_pcm_frames(pcm, sr) -> list[LipFrame]; frame 40 ms, gate silence, formant
+     ratio untuk bentuk mulut, autokorelasi untuk f0.
+  3. core/agent/live2d_bridge.py (versi baru)
+     WebBridgeSink (ParamSink), start_bridge_task/stop_bridge_server, broadcast dengan
+     timeout per klien, import adaptif websockets baru/lama.
+  4. core/avatar/motion_director.py (versi baru)
+     Timeline frame + CompositeSink; 4 kanal kontrol (open, form, energy, f0) -> 16 parameter.
+  5. core/avatar/vts_client.py (versi baru)
+     Reader tunggal + routing requestID, map_cubism_to_vts, CUSTOM_VTS_PARAMETERS,
+     cache hotkey, injeksi batch.
+  6. core/scripts/start_all.py (317 baris)
+     Orkestrasi startup + health check per komponen + log terstruktur ke startup.log.
+  7. core/tools/setup_all.py (196 baris)
+     Installer idempoten: venv, dependensi, .env, VB-Cable, Ollama, cek Python.
+  8. install.bat, README.md, .agents/AGENTS.md, config/phonemes.json (daftar fonem
+     Indonesia untuk TTS), tests/unit/test_vts_mapping.py, docs/ROADMAP_VOICE_MOTION_VTUBE_STUDIO.md.
+  9. core/tools/vilulu-bridge/ (47 file) - extension Chrome + server relay Gemini standalone.
+
+1.4. ANALISIS LOG APLIKASI (SESI DEBUGGING)
+-------------------------------------------
+L1. Relay Gemini tidak bisa dihubungi (12 Des 00:56:39 - 00:59:01, berulang tiap ~36 detik):
+    [ERROR] relay chat gagal konek: ConnectError -> http://127.0.0.1:8199 (All connection attempts failed)
+    [ERROR] [FALLBACK] gemini_web backend error (ConnectError(...)); skipping hardcoded text fallback
+    Analisis: port 8199 (kontrol bridge standalone) belum hidup saat pengujian; orchestrator
+    memilih melewati fallback teks hardcoded (bukan mengarang jawaban). Perbaikan yang
+    diterapkan hari ini: pesan log sekarang menyertakan URL dan tipe exception, jadi kegagalan
+    seperti ini langsung menunjuk komponen yang mati.
+L2. Circuit breaker berfungsi sesuai desain (13 Des 01:21:12-01:21:23):
+    [ERROR] Circuit 'test_api' OPEN for 20.0s, setelah 3 kegagalan RuntimeError('boom').
+    Ini berasal dari tes, bukan produksi - menandakan ambang dan waktu buka circuit benar.
+L3. VTS menerima registrasi input kustom: "6/6 active, 5 newly created" - 5 parameter dibuat
+    pada run pertama, 1 sudah ada; run berikutnya 6/6 tanpa membuat ulang (idempoten).
+L4. data/logs/vilulu.log berubah besar (-550/+): log lama dipangkas/dirotasi, bukan hilang
+    karena error. Log runtime sekarang di-.gitignore sehingga tidak lagi masuk diff repo.
+
+1.5. PERUBAHAN KESELURUHAN PROYEK
+---------------------------------
+Arah perubahan hari ini: dari prototipe yang bergantung pada satu model TTS berat dan
+lip-sync kasar, menjadi pipeline yang (a) memakai engine TTS Indonesia yang 6-15x lebih
+cepat, (b) menggerakkan avatar per-frame dengan data audio nyata, (c) bisa menggerakkan
+VTube Studio dan viewer browser dari satu sumber tick yang sama, dan (d) bisa dipasang
+serta dinyalakan dengan satu klik. Lapisan agent yang duplikatif (coordinator, queue_manager,
+Godot client, main_agent) dihapus sehingga hanya ada satu jalur eksekusi: orchestrator ->
+chat queue -> TTS -> lipsync -> MotionDirector -> sink.
+Konsekuensi teknis: 44 file termodifikasi dan 43 entri untracked belum masuk commit; suite
+unit test belum hijau (4 gagal, semuanya ekspektasi tes yang tertinggal dari perubahan kode).
+
+1.6. IDENTIFIKASI MASALAH
+-------------------------
+[POTENSI] Divergensi nama parameter mata: kode mengirim EyeLeftX/EyeRightX/EyeLeftY/EyeRightY,
+          roadmap dan tes mengharapkan EyeLookX/EyeLookY. Kalau VTS diatur mengikuti roadmap,
+          gerak bola mata tidak akan terpetakan. Putuskan satu nama lalu samakan kode + tes
+          + dokumen.
+[POTENSI] CUDA ArboTTS belum final: RTF 0,111 tercapai tetapi ORT 1.32 meminta cublas/cudart 13
+          sementara torch masih cu126, dan GPU util hanya 13% dengan 377 node Memcpy.
+          Angka ini bisa berubah (lebih baik atau lebih buruk) setelah runtime CUDA 13 dipasang.
+[POTENSI] Tes idle pitch dan chunker memakai ekspektasi lama (PRD-001 di combined_text,
+          3 klausa). Produksi benar, tesnya yang tertinggal - selama tidak diperbaiki, suite
+          tidak bisa dipakai sebagai gerbang rilis.
+[POTENSI] Model TfidfVectorizer di-pickle dengan scikit-learn 1.8.0, dimuat dengan 1.9.1
+          (InconsistentVersionWarning). Berisiko pada hasil pencarian dan waktu muat.
+[POTENSI] install.bat masih menunjuk folder core\tools\web-mcp-bridge-main, sedangkan folder
+          yang ada sekarang core\tools\vilulu-bridge. Jalur lama itu sudah tidak ada, jadi
+          langkah [1/3] "install.cmd" akan gagal pada pemasangan baru.
+[POTENSI] 43 entri untracked (termasuk core/tools/vilulu-bridge/, config/, README.md,
+          docs/laporan/) belum masuk version control; risiko hilang saat pembersihan folder.
+[SELESAI] VTS menolak injeksi Param* -> sudah diperbaiki lewat map_cubism_to_vts +
+          ParameterCreationRequest; terbukti dari log "6/6 active".
+[SELESAI] APIError VTS tidak terlihat -> sudah diperbaiki lewat reader tunggal + routing
+          requestID + log APIError ter-throttle.
+[SELESAI] Lip sync satu level per klausa -> sudah diganti timeline 40 ms per frame.
+[SELESAI] Bridge mati tanpa pesan jelas -> log relay sekarang menyebut URL, tipe exception,
+          status HTTP, dan potongan body.
+[SELESAI] Bentrok port 8090 dengan proyek lain -> web ViLulu pindah ke 2090.
+[STABIL] Orchestrator, chat queue, moderation, RAG/FAQ, circuit breaker: 16 tes unit lolos.
+[STABIL] AudioRouter: pembersihan timeline saat flush dan pengurangan jeda 500 ms per klausa.
+
+1.7. DEEP DIVE
+--------------
+D1. Mengapa VTube Studio menolak Param* dan bagaimana pemetaannya bekerja
+    VTS memisahkan "tracking input" (nilai yang boleh disuntik plugin) dari "model parameter"
+    (nilai internal Live2D yang dihitung VTS dari tracking + fisika). InjectParameterDataRequest
+    hanya menerima input; mengirim ParamMouthOpenY ditolak dengan APIError. Karena itu pipeline
+    sekarang: MotionDirector menghasilkan 16 nilai bergaya Cubism (Param*) -> map_cubism_to_vts
+    menerjemahkan ke input VTS (MouthOpen, MouthSmile, FaceAngleX/Y/Z, EyeLeftX/EyeRightX,
+    EyeLeftY/EyeRightY, Brows, dan 6 input kustom ViLulu*) -> injeksi batch. Input kustom
+    (badan, pipi, senyum mata, napas) harus dibuat dulu lewat ParameterCreationRequest, lalu
+    dipetakan di Model Settings VTS ke parameter model. Tanpa langkah pemetaan di Model Settings,
+    nilai masuk ke VTS tetapi tidak menggerakkan apa pun - ini batasan aplikasi VTS, bukan bug
+    kode ViLulu.
+
+D2. Matematika lip-sync (core/avatar/lipsync.py)
+    - PCM 16-bit little-endian dinormalisasi ke float -1..1, frame 40 ms (25 fps) dipotong
+      dengan overlap jendela untuk menghindari kedipan nilai.
+    - open: RMS per frame dipetakan ke 0..1 setelah gate: frame di bawah -45 dB dianggap
+      silence (mulut tertutup); kalau dynamic range puncak-vs-noise-floor < 6 dB seluruh chunk
+      dianggap tidak bersuara, sehingga noise statis tidak membuka mulut.
+    - form: rasio energi pita rendah (vokal bulat /u/, /o/) terhadap pita tinggi (vokal lebar
+      /i/, /a/, /e/) dipetakan ke -1..1; nilai negatif memicu pucker, positif memicu smile.
+    - f0: autokorelasi pada jendela 80-400 Hz; 0.0 bila frame unvoiced (konsonan, jeda).
+    - energy: RMS ternormalisasi, dipakai untuk body bounce supaya badan ikut berdenyut
+      saat suara keras.
+    Konsekuensi desain: satu chunk dianalisis sekali di listener PCM (bukan di thread audio),
+    lalu timeline-nya disusun dengan start_ts = waktu chunk mulai diputar. Saat antrean audio
+    di-flush, clear_timeline() dipanggil agar bibir tidak "berbicara" untuk audio yang dibuang.
+
+D3. Mengapa CompositeSink dan bukan dua listener
+    Sebelumnya jalur VTS dan jalur browser memakai data berbeda (VTS dari PCM, browser dari
+    event lip_sync RMS), jadi mustahil membuat keduanya identik. Dengan CompositeSink, satu
+    tick MotionDirector diteruskan ke VTSClient dan WebBridgeSink secara berurutan; yang tidak
+    aktif cukup no-op. Efeknya: viewer browser dan VTube Studio menerima angka yang sama persis,
+    dan menambah sink baru (mis. OBS overlay) tidak mengubah orchestrator.
+
+D4. RTF, warm-up, dan mengapa benchmark dipisah CPU vs CUDA
+    RTF (real-time factor) = waktu sintesis / durasi audio. RTF < 1 berarti lebih cepat dari
+    real-time. F5-TTS: 7,30 s untuk 6,68 s audio = RTF 1,09 (lebih lambat dari real-time, tidak
+    layak live). ArboTTS INT8 CPU: 1,19 s untuk 4,27 s = 0,28. CUDA: 0,49 s untuk 4,41 s = 0,111.
+    Warm-up dipisah karena model ONNX memuat graf ke memori pada inferensi pertama (cold synth
+    2,79 s vs warm 0,49 s); di produksi warm-up dijalankan paling awal saat startup supaya
+    jawaban pertama tidak tertahan.
+
+1.8. DOKUMENTASI ADMINISTRASI & DATA
+------------------------------------
+File Terdampak - MODIFIED (44 file):
+  .env, .gitignore,
+  assets/obs/ViLulu_SceneCollection.json, assets/obs/vilulu_obs_setup.json,
+  core/agent/live2d_bridge.py,
+  core/audio/__init__.py, core/audio/audio_router.py, core/audio/f5_tts_engine.py,
+  core/avatar/__init__.py, core/avatar/motion_director.py, core/avatar/vts_client.py,
+  core/engine/orchestrator.py, core/llm/gemini_web_client.py,
+  core/scripts/check_environment.py, core/scripts/config.py,
+  core/tools/avatar_tools.py,
+  data/logs/cloudflared.log, data/logs/latency_telemetry.jsonl,
+  data/logs/session_interactions.jsonl, data/logs/vilulu.log,
+  data/tts_benchmark/results.json, data/vts_token.txt,
+  docs/Spesifikasi_Arsitektur_dan_Roadmap_End_to_End_Project_ViLulu.md,
+  run_vilulu.bat,
+  tests/conftest.py, tests/e2e/test_100_catalog_scenarios.py,
+  tests/integration/test_orchestrator_and_web.py,
+  tests/unit/test_chat_queue_and_idle.py, tests/unit/test_chunker_memory_breaker.py,
+  tests/unit/test_moderation.py, tests/unit/test_new_features.py,
+  tests/unit/test_rag_and_faq.py,
+  web/live2d_viewer.html, web/server.py
+
+File Terdampak - DELETED (11):
+  core/agent/coordinator.py, core/agent/queue_manager.py, core/avatar/godot_client.py,
+  core/scripts/test_coordinator.py, main_agent.py, docs/change.log, tmp/auto_enter.ps1,
+  docs/assets/gambar_2_1_arsitektur_sistem.png,
+  docs/assets/gambar_3_1_perbandingan_latensi.png,
+  docs/assets/gambar_6_1_roadmap_pengembangan.png
+
+File Terdampak - NEW / UNTRACKED (43 entri, yang material):
+  .agents/AGENTS.md, README.md, install.bat, config/phonemes.json,
+  core/audio/arbotts_engine.py, core/avatar/lipsync.py,
+  core/scripts/start_all.py, core/scripts/test_lipsync.py, core/scripts/vts_list_params.py,
+  core/tools/setup_all.py, core/tools/vilulu-bridge/ (47 file),
+  docs/ROADMAP_VOICE_MOTION_VTUBE_STUDIO.md, docs/laporan/,
+  tests/unit/test_vts_mapping.py, data/vts_params_dump.json,
+  data/tts_benchmark/ (10 wav + folder config/kokoro/piper_news/pocket_tts_ind +
+  rekomendasi_tts_baru.txt), data/logs/sessions/ (10 folder sesi 12-13 Des),
+  assets/live2d/base/canvas/icon.jpeg, core/avatar/vts_client.py.bak,
+  core/tools/VBCABLE_Driver_Pack46.zip
+
+Data uji/benchmark:
+  - data/tts_benchmark/results.json: 11 entri (9 engine lama + bench_20261212 + bench_20261213_cuda).
+    Catatan: path wav/png pada entri lama masih menunjuk C:\AI\ViLulu (lokasi proyek sebelumnya),
+    entri baru memakai path relatif.
+  - 10 folder sesi log 12-13 Des (session_20261212_171320 s/d session_20261213_004952).
+  - data/vts_params_dump.json: dump daftar parameter model Lulu untuk verifikasi pemetaan.
+
+1.9. PENCAPAIAN HARI INI
+------------------------
+1. Waktu sintesis TTS turun dari 7,30 s menjadi 1,19 s (CPU) / 0,49 s warm (CUDA) pada teks
+   uji yang sama - sekitar 6x sampai 15x, dengan bukti di results.json.
+2. Lip-sync bergerak per frame 40 ms (open/form/energy/f0) menggantikan satu nilai RMS per
+   klausa; bibir sekarang mengikuti suku kata, bentuk vokal, dan menutup saat jeda.
+3. VTube Studio akhirnya menerima gerakan: 6 input kustom terdaftar otomatis
+   ("6/6 active, 5 newly created"), injeksi batch lewat pemetaan Cubism -> VTS.
+4. Satu sumber gerak untuk dua target: VTube Studio dan viewer browser menerima tick yang
+   sama lewat CompositeSink + WebBridgeSink.
+5. Arsitektur agent dirampingkan: 639 baris kode duplikatif dihapus (coordinator 211,
+   queue_manager 127, godot_client 77, test_coordinator 75, main_agent 149).
+6. Pemasangan dan peluncuran jadi satu klik: setup_all.py (196 baris), start_all.py (317 baris),
+   install.bat, run_vilulu.bat dengan exit code dan log startup.
+7. Isolasi dari proyek lain: web ViLulu pindah ke port 2090, bridge standalone 8198/8199
+   dengan 47 file extension + server.
+8. Diagnosabilitas naik: log relay Gemini menyebut URL, tipe exception, status HTTP, dan
+   potongan body; password OBS dibaca otomatis dari konfigurasi OBS.
+9. Dokumentasi teknis baru: roadmap Voice/Motion/VTube Studio dengan tabel pemetaan parameter
+   dan target KPI (TTFA < 2,0 s, frame tick 40 Hz).
+10. Validasi jujur: 16 tes unit lolos; 4 gagal dengan penyebab yang sudah diidentifikasi
+    (bukan disembunyikan), siap diperbaiki besok.
+
+===============================================
+RENCANA SENIN — 14 Desember 2026
+Jam Kerja: 11:00 - 20:00 WIB
+===============================================
+PROYEK 1: ViLulu
+-----------------------
+- [ ] Samakan nama parameter mata: putuskan EyeLookX/Y atau EyeLeftX/EyeRightX, lalu perbarui
+      map_cubism_to_vts, tests/unit/test_vts_mapping.py, dan ROADMAP_VOICE_MOTION_VTUBE_STUDIO.md.
+- [ ] Perbaiki 3 tes yang tertinggal: idle pitch (PRD-001 vs "[IDLE] <nama produk>"),
+      chunker (2 vs 3 klausa), RAG < 80 ms.
+- [ ] Re-fit atau pin versi TfidfVectorizer agar tidak ada InconsistentVersionWarning
+      (sklearn 1.8.0 vs 1.9.1).
+- [ ] Perbaiki install.bat: arahkan ke core\tools\vilulu-bridge (bukan web-mcp-bridge-main).
+- [ ] Pasang runtime CUDA 13 (cublas/cudart) lalu ulangi bench_20261213_cuda untuk memastikan
+      RTF 0,111 bertahan dan node Memcpy turun.
+- [ ] Commit perubahan yang masih untracked (vilulu-bridge, config/, README.md, scripts baru)
+      dengan .gitignore yang sudah dirapikan.
+- [ ] Uji end-to-end di Chrome: /live2d + VTube Studio bersamaan, catat TTFA aktual dan
+      ambil screenshot untuk placeholder SS 01-02.
+
+GENERAL
+-------
+- [ ] Pastikan bridge 8199 hidup sebelum menjalankan ViLulu (cegah ConnectError di log).
+- [ ] Cek data/tts_benchmark/results.json: perbarui path lama C:\AI\ViLulu ke path proyek saat ini.

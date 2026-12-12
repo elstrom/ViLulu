@@ -123,6 +123,11 @@ def create_web_app(
     async def get_dashboard_page() -> FileResponse:
         return FileResponse(config.WEB_DASHBOARD_DIR / "index.html")
 
+    @app.get("/live2d")
+    @app.get("/avatar")
+    async def get_live2d_page() -> FileResponse:
+        return FileResponse(config.WEB_DIR / "live2d_viewer.html")
+
     @app.get("/api/health")
     async def get_health() -> dict[str, Any]:
         return {

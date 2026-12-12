@@ -144,7 +144,7 @@
       "name": "Lulu_Avatar_WebFallback",
       "uuid": "014c70b6-2452-437f-afb2-68e1e1b5f264",
       "settings": {
-        "url": "http://127.0.0.1:8090/live2d_viewer.html",
+        "url": "http://127.0.0.1:2090/live2d_viewer.html",
         "width": 1080,
         "height": 1920,
         "fps": 60,
@@ -166,7 +166,7 @@
       "name": "ViLulu_Promo_Overlay",
       "uuid": "fbdbba94-9c0b-434b-8be1-b684051ca3c8",
       "settings": {
-        "url": "http://127.0.0.1:8090/overlay",
+        "url": "http://127.0.0.1:2090/overlay",
         "width": 1080,
         "height": 1920,
         "fps": 60,

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import config
-from src.moderation import InputModerationFilter, OutputModerationGuard
-from src.rag import HybridCatalogRetriever, SemanticFAQCache
+from core.scripts import config
+from core.moderation import InputModerationFilter, OutputModerationGuard
+from core.rag import HybridCatalogRetriever, SemanticFAQCache
 
 
 def test_100_catalog_and_trolling_scenarios_exceed_95_percent_accuracy() -> None:

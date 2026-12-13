@@ -27,7 +27,9 @@ class GeminiWebRelayClient:
         self.base_url = (base_url or config.WMB_RELAY_BASE_URL).rstrip("/")
         self.timeout_seconds = float(timeout_seconds or config.WMB_RELAY_TIMEOUT_SECONDS)
         self.tab_target = (tab_target if tab_target is not None else config.WMB_RELAY_TAB_TARGET).strip()
-        self._persona_sent = False
+        self.persona_interval: int = max(1, int(getattr(config, "WMB_RELAY_PERSONA_INTERVAL_TURNS", 5)))
+        self._turn_count: int = 0
+        self._last_system_block: str = ""
         self._client = httpx.AsyncClient(
             base_url=self.base_url,
             timeout=httpx.Timeout(connect=5.0, read=self.timeout_seconds + 10.0, write=10.0, pool=5.0),
@@ -69,9 +71,18 @@ class GeminiWebRelayClient:
             elif role == "user":
                 last_user = content
 
-        if not self._persona_sent and system_parts:
-            self._persona_sent = True
-            system_block = "\n\n".join(system_parts)
+        system_block = "\n\n".join(system_parts)
+        should_inject = (
+            bool(system_block)
+            and (
+                self._turn_count == 0
+                or (self._turn_count % self.persona_interval == 0)
+                or system_block != self._last_system_block
+            )
+        )
+        self._turn_count += 1
+        if should_inject:
+            self._last_system_block = system_block
             return (
                 f"[VILULU PERSONA INSTRUCTIONS - FOLLOW THROUGHOUT THIS SESSION]\n{system_block}\n\n"
                 f"---\n{last_user}"

@@ -20,8 +20,7 @@ class KVCachePromptBuilder:
         """Assemble [static system prompt] + [bounded history] + [grounded current turn]."""
         messages: list[dict[str, str]] = [
             {"role": "system", "content": config.PERSONA_LULU_SYSTEM_PROMPT}
-        ]
-        messages.extend(memory.get_messages())
+        ]
 
         speakers = ", ".join(task.usernames)
         sections: list[str] = []

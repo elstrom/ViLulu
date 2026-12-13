@@ -1,4 +1,4 @@
-﻿"""Parser tag ekspresi dan push parameter di teks LLM.
+"""Parser tag ekspresi dan push parameter di teks LLM.
 
 Format tag:
   [EXP:nama]              ganti ekspresi mulai dari klausa berikutnya
@@ -44,11 +44,18 @@ class ParamCue:
     values: dict = field(default_factory=dict)
 
 
-StreamItem = Union[str, ExprCue, ParamCue]
+@dataclass(frozen=True)
+class SessionChatCue:
+    query: str
+
+
+StreamItem = Union[str, ExprCue, ParamCue, SessionChatCue]
 
 
 def parse_tag(kind: str, body: str, allow_param: bool) -> StreamItem | None:
     kind = kind.upper()
+    if kind == "SESSION_CHAT":
+        return SessionChatCue(body.strip() or "tail 10")
     if kind == "EXP":
         name = body.strip().lower()
         return ExprCue(name) if name in EXPRESSION_NAMES else None
@@ -106,7 +113,7 @@ class ExpressionTagStream:
             token = self._buf[: end + 1]
             self._buf = self._buf[end + 1 :]
             head, sep, body = token[1:-1].partition(":")
-            if sep and head.strip().upper() in ("EXP", "PARAM"):
+            if sep and head.strip().upper() in ("EXP", "PARAM", "SESSION_CHAT"):
                 cue = parse_tag(head.strip(), body, self._allow_param)
                 if cue is not None:
                     out.append(cue)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -100,3 +101,86 @@ class SessionFileLogger:
         if not self._enabled:
             return
         append_jsonl(self.tiktok_events_jsonl_path, event_payload)
+
+    def read_session_chat(
+        self,
+        query: str = "tail 10",
+        fallback_memory: Any | None = None,
+        max_chars: int = 8000,
+    ) -> str:
+        """Read and format Q&A history from active session conversation.json (or SessionMemory fallback)."""
+        turns: list[dict[str, Any]] = []
+        if self._enabled and self.conversation_json_path.exists():
+            try:
+                raw = json.loads(self.conversation_json_path.read_text(encoding="utf-8"))
+                if isinstance(raw, dict) and isinstance(raw.get("turns"), list):
+                    turns = raw["turns"]
+            except Exception as err:
+                _log.warning("Failed reading conversation.json: %s", err)
+
+        if not turns and self._conversations:
+            turns = list(self._conversations)
+
+        if not turns and fallback_memory is not None:
+            mem_msgs = getattr(fallback_memory, "_turns", None)
+            if mem_msgs:
+                msg_list = list(mem_msgs)
+                for i in range(0, len(msg_list), 2):
+                    u_msg = msg_list[i].get("content", "") if i < len(msg_list) else ""
+                    a_msg = msg_list[i + 1].get("content", "") if i + 1 < len(msg_list) else ""
+                    turns.append({
+                        "usernames": ["Viewer"],
+                        "chat_text": u_msg,
+                        "lulu_reply": a_msg,
+                    })
+
+        if not turns:
+            return "Belum ada riwayat percakapan pada sesi ini."
+
+        indexed_turns = list(enumerate(turns, start=1))
+        q = (query or "").strip()
+        q_lower = q.lower()
+
+        tail_match = re.fullmatch(r"tail(?:\s+(\d+))?", q_lower)
+        head_match = re.fullmatch(r"head(?:\s+(\d+))?", q_lower)
+
+        if not q_lower or tail_match:
+            n = int(tail_match.group(1)) if (tail_match and tail_match.group(1)) else 10
+            n = max(1, n)
+            selected = indexed_turns[-n:]
+        elif head_match:
+            n = int(head_match.group(1)) if head_match.group(1) else 10
+            n = max(1, n)
+            selected = indexed_turns[:n]
+        elif q_lower == "all":
+            selected = indexed_turns
+        else:
+            keywords = [w for w in re.split(r"\s+", q_lower) if w]
+            matched = []
+            for idx, t in indexed_turns:
+                haystack = " ".join([
+                    " ".join(t.get("usernames") or []),
+                    str(t.get("chat_text") or ""),
+                    str(t.get("lulu_reply") or ""),
+                ]).lower()
+                if any(kw in haystack for kw in keywords):
+                    matched.append((idx, t))
+            selected = matched[-10:] if matched else []
+
+        if not selected:
+            return f"Tidak ditemukan riwayat percakapan untuk query '{q}'."
+
+        lines: list[str] = []
+        used_chars = 0
+        for idx, t in selected:
+            users = ", ".join(t.get("usernames") or ["Viewer"])
+            user_q = str(t.get("chat_text") or "").strip()
+            lulu_a = str(t.get("lulu_reply") or "").strip()
+            block = f"Turn #{idx} | Penonton ({users}): {user_q}\nLulu: {lulu_a}"
+            if used_chars + len(block) > max_chars and lines:
+                lines.append("... (dipotong karena batas ukuran konteks)")
+                break
+            lines.append(block)
+            used_chars += len(block) + 2
+
+        return "\n\n".join(lines)

@@ -10,7 +10,7 @@ from typing import Any
 from core.scripts import config
 from core.audio import AudioPhraseCache, AudioRouter, AdaptiveTextChunker, TTSEngineBase, create_tts_engine
 from core.avatar.expression_player import ExpressionPlayer
-from core.avatar.expression_tags import ExprCue, ExpressionTagStream, ParamCue, split_stream
+from core.avatar.expression_tags import ExprCue, ExpressionTagStream, ParamCue, SessionChatCue, split_stream
 from core.avatar import VTSClient
 from core.obs import OBSClient
 from core.tools import AvatarToolbox
@@ -534,6 +534,7 @@ class ViLuluOrchestrator:
                     round_text_parts: list[str] = []
                     pending_data_calls: list[ToolCallRequest] = []
                     round_all_calls: list[ToolCallRequest] = []
+                    session_chat_cues: list[SessionChatCue] = []
 
                     try:
                         async for ev in self.llm.stream_chat(messages, config.TOOLS_SCHEMA):
@@ -545,11 +546,15 @@ class ViLuluOrchestrator:
                                 self.motion_director.feed_text("".join(round_text_parts))
                                 if not config.TTS_WHOLE_RESPONSE_MODE:
                                     for item in tag_stream.feed(ev.text):
-                                        if isinstance(item, str):
-                                            for ready_clause in chunker.feed(item):
-                                                await clause_queue.put(ready_clause)
+                                        if isinstance(item, SessionChatCue):
+                                            session_chat_cues.append(item)
+                                        elif isinstance(item, str):
+                                            if not session_chat_cues:
+                                                for ready_clause in chunker.feed(item):
+                                                    await clause_queue.put(ready_clause)
                                         else:
-                                            await clause_queue.put(item)
+                                            if not session_chat_cues:
+                                                await clause_queue.put(item)
                             elif ev.kind == "tool_call":
                                 if span.ttft_ms is None:
                                     span.mark_ttft()
@@ -565,35 +570,72 @@ class ViLuluOrchestrator:
                         first_token_event.set()
                         break
 
+                    raw_round = "".join(round_text_parts)
                     if config.TTS_WHOLE_RESPONSE_MODE:
-                        raw_round = "".join(round_text_parts)
-                        if not pending_data_calls:
+                        parsed_items = list(split_stream(raw_round, allow_param=config.LLM_RAW_PARAM_ENABLED))
+                        session_chat_cues.extend(
+                            item for item in parsed_items if isinstance(item, SessionChatCue)
+                        )
+                        if not pending_data_calls and not session_chat_cues:
                             first_text_done = False
-                            for item in split_stream(raw_round, allow_param=config.LLM_RAW_PARAM_ENABLED):
+                            for item in parsed_items:
                                 if isinstance(item, str):
-                                    text = " ".join(item.split())
-                                    if not text:
+                                    text_clean = " ".join(item.split())
+                                    if not text_clean:
                                         continue
                                     if not first_text_done:
                                         first_text_done = True
-                                        first_part, rest_part = _split_first_sentence(text)
+                                        first_part, rest_part = _split_first_sentence(text_clean)
                                         await clause_queue.put(first_part)
                                         if rest_part:
                                             await clause_queue.put(rest_part)
                                     else:
-                                        await clause_queue.put(text)
-                                else:
+                                        await clause_queue.put(text_clean)
+                                elif not isinstance(item, SessionChatCue):
                                     await clause_queue.put(item)
                     else:
                         for _item in tag_stream.flush():
-                            if isinstance(_item, str):
-                                for _r in chunker.feed(_item):
-                                    await clause_queue.put(_r)
+                            if isinstance(_item, SessionChatCue):
+                                session_chat_cues.append(_item)
+                            elif isinstance(_item, str):
+                                if not session_chat_cues:
+                                    for _r in chunker.feed(_item):
+                                        await clause_queue.put(_r)
                             else:
-                                await clause_queue.put(_item)
+                                if not session_chat_cues:
+                                    await clause_queue.put(_item)
                         tail = chunker.flush()
-                        if tail and not pending_data_calls:
+                        if tail and not pending_data_calls and not session_chat_cues:
                             await clause_queue.put(tail)
+
+                    if session_chat_cues and not pending_data_calls:
+                        seen_queries: list[str] = []
+                        history_blocks: list[str] = []
+                        for sc in session_chat_cues:
+                            q_key = sc.query.strip() or "tail 10"
+                            if q_key in seen_queries:
+                                continue
+                            seen_queries.append(q_key)
+                            _log.info("[SESSION_CHAT] Reading session history query=%r", q_key)
+                            history_text = self.session_logger.read_session_chat(
+                                q_key, fallback_memory=self.memory
+                            )
+                            history_blocks.append(f"[Session Chat History ({q_key})]\n{history_text}")
+
+                        speakers = ", ".join(task.usernames)
+                        messages.append({"role": "assistant", "content": raw_round})
+                        messages.append(
+                            {
+                                "role": "user",
+                                "content": (
+                                    "\n\n".join(history_blocks)
+                                    + f"\n\n[Viewer Message ({speakers})]\n{task.combined_text}\n\n"
+                                    "Gunakan riwayat percakapan sesi di atas untuk menjawab pertanyaan penonton secara langsung, "
+                                    "natural, tanpa mengulang tag [SESSION_CHAT:...], dan akhiri dengan [END_OF_REPLY] di baris terakhir."
+                                ),
+                            }
+                        )
+                        continue
 
                     if not pending_data_calls:
                         break

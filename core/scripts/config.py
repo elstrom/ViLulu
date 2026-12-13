@@ -73,6 +73,7 @@ LLM_PROVIDER: str = os.environ.get("VILULU_LLM_PROVIDER", "gemini_web").strip().
 WMB_RELAY_BASE_URL: str = os.environ.get("VILULU_WMB_RELAY_URL", "http://127.0.0.1:8099")
 WMB_RELAY_TIMEOUT_SECONDS: float = float(os.environ.get("VILULU_WMB_RELAY_TIMEOUT", "90.0"))
 WMB_RELAY_TAB_TARGET: str = os.environ.get("VILULU_WMB_RELAY_TAB_TARGET", "").strip()
+WMB_RELAY_PERSONA_INTERVAL_TURNS: int = int(os.getenv("VILULU_WMB_RELAY_PERSONA_INTERVAL", "5"))
 CLOUDFLARE_TUNNEL_HOST: str = os.environ.get("VILULU_CLOUDFLARE_HOST", "delta.lulabid.com").strip()
 CLOUDFLARE_TUNNEL_NAME: str = os.environ.get("VILULU_CLOUDFLARE_TUNNEL", "delta.lulabid.com").strip()
 CLOUDFLARE_TUNNEL_TOKEN: str = os.environ.get("VILULU_CLOUDFLARE_TOKEN", "").strip()
@@ -130,7 +131,19 @@ EXPRESSION_TAG_RULES: str = (
 )
 if LLM_RAW_PARAM_ENABLED:
     EXPRESSION_TAG_RULES += " Untuk menggerakkan parameter langsung, tulis [PARAM:Nama=nilai,Nama=nilai] dengan nama: FaceAngleX, FaceAngleY, FaceAngleZ, EyeOpenLeft, EyeOpenRight, EyeRightX, EyeRightY, MouthOpen, MouthSmile, Brows, ViLuluBodyX, ViLuluBodyY, ViLuluBodyZ, ViLuluEyeSmile, ViLuluCheek."
-PERSONA_LULU_SYSTEM_PROMPT: str = str(_PERSONA_DATA["system_prompt"]).strip() + "\n\n" + EXPRESSION_TAG_RULES
+SESSION_CHAT_TAG_RULES: str = (
+    "Aturan tag riwayat chat sesi: riwayat obrolan sebelumnya tidak otomatis disertakan. "
+    "Jika dan HANYA jika penonton merujuk obrolan sebelumnya (misalnya 'yang tadi berapa?', 'lanjutin bahasan awal', 'tadi aku nanya apa?') "
+    "atau kamu perlu mengecek konteks Q&A sesi ini, tuliskan tag [SESSION_CHAT:argumen] secara mandiri tanpa teks tambahan di giliran tersebut. "
+    "Kamu bebas menentukan isi argumen sesuai kebutuhan, misalnya: 'tail 10' (10 turn terakhir), 'head 2' (2 turn pertama), "
+    "'all' (seluruh riwayat sesi), atau kata kunci pencarian (misalnya 'naruto', 'etalase 1'). "
+    "Tag [SESSION_CHAT:...] tidak pernah dibacakan ke penonton."
+)
+PERSONA_LULU_SYSTEM_PROMPT: str = (
+    str(_PERSONA_DATA["system_prompt"]).strip()
+    + "\n\n" + EXPRESSION_TAG_RULES
+    + "\n\n" + SESSION_CHAT_TAG_RULES
+)
 
 # ---------------------------------------------------------------------------
 # Native Function Calling JSON Schema (Ollama / LFM3)

@@ -1,4 +1,4 @@
-"""Procedural Live2D motion director.
+﻿"""Procedural Live2D motion director.
 
 Turns TTS prosody (per-frame lip-sync timeline), text cues and idle noise into
 spring-smoothed Live2D parameters. One tick loop drives every output sink
@@ -68,6 +68,8 @@ _PARAM_SPECS = {
     'ParamBodyAngleY': (3.0, -10.0, 10.0),
     'ParamBodyAngleZ': (3.0, -10.0, 10.0),
     'ParamBreath': (2.0, 0.0, 1.0),
+    'ParamEyeLOpen': (8.0, 0.0, 1.0),
+    'ParamEyeROpen': (8.0, 0.0, 1.0),
 }
 
 
@@ -120,6 +122,7 @@ class MotionDirector:
         self._t0 = time.monotonic()
         self._task: asyncio.Task[None] | None = None
         self.last_values: dict[str, float] = {}
+        self._expr_override: dict[str, float] = {}
 
     @property
     def running(self) -> bool:
@@ -241,7 +244,15 @@ class MotionDirector:
             'ParamBodyAngleY': 2.0 * idle_c,
             'ParamBodyAngleZ': 3.0 * tx['tilt'] + 2.0 * idle_a,
             'ParamBreath': breath,
+            'ParamEyeLOpen': 1.0,
+            'ParamEyeROpen': 1.0,
         }
+
+    def set_expression_override(self, values: dict) -> None:
+        self._expr_override = {k: float(v) for k, v in values.items()}
+
+    def clear_expression_override(self) -> None:
+        self._expr_override = {}
 
     def _decay_text(self, dt: float) -> None:
         k = math.exp(-dt / TEXT_DECAY_TAU_S)
@@ -262,6 +273,10 @@ class MotionDirector:
                 next_deadline = now + period
             open_v, form_v, energy_v, f0_v = self._sample_at(now)
             targets = self._targets(open_v, form_v, energy_v, f0_v, now)
+            for _k, _v in self._expr_override.items():
+                if _k == 'ParamMouthOpenY' and self._timeline:
+                    continue
+                targets[_k] = _v
             values = {name: spring.step(targets[name], dt) for name, spring in self._springs.items()}
             self._decay_text(dt)
             self.last_values = values
@@ -283,3 +298,4 @@ class CompositeSink:
                 await sink.send_parameters(values)
             except Exception as exc:
                 _log.debug('sink %s failed: %s', type(sink).__name__, exc)
+

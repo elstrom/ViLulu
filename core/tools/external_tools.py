@@ -1,10 +1,9 @@
-"""Resilient external tool executors (web_search & whitelisted curl_request)."""
+"""Resilient external tool executors (web_search & search_anime)."""
 
 from __future__ import annotations
 
 import asyncio
 from typing import Any
-from urllib.parse import urlparse
 
 import httpx
 from duckduckgo_search import DDGS
@@ -17,11 +16,10 @@ _log = get_logger("tools.external")
 
 
 class ExternalToolbox:
-    """Executes web_search and whitelisted HTTP curl_request with circuit breakers."""
+    """Executes web_search and search_anime with circuit breakers."""
 
     def __init__(self) -> None:
         self._search_breaker = CircuitBreaker("web_search")
-        self._curl_breaker = CircuitBreaker("curl_request")
         self._anime_breaker = CircuitBreaker("search_anime")
 
     async def web_search(self, args: dict[str, Any]) -> dict[str, Any]:
@@ -56,39 +54,6 @@ class ExternalToolbox:
                 "results": [],
                 "error": "Pencarian eksternal sedang padat, silakan jawab menggunakan data katalog lokal.",
             }
-
-    @staticmethod
-    def _is_whitelisted(url: str) -> bool:
-        host = (urlparse(url).hostname or "").lower()
-        return any(
-            host == dom or host.endswith(f".{dom}")
-            for dom in config.EXTERNAL_CURL_WHITELIST_DOMAINS
-        )
-
-    async def curl_request(self, args: dict[str, Any]) -> dict[str, Any]:
-        """Call an internal e-commerce API strictly restricted to whitelisted domains."""
-        url = str(args.get("url", "")).strip()
-        method = str(args.get("method", "GET")).upper()
-        headers = args.get("headers") or {}
-        payload = args.get("payload")
-
-        if not self._is_whitelisted(url):
-            _log.warning("Blocked non-whitelisted curl_request URL: %s", url)
-            return {"ok": False, "error": f"URL host is not in EXTERNAL_CURL_WHITELIST_DOMAINS: {url}"}
-
-        async def _do_http() -> dict[str, Any]:
-            async with httpx.AsyncClient(timeout=config.EXTERNAL_CURL_TIMEOUT_SECONDS) as client:
-                resp = await client.request(method=method, url=url, headers=headers, json=payload)
-                resp.raise_for_status()
-                content_type = resp.headers.get("content-type", "")
-                body: Any = resp.json() if "json" in content_type else resp.text[:1000]
-                return {"ok": True, "status_code": resp.status_code, "body": body}
-
-        try:
-            return await self._curl_breaker.execute(_do_http, config.EXTERNAL_CURL_TIMEOUT_SECONDS)
-        except (CircuitOpenError, TimeoutError, httpx.HTTPError, ValueError) as exc:
-            _log.warning("curl_request guarded failure for %s %s: %s", method, url, exc)
-            return {"ok": False, "error": str(exc)}
 
     async def search_anime(self, args: dict[str, Any]) -> dict[str, Any]:
         """Search anime metadata (title, synopsis, episodes, score, genres) via AniList GraphQL API."""

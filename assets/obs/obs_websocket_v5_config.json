@@ -2,6 +2,6 @@
   "server_enabled": true,
   "server_port": 4455,
   "server_password": "",
-  "auth_required": false,
+  "auth_required": true,
   "alerts_enabled": false
 }

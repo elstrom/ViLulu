@@ -24,7 +24,7 @@
       "id": "wasapi_input_capture",
       "versioned_id": "wasapi_input_capture",
       "name": "Lulu_TTS_VBCable",
-      "uuid": "29858c55-0b48-4953-8441-0ddaffbfee5b",
+      "uuid": "f8e7606c-eff1-4e3d-9335-fb2e469226d7",
       "settings": {
         "device_id": "CABLE Output (VB-Audio Virtual Cable)",
         "use_device_timing": false
@@ -49,18 +49,18 @@
     {
       "id": "ffmpeg_source",
       "versioned_id": "ffmpeg_source",
-      "name": "SFX_Banner_Pop",
-      "uuid": "340ef493-d8a3-4165-9535-5c1a11574b1c",
+      "name": "Music_Background",
+      "uuid": "e2f3b4a0-a49b-45a0-9585-99da3595e93e",
       "settings": {
-        "local_file": "C:/AI/ViLulu/assets/sfx/banner_pop.wav",
-        "looping": false,
-        "restart_on_activate": true,
-        "close_when_inactive": true
+        "local_file": "",
+        "looping": true,
+        "restart_on_activate": false,
+        "close_when_inactive": false
       },
       "mixers": 2,
       "sync": 0,
       "flags": 0,
-      "volume": 0.65,
+      "volume": 0.3,
       "balance": 0.5,
       "enabled": true,
       "muted": false,
@@ -70,7 +70,7 @@
       "id": "dshow_input",
       "versioned_id": "dshow_input",
       "name": "Lulu_Cam_Meja",
-      "uuid": "e650eb17-5cac-4e62-960c-123fcca33199",
+      "uuid": "e4d23182-107a-4911-9534-ce81235bd38b",
       "settings": {
         "video_device_id": "LRCP USB2.0",
         "resolution": "1920x1080",
@@ -91,7 +91,7 @@
       "id": "text_gdiplus",
       "versioned_id": "text_gdiplus_v3",
       "name": "Camera_Offline_Placeholder",
-      "uuid": "ebe0c87d-b3be-47f6-8f32-1ea6cbf9d0a9",
+      "uuid": "5f119942-5bb4-4b41-95ac-86e92431f236",
       "settings": {
         "text": "📷 Kamera Meja Belum Terhubung\nPeriksa kabel USB kamera LRCP USB2.0",
         "font": {
@@ -121,7 +121,7 @@
       "id": "game_capture",
       "versioned_id": "game_capture",
       "name": "Lulu_Avatar_VTubeStudio",
-      "uuid": "f0cddc75-7c6f-4ab8-8489-7a8852e9dba4",
+      "uuid": "23d7b081-c8fb-4e8b-8f83-f1da0226fb4d",
       "settings": {
         "capture_mode": "window",
         "window": "VTube Studio:UnityWndClass:VTube Studio.exe",
@@ -142,7 +142,7 @@
       "id": "browser_source",
       "versioned_id": "browser_source",
       "name": "Lulu_Avatar_WebFallback",
-      "uuid": "014c70b6-2452-437f-afb2-68e1e1b5f264",
+      "uuid": "8f7870b9-1208-477a-bc26-db01696dd139",
       "settings": {
         "url": "http://127.0.0.1:2090/live2d_viewer.html",
         "width": 1080,
@@ -161,33 +161,10 @@
       "muted": true
     },
     {
-      "id": "browser_source",
-      "versioned_id": "browser_source",
-      "name": "ViLulu_Promo_Overlay",
-      "uuid": "fbdbba94-9c0b-434b-8be1-b684051ca3c8",
-      "settings": {
-        "url": "http://127.0.0.1:2090/overlay",
-        "width": 1080,
-        "height": 1920,
-        "fps": 60,
-        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
-        "shutdown": false,
-        "restart_when_active": false,
-        "webpage_control_level": 1
-      },
-      "mixers": 2,
-      "sync": 0,
-      "flags": 0,
-      "volume": 1.0,
-      "balance": 0.5,
-      "enabled": true,
-      "muted": false
-    },
-    {
       "id": "color_source",
       "versioned_id": "color_source_v3",
       "name": "Stage_Backdrop_Gradient",
-      "uuid": "d3247fc0-da03-4f86-b434-8b3826b0511b",
+      "uuid": "4e853bec-bad3-402b-8083-0f9a5fb628a0",
       "settings": {
         "color": 4280424235,
         "width": 1080,
@@ -205,9 +182,9 @@
       "id": "image_source",
       "versioned_id": "image_source",
       "name": "Spotlight_Product_Frame",
-      "uuid": "0d14157a-9fbd-4053-a88e-b4a440c1d512",
+      "uuid": "bad2a76d-095f-42b2-bf9c-40432388db06",
       "settings": {
-        "file": "C:/AI/ViLulu/assets/overlay_media/default_product.svg"
+        "file": "D:/MyProjects/ViLulu/assets/overlay_media/default_product.svg"
       },
       "mixers": 0,
       "sync": 0,
@@ -221,7 +198,7 @@
       "id": "text_gdiplus",
       "versioned_id": "text_gdiplus_v3",
       "name": "FlashSale_Ticker_Text",
-      "uuid": "bda3d8d0-89ca-4e4e-9f43-ddace64760de",
+      "uuid": "4f02cf88-1d19-4104-810d-c565b96da34f",
       "settings": {
         "text": "⚡ FLASH SALE LIVE! Cek Etalase Sekarang — Stok Terbatas! ⚡",
         "font": {
@@ -245,7 +222,7 @@
       "id": "text_gdiplus",
       "versioned_id": "text_gdiplus_v3",
       "name": "BRB_Status_Text",
-      "uuid": "91e755e4-446c-4ec1-b4b8-7ee312fc217a",
+      "uuid": "73e83c39-4ff5-4044-b031-676dc26ccb6f",
       "settings": {
         "text": "Lulu Sebentar Ya Kak! ☕\nSiaran Live Shopping Segera Kembali...",
         "font": {
@@ -269,14 +246,14 @@
       "id": "scene",
       "versioned_id": "scene",
       "name": "Main Host",
-      "uuid": "da9d63e9-bb15-446c-98a2-397d1948e737",
+      "uuid": "e9f0b554-948e-43e7-835a-2e25496fc051",
       "settings": {
-        "id_counter": 7,
+        "id_counter": 6,
         "custom_size": false,
         "items": [
           {
             "name": "Stage_Backdrop_Gradient",
-            "source_uuid": "d3247fc0-da03-4f86-b434-8b3826b0511b",
+            "source_uuid": "4e853bec-bad3-402b-8083-0f9a5fb628a0",
             "id": 1,
             "visible": true,
             "locked": false,
@@ -303,7 +280,7 @@
           },
           {
             "name": "Lulu_TTS_VBCable",
-            "source_uuid": "29858c55-0b48-4953-8441-0ddaffbfee5b",
+            "source_uuid": "f8e7606c-eff1-4e3d-9335-fb2e469226d7",
             "id": 2,
             "visible": true,
             "locked": false,
@@ -329,8 +306,8 @@
             "crop_bottom": 0
           },
           {
-            "name": "SFX_Banner_Pop",
-            "source_uuid": "340ef493-d8a3-4165-9535-5c1a11574b1c",
+            "name": "Music_Background",
+            "source_uuid": "e2f3b4a0-a49b-45a0-9585-99da3595e93e",
             "id": 3,
             "visible": true,
             "locked": false,
@@ -357,7 +334,7 @@
           },
           {
             "name": "Lulu_Avatar_WebFallback",
-            "source_uuid": "014c70b6-2452-437f-afb2-68e1e1b5f264",
+            "source_uuid": "8f7870b9-1208-477a-bc26-db01696dd139",
             "id": 4,
             "visible": false,
             "locked": false,
@@ -384,7 +361,7 @@
           },
           {
             "name": "Lulu_Avatar_VTubeStudio",
-            "source_uuid": "f0cddc75-7c6f-4ab8-8489-7a8852e9dba4",
+            "source_uuid": "23d7b081-c8fb-4e8b-8f83-f1da0226fb4d",
             "id": 5,
             "visible": true,
             "locked": false,
@@ -396,33 +373,6 @@
             "scale": {
               "x": 0.92,
               "y": 0.92
-            },
-            "align": 5,
-            "bounds_type": 0,
-            "bounds_align": 0,
-            "bounds": {
-              "x": 0.0,
-              "y": 0.0
-            },
-            "crop_left": 0,
-            "crop_top": 0,
-            "crop_right": 0,
-            "crop_bottom": 0
-          },
-          {
-            "name": "ViLulu_Promo_Overlay",
-            "source_uuid": "fbdbba94-9c0b-434b-8be1-b684051ca3c8",
-            "id": 6,
-            "visible": true,
-            "locked": false,
-            "rot": 0.0,
-            "pos": {
-              "x": 0.0,
-              "y": 0.0
-            },
-            "scale": {
-              "x": 1.0,
-              "y": 1.0
             },
             "align": 5,
             "bounds_type": 0,
@@ -450,14 +400,14 @@
       "id": "scene",
       "versioned_id": "scene",
       "name": "Product Table Cam",
-      "uuid": "3d535a6e-d436-4067-a6ff-a4c515c29d46",
+      "uuid": "0473eb91-50f3-4396-b9bd-0dcf77145f9c",
       "settings": {
-        "id_counter": 9,
+        "id_counter": 8,
         "custom_size": false,
         "items": [
           {
             "name": "Stage_Backdrop_Gradient",
-            "source_uuid": "d3247fc0-da03-4f86-b434-8b3826b0511b",
+            "source_uuid": "4e853bec-bad3-402b-8083-0f9a5fb628a0",
             "id": 1,
             "visible": true,
             "locked": false,
@@ -484,7 +434,7 @@
           },
           {
             "name": "Camera_Offline_Placeholder",
-            "source_uuid": "ebe0c87d-b3be-47f6-8f32-1ea6cbf9d0a9",
+            "source_uuid": "5f119942-5bb4-4b41-95ac-86e92431f236",
             "id": 2,
             "visible": true,
             "locked": false,
@@ -511,7 +461,7 @@
           },
           {
             "name": "Lulu_Cam_Meja",
-            "source_uuid": "e650eb17-5cac-4e62-960c-123fcca33199",
+            "source_uuid": "e4d23182-107a-4911-9534-ce81235bd38b",
             "id": 3,
             "visible": true,
             "locked": false,
@@ -538,7 +488,7 @@
           },
           {
             "name": "Lulu_Avatar_WebFallback",
-            "source_uuid": "014c70b6-2452-437f-afb2-68e1e1b5f264",
+            "source_uuid": "8f7870b9-1208-477a-bc26-db01696dd139",
             "id": 4,
             "visible": false,
             "locked": false,
@@ -565,7 +515,7 @@
           },
           {
             "name": "Lulu_Avatar_VTubeStudio",
-            "source_uuid": "f0cddc75-7c6f-4ab8-8489-7a8852e9dba4",
+            "source_uuid": "23d7b081-c8fb-4e8b-8f83-f1da0226fb4d",
             "id": 5,
             "visible": true,
             "locked": false,
@@ -592,7 +542,7 @@
           },
           {
             "name": "Lulu_TTS_VBCable",
-            "source_uuid": "29858c55-0b48-4953-8441-0ddaffbfee5b",
+            "source_uuid": "f8e7606c-eff1-4e3d-9335-fb2e469226d7",
             "id": 6,
             "visible": true,
             "locked": false,
@@ -618,36 +568,9 @@
             "crop_bottom": 0
           },
           {
-            "name": "SFX_Banner_Pop",
-            "source_uuid": "340ef493-d8a3-4165-9535-5c1a11574b1c",
+            "name": "Music_Background",
+            "source_uuid": "e2f3b4a0-a49b-45a0-9585-99da3595e93e",
             "id": 7,
-            "visible": true,
-            "locked": false,
-            "rot": 0.0,
-            "pos": {
-              "x": 0.0,
-              "y": 0.0
-            },
-            "scale": {
-              "x": 1.0,
-              "y": 1.0
-            },
-            "align": 5,
-            "bounds_type": 0,
-            "bounds_align": 0,
-            "bounds": {
-              "x": 0.0,
-              "y": 0.0
-            },
-            "crop_left": 0,
-            "crop_top": 0,
-            "crop_right": 0,
-            "crop_bottom": 0
-          },
-          {
-            "name": "ViLulu_Promo_Overlay",
-            "source_uuid": "fbdbba94-9c0b-434b-8be1-b684051ca3c8",
-            "id": 8,
             "visible": true,
             "locked": false,
             "rot": 0.0,
@@ -685,14 +608,14 @@
       "id": "scene",
       "versioned_id": "scene",
       "name": "Product Spotlight",
-      "uuid": "0c1d1167-61c6-493b-b1ee-6eae04dff041",
+      "uuid": "a6cb7a1e-e809-426c-91ab-8839ddefa31c",
       "settings": {
-        "id_counter": 8,
+        "id_counter": 7,
         "custom_size": false,
         "items": [
           {
             "name": "Stage_Backdrop_Gradient",
-            "source_uuid": "d3247fc0-da03-4f86-b434-8b3826b0511b",
+            "source_uuid": "4e853bec-bad3-402b-8083-0f9a5fb628a0",
             "id": 1,
             "visible": true,
             "locked": false,
@@ -719,7 +642,7 @@
           },
           {
             "name": "Lulu_TTS_VBCable",
-            "source_uuid": "29858c55-0b48-4953-8441-0ddaffbfee5b",
+            "source_uuid": "f8e7606c-eff1-4e3d-9335-fb2e469226d7",
             "id": 2,
             "visible": true,
             "locked": false,
@@ -745,8 +668,8 @@
             "crop_bottom": 0
           },
           {
-            "name": "SFX_Banner_Pop",
-            "source_uuid": "340ef493-d8a3-4165-9535-5c1a11574b1c",
+            "name": "Music_Background",
+            "source_uuid": "e2f3b4a0-a49b-45a0-9585-99da3595e93e",
             "id": 3,
             "visible": true,
             "locked": false,
@@ -773,7 +696,7 @@
           },
           {
             "name": "Lulu_Avatar_WebFallback",
-            "source_uuid": "014c70b6-2452-437f-afb2-68e1e1b5f264",
+            "source_uuid": "8f7870b9-1208-477a-bc26-db01696dd139",
             "id": 4,
             "visible": false,
             "locked": false,
@@ -800,7 +723,7 @@
           },
           {
             "name": "Spotlight_Product_Frame",
-            "source_uuid": "0d14157a-9fbd-4053-a88e-b4a440c1d512",
+            "source_uuid": "bad2a76d-095f-42b2-bf9c-40432388db06",
             "id": 5,
             "visible": true,
             "locked": false,
@@ -827,7 +750,7 @@
           },
           {
             "name": "Lulu_Avatar_VTubeStudio",
-            "source_uuid": "f0cddc75-7c6f-4ab8-8489-7a8852e9dba4",
+            "source_uuid": "23d7b081-c8fb-4e8b-8f83-f1da0226fb4d",
             "id": 6,
             "visible": true,
             "locked": false,
@@ -839,33 +762,6 @@
             "scale": {
               "x": 0.58,
               "y": 0.58
-            },
-            "align": 5,
-            "bounds_type": 0,
-            "bounds_align": 0,
-            "bounds": {
-              "x": 0.0,
-              "y": 0.0
-            },
-            "crop_left": 0,
-            "crop_top": 0,
-            "crop_right": 0,
-            "crop_bottom": 0
-          },
-          {
-            "name": "ViLulu_Promo_Overlay",
-            "source_uuid": "fbdbba94-9c0b-434b-8be1-b684051ca3c8",
-            "id": 7,
-            "visible": true,
-            "locked": false,
-            "rot": 0.0,
-            "pos": {
-              "x": 0.0,
-              "y": 0.0
-            },
-            "scale": {
-              "x": 1.0,
-              "y": 1.0
             },
             "align": 5,
             "bounds_type": 0,
@@ -893,14 +789,14 @@
       "id": "scene",
       "versioned_id": "scene",
       "name": "Flash Sale",
-      "uuid": "9259a3a1-6582-4512-9371-5dd981823c45",
+      "uuid": "f48f24ee-0417-4640-9c65-e062c57520e2",
       "settings": {
-        "id_counter": 8,
+        "id_counter": 7,
         "custom_size": false,
         "items": [
           {
             "name": "Stage_Backdrop_Gradient",
-            "source_uuid": "d3247fc0-da03-4f86-b434-8b3826b0511b",
+            "source_uuid": "4e853bec-bad3-402b-8083-0f9a5fb628a0",
             "id": 1,
             "visible": true,
             "locked": false,
@@ -927,7 +823,7 @@
           },
           {
             "name": "Lulu_TTS_VBCable",
-            "source_uuid": "29858c55-0b48-4953-8441-0ddaffbfee5b",
+            "source_uuid": "f8e7606c-eff1-4e3d-9335-fb2e469226d7",
             "id": 2,
             "visible": true,
             "locked": false,
@@ -953,8 +849,8 @@
             "crop_bottom": 0
           },
           {
-            "name": "SFX_Banner_Pop",
-            "source_uuid": "340ef493-d8a3-4165-9535-5c1a11574b1c",
+            "name": "Music_Background",
+            "source_uuid": "e2f3b4a0-a49b-45a0-9585-99da3595e93e",
             "id": 3,
             "visible": true,
             "locked": false,
@@ -981,7 +877,7 @@
           },
           {
             "name": "Lulu_Avatar_WebFallback",
-            "source_uuid": "014c70b6-2452-437f-afb2-68e1e1b5f264",
+            "source_uuid": "8f7870b9-1208-477a-bc26-db01696dd139",
             "id": 4,
             "visible": false,
             "locked": false,
@@ -1008,7 +904,7 @@
           },
           {
             "name": "FlashSale_Ticker_Text",
-            "source_uuid": "bda3d8d0-89ca-4e4e-9f43-ddace64760de",
+            "source_uuid": "4f02cf88-1d19-4104-810d-c565b96da34f",
             "id": 5,
             "visible": true,
             "locked": false,
@@ -1035,7 +931,7 @@
           },
           {
             "name": "Lulu_Avatar_VTubeStudio",
-            "source_uuid": "f0cddc75-7c6f-4ab8-8489-7a8852e9dba4",
+            "source_uuid": "23d7b081-c8fb-4e8b-8f83-f1da0226fb4d",
             "id": 6,
             "visible": true,
             "locked": false,
@@ -1047,33 +943,6 @@
             "scale": {
               "x": 0.85,
               "y": 0.85
-            },
-            "align": 5,
-            "bounds_type": 0,
-            "bounds_align": 0,
-            "bounds": {
-              "x": 0.0,
-              "y": 0.0
-            },
-            "crop_left": 0,
-            "crop_top": 0,
-            "crop_right": 0,
-            "crop_bottom": 0
-          },
-          {
-            "name": "ViLulu_Promo_Overlay",
-            "source_uuid": "fbdbba94-9c0b-434b-8be1-b684051ca3c8",
-            "id": 7,
-            "visible": true,
-            "locked": false,
-            "rot": 0.0,
-            "pos": {
-              "x": 0.0,
-              "y": 0.0
-            },
-            "scale": {
-              "x": 1.0,
-              "y": 1.0
             },
             "align": 5,
             "bounds_type": 0,
@@ -1101,14 +970,14 @@
       "id": "scene",
       "versioned_id": "scene",
       "name": "BRB Screen",
-      "uuid": "1dc01735-28fc-4082-b963-a8fe4323cf4f",
+      "uuid": "d6c80a8c-e292-45a8-91d8-0d5096c8209e",
       "settings": {
         "id_counter": 3,
         "custom_size": false,
         "items": [
           {
             "name": "Stage_Backdrop_Gradient",
-            "source_uuid": "d3247fc0-da03-4f86-b434-8b3826b0511b",
+            "source_uuid": "4e853bec-bad3-402b-8083-0f9a5fb628a0",
             "id": 1,
             "visible": true,
             "locked": false,
@@ -1135,7 +1004,7 @@
           },
           {
             "name": "BRB_Status_Text",
-            "source_uuid": "91e755e4-446c-4ec1-b4b8-7ee312fc217a",
+            "source_uuid": "73e83c39-4ff5-4044-b031-676dc26ccb6f",
             "id": 2,
             "visible": true,
             "locked": false,

@@ -1,4 +1,4 @@
-"""Single async entry point launching the full Project ViLulu live pipeline."""
+﻿"""Single async entry point launching the full Project ViLulu live pipeline."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ import uvicorn
 from core.scripts import config
 from core.engine.orchestrator import ViLuluOrchestrator
 from core.telemetry.logger import get_logger
-from web.server import create_web_app
+from frontend.web.server import create_web_app
 
 _log = get_logger("main")
 
@@ -29,6 +29,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--port", type=int, default=config.WEB_SERVER_PORT, help="Web server bind port")
     parser.add_argument("--no-bridges", action="store_true", help="Disable external chat platform bridges")
     parser.add_argument("--no-ws", action="store_true", help="Disable VTS and OBS WebSocket background loops")
+    parser.add_argument("--web-only", action="store_true", help="Hanya jalankan web dashboard, tanpa pipeline")
     parser.add_argument("--burst-test", type=int, default=0, help="Run N mock messages on startup for smoke testing")
     return parser.parse_args()
 
@@ -57,7 +58,7 @@ async def run_application(args: argparse.Namespace, restart_flag: list[bool]) ->
         enable_bridges=not args.no_bridges,
         enable_external_ws=not args.no_ws,
     )
-    app = create_web_app(orchestrator, manage_lifecycle=True)
+    app = create_web_app(orchestrator, manage_lifecycle=not args.web_only)
     server_cfg = uvicorn.Config(
         app=app,
         host=args.host,
@@ -102,3 +103,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

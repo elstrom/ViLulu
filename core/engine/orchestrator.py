@@ -9,9 +9,11 @@ from typing import Any
 
 from core.scripts import config
 from core.audio import AudioPhraseCache, AudioRouter, AdaptiveTextChunker, TTSEngineBase, create_tts_engine
+from core.avatar.expression_player import ExpressionPlayer
+from core.avatar.expression_tags import ExprCue, ExpressionTagStream, ParamCue, split_stream
 from core.avatar import VTSClient
 from core.obs import OBSClient
-from core.tools import AvatarToolbox, OBSToolbox
+from core.tools import AvatarToolbox
 from core.agent.live2d_bridge import (
     WebBridgeSink,
     start_bridge_task,
@@ -31,7 +33,7 @@ from core.rag import CatalogSyncService, HybridCatalogRetriever, SemanticFAQCach
 from core.stream_bridge import MockChatBridge, StreamBridgeBase, TikTokChatBridge, create_stream_bridges
 from core.telemetry import LatencySpan, LatencyTracker, SessionAnalytics, SessionFileLogger, get_logger
 from core.telemetry.logger import StepTimer
-from core.tools import ExternalToolbox, ProductToolbox
+from core.tools import ExternalToolbox
 
 _log = get_logger("core.orchestrator")
 
@@ -95,6 +97,7 @@ class ViLuluOrchestrator:
         self.vts_client = VTSClient(self.state)
         self.web_sink = WebBridgeSink()
         self.motion_director = MotionDirector(CompositeSink(self.vts_client, self.web_sink))
+        self.expression_player = ExpressionPlayer(self.motion_director)
         self.obs_client = OBSClient(self.state)
 
         self.overlay_hub = OverlayBroadcastHub()
@@ -111,7 +114,6 @@ class ViLuluOrchestrator:
         self.audio_router.set_pcm_listener(_audio_listener)
         self.audio_router.set_on_flush(self.motion_director.clear_timeline)
 
-        self.product_tools = ProductToolbox(self.retriever)
         self.external_tools = ExternalToolbox()
 
         self._register_tools()
@@ -130,18 +132,11 @@ class ViLuluOrchestrator:
         self._dashboard_push_task: asyncio.Task[None] | None = None
 
     def _register_tools(self) -> None:
-        self.tool_router.register("search_products", self.product_tools.search_products)
-        self.tool_router.register("get_product_detail", self.product_tools.get_product_detail)
-        self.tool_router.register("check_stock", self.product_tools.check_stock)
         self.tool_router.register("web_search", self.external_tools.web_search)
         self.tool_router.register("search_anime", self.external_tools.search_anime)
-        self.tool_router.register("curl_request", self.external_tools.curl_request)
         self.avatar_tools = AvatarToolbox(self.state, self.vts_client)
-        self.obs_tools = OBSToolbox(self.retriever, self.state, self.obs_client, self.overlay_hub)
         self.tool_router.register("trigger_expression", self.avatar_tools.trigger_expression)
         self.tool_router.register("play_animation", self.avatar_tools.play_animation)
-        self.tool_router.register("change_obs_scene", self.obs_tools.change_obs_scene)
-        self.tool_router.register("pin_product_banner", self.obs_tools.pin_product_banner)
 
     async def start(self, start_workers: bool = True, wait_warmup: bool = False) -> None:
         """Start background services, caches, bridges, and main pipeline worker."""
@@ -423,6 +418,9 @@ class ViLuluOrchestrator:
         try:
             while True:
                 clause = await clause_queue.get()
+                if isinstance(clause, (ExprCue, ParamCue)):
+                    self._apply_cue(clause)
+                    continue
                 if clause is None:
                     break
                 guard = self.output_guard.evaluate(
@@ -470,6 +468,14 @@ class ViLuluOrchestrator:
             for _, task in pending_tasks:
                 if not task.done():
                     task.cancel()
+
+    def _apply_cue(self, cue) -> None:
+        if isinstance(cue, ExprCue):
+            self.expression_player.trigger(cue.name)
+        elif isinstance(cue, ParamCue) and config.LLM_RAW_PARAM_ENABLED:
+            self.expression_player.stop()
+            self.motion_director.set_expression_override(cue.values)
+            asyncio.get_running_loop().call_later(3.0, self.motion_director.clear_expression_override)
 
     async def _soft_bridge_watcher(
         self,
@@ -519,12 +525,12 @@ class ViLuluOrchestrator:
         )
         watcher = asyncio.create_task(self._soft_bridge_watcher(span, first_token_event))
         chunker = AdaptiveTextChunker()
-        banner_pinned = False
 
         try:
             async with self._playback_lock:
                 for _ in range(config.OLLAMA_MAX_TOOL_ROUNDS):
                     chunker.reset()
+                    tag_stream = ExpressionTagStream(allow_param=config.LLM_RAW_PARAM_ENABLED)
                     round_text_parts: list[str] = []
                     pending_data_calls: list[ToolCallRequest] = []
                     round_all_calls: list[ToolCallRequest] = []
@@ -538,16 +544,18 @@ class ViLuluOrchestrator:
                                 round_text_parts.append(ev.text)
                                 self.motion_director.feed_text("".join(round_text_parts))
                                 if not config.TTS_WHOLE_RESPONSE_MODE:
-                                    for ready_clause in chunker.feed(ev.text):
-                                        await clause_queue.put(ready_clause)
+                                    for item in tag_stream.feed(ev.text):
+                                        if isinstance(item, str):
+                                            for ready_clause in chunker.feed(item):
+                                                await clause_queue.put(ready_clause)
+                                        else:
+                                            await clause_queue.put(item)
                             elif ev.kind == "tool_call":
                                 if span.ttft_ms is None:
                                     span.mark_ttft()
                                 first_token_event.set()
                                 for tc in ev.tool_calls:
                                     round_all_calls.append(tc)
-                                    if tc.name == "pin_product_banner":
-                                        banner_pinned = True
                                     if self.tool_router.is_visual_async(tc.name):
                                         self.tool_router.dispatch_visual_fire_and_forget(tc)
                                     else:
@@ -558,13 +566,31 @@ class ViLuluOrchestrator:
                         break
 
                     if config.TTS_WHOLE_RESPONSE_MODE:
-                        full_round_text = " ".join("".join(round_text_parts).split())
-                        if full_round_text and not pending_data_calls:
-                            first_part, rest_part = _split_first_sentence(full_round_text)
-                            await clause_queue.put(first_part)
-                            if rest_part:
-                                await clause_queue.put(rest_part)
+                        raw_round = "".join(round_text_parts)
+                        if not pending_data_calls:
+                            first_text_done = False
+                            for item in split_stream(raw_round, allow_param=config.LLM_RAW_PARAM_ENABLED):
+                                if isinstance(item, str):
+                                    text = " ".join(item.split())
+                                    if not text:
+                                        continue
+                                    if not first_text_done:
+                                        first_text_done = True
+                                        first_part, rest_part = _split_first_sentence(text)
+                                        await clause_queue.put(first_part)
+                                        if rest_part:
+                                            await clause_queue.put(rest_part)
+                                    else:
+                                        await clause_queue.put(text)
+                                else:
+                                    await clause_queue.put(item)
                     else:
+                        for _item in tag_stream.flush():
+                            if isinstance(_item, str):
+                                for _r in chunker.feed(_item):
+                                    await clause_queue.put(_r)
+                            else:
+                                await clause_queue.put(_item)
                         tail = chunker.flush()
                         if tail and not pending_data_calls:
                             await clause_queue.put(tail)
@@ -618,18 +644,6 @@ class ViLuluOrchestrator:
             await clause_queue.put(None)
             await consumer
 
-        # Auto-pin matched product banner when an exact etalase/ID/SKU match wasn't explicitly pinned by LLM
-        if not banner_pinned and rag_hits and rag_hits[0].match_reason.startswith("exact_"):
-            self.tool_router.dispatch_visual_fire_and_forget(
-                ToolCallRequest(
-                    call_id="auto_pin",
-                    name="pin_product_banner",
-                    arguments={
-                        "product_id": rag_hits[0].product["id"],
-                        "duration_seconds": config.OVERLAY_DEFAULT_PIN_DURATION_SECONDS,
-                    },
-                )
-            )
 
         return self._finalize_turn(task, span, context_products, spoken_clauses)
 
@@ -687,3 +701,4 @@ class ViLuluOrchestrator:
             "product_ids": product_ids,
             "telemetry": telemetry,
         }
+

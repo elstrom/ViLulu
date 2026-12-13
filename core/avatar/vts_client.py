@@ -1,4 +1,4 @@
-"""VTube Studio Public WebSocket API client: single reader task, requestID routing, parameter translation, and batched injection."""
+﻿"""VTube Studio Public WebSocket API client: single reader task, requestID routing, parameter translation, and batched injection."""
 
 from __future__ import annotations
 
@@ -111,6 +111,10 @@ def map_cubism_to_vts(values: dict[str, float]) -> dict[str, float]:
                 mapped["ViLuluEyeSmile"] = _clamp(val, 0.0, 1.0)
         elif key == "ParamCheek":
             mapped["ViLuluCheek"] = _clamp(val, 0.0, 1.0)
+        elif key == "ParamEyeLOpen":
+            mapped["EyeOpenLeft"] = _clamp(val, 0.0, 1.0)
+        elif key == "ParamEyeROpen":
+            mapped["EyeOpenRight"] = _clamp(val, 0.0, 1.0)
         elif key == "ParamBreath":
             mapped["ViLuluBreath"] = _clamp(val, 0.0, 1.0)
         elif not key.startswith("Param"):
@@ -379,3 +383,4 @@ class VTSClient:
         except _RECOVERABLE as exc:
             _log.debug("VTS parameter injection failed: %s", exc)
             return False
+

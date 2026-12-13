@@ -1,34 +1,14 @@
-@echo off
-setlocal
+﻿@echo off
 cd /d "%~dp0"
-title ViLulu - Start All
 
-set "PY="
-if exist "D:\Miniconda\python.exe" set "PY=D:\Miniconda\python.exe"
-if not defined PY if exist "%USERPROFILE%\miniconda3\python.exe" set "PY=%USERPROFILE%\miniconda3\python.exe"
-if not defined PY if exist "C:\laragon\bin\python\python-3.13\python.exe" set "PY=C:\laragon\bin\python\python-3.13\python.exe"
-if not defined PY where python >nul 2>&1
-if not defined PY if not errorlevel 1 set "PY=python"
-
-if not defined PY (
-    echo.
-    echo [GAGAL] Python tidak ditemukan. Pasang Python 3.10+ atau tambahkan ke PATH.
-    echo.
-    pause
-    exit /b 1
+if exist "D:/Miniconda/pythonw.exe" (
+    start "" "D:/Miniconda/pythonw.exe" frontend/dashboard/dashboard.py
+) else if exist "%USERPROFILE%/miniconda3/pythonw.exe" (
+    start "" "%USERPROFILE%/miniconda3/pythonw.exe" frontend/dashboard/dashboard.py
+) else if exist "C:/laragon/bin/python/python-3.13/pythonw.exe" (
+    start "" "C:/laragon/bin/python/python-3.13/pythonw.exe" frontend/dashboard/dashboard.py
+) else (
+    start "" pythonw frontend/dashboard/dashboard.py
 )
 
-echo Menggunakan Python: %PY%
-echo.
-"%PY%" core\scripts\start_all.py
-set "RC=%ERRORLEVEL%"
-
-echo.
-if not "%RC%"=="0" (
-    echo [GAGAL] Ada komponen yang tidak siap. Alasannya ada di atas dan di data\logs\startup.log
-    pause
-    exit /b %RC%
-)
-
-echo Semua komponen siap. Log lengkap: data\logs\startup.log
-exit /b 0
+exit

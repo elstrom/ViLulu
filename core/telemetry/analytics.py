@@ -132,9 +132,6 @@ class SessionAnalytics:
 
     def record_tool_call(self, tool_name: str, product_id: str | None = None) -> None:
         self.tool_calls_count[tool_name] += 1
-        if tool_name == "pin_product_banner" and product_id:
-            self.product_pins.append({"timestamp": utc_now_iso(), "product_id": product_id})
-            self.product_pins = self.product_pins[-config.WEB_RECENT_CHAT_LOG_LIMIT :]
 
     def snapshot(self) -> dict[str, Any]:
         """Return a JSON-serializable summary for the Operator Dashboard."""

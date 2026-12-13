@@ -1,4 +1,4 @@
-﻿"""Centralized configuration for Project ViLulu.
+"""Centralized configuration for Project ViLulu.
 
 All project-wide parameters, constants, rules, mappings, endpoints, thresholds,
 and persona definitions live exclusively in this single configuration module.
@@ -61,7 +61,7 @@ OVERLAY_MEDIA_DIR: Path = ASSETS_DIR / "overlay_media"
 SFX_ASSETS_DIR: Path = ASSETS_DIR / "sfx"
 BANNER_SFX_FILE_PATH: Path = SFX_ASSETS_DIR / "banner_pop.wav"
 
-WEB_DIR: Path = PROJECT_ROOT / "web"
+WEB_DIR: Path = PROJECT_ROOT / "frontend" / "web"
 WEB_OVERLAY_DIR: Path = WEB_DIR / "overlay"
 WEB_DASHBOARD_DIR: Path = WEB_DIR / "dashboard"
 
@@ -121,54 +121,21 @@ APPROX_CHARS_PER_TOKEN: int = 4
 # ---------------------------------------------------------------------------
 PERSONA_NAME: str = str(_PERSONA_DATA["name"])
 PERSONA_ROLE: str = str(_PERSONA_DATA["role"])
-PERSONA_LULU_SYSTEM_PROMPT: str = str(_PERSONA_DATA["system_prompt"]).strip()
+LLM_RAW_PARAM_ENABLED: bool = False
+EXPRESSION_TAG_RULES: str = (
+    "Aturan tag ekspresi: awali setiap kalimat dengan tepat satu tag dari daftar ini: "
+    "[EXP:happy] [EXP:excited] [EXP:surprised] [EXP:thinking] [EXP:explaining] [EXP:sad] "
+    "[EXP:cute] [EXP:agree] [EXP:disagree] [EXP:narsis] [EXP:neutral]. "
+    "Pilih yang paling sesuai dengan isi kalimat. Tag tidak dibacakan, jangan taruh di tengah kalimat."
+)
+if LLM_RAW_PARAM_ENABLED:
+    EXPRESSION_TAG_RULES += " Untuk menggerakkan parameter langsung, tulis [PARAM:Nama=nilai,Nama=nilai] dengan nama: FaceAngleX, FaceAngleY, FaceAngleZ, EyeOpenLeft, EyeOpenRight, EyeRightX, EyeRightY, MouthOpen, MouthSmile, Brows, ViLuluBodyX, ViLuluBodyY, ViLuluBodyZ, ViLuluEyeSmile, ViLuluCheek."
+PERSONA_LULU_SYSTEM_PROMPT: str = str(_PERSONA_DATA["system_prompt"]).strip() + "\n\n" + EXPRESSION_TAG_RULES
 
 # ---------------------------------------------------------------------------
 # Native Function Calling JSON Schema (Ollama / LFM3)
 # ---------------------------------------------------------------------------
 TOOLS_SCHEMA: list[dict] = [
-    {
-        "type": "function",
-        "function": {
-            "name": "search_products",
-            "description": "Mencari daftar produk relevan di katalog RAM saat penonton menanyakan kategori, kebutuhan, atau kata kunci umum.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "query": {"type": "string", "description": "Kata kunci produk, kategori, atau nomor etalase."}
-                },
-                "required": ["query"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "get_product_detail",
-            "description": "Mengambil spesifikasi lengkap, keunggulan jualan, harga normal, dan promo aktif suatu item.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "product_id": {"type": "string", "description": "ID unik produk seperti PRD-001."}
-                },
-                "required": ["product_id"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "check_stock",
-            "description": "Memastikan ketersediaan stok terkini suatu produk terutama saat stok menipis atau flash sale.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "product_id": {"type": "string", "description": "ID unik produk yang dicek stoknya."}
-                },
-                "required": ["product_id"],
-            },
-        },
-    },
     {
         "type": "function",
         "function": {
@@ -194,56 +161,6 @@ TOOLS_SCHEMA: list[dict] = [
                     "query": {"type": "string", "description": "Judul anime atau nama seri yang ingin dicari."}
                 },
                 "required": ["query"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "curl_request",
-            "description": "Mengirim permintaan HTTP ke endpoint backend e-commerce internal yang diizinkan whitelist.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "url": {"type": "string", "description": "URL target sesuai whitelist."},
-                    "method": {"type": "string", "enum": ["GET", "POST"]},
-                    "headers": {"type": "object", "description": "Header HTTP opsional."},
-                    "payload": {"type": "object", "description": "Body JSON opsional untuk POST."},
-                },
-                "required": ["url", "method"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "pin_product_banner",
-            "description": "Memunculkan pop-up kartu promo produk di OBS Browser Source lengkap dengan timer hitung mundur.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "product_id": {"type": "string", "description": "ID produk yang akan di-pin di layar OBS."},
-                    "duration_seconds": {"type": "integer", "description": "Durasi banner tampil dalam detik."},
-                },
-                "required": ["product_id", "duration_seconds"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "change_obs_scene",
-            "description": "Memindahkan tampilan scene OBS Studio secara otomatis.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "scene_name": {
-                        "type": "string",
-                        "enum": ["Main Host", "Product Spotlight", "Flash Sale", "BRB Screen"],
-                        "description": "Nama scene OBS tujuan.",
-                    }
-                },
-                "required": ["scene_name"],
             },
         },
     },
@@ -286,18 +203,12 @@ TOOLS_SCHEMA: list[dict] = [
 ]
 
 VISUAL_ASYNC_TOOL_NAMES: tuple[str, ...] = (
-    "pin_product_banner",
-    "change_obs_scene",
     "trigger_expression",
     "play_animation",
 )
 DATA_SYNC_TOOL_NAMES: tuple[str, ...] = (
-    "search_products",
-    "get_product_detail",
-    "check_stock",
     "web_search",
     "search_anime",
-    "curl_request",
 )
 
 # ---------------------------------------------------------------------------
@@ -432,13 +343,7 @@ EXTERNAL_WEB_SEARCH_TIMEOUT_SECONDS: float = 2.0
 ANIME_API_BASE_URL: str = "https://graphql.anilist.co"
 ANIME_API_TIMEOUT_SECONDS: float = 5.0
 ANIME_MAX_RESULTS: int = 2
-EXTERNAL_CURL_TIMEOUT_SECONDS: float = 1.5
 CHECK_STOCK_API_TIMEOUT_SECONDS: float = 1.0
-EXTERNAL_CURL_WHITELIST_DOMAINS: tuple[str, ...] = (
-    "eta.lulabid.com",
-    "localhost",
-    "127.0.0.1",
-)
 ECOMMERCE_WEBHOOK_CATALOG_URL: str = os.environ.get("VILULU_CATALOG_WEBHOOK_URL", "")
 CIRCUIT_BREAKER_FAILURE_THRESHOLD: int = 3
 CIRCUIT_BREAKER_RECOVERY_SECONDS: float = 20.0
@@ -723,4 +628,5 @@ WEB_SERVER_PORT: int = int(os.environ.get("VILULU_WEB_PORT", "2090"))
 WEB_DASHBOARD_PUSH_INTERVAL_SECONDS: float = 0.5
 WEB_RECENT_CHAT_LOG_LIMIT: int = 50
 WEB_RECENT_AUDIT_LOG_LIMIT: int = 30
+
 

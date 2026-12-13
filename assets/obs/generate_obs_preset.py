@@ -1,7 +1,7 @@
-"""Generate OBS Studio Scene Collection preset & setup files for Project ViLulu.
+﻿"""Generate OBS Studio Scene Collection preset & setup files for Project ViLulu.
 
 Creates a complete, ready-to-import OBS Studio Scene Collection JSON and setup
-files inside C:/AI/ViLulu/assets/obs matching all scenes, sources, audio
+files inside folder assets/obs proyek matching all scenes, sources, audio
 routing, camera input, and WebSocket configurations defined in Project ViLulu.
 """
 
@@ -39,9 +39,7 @@ def _obs_uuid() -> str:
 
 
 def build_scene_collection(output_dir: Path) -> dict:
-    overlay_url = f"http://{config.WEB_SERVER_HOST}:{config.WEB_SERVER_PORT}/overlay"
     live2d_viewer_url = f"http://{config.WEB_SERVER_HOST}:{config.WEB_SERVER_PORT}/live2d_viewer.html"
-    sfx_banner_path = str(config.BANNER_SFX_FILE_PATH).replace("\\", "/")
     default_bg_path = str(config.OVERLAY_MEDIA_DIR / "default_product.svg").replace("\\", "/")
 
     sources = [
@@ -82,23 +80,23 @@ def build_scene_collection(output_dir: Path) -> dict:
         {
             "id": "ffmpeg_source",
             "versioned_id": "ffmpeg_source",
-            "name": "SFX_Banner_Pop",
+            "name": "Music_Background",
             "uuid": _obs_uuid(),
             "settings": {
-                "local_file": sfx_banner_path,
-                "looping": False,
-                "restart_on_activate": True,
-                "close_when_inactive": True,
+                "local_file": "",
+                "looping": True,
+                "restart_on_activate": False,
+                "close_when_inactive": False,
             },
             "mixers": 2,
             "sync": 0,
             "flags": 0,
-            "volume": 0.65,
+            "volume": 0.3,
             "balance": 0.5,
             "enabled": True,
             "muted": False,
-            # 0 = output-only. Chime lokal sudah diputar AudioRouter lewat
-            # sd.play(); monitor di sini akan membuat SFX berbunyi dua kali.
+            # File musik diisi langsung dari OBS (Properties source). Monitor OFF
+            # agar musik tidak ikut terdengar di speaker operator.
             "monitoring_type": 0,
         },
         {
@@ -197,29 +195,6 @@ def build_scene_collection(output_dir: Path) -> dict:
             # fallback; yang menyembunyikannya adalah "visible": false di scene.
             "enabled": True,
             "muted": True,
-        },
-        {
-            "id": "browser_source",
-            "versioned_id": "browser_source",
-            "name": "ViLulu_Promo_Overlay",
-            "uuid": _obs_uuid(),
-            "settings": {
-                "url": overlay_url,
-                "width": 1080,
-                "height": 1920,
-                "fps": 60,
-                "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }",
-                "shutdown": False,
-                "restart_when_active": False,
-                "webpage_control_level": 1,
-            },
-            "mixers": 2,
-            "sync": 0,
-            "flags": 0,
-            "volume": 1.0,
-            "balance": 0.5,
-            "enabled": True,
-            "muted": False,
         },
         {
             "id": "color_source",
@@ -340,10 +315,9 @@ def build_scene_collection(output_dir: Path) -> dict:
         "Main Host": [
             _scene_item("Stage_Backdrop_Gradient", 1, 0.0, 0.0),
             _scene_item("Lulu_TTS_VBCable", 2, 0.0, 0.0),
-            _scene_item("SFX_Banner_Pop", 3, 0.0, 0.0),
+            _scene_item("Music_Background", 3, 0.0, 0.0),
             _scene_item("Lulu_Avatar_WebFallback", 4, 40.0, 180.0, 0.92, 0.92, False),
             _scene_item("Lulu_Avatar_VTubeStudio", 5, 40.0, 180.0, 0.92, 0.92, True),
-            _scene_item("ViLulu_Promo_Overlay", 6, 0.0, 0.0, 1.0, 1.0, True),
         ],
         CAMERA_SCENE_NAME: [
             _scene_item("Stage_Backdrop_Gradient", 1, 0.0, 0.0),
@@ -364,26 +338,23 @@ def build_scene_collection(output_dir: Path) -> dict:
             _scene_item("Lulu_Avatar_WebFallback", 4, 40.0, 1240.0, 0.42, 0.42, False),
             _scene_item("Lulu_Avatar_VTubeStudio", 5, 40.0, 1240.0, 0.42, 0.42, True),
             _scene_item("Lulu_TTS_VBCable", 6, 0.0, 0.0),
-            _scene_item("SFX_Banner_Pop", 7, 0.0, 0.0),
-            _scene_item("ViLulu_Promo_Overlay", 8, 0.0, 0.0, 1.0, 1.0, True),
+            _scene_item("Music_Background", 7, 0.0, 0.0),
         ],
         "Product Spotlight": [
             _scene_item("Stage_Backdrop_Gradient", 1, 0.0, 0.0),
             _scene_item("Lulu_TTS_VBCable", 2, 0.0, 0.0),
-            _scene_item("SFX_Banner_Pop", 3, 0.0, 0.0),
+            _scene_item("Music_Background", 3, 0.0, 0.0),
             _scene_item("Lulu_Avatar_WebFallback", 4, 460.0, 820.0, 0.58, 0.58, False),
             _scene_item("Spotlight_Product_Frame", 5, 140.0, 220.0, 1.25, 1.25, True),
             _scene_item("Lulu_Avatar_VTubeStudio", 6, 460.0, 820.0, 0.58, 0.58, True),
-            _scene_item("ViLulu_Promo_Overlay", 7, 0.0, 0.0, 1.0, 1.0, True),
         ],
         "Flash Sale": [
             _scene_item("Stage_Backdrop_Gradient", 1, 0.0, 0.0),
             _scene_item("Lulu_TTS_VBCable", 2, 0.0, 0.0),
-            _scene_item("SFX_Banner_Pop", 3, 0.0, 0.0),
+            _scene_item("Music_Background", 3, 0.0, 0.0),
             _scene_item("Lulu_Avatar_WebFallback", 4, 60.0, 260.0, 0.85, 0.85, False),
             _scene_item("FlashSale_Ticker_Text", 5, 60.0, 90.0, 1.0, 1.0, True),
             _scene_item("Lulu_Avatar_VTubeStudio", 6, 60.0, 260.0, 0.85, 0.85, True),
-            _scene_item("ViLulu_Promo_Overlay", 7, 0.0, 0.0, 1.0, 1.0, True),
         ],
         "BRB Screen": [
             _scene_item("Stage_Backdrop_Gradient", 1, 0.0, 0.0),
@@ -538,12 +509,6 @@ def build_setup_manifest() -> dict:
             },
             "deactivate_when_not_visible": True,
         },
-        "overlay": {
-            "browser_source_name": "ViLulu_Promo_Overlay",
-            "url": f"http://{config.WEB_SERVER_HOST}:{config.WEB_SERVER_PORT}/overlay",
-            "default_pin_duration_seconds": config.OVERLAY_DEFAULT_PIN_DURATION_SECONDS,
-            "max_pin_duration_seconds": config.OVERLAY_MAX_PIN_DURATION_SECONDS,
-        },
         "audio_routing": {
             "tts_capture_source": "Lulu_TTS_VBCable",
             "preferred_keywords": list(config.AUDIO_PREFERRED_DEVICE_KEYWORDS),
@@ -557,7 +522,7 @@ def build_setup_manifest() -> dict:
                 "Set format CABLE Input & CABLE Output di Windows ke 48000 Hz."
             ),
             "track_1": "Lulu Voice Only (Stream + LipSync Isolated)",
-            "track_2": "Overlay & Banner SFX",
+            "track_2": "Background Music (isi file dari OBS)",
         },
         "avatar": {
             "renderer": config.AVATAR_RENDERER,
@@ -614,3 +579,10 @@ if __name__ == "__main__":
             "NOTE: VILULU_OBS_WS_PASSWORD terisi. Password tidak ditulis ke file; "
             "aktifkan Enable Authentication di OBS dan ketik password yang sama."
         )
+
+
+
+
+
+
+

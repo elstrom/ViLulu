@@ -5,7 +5,7 @@ title Setup ViLulu - Web MCP Bridge dan VB-Cable
 
 set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
-set "BRIDGE=%ROOT%\core\tools\web-mcp-bridge-main"
+set "BRIDGE=%ROOT%\core\tools\vilulu-bridge"
 set "VBZIP=%ROOT%\core\tools\VBCABLE_Driver_Pack46.zip"
 set "VBTMP=%TEMP%\vbcable_setup"
 

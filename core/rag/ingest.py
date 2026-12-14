@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import pickle
+import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -31,16 +32,102 @@ class HybridCatalogIndex:
     char_matrix: csr_matrix
 
 
+def load_products_from_sqlite(db_path: Path | None = None) -> list[ProductSchema]:
+    """Read and validate product catalog rows from SQLite vilulu.db."""
+    target = db_path or config.CATALOG_DB_PATH
+    if not target.exists():
+        return []
+    conn = sqlite3.connect(str(target))
+    conn.row_factory = sqlite3.Row
+    try:
+        rows = conn.execute("SELECT * FROM products ORDER BY etalase_no ASC, id ASC").fetchall()
+    finally:
+        conn.close()
+    items: list[ProductSchema] = []
+    for r in rows:
+        d = dict(r)
+        variants = d.get("variants")
+        if isinstance(variants, str):
+            try:
+                variants = json.loads(variants)
+            except ValueError:
+                variants = [variants] if variants else []
+        specs = d.get("specs")
+        if isinstance(specs, str):
+            try:
+                specs = json.loads(specs)
+            except ValueError:
+                specs = {}
+        items.append(
+            ProductSchema.model_validate(
+                {
+                    "id": str(d.get("id") or ""),
+                    "sku": str(d.get("sku") or ""),
+                    "etalase_no": int(d.get("etalase_no") or 0),
+                    "name": str(d.get("name") or ""),
+                    "brand": str(d.get("brand") or ""),
+                    "category": str(d.get("category") or ""),
+                    "variants": variants or [],
+                    "normal_price": int(d.get("normal_price") if d.get("normal_price") is not None else (d.get("price") or 0)),
+                    "promo_price": int(d.get("promo_price") or 0),
+                    "discount_percent": int(d.get("discount_percent") or 0),
+                    "stock": int(d.get("stock") or 0),
+                    "promo_tag": str(d.get("promo_tag") or ""),
+                    "pitch_highlight": str(d.get("pitch_highlight") or d.get("description") or ""),
+                    "specs": specs or {},
+                    "image_url": str(d.get("image_url") or ""),
+                }
+            )
+        )
+    return items
+
+
+def load_faqs_from_sqlite(db_path: Path | None = None) -> list[FAQItemSchema]:
+    """Read and validate FAQ rows from SQLite vilulu.db."""
+    target = db_path or config.CATALOG_DB_PATH
+    if not target.exists():
+        return []
+    conn = sqlite3.connect(str(target))
+    conn.row_factory = sqlite3.Row
+    try:
+        rows = conn.execute("SELECT * FROM faqs ORDER BY id ASC").fetchall()
+    finally:
+        conn.close()
+    items: list[FAQItemSchema] = []
+    for r in rows:
+        d = dict(r)
+        kw_raw = d.get("keywords") or ""
+        if isinstance(kw_raw, list):
+            keywords = [str(k).strip().lower() for k in kw_raw if str(k).strip()]
+        else:
+            keywords = [k.strip().lower() for k in str(kw_raw).split(",") if k.strip()]
+        items.append(
+            FAQItemSchema.model_validate(
+                {
+                    "id": str(d.get("external_id") or d.get("id") or ""),
+                    "question": str(d.get("question") or ""),
+                    "keywords": keywords,
+                    "answer": str(d.get("answer") or ""),
+                }
+            )
+        )
+    return items
+
+
 def load_catalog_products(path: Path) -> list[ProductSchema]:
-    """Read and validate product catalog JSON from disk."""
-    raw = json.loads(path.read_text(encoding="utf-8"))
-    return [ProductSchema.model_validate(item) for item in raw]
+    """Read and validate product catalog from JSON or fallback to SQLite vilulu.db."""
+    if path.exists():
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        return [ProductSchema.model_validate(item) for item in raw]
+    return load_products_from_sqlite()
 
 
 def load_faq_items(path: Path) -> list[FAQItemSchema]:
-    """Read and validate FAQ JSON from disk."""
-    raw = json.loads(path.read_text(encoding="utf-8"))
-    return [FAQItemSchema.model_validate(item) for item in raw]
+    """Read and validate FAQ items from JSON or fallback to SQLite vilulu.db."""
+    if path.exists():
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        return [FAQItemSchema.model_validate(item) for item in raw]
+    return load_faqs_from_sqlite()
 
 
 def build_hybrid_index(products: list[ProductSchema]) -> HybridCatalogIndex:
@@ -86,16 +173,17 @@ def save_hybrid_index(index: HybridCatalogIndex, target_path: Path) -> None:
 
 
 def load_or_build_index(catalog_path: Path, index_path: Path) -> HybridCatalogIndex:
-    """Load persisted index if newer than catalog JSON, otherwise rebuild in RAM."""
-    if index_path.exists() and catalog_path.exists():
-        if index_path.stat().st_mtime >= catalog_path.stat().st_mtime:
+    """Load persisted index if newer than source catalog/DB, otherwise rebuild in RAM."""
+    source_path = catalog_path if catalog_path.exists() else config.CATALOG_DB_PATH
+    if index_path.exists() and source_path.exists():
+        if index_path.stat().st_mtime >= source_path.stat().st_mtime:
             try:
                 with index_path.open("rb") as handle:
                     loaded = pickle.load(handle)
                 if isinstance(loaded, HybridCatalogIndex):
                     return loaded
             except (OSError, pickle.PickleError, EOFError) as exc:
-                _log.warning("Cached index unreadable (%s); rebuilding from %s", exc, catalog_path)
+                _log.warning("Cached index unreadable (%s); rebuilding from %s", exc, source_path)
     products = load_catalog_products(catalog_path)
     index = build_hybrid_index(products)
     save_hybrid_index(index, index_path)

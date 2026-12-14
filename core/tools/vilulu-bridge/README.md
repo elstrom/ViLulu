@@ -20,7 +20,7 @@ Folder ini **berdiri sendiri**: tidak mengimpor apa pun dari proyek lain dan bis
       bridge.cmd             menu start/restart/status/stop/reload
       install.cmd            pemasang sekali jalan (dependensi + autostart + start)
       install_service.py     pasang/lepas autostart
-      vilulu_launcher.pyw  launcher (port 8098) yang dipakai tombol Start/Stop di popup
+      vilulu_launcher.pyw  launcher (port 2198) yang dipakai tombol Start/Stop di popup
       dev_supervisor.py      bantu development: reload extension + restart bridge
       examples/              server MCP demo untuk uji coba
 
@@ -56,10 +56,10 @@ Perubahan `vilulu_bridge.py` perlu `server\bridge.cmd restart`.
 
 | Port | Dipakai untuk |
 |------|----------------|
-| 8199 | kontrol bridge (`/health`, `/servers`, `/reload`, `/shutdown`) |
-| 8198 | launcher (start/stop/restart dari popup) |
-| 8191 | server MCP `windows-administrator` (lihat `servers.json`) |
-| 8193 | server demo (hanya kalau ditambahkan dari `servers.example.json`) |
+| 2199 | kontrol bridge (`/health`, `/servers`, `/reload`, `/shutdown`) |
+| 2198 | launcher (start/stop/restart dari popup) |
+| 2191 | server MCP `windows-administrator` (lihat `servers.json`) |
+| 2193 | server demo (hanya kalau ditambahkan dari `servers.example.json`) |
 
 Port ini sengaja berbeda dari salinan Bridge ViLulu lain di komputer ini, supaya dua salinan
 bisa dipasang, dijalankan, dan di-update tanpa saling mengganggu.
@@ -87,5 +87,5 @@ Salinan ini tidak bisa mengganggu salinan lain dan sebaliknya:
   scheduled task `WebMCPBridge-<kode folder>Launcher`. Installer tidak mencabut autostart
   salinan lain.
 - Launcher hanya mematikan/menyalakan bridge dari foldernya sendiri.
-- Port berbeda (8199/8198/8191), jadi bisa jalan bersamaan dengan salinan lain yang memakai
+- Port berbeda (2199/2198/2191), jadi bisa jalan bersamaan dengan salinan lain yang memakai
   port default (8099/8098/8091).

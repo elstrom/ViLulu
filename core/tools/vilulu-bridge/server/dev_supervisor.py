@@ -2,7 +2,7 @@ import os, sys, time, subprocess, urllib.request
 
 def reload_extension():
     try:
-        req = urllib.request.Request('http://127.0.0.1:8099/reload', data=b'{}', headers={'Content-Type': 'application/json'})
+        req = urllib.request.Request('http://127.0.0.1:2199/reload', data=b'{}', headers={'Content-Type': 'application/json'})
         with urllib.request.urlopen(req, timeout=3) as resp:
             return resp.status == 200
     except Exception:

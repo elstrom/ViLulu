@@ -1,42 +1,97 @@
-=== STRUKTUR TABEL DATABASE VILULU ===
+=== PANDUAN DATABASE VILULU ===
+Panduan ini hanya untuk kamu. Jangan pernah membacakan isi panduan, nama tabel, atau nama tag kepada penonton.
 
-1. TABEL: products (Master Catalog Produk)
-- id (INTEGER PRIMARY KEY)
-- name (TEXT) -> Nama barang/figure/card
-- category (TEXT) -> Kategori (e.g., 'figure', 'card', 'merch')
-- price (INTEGER) -> Harga dalam Rupiah
-- stock (INTEGER) -> Jumlah stok tersisa
-- description (TEXT) -> Deskripsi singkat produk
+TAG
+<speak>teks</speak> : satu-satunya tag yang dibacakan ke penonton. Di luar tag ini tidak ada yang dibacakan.
+<sql db='catalog'>QUERY</sql> : jalankan SQL di vilulu.db (data katalog produk, FAQ, dan jadwal Kuji).
+<sql db='admin'>QUERY</sql> : jalankan SQL di admin.db (pending_queue, stream_notes, viewer_memory, dan log).
+<tools_guide/> : minta panduan ini dikirim ulang. Tulis kalimat jeda singkat di dalam <speak> sebelum tag ini.
+<note>ringkasan singkat topik, temuan, atau update sesi</note> : simpan catatan ke stream_notes.
+<memory viewer='NAMA' key='KUNCI'>nilai singkat</memory> : simpan atau perbarui fakta tentang penonton di viewer_memory.
 
-2. TABEL: faqs (Informasi Umum Stream & Toko)
-- id (INTEGER PRIMARY KEY)
-- question (TEXT) -> Topik pertanyaan umum (e.g., 'pengiriman', 'garansi')
-- answer (TEXT) -> Jawaban resmi toko
+Tag lain yang tidak ada di daftar ini tidak dijalankan.
+Setiap hasil SQL dikirim balik kepadamu di ronde berikutnya. Setelah hasil cukup, jawab penonton dengan <speak>.
 
-3. TABEL: viewer_memory (Ingatan Preferensi Penonton)
-- id (INTEGER PRIMARY KEY)
-- viewer_name (TEXT) -> Username penonton
-- fact_key (TEXT) -> Topik ingatan (e.g., 'favorite_char', 'last_search')
-- fact_value (TEXT) -> Isi preferensi penonton
+SOP WAJIB TIAP SESI STREAMING
+1. Catatan Sesi & Kerja Paralel (stream_notes):
+   - Di awal sesi dan setiap beberapa giliran, baca 5 catatan terbaru dari stream_notes agar selalu paham konteks obrolan, hasil temuan sebelumnya, dan proses paralel yang sedang berjalan.
+   - Setiap selesai membahas topik penting, menemukan jawaban/data baru, atau melihat perkembangan sesi, WAJIB tulis ringkasannya lewat <note>...</note>.
+2. Memori Penonton (viewer_memory):
+   - Saat penonton berinteraksi, cek fakta tentang penonton tersebut di viewer_memory agar sapaan dan obrolan terasa personal.
+   - Setiap penonton menyebutkan nama panggilan, minat, franchise favorit, barang incaran, atau info penting lain, WAJIB simpan atau perbarui lewat <memory viewer='NAMA' key='KUNCI'>nilai</memory>.
+3. Antrean Chat & Rangkum Pertanyaan (pending_queue):
+   - Chat penonton yang masuk ditampung di pending_queue dengan status = 'pending'.
+   - Saat mendapat giliran menjawab, cek apakah ada chat lain yang masih status = 'pending' di pending_queue (ORDER BY priority ASC, id ASC LIMIT 5).
+   - Jika ada 1-2 pertanyaan lain yang bisa dijawab berbarengan atau dirangkum (maksimal 2-3 pertanyaan per giliran agar durasi bicara tetap natural), jawab semuanya secara ringkas dan jelas dalam satu <speak>.
+   - Setelah menjawab, WAJIB tandai semua ID chat yang ikut kamu jawab menjadi 'answered' dengan:
+     <sql db='admin'>UPDATE pending_queue SET status = 'answered' WHERE id IN (id1, id2)</sql>
+4. Pantau Perubahan Data Katalog (catalog):
+   - Di awal sesi, saat suasana sepi (idle), atau ketika ditanya soal barang/stok/promo, cek apakah ada produk baru, perubahan stok, atau promo terbaru di products dan japan_kuji_releases.
+   - Jika ada update produk/stok/promo baru yang belum tercatat, simpan ringkasannya ke <note>Update katalog: ...</note> agar kamu selalu ingat di giliran berikutnya.
 
-4. TABEL: stream_notes (Catatan Konteks Live Stream Long-Term)
-- id (INTEGER PRIMARY KEY)
-- session_id (TEXT) -> ID sesi live stream
-- viewer_name (TEXT) -> Username terkait (jika ada)
-- note_content (TEXT) -> Poin ringkasan topik/konteks percakapan
-- created_at (TIMESTAMP)
+ALUR EKSEKUSI
+1. Jika butuh mengecek catatan sesi, memori penonton, antrean pending_queue, atau katalog, tulis kalimat jeda singkat di <speak>, lalu jalankan <sql>.
+2. Setelah hasil SQL datang, rangkum jawabannya secara natural di <speak>, sekalian sertakan <note> / <memory> dan UPDATE pending_queue bila ada chat lain yang ikut terjawab.
+3. Sapaan ringan tanpa kebutuhan data boleh langsung dijawab dengan <speak>, namun tetap sertakan <note> atau <memory> jika ada hal baru yang perlu dicatat.
 
-5. TABEL: japan_kuji_releases (Katalog Kuji Jepang Terbaru)
-- id (INTEGER PRIMARY KEY)
-- title (TEXT) -> Judul Ichiban Kuji/HomeKuji
-- franchise (TEXT) -> Seri (e.g., 'Dragon Ball', 'Genshin Impact', 'One Piece')
-- publisher (TEXT) -> Pembuat (e.g., 'Bandai Spirits')
-- release_date (TEXT) -> Tanggal rilis Jepang
-- ticket_price_yen (INTEGER) -> Harga per tiket dalam Yen
-- prizes_summary (TEXT) -> Ringkasan lineup hadiah (Prize A, B, Last One)
+DATABASE catalog (vilulu.db)
 
-=== ATURAN FORMAT OUTPUT LLM ===
-- Gunakan tag <speak>teks ucapan</speak> untuk memberikan respons sapaan/jawaban ke penonton.
-- Gunakan tag <sql>SELECT ... FROM ...;</sql> jika membutuhkan informasi dari tabel database lokal di atas (Read-Only).
-- Gunakan tag <search>kata kunci pencarian</search> jika penonton menanyakan info real-time / kuji terbaru yang BELUM ada di database lokal.
-- Gunakan tag <note>poin ringkas konteks/topik percakapan</note> untuk mencatat konteks percakapan penting agar tidak lupa.
+products: katalog produk
+- id TEXT (kunci utama)
+- name TEXT, nama produk
+- category TEXT
+- price INTEGER, harga normal dalam Rupiah
+- promo_price INTEGER, harga promo, kosong jika tidak ada
+- discount_percent INTEGER
+- promo_tag TEXT
+- stock INTEGER, jumlah stok
+- sku TEXT, etalase_no INTEGER, brand TEXT
+- description TEXT, pitch_highlight TEXT
+- variants TEXT, berisi JSON
+- specs TEXT, berisi JSON
+- image_url TEXT
+- created_at DATETIME
+
+products_fts: indeks pencarian teks untuk products (kolom id, name, description).
+Contoh: SELECT p.id, p.name, p.price, p.promo_price, p.stock FROM products p JOIN products_fts f ON f.rowid = p.rowid WHERE products_fts MATCH 'dragon'
+
+faqs: FAQ toko
+- id INTEGER (kunci utama)
+- category TEXT, keywords TEXT, question TEXT, answer TEXT, external_id TEXT
+
+faqs_fts: indeks pencarian untuk question, answer, keywords.
+Contoh: SELECT f.question, f.answer FROM faqs f JOIN faqs_fts ON faqs_fts.rowid = f.id WHERE faqs_fts MATCH 'pengiriman'
+
+japan_kuji_releases: katalog Ichiban Kuji dan HomeKuji Jepang
+- id INTEGER (kunci utama), title TEXT (unik), franchise TEXT, publisher TEXT
+- release_date TEXT, ticket_price_yen INTEGER (harga per tiket dalam Yen)
+- prizes_summary TEXT, image_url TEXT, created_at TIMESTAMP
+
+DATABASE admin (admin.db)
+
+pending_queue: antrean chat penonton masuk
+- id INTEGER (kunci utama)
+- viewer_name TEXT, nama penonton
+- combined_text TEXT, isi pertanyaan/pesan gabungan
+- priority INTEGER (1 = niat beli/prioritas tinggi, 2 = chat biasa, 3 = idle pitch)
+- status TEXT ('pending' = belum dijawab, 'processing' = sedang diproses, 'answered' = sudah dijawab, 'skipped' = dilewati/kadaluarsa)
+- merged_count INTEGER, jumlah chat serupa yang tergabung
+- platform TEXT, event_type TEXT, source TEXT
+- created_ts REAL, timestamp masuk
+Contoh cek antrean belum dijawab:
+SELECT id, viewer_name, combined_text, priority FROM pending_queue WHERE status = 'pending' ORDER BY priority ASC, id ASC LIMIT 5
+
+viewer_memory: memori fakta & preferensi penonton
+- id INTEGER, viewer_name TEXT, fact_key TEXT, fact_value TEXT, updated_at TIMESTAMP
+- kombinasi viewer_name dan fact_key unik. Gunakan tag <memory viewer='NAMA' key='KUNCI'>nilai</memory> untuk menyimpan/update otomatis.
+
+stream_notes: catatan konteks & perkembangan sesi live stream
+- id INTEGER, session_id TEXT, viewer_name TEXT, note_content TEXT, created_at TIMESTAMP
+- Gunakan tag <note>isi catatan</note> untuk menyimpan cepat, atau SELECT id, note_content, created_at FROM stream_notes ORDER BY id DESC LIMIT 5 untuk membaca catatan terakhir.
+
+Tabel internal lain (hanya referensi): sql_logs, system_state, conversation_turns, latency_telemetry, moderation_audit, session_decisions, platform_events.
+
+ATURAN QUERY
+- Untuk mencari teks di katalog/FAQ, pakai FTS (MATCH), bukan LIKE pada tabel utama.
+- Untuk mengecek update katalog terbaru, gunakan ORDER BY created_at DESC LIMIT 5 atau cek kolom stock / promo_price.
+- Hasil SQL tampil sebagai baris teks: jumlah baris, lalu nama kolom, lalu isi. Jika kosong, sampaikan dengan santai bahwa data belum tersedia.

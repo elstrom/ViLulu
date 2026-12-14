@@ -41,6 +41,11 @@ FINETUNE_DATASET_PATH: Path = DATASETS_DIR / "lulu_finetune_dataset.jsonl"
 AUDIO_CACHE_DIR: Path = DATA_DIR / "audio_cache"
 AUDIO_CACHE_MANIFEST_PATH: Path = AUDIO_CACHE_DIR / "manifest.json"
 LOGS_DIR: Path = DATA_DIR / "logs"
+
+# Database lokal ViLulu. Bisa di-override lewat environment variable.
+CATALOG_DB_PATH: Path = Path(os.environ.get("VILULU_DB_CATALOG", str(DATA_DIR / "vilulu.db")))
+ADMIN_DB_PATH: Path = Path(os.environ.get("VILULU_DB_ADMIN", str(DATA_DIR / "admin.db")))
+TOOLS_GUIDE_PATH: Path = Path(os.environ.get("VILULU_TOOLS_GUIDE", str(DATA_DIR / "instructions" / "tools_guide.txt")))
 MAIN_LOG_FILE_PATH: Path = LOGS_DIR / "vilulu.log"
 SESSIONS_LOG_DIR: Path = LOGS_DIR / "sessions"
 AUDIT_LOG_FILE_PATH: Path = LOGS_DIR / "moderation_audit.jsonl"
@@ -258,7 +263,7 @@ BUY_INTENT_KEYWORDS: tuple[str, ...] = (
 )
 ENGAGEMENT_EVENT_TYPES: tuple[str, ...] = ("gift", "follow", "share", "like", "join")
 
-CHAT_QUEUE_MAX_SIZE: int = 300
+CHAT_QUEUE_MAX_SIZE: int = 5
 CHAT_MESSAGE_TTL_SECONDS: float = 25.0
 CHAT_DEDUP_WINDOW_SECONDS: float = 4.0
 CHAT_DEDUP_SIMILARITY_THRESHOLD: float = 0.72

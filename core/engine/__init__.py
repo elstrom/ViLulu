@@ -1,6 +1,6 @@
 """Core orchestration exports."""
 
-from .chat_queue import ChatPriorityQueue, classify_priority, normalize_for_similarity
+from .chat_queue import classify_priority, normalize_for_similarity
 from .circuit_breaker import CircuitBreaker, CircuitOpenError
 from .event_bus import EventBus
 from .events import ChatEvent, QueuedTask, ToolCallRequest, ToolExecutionResult

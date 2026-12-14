@@ -1,0 +1,21 @@
+def bentuk_otomatis(data):
+    print('Menghitung waktu otomatis dari durasi suara...')
+    jeda = float(data.get('jeda_detik', 1.0))
+    total = float(data['durasi_detik'])
+    kerja = WORK_DIR / 'otomatis_tmp'
+    kerja.mkdir(parents=True, exist_ok=True)
+    segmen = []
+    t = 0.5
+    for i, k in enumerate(data['kalimat'], 1):
+        wav = kerja / ('kal_%02d.wav' % i)
+        d = buat_suara(k['teks'], wav)
+        selesai = t + d + 0.3
+        segmen.append({'mulai': round(t, 2), 'selesai': round(selesai, 2), 'teks': k['teks']})
+        print('  kalimat ' + str(i) + ': ' + ('%.1f' % d) + ' dtk, mulai ' + ('%.1f' % t))
+        t = selesai + jeda
+    if total - t < 1:
+        raise ValueError('kalimat terlalu panjang: butuh sekitar ' + ('%.0f' % t) + ' detik, durasi video ' + ('%.0f' % total))
+    segmen.append({'mulai': round(t, 2), 'selesai': total, 'gerakan': 'idle_sway'})
+    data = dict(data)
+    data['segmen'] = segmen
+    return data, segmen

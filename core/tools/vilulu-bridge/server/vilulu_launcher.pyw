@@ -20,8 +20,8 @@ ALOG = os.path.join(DIR, "loop.log")
 CONFIG = os.path.join(DIR, "servers.json")
 EXAMPLE = os.path.join(DIR, "servers.example.json")
 PAUSED_FILE = os.path.join(DIR, ".paused")
-DEFAULT_CONTROL_PORT = 8199
-DEFAULT_LAUNCHER_PORT = 8198
+DEFAULT_CONTROL_PORT = 2199
+DEFAULT_LAUNCHER_PORT = 2198
 ALLOWED_ORIGIN_PREFIXES = ("chrome-extension://", "moz-extension://")
 NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 SWEEP_EVERY = 6.0

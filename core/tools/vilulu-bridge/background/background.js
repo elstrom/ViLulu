@@ -76,7 +76,7 @@ async function bridgeFetch(path, { method = 'GET', timeout = 1500, body: payload
   try {
 
     const extra = payload === undefined ? {} : { body: payload, headers: { 'Content-Type': 'text/plain; charset=utf-8' } };
-    const res = await fetch(`http://127.0.0.1:${settings.controlPort || 8199}${path}`, { method, cache: 'no-store', signal: ctl.signal, ...extra });
+    const res = await fetch(`http://127.0.0.1:${settings.controlPort || 2199}${path}`, { method, cache: 'no-store', signal: ctl.signal, ...extra });
     let body = null;
     try { body = await res.json(); } catch {  }
     return { status: res.status, body };
@@ -498,7 +498,7 @@ async function launcherFetch(path, { method = 'GET', timeout = 1500 } = {}) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeout);
   try {
-    const res = await fetch(`http://127.0.0.1:${settings.launcherPort || 8198}${path}`, { method, cache: 'no-store', signal: ctl.signal });
+    const res = await fetch(`http://127.0.0.1:${settings.launcherPort || 2198}${path}`, { method, cache: 'no-store', signal: ctl.signal });
     let body = null;
     try { body = await res.json(); } catch {  }
     return { status: res.status, body };

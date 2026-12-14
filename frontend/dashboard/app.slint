@@ -21,6 +21,7 @@ export component MainWindow inherits Window {
     callback toggle_server();
     callback reload_app();
     callback open_web_dashboard();
+    callback gemini_target_changed(string);
 
     public function scroll_to_bottom() {
     }
@@ -221,6 +222,7 @@ export component MainWindow inherits Window {
 
                 LineEdit {
                     text <=> root.gemini_tab_target;
+                    edited => { root.gemini_target_changed(self.text); }
                     placeholder-text: "Auto (kosong) atau isi URL Gemini / Tab ID";
                     horizontal-stretch: 1;
                 }

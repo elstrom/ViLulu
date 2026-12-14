@@ -9,6 +9,7 @@ from typing import Any
 import httpx
 
 from core.scripts import config
+from core.rag.ingest import load_products_from_sqlite
 from core.rag.retriever import HybridCatalogRetriever
 from core.telemetry.logger import get_logger
 
@@ -16,18 +17,17 @@ _log = get_logger("rag.catalog_sync")
 
 
 class CatalogSyncService:
-    """Periodically syncs catalog JSON or remote webhook mirror into RAM without blocking chat."""
+    """Periodically syncs catalog SQLite/JSON or remote webhook mirror into RAM without blocking chat."""
 
     def __init__(self, retriever: HybridCatalogRetriever) -> None:
         self._retriever = retriever
-        self._last_mtime: float = (
-            config.CATALOG_FILE_PATH.stat().st_mtime if config.CATALOG_FILE_PATH.exists() else 0.0
-        )
+        source_path = config.CATALOG_FILE_PATH if config.CATALOG_FILE_PATH.exists() else config.CATALOG_DB_PATH
+        self._last_mtime: float = source_path.stat().st_mtime if source_path.exists() else 0.0
         self._running: bool = False
         self._task: asyncio.Task[None] | None = None
 
     async def sync_once(self) -> bool:
-        """Check local catalog mtime or configured webhook URL and refresh RAM if updated."""
+        """Check local catalog/DB mtime or configured webhook URL and refresh RAM if updated."""
         updated = False
         if config.ECOMMERCE_WEBHOOK_CATALOG_URL:
             try:
@@ -48,16 +48,24 @@ class CatalogSyncService:
                 self._retriever.refresh_from_products(raw)
                 self._last_mtime = current_mtime
                 updated = True
+        elif config.CATALOG_DB_PATH.exists():
+            current_mtime = config.CATALOG_DB_PATH.stat().st_mtime
+            if current_mtime > self._last_mtime:
+                products = [p.model_dump() for p in load_products_from_sqlite(config.CATALOG_DB_PATH)]
+                self._retriever.refresh_from_products(products)
+                self._last_mtime = current_mtime
+                updated = True
         return updated
 
     def apply_webhook_payload(self, products_payload: list[dict[str, Any]]) -> int:
         """Synchronously apply an incoming webhook stock/price update to the RAM mirror."""
         count = self._retriever.refresh_from_products(products_payload)
-        config.CATALOG_FILE_PATH.write_text(
-            json.dumps(products_payload, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-        self._last_mtime = config.CATALOG_FILE_PATH.stat().st_mtime
+        if config.CATALOG_DIR.exists():
+            config.CATALOG_FILE_PATH.write_text(
+                json.dumps(products_payload, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+            self._last_mtime = config.CATALOG_FILE_PATH.stat().st_mtime
         return count
 
     async def _loop(self) -> None:

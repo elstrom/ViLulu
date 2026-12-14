@@ -1,14 +1,17 @@
-﻿"""FastAPI web server hosting the OBS Browser Source Overlay and Operator Control Panel."""
+"""FastAPI web server hosting the OBS Browser Source Overlay and Operator Control Panel."""
 
 from __future__ import annotations
 
 import asyncio
+import hmac
+import os
+import time
 from contextlib import asynccontextmanager
 from typing import Any
 
 import json
 import yaml
-from fastapi import FastAPI, UploadFile, File, Form, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, UploadFile, File, Form, WebSocket, WebSocketDisconnect, Header, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -16,6 +19,7 @@ from pydantic import BaseModel
 from core.scripts import config, start_all as system_manager
 from core.engine.events import ChatEvent
 from core.engine.orchestrator import ViLuluOrchestrator
+from core.db.admin_db import get_gemini_tab_target
 from core.rag.faq_cache import SemanticFAQCache
 from core.stream_bridge import MockChatBridge
 from core.telemetry.logger import get_logger
@@ -55,6 +59,12 @@ class StockUpdateRequest(BaseModel):
     delta: int | None = None
 
 
+class AdminChatRequest(BaseModel):
+    message: str
+
+
+ADMIN_INBOX: list[dict[str, Any]] = []
+
 class TikTokEventRequest(BaseModel):
     event_type: str = "chat"
     user_id: str
@@ -89,6 +99,9 @@ class TTSSettingsRequest(BaseModel):
     nfe_step: int
     ref_text: str
 
+
+class GeminiTargetRequest(BaseModel):
+    value: str
 
 def create_web_app(
     orchestrator: ViLuluOrchestrator,
@@ -267,6 +280,14 @@ def create_web_app(
         config.MODERATION_FORBIDDEN_OUTPUT_CLAIMS = tuple(data["guardrails"]["forbidden_claims"])
         return {"ok": True}
 
+    @app.get("/api/settings/gemini-target")
+    async def get_gemini_target() -> dict[str, Any]:
+        return {"value": get_gemini_tab_target()}
+
+    @app.post("/api/settings/gemini-target")
+    async def save_gemini_target(req: GeminiTargetRequest) -> dict[str, Any]:
+        value = orchestrator.apply_gemini_tab_target(req.value)
+        return {"ok": True, "value": value}
     @app.get("/api/settings/tts")
     async def get_tts_settings() -> dict[str, Any]:
         return {
@@ -416,6 +437,19 @@ def create_web_app(
         orchestrator.state.add_whisper(req.instruction)
         return {"ok": True, "pending_whispers": list(orchestrator.state.pending_whispers)}
 
+    @app.post("/api/admin/chat")
+    async def post_admin_chat(
+        req: AdminChatRequest,
+        x_admin_token: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        expected = os.environ.get("VILULU_ADMIN_TOKEN", "").strip()
+        if not expected:
+            raise HTTPException(status_code=503, detail="VILULU_ADMIN_TOKEN belum diset di .env")
+        if not x_admin_token or not hmac.compare_digest(x_admin_token.encode("utf-8"), expected.encode("utf-8")):
+            raise HTTPException(status_code=401, detail="token admin tidak valid")
+        ADMIN_INBOX.append({"ts": time.time(), "source": "admin_dashboard", "message": req.message})
+        _log.info("admin chat masuk (%d karakter)", len(req.message))
+        return {"ok": True, "queued": len(ADMIN_INBOX)}
     @app.websocket("/ws/dashboard")
     async def ws_dashboard(ws: WebSocket) -> None:
         await ws.accept()

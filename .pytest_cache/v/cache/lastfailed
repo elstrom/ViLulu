@@ -2,5 +2,6 @@
   "tests/unit/test_chat_queue_and_idle.py::test_idle_manager_triggers_deterministic_round_robin_after_idle_timeout": true,
   "tests/unit/test_chunker_memory_breaker.py::test_adaptive_text_chunker_flushes_first_clause_quickly": true,
   "tests/unit/test_rag_and_faq.py::test_hybrid_rag_exact_and_semantic_search_under_80ms": true,
-  "tests/unit/test_vts_mapping.py::test_map_cubism_to_vts_translates_and_clamps_all_channels": true
+  "tests/unit/test_vts_mapping.py::test_map_cubism_to_vts_translates_and_clamps_all_channels": true,
+  "data/tmp/tests/unit/test_chat_queue_and_idle.py": true
 }

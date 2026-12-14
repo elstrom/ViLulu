@@ -1,7 +1,12 @@
 [
+  "data/tmp/tests/integration/test_orchestrator_and_web.py::test_orchestrator_end_to_end_streaming_and_visual_tools",
+  "data/tmp/tests/integration/test_orchestrator_and_web.py::test_web_server_dashboard_overlay_and_controls",
   "tests/e2e/test_100_catalog_scenarios.py::test_100_catalog_and_trolling_scenarios_exceed_95_percent_accuracy",
   "tests/integration/test_orchestrator_and_web.py::test_orchestrator_end_to_end_streaming_and_visual_tools",
   "tests/integration/test_orchestrator_and_web.py::test_web_server_dashboard_overlay_and_controls",
+  "tests/test_admin_state_smoke.py::test_1_save_writes_to_admin_db",
+  "tests/test_admin_state_smoke.py::test_2_reinit_loads_db_over_env",
+  "tests/test_admin_state_smoke.py::test_3_live_replacement_and_clear",
   "tests/unit/test_chat_queue_and_idle.py::test_idle_manager_triggers_deterministic_round_robin_after_idle_timeout",
   "tests/unit/test_chat_queue_and_idle.py::test_priority_queue_deduplicates_similar_questions_and_enforces_cooldown",
   "tests/unit/test_chat_queue_and_idle.py::test_priority_queue_expires_stale_messages_after_ttl",

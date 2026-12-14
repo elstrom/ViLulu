@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 from collections import deque
 import ctypes
@@ -23,6 +23,7 @@ for p in (str(ROOT_DIR), str(ROOT_DIR / "core"), str(ROOT_DIR / "core" / "script
 
 from core.scripts import config
 from core.telemetry.logger import get_logger
+from core.db.admin_db import get_gemini_tab_target, set_gemini_tab_target
 
 _log = get_logger("control_hub")
 SLINT_FILE = Path(__file__).resolve().parent / "app.slint"
@@ -84,6 +85,7 @@ class DashboardController:
         self.ui.toggle_server = self.toggle_server
         self.ui.reload_app = self.reload_app
         self.ui.open_web_dashboard = self.open_web_dashboard
+        self.ui.gemini_target_changed = self._on_gemini_target_changed
 
         self.log_timer = slint.Timer()
         self.log_timer.start(slint.TimerMode.Repeated, timedelta(milliseconds=200), self.refresh_state)
@@ -265,9 +267,18 @@ class DashboardController:
     def sync_info_ui(self) -> None:
         self.ui.gateway_url = self._gateway_url()
         self.ui.tunnel_url = PUBLIC_DASHBOARD_URL
-        self.ui.gemini_tab_target = os.environ.get("VILULU_WMB_RELAY_TAB_TARGET", "").strip()
+        self.ui.gemini_tab_target = get_gemini_tab_target()
         self.ui.engine_info = f"LLM: {config.OLLAMA_MODEL_NAME} | TTS: {config.TTS_ACTIVE_ENGINE}"
 
+    def _on_gemini_target_changed(self, value: str) -> None:
+        clean = set_gemini_tab_target(value)
+        if self.is_running:
+            body = json.dumps({'value': clean}).encode('utf-8')
+            req = urllib.request.Request(f'http://127.0.0.1:{self._port()}/api/settings/gemini-target', data=body, method='POST', headers={'Content-Type': 'application/json'})
+            try:
+                urllib.request.urlopen(req, timeout=5).read()
+            except Exception as exc:
+                _log.warning('[GEMINI_TARGET] gagal kirim ke server: %s', exc)
     def check_existing_server(self, silent: bool = False) -> None:
         port = self._port()
         if self.is_vilulu_server_running(port):

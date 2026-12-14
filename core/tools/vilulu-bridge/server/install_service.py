@@ -21,10 +21,10 @@ NAME = "WebMCPBridge-" + hashlib.sha1(str(HERE).lower().encode("utf-8")).hexdige
 def default_config() -> dict:
     py = sys.executable
     return {
-        "control_port": 8199,
+        "control_port": 2199,
         "servers": [
-            {"name": "my-mcp", "port": 8191, "command": [py, "-m", "my_mcp_server"]},
-            {"name": "demo", "port": 8193, "command": [py, str(HERE / "examples" / "demo_mcp_server.py")]},
+            {"name": "my-mcp", "port": 2191, "command": [py, "-m", "my_mcp_server"]},
+            {"name": "demo", "port": 2193, "command": [py, str(HERE / "examples" / "demo_mcp_server.py")]},
         ]
     }
 
@@ -48,7 +48,7 @@ def _ports() -> tuple[int, int]:
         cfg = json.loads(CONFIG.read_text(encoding="utf-8-sig"))
     except Exception:
         cfg = {}
-    return int(cfg.get("control_port", 8099)), int(cfg.get("launcher_port", 8098))
+    return int(cfg.get("control_port", 2199)), int(cfg.get("launcher_port", 2198))
 
 def _post(port: int, path: str, timeout: float = 4) -> bool:
     try:
@@ -68,8 +68,9 @@ def start_launcher() -> None:
     flags = 0
     if sys.platform == "win32":
         flags = 0x00000008 | 0x00000200 | 0x08000000
+    ERRF = open(HERE / "launcher_err.log", "a", encoding="utf-8")
     subprocess.Popen(launcher_command(windowless=True), cwd=str(HERE), creationflags=flags, close_fds=True,
-                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                     stdin=subprocess.DEVNULL, stdout=ERRF, stderr=ERRF)
     print("-> Launcher started in the background.")
 
 def stop_launcher() -> None:
@@ -137,6 +138,7 @@ def install_windows(dry: bool) -> None:
         return
     target.write_text(script, encoding="utf-8")
     register_task(dry)
+    (HERE / ".paused").unlink(missing_ok=True)
     start_launcher()
 
 def uninstall_windows(dry: bool) -> None:

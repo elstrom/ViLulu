@@ -1,0 +1,27 @@
+{
+  "nama": "promo_kue_kering_otomatis",
+  "durasi_detik": 180,
+  "jeda_detik": 1.0,
+  "kalimat": [
+    {"teks": "Halo semuanya! Selamat datang di live jualan kue bareng aku. Malam ini ada promo spesial loh."},
+    {"teks": "Aku bawa kue kering buatan sendiri, renyah di luar, lembut di dalam. Resepnya dijamin bikin nagih."},
+    {"teks": "Namanya Kue Kering Cokelat Keju. Bahan utamanya cokelat leleh asli dan keju cheddar pilihan."},
+    {"teks": "Satu toples isi empat puluh buah, cukup buat camilan keluarga seminggu penuh."},
+    {"teks": "Harganya cuma sembilan puluh sembilan ribu rupiah per toples. Ini harga khusus live malam ini."},
+    {"teks": "Kalau kalian belum yakin, aku cicipin sekarang ya. Mmm, ini enak banget."},
+    {"teks": "Buat yang mau pesan, tulis kata kue di kolom komentar. Stok terbatas, ya!"},
+    {"teks": "Ada juga paket hemat dua toples dengan diskon lima belas persen. Lumayan banget buat oleh oleh."},
+    {"teks": "Pengiriman bisa ke seluruh Indonesia. Kemasannya aman, jadi kuenya tetap renyah sampai rumah."},
+    {"teks": "Jangan lupa follow akun ini biar dapat promo live berikutnya. Makasih sudah nonton!"},
+    {"teks": "Kue ini cocok buat hadiah lebaran, ulang tahun, atau sekadar teman ngopi sore."},
+    {"teks": "Teksturnya renyah, tapi tetap lembut waktu digigit, jadi nggak bikin rahang capek."},
+    {"teks": "Cokelat lelehnya terasa banget di setiap gigitan, dan keju gurihnya bikin nagih."},
+    {"teks": "Kue ini tahan sampai dua minggu kalau disimpan di toples tertutup rapat."},
+    {"teks": "Mau tahu bedanya sama kue lain? Kami pakai mentega asli, bukan margarin."},
+    {"teks": "Oke, sekarang aku ambil satu lagi. Hmm, makin enak kalau dingin sedikit."},
+    {"teks": "Cek keranjang kalian sekarang, stok paket hemat cuma tersisa dua puluh lima."},
+    {"teks": "Pembayaran bisa lewat transfer bank atau e-wallet, semua sudah aku tulis di deskripsi."},
+    {"teks": "Kalau ada pertanyaan soal rasa atau ukuran, langsung tanya aja di kolom komentar."},
+    {"teks": "Terima kasih banyak yang sudah nonton sampai sini. Sampai jumpa di live berikutnya!"}
+  ]
+}

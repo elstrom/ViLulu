@@ -1,0 +1,18 @@
+[2026-12-14 14:09:31] [INFO] [ViLulu.core.llm.gemini_web] sql db=catalog ronde 1/5: 14 karakter hasil
+[2026-12-14 14:09:31] [INFO] [ViLulu.core.llm.gemini_web] sql db=catalog ronde 2/5: 14 karakter hasil
+[2026-12-14 14:09:31] [INFO] [ViLulu.core.llm.gemini_web] sql db=catalog ronde 3/5: 14 karakter hasil
+[2026-12-14 14:09:31] [INFO] [ViLulu.core.llm.gemini_web] sql db=catalog ronde 4/5: 14 karakter hasil
+[2026-12-14 14:09:31] [INFO] [ViLulu.core.llm.gemini_web] sql db=catalog ronde 5/5: 14 karakter hasil
+[2026-12-14 14:09:31] [WARNING] [ViLulu.core.llm.gemini_web] batas 5 ronde tercapai, minta jawaban final
+[2026-12-14 14:49:40] [INFO] [ViLulu.core.llm.gemini_web] catatan/memory tersimpan lewat run_sql: 2 dari 2
+[2026-12-14 14:49:40] [INFO] [ViLulu.core.llm.gemini_web] catatan/memory tersimpan lewat run_sql: 1 dari 1
+[2026-12-14 15:12:51] [INFO] [ViLulu.core.chat_store] Cleared 5 queued chat tasks
+[2026-12-14 15:13:18] [INFO] [ViLulu.core.chat_store] Cleared 5 queued chat tasks
+[2026-12-14 15:13:20] [INFO] [ViLulu.core.chat_store] Cleared 5 queued chat tasks
+[2026-12-14 15:13:27] [INFO] [ViLulu.core.chat_store] Cleared 5 queued chat tasks
+[2026-12-14 15:20:33] [INFO] [ViLulu.core.chat_store] Recovered 1 stale processing chat tasks on startup
+[2026-12-14 15:25:36] [INFO] [ViLulu.rag.ingest] Saved hybrid catalog index (26 products) to C:\AI\ViLulu\data\vector_store\catalog_index.pkl
+[2026-12-14 15:25:36] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-14 15:25:36] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-14 16:16:42] [INFO] [ViLulu.control_hub] ViLulu Control Hub ready. Port: 2090
+[2026-12-14 16:16:49] [INFO] [ViLulu.control_hub] ViLulu Control Hub ready. Port: 2090

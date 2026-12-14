@@ -21,11 +21,12 @@ from core.agent.live2d_bridge import (
 )
 from core.avatar.lipsync import analyze_pcm_frames
 from core.avatar.motion_director import CompositeSink, MotionDirector
-from core.engine.chat_queue import ChatPriorityQueue
+from core.engine.chat_store import ChatPriorityQueue
 from core.engine.event_bus import EventBus
 from core.engine.events import ChatEvent, QueuedTask, ToolCallRequest
 from core.engine.idle_manager import IdleAutoPitchManager
 from core.engine.state_manager import StateManager
+from core.db.admin_db import get_gemini_tab_target, set_gemini_tab_target
 from core.llm import AsyncToolRouter, GeminiWebRelayClient, KVCachePromptBuilder, OllamaStreamingClient, SessionMemory
 from core.moderation import InputModerationFilter, OutputModerationGuard
 from core.obs import OverlayBroadcastHub
@@ -81,7 +82,7 @@ class ViLuluOrchestrator:
         if ollama_client is not None:
             self.llm = ollama_client
         elif config.LLM_PROVIDER == 'gemini_web':
-            self.llm = GeminiWebRelayClient()
+            self.llm = GeminiWebRelayClient(tab_target=get_gemini_tab_target())
         else:
             self.llm = OllamaStreamingClient()
         self.tool_router = AsyncToolRouter(self.analytics)
@@ -193,6 +194,11 @@ class ViLuluOrchestrator:
             _log.warning("LLM prewarm warning (%s): %s", config.LLM_PROVIDER, exc)
             self.state.set_health("llm", f"{config.LLM_PROVIDER} degraded")
 
+    def apply_gemini_tab_target(self, value: str) -> str:
+        clean = set_gemini_tab_target(value)
+        if isinstance(self.llm, GeminiWebRelayClient):
+            self.llm.set_tab_target(clean)
+        return clean
     async def stop(self) -> None:
         """Gracefully stop workers, bridges, WebSocket clients, and audio router."""
         self.state.is_running = False
@@ -313,6 +319,7 @@ class ViLuluOrchestrator:
             except Exception as exc:
                 _log.error("Unhandled error processing task %s: %s", task.task_id, exc, exc_info=True)
             finally:
+                self.queue.mark_done(task.task_id, status='skipped')
                 self.state.is_generating_turn = False
                 self._active_turn_task = None
                 self._active_turn_priority = None
@@ -706,6 +713,7 @@ class ViLuluOrchestrator:
         product_names = [str(p.get("name", "")) for p in context_products]
         product_ids = [str(p.get("id", "")) for p in context_products if p.get("id")]
 
+        self.queue.mark_done(task.task_id, status='answered')
         self.memory.record_turn(task.combined_text, full_reply, product_names)
         self.state.touch_chat_activity()
         telemetry = self.latency_tracker.commit_span(span)

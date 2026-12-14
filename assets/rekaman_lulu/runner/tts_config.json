@@ -1,0 +1,7 @@
+{
+  "engine": "arbotts_nina",
+  "tier": "nina",
+  "speaker": "arbo",
+  "lang": "id",
+  "latensi_audio_ms": 400
+}

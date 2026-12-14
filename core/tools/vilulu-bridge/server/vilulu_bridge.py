@@ -24,7 +24,7 @@ except ImportError:
     from websockets import serve as ws_serve
 
 VERSION = "1.8.1"
-DEFAULT_CONTROL_PORT = 8199
+DEFAULT_CONTROL_PORT = 2199
 log = logging.getLogger("vilulu_bridge")
 
 STDIO_LIMIT = 32 * 1024 * 1024

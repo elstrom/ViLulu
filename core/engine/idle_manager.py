@@ -6,7 +6,7 @@ import time
 from typing import Any
 
 from core.scripts import config
-from core.engine.chat_queue import ChatPriorityQueue
+from core.engine.chat_store import ChatPriorityQueue
 from core.engine.state_manager import StateManager
 from core.telemetry.logger import get_logger
 

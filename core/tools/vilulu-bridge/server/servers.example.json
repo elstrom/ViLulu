@@ -1,9 +1,9 @@
 {
-  "control_port": 8199,
+  "control_port": 2199,
   "servers": [
     {
       "name": "demo",
-      "port": 8193,
+      "port": 2193,
       "command": ["python", "server/examples/demo_mcp_server.py"]
     }
   ]

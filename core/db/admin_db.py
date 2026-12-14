@@ -8,7 +8,7 @@ from core.scripts import config
 from core.telemetry.logger import get_logger
 
 _log = get_logger("db.admin_db")
-ADMIN_DB_PATH = Path(config.PROJECT_ROOT) / "data" / "admin.db"
+ADMIN_DB_PATH = Path(config.ADMIN_DB_PATH)
 
 
 def get_admin_connection() -> sqlite3.Connection:
@@ -86,3 +86,81 @@ def init_admin_db() -> None:
 
     conn.commit()
     conn.close()
+
+GEMINI_TAB_TARGET_KEY = "wmb_relay_tab_target"
+
+
+def _ensure_system_state_table(conn: sqlite3.Connection) -> None:
+    conn.execute("""
+    CREATE TABLE IF NOT EXISTS system_state (
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
+
+
+def get_system_state(key: str, default: str = "", db_path: Path | None = None) -> str:
+    """Read a key from admin.db system_state table."""
+    target_db = Path(db_path) if db_path is not None else Path(config.ADMIN_DB_PATH)
+    if not target_db.exists():
+        return default
+    conn = sqlite3.connect(target_db)
+    try:
+        _ensure_system_state_table(conn)
+        row = conn.execute("SELECT value FROM system_state WHERE key = ?", (key,)).fetchone()
+        return str(row[0]) if row is not None and row[0] is not None else default
+    finally:
+        conn.close()
+
+
+def has_system_state(key: str, db_path: Path | None = None) -> bool:
+    """Return True if key exists in admin.db system_state table."""
+    target_db = Path(db_path) if db_path is not None else Path(config.ADMIN_DB_PATH)
+    if not target_db.exists():
+        return False
+    conn = sqlite3.connect(target_db)
+    try:
+        _ensure_system_state_table(conn)
+        row = conn.execute("SELECT 1 FROM system_state WHERE key = ?", (key,)).fetchone()
+        return row is not None
+    finally:
+        conn.close()
+
+
+def set_system_state(key: str, value: str, db_path: Path | None = None) -> None:
+    """Upsert a key-value entry in admin.db system_state table."""
+    target_db = Path(db_path) if db_path is not None else Path(config.ADMIN_DB_PATH)
+    target_db.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(target_db)
+    try:
+        _ensure_system_state_table(conn)
+        conn.execute(
+            """
+            INSERT INTO system_state (key, value, updated_at)
+            VALUES (?, ?, CURRENT_TIMESTAMP)
+            ON CONFLICT(key) DO UPDATE SET
+                value = excluded.value,
+                updated_at = CURRENT_TIMESTAMP
+            """,
+            (key, value),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def get_gemini_tab_target(db_path: Path | None = None) -> str:
+    """Load persisted Gemini Web relay tab target from admin.db (with env fallback)."""
+    if has_system_state(GEMINI_TAB_TARGET_KEY, db_path=db_path):
+        return get_system_state(GEMINI_TAB_TARGET_KEY, default="", db_path=db_path).strip()
+    return str(getattr(config, "WMB_RELAY_TAB_TARGET", "") or "").strip()
+
+
+def set_gemini_tab_target(value: str, db_path: Path | None = None) -> str:
+    """Persist Gemini Web relay tab target into admin.db and sync runtime config."""
+    clean = (value or "").strip()
+    set_system_state(GEMINI_TAB_TARGET_KEY, clean, db_path=db_path)
+    if db_path is None:
+        config.WMB_RELAY_TAB_TARGET = clean
+    return clean

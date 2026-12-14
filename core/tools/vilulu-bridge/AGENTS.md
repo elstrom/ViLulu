@@ -28,7 +28,7 @@ dengan satu perintah/klik**, bukan deretan langkah manual atau coding oleh pemak
 ## 3. Batasan teknis yang sudah ditetapkan
 
 - Folder ini standalone: tidak mengimpor kode dari proyek lain dan bisa dipindah ke mana saja.
-- Port salinan ini: 8199 kontrol bridge, 8198 launcher, 8191 windows-administrator, 8193 demo.
+- Port salinan ini: 2199 kontrol bridge, 2198 launcher, 2191 windows-administrator, 2193 demo.
   Port 8090 dipakai web proyek lain; 8099/8098/8091 milik salinan Bridge ViLulu lain di komputer ini.
 - Isolasi wajib: nama autostart unik per folder, launcher hanya menyentuh bridge foldernya sendiri,
   dan port tidak boleh sama dengan salinan lain. Salinan lain tidak boleh terganggu oleh instalasi ini.

@@ -42,7 +42,7 @@ export const DEFAULT_SETTINGS = {
 
   autoEnableDiscovered: false,
 
-  controlPort: 8199,
+  controlPort: 2199,
 
   responseDelayMs: 1500,
 

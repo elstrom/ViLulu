@@ -1,0 +1,401 @@
+{
+  "meta": {
+    "project_name": "Lulu Motion & Timeline Studio",
+    "version": "1.0.0",
+    "created_at": "2026-12-15T03:48:00+07:00",
+    "base_dir": "D:/MyProjects/ViLulu/assets/rekaman_lulu",
+    "target_input_dir": "D:/MyProjects/ViLulu/assets/rekaman_lulu/input",
+    "readonly_reference": false,
+    "description": "DUPLIKAT CATATAN KERJA (Worklog) dari plan_studio_lulu.json. File ini diupdate setiap sesi untuk menandai progress [pending/in_progress/done] dan mencatat konteks sesi."
+  },
+  "analisis_sistem_eksisting": {
+    "runner_utama": "D:/MyProjects/ViLulu/assets/rekaman_lulu/runner/rekam_lulu.py",
+    "tts_config": "D:/MyProjects/ViLulu/assets/rekaman_lulu/runner/tts_config.json",
+    "vts_websocket_url": "ws://127.0.0.1:8001",
+    "vts_token_file": "D:/MyProjects/ViLulu/assets/rekaman_lulu/runner/vts_token.txt",
+    "vts_model": {
+      "model_name": "lulu",
+      "model_id": "218b9791c28948aaa9a10dc31b2680bc",
+      "vts_model_file": "lulu.vtube.json",
+      "live2d_model_file": "lulu.model3.json",
+      "custom_parameters": [
+        {
+          "id": "ViLuluBodyX",
+          "min": -10.0,
+          "max": 10.0,
+          "default": 0.0,
+          "group": "Body"
+        },
+        {
+          "id": "ViLuluBodyY",
+          "min": -10.0,
+          "max": 10.0,
+          "default": 0.0,
+          "group": "Body"
+        },
+        {
+          "id": "ViLuluBodyZ",
+          "min": -10.0,
+          "max": 10.0,
+          "default": 0.0,
+          "group": "Body"
+        },
+        {
+          "id": "ViLuluEyeSmile",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0,
+          "group": "Expression"
+        },
+        {
+          "id": "ViLuluCheek",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0,
+          "group": "Expression"
+        },
+        {
+          "id": "ViLuluBreath",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.5,
+          "group": "Body"
+        }
+      ],
+      "standard_vts_parameters": [
+        {
+          "id": "FaceAngleX",
+          "min": -30.0,
+          "max": 30.0,
+          "default": 0.0,
+          "group": "Head"
+        },
+        {
+          "id": "FaceAngleY",
+          "min": -30.0,
+          "max": 30.0,
+          "default": 0.0,
+          "group": "Head"
+        },
+        {
+          "id": "FaceAngleZ",
+          "min": -30.0,
+          "max": 30.0,
+          "default": 0.0,
+          "group": "Head"
+        },
+        {
+          "id": "FacePositionX",
+          "min": -15.0,
+          "max": 15.0,
+          "default": 0.0,
+          "group": "Position"
+        },
+        {
+          "id": "FacePositionY",
+          "min": -15.0,
+          "max": 15.0,
+          "default": 0.0,
+          "group": "Position"
+        },
+        {
+          "id": "FacePositionZ",
+          "min": -10.0,
+          "max": 10.0,
+          "default": 0.0,
+          "group": "Position"
+        },
+        {
+          "id": "EyeOpenLeft",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0,
+          "group": "Eyes"
+        },
+        {
+          "id": "EyeOpenRight",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 1.0,
+          "group": "Eyes"
+        },
+        {
+          "id": "EyeLeftX",
+          "min": -1.0,
+          "max": 1.0,
+          "default": 0.0,
+          "group": "Eyes"
+        },
+        {
+          "id": "EyeLeftY",
+          "min": -1.0,
+          "max": 1.0,
+          "default": 0.0,
+          "group": "Eyes"
+        },
+        {
+          "id": "EyeRightX",
+          "min": -1.0,
+          "max": 1.0,
+          "default": 0.0,
+          "group": "Eyes"
+        },
+        {
+          "id": "EyeRightY",
+          "min": -1.0,
+          "max": 1.0,
+          "default": 0.0,
+          "group": "Eyes"
+        },
+        {
+          "id": "Brows",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.5,
+          "group": "Brows"
+        },
+        {
+          "id": "BrowLeftY",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0,
+          "group": "Brows"
+        },
+        {
+          "id": "BrowRightY",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0,
+          "group": "Brows"
+        },
+        {
+          "id": "MouthOpen",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0,
+          "group": "Mouth"
+        },
+        {
+          "id": "MouthSmile",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0,
+          "group": "Mouth"
+        },
+        {
+          "id": "CheekPuff",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0,
+          "group": "Expression"
+        },
+        {
+          "id": "FaceAngry",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0,
+          "group": "Expression"
+        },
+        {
+          "id": "TongueOut",
+          "min": 0.0,
+          "max": 1.0,
+          "default": 0.0,
+          "group": "Expression"
+        }
+      ]
+    },
+    "pipeline_tts_lipsync": {
+      "tts_engine": "ArboTTS (tier: nina, speaker: arbo, lang: id, output_sr: 22050 -> resampled 24000 PCM_16)",
+      "phoneme_tagger": "_tag_otomatis + clause_phones_abs + analyze_pcm_frames dari core.avatar.lipsync",
+      "motion_blender": "MotionDirector (40 Hz tick loop, spring smoothing, mengirim ParamMouthOpenY & ParamMouthForm)",
+      "recording_pipeline": "FFmpeg dshow video=VTubeStudioCam:audio=CABLE Output (VB-Audio Virtual Cable) -> hevc_nvenc .mov"
+    },
+    "temuan_penting": [
+      "Di rekam_lulu.py baris 23 terdapat hardcoded MAIN = Path(C:/AI/ViLulu), padahal repo berada di D:/MyProjects/ViLulu. Perlu fallback otomatis ke D:/MyProjects/ViLulu agar import core.avatar.* tidak gagal.",
+      "Saat karakter berbicara (segmen TTS aktif), parameter MouthOpen dan MouthSmile/MouthForm dikendalikan oleh lip-sync analyzer agar tidak ditimpa nilai statis keyframe, sementara parameter tubuh/kepala/mata/ekspresi tetap mengikuti interpolasi keyframe.",
+      "VTS InjectParameterDataRequest memerlukan pengiriman berkala (30-40 Hz) saat mode live/preview karena VTS akan me-reset parameter ke default/tracking jika tidak ada paket injeksi masuk dalam ~1 detik."
+    ]
+  },
+  "arsitektur_solusi": {
+    "tech_stack": {
+      "pilihan": "Python FastAPI + WebSocket Backend + Single-Page HTML5/CSS3/Vanilla-JS Studio UI (dibuka via browser app-mode / Edge --app)",
+      "alasan": [
+        "Cepat dibangun dan zero-dependency tambahan (tidak perlu install Node.js/Electron ratusan MB).",
+        "Akses langsung native ke ArboTTS, core.avatar.lipsync, soundfile, numpy, dan websocket VTS di Python yang sama.",
+        "HTML5 Canvas + CSS Grid memberikan performa tinggi untuk timeline scrub, keyframe diamond markers, waveform/durasi TTS, dan dark-mode UI layaknya Adobe Premiere / After Effects."
+      ]
+    },
+    "struktur_file_baru": [
+      "D:/MyProjects/ViLulu/assets/rekaman_lulu/studio/server.py",
+      "D:/MyProjects/ViLulu/assets/rekaman_lulu/studio/vts_bridge.py",
+      "D:/MyProjects/ViLulu/assets/rekaman_lulu/studio/tts_service.py",
+      "D:/MyProjects/ViLulu/assets/rekaman_lulu/studio/interpolator.py",
+      "D:/MyProjects/ViLulu/assets/rekaman_lulu/studio/static/index.html",
+      "D:/MyProjects/ViLulu/assets/rekaman_lulu/studio/static/styles.css",
+      "D:/MyProjects/ViLulu/assets/rekaman_lulu/studio/static/app.js",
+      "D:/MyProjects/ViLulu/assets/rekaman_lulu/buka_studio.bat"
+    ],
+    "modifikasi_runner": {
+      "file": "D:/MyProjects/ViLulu/assets/rekaman_lulu/runner/rekam_lulu.py",
+      "perubahan": [
+        "Perbaiki deteksi path MAIN (cek D:/MyProjects/ViLulu & C:/AI/ViLulu secara dinamis).",
+        "Tambahkan dukungan membaca field keyframes dari JSON skenario sehingga saat --run merekam video, gerakan tubuh/ekspresi keyframe diinterpolasi 40Hz dan digabung dengan lip-sync TTS."
+      ]
+    }
+  },
+  "skema_json_output": {
+    "lokasi_auto_save": "D:/MyProjects/ViLulu/assets/rekaman_lulu/input/<nama_skenario>.json",
+    "struktur_schema": {
+      "nama": "string (nama project/video)",
+      "durasi_detik": "float (total durasi timeline dalam detik, misal 15.0)",
+      "fps": "integer (default 30 atau 40)",
+      "keyframes": [
+        {
+          "id": "string (uuid/kf_000)",
+          "waktu": "float (detik, keyframe pertama wajib 0.0)",
+          "easing": "string (linear | ease_in_out | hold)",
+          "params": {
+            "ViLuluBodyX": 0.0,
+            "ViLuluBodyY": 0.0,
+            "ViLuluBodyZ": 0.0,
+            "FaceAngleX": 0.0,
+            "FaceAngleY": 0.0,
+            "FaceAngleZ": 0.0,
+            "EyeOpenLeft": 1.0,
+            "EyeOpenRight": 1.0,
+            "EyeLeftX": 0.0,
+            "EyeLeftY": 0.0,
+            "EyeRightX": 0.0,
+            "EyeRightY": 0.0,
+            "Brows": 0.5,
+            "MouthSmile": 0.0,
+            "ViLuluEyeSmile": 0.0,
+            "ViLuluCheek": 0.0,
+            "ViLuluBreath": 0.5
+          },
+          "teks": "string (opsional - dialog yang diucapkan mulai dari timestamp keyframe ini)",
+          "audio_file": "string (opsional - path relatif hasil TTS wav di output/work//kf_xxx.wav)",
+          "audio_durasi": "float (durasi audio wav dalam detik)",
+          "label": "string (opsional - nama pose/catatan keyframe)"
+        }
+      ],
+      "segmen": "array (di-generate otomatis saat save dari keyframes yang memiliki teks agar tetap 100% kompatibel dengan format lama rekam_lulu.py)"
+    }
+  },
+  "phases": [
+    {
+      "phase_id": "P1",
+      "nama": "Backend Core, VTS Bridge & Interpolator Engine",
+      "status": "done",
+      "tasks": [
+        {
+          "id": "P1-T1",
+          "title": "Buat interpolator.py untuk interpolasi nilai parameter antar keyframe (linear, ease_in_out, hold) pada timestamp t",
+          "status": "done"
+        },
+        {
+          "id": "P1-T2",
+          "title": "Buat vts_bridge.py untuk koneksi WebSocket VTS (port 8001), auth token, register custom params, dan streaming injeksi 30-40Hz",
+          "status": "done"
+        },
+        {
+          "id": "P1-T3",
+          "title": "Buat tts_service.py yang membungkus ArboTTS Nina + lip-sync analyzer dari sistem eksisting agar bisa dipanggil per keyframe",
+          "status": "done"
+        },
+        {
+          "id": "P1-T4",
+          "title": "Buat server.py (FastAPI + WebSocket) untuk CRUD project JSON di folder input/, auto-save endpoint, live VTS preview, dan trigger TTS",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "phase_id": "P2",
+      "nama": "Frontend UI Ala Adobe (Inspector Sliders + Timeline + Keyframes)",
+      "status": "done",
+      "tasks": [
+        {
+          "id": "P2-T1",
+          "title": "Bangun layout dark-mode 3-panel ala Adobe Premiere/After Effects (Left: Parameter Sliders & Pose Presets, Center: Live VTS Status & Keyframe Teks/TTS Inspector, Bottom: Timeline & Keyframe Track)",
+          "status": "done"
+        },
+        {
+          "id": "P2-T2",
+          "title": "Implementasi grup slider real-time (Body X/Y/Z, Head Angle X/Y/Z, Eyes, Brows, Expression) dengan sinkronisasi dua arah ke VTS & keyframe aktif",
+          "status": "done"
+        },
+        {
+          "id": "P2-T3",
+          "title": "Implementasi Timeline Ruler, Playhead scrubbing, auto-keyframe di t=0.0s, tambah/geser/hapus keyframe diamond, serta auto-interpolasi saat scrubbing/playback",
+          "status": "done"
+        },
+        {
+          "id": "P2-T4",
+          "title": "Implementasi input teks per keyframe dengan tombol Generate & Preview Suara+Mulut serta visualisasi blok durasi audio pada timeline",
+          "status": "done"
+        },
+        {
+          "id": "P2-T5",
+          "title": "Implementasi debounced Auto-Save JSON ke D:/MyProjects/ViLulu/assets/rekaman_lulu/input dan Project Selector (load/new/duplicate)",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "phase_id": "P3",
+      "nama": "Integrasi Runner Perekaman & Verifikasi End-to-End",
+      "status": "done",
+      "tasks": [
+        {
+          "id": "P3-T1",
+          "title": "Update rekam_lulu.py agar mendukung eksekusi timeline keyframes + TTS lip-sync sekaligus saat --run serta memperbaiki fallback path MAIN",
+          "status": "done"
+        },
+        {
+          "id": "P3-T2",
+          "title": "Buat launcher buka_studio.bat untuk menjalankan server dan membuka UI dalam mode aplikasi bersih",
+          "status": "done"
+        },
+        {
+          "id": "P3-T3",
+          "title": "Uji coba end-to-end: geser slider -> pasang keyframe -> isi teks TTS -> auto-save JSON -> playback timeline -> dry-run/render rekam_lulu.py",
+          "status": "done"
+        }
+      ]
+    }
+  ],
+  "session_notes": {
+    "current_phase": "DONE",
+    "next_action": "Semua fase selesai. Siap digunakan melalui buka_studio.bat atau rekam_lulu.py.",
+    "reminders": [
+      "JANGAN UBAH file asli plan_studio_lulu.json; update status task hanya di file plan_studio_lulu_worklog.json ini.",
+      "Tujuan utama user: gerakkan tubuh/ekspresi Lulu pakai slider injeksi VTS, pasang keyframe di timeline ala Adobe (wajib ada keyframe awal di t=0), interpolasi otomatis antar keyframe A ke B, input teks di keyframe langsung generate suara TTS + lip-sync mulut Lulu, dan semua perubahan auto-save ke D:/MyProjects/ViLulu/assets/rekaman_lulu/input/*.json.",
+      "Pastikan mulut (MouthOpen/MouthSmile) saat segmen teks aktif dikontrol penuh oleh lip-sync audio agar tidak bentrok dengan keyframe pose tubuh/kepala.",
+      "Perhatikan path repo utama di mesin ini adalah D:/MyProjects/ViLulu (bukan C:/AI/ViLulu yang tertulis di rekam_lulu.py lama)."
+    ],
+    "session_history": [
+      {
+        "session": 1,
+        "timestamp": "2026-12-15T03:48:00+07:00",
+        "summary": "Analisis sistem rekaman_lulu, VTS parameters dump model Lulu, MotionDirector, dan pembuatan blueprint JSON + worklog duplicate."
+      },
+      {
+        "session": 2,
+        "timestamp": "2026-12-15T03:52:00+07:00",
+        "summary": "Phase 1 selesai: interpolator.py, vts_bridge.py, tts_service.py, dan server.py berhasil dibuat dan diverifikasi."
+      },
+      {
+        "session": 3,
+        "timestamp": "2026-12-15T03:58:00+07:00",
+        "summary": "Phase 2 selesai: UI Studio ala Adobe (index.html, styles.css, app.js) berhasil dibuat lengkap."
+      },
+      {
+        "session": 4,
+        "timestamp": "2026-12-15T04:02:00+07:00",
+        "summary": "Phase 3 selesai: rekam_lulu.py diintegrasikan dengan keyframes + lip-sync, buka_studio.bat dibuat, dan uji E2E API/WS/AutoSave/Dry-Run lulus."
+      }
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+===============================================
+LAPORAN HARIAN
+===============================================
+Tanggal: Senin, 14 Desember 2026
+Jam Kerja: 11:00 - 20:00 WIB
+===============================================
+
+1. VILULU
+Repositori: D:/MyProjects/ViLulu (branch: main | 687f912 -> cc1ce53)
+-----------------------------------------------
+
+1.1. AKTIVITAS PENGEMBANGAN UTAMA
+-----------------------------------------------
+1.1.1. Penyuntikan Riwayat Percakapan Sesi ([SESSION_CHAT:...]) & SessionFileLogger
+Konteks Masalah:
+Selama siaran langsung berlangsung, LLM tidak memiliki mekanisme standar untuk meninjau ulang riwayat tanya-jawab penonton pada sesi aktif tanpa membebani seluruh konteks prompt pada setiap giliran.
+Hasil/Perubahan:
+- core/avatar/expression_tags.py: Menambahkan dataclass SessionChatCue(query: str) ke union StreamItem serta memperbarui parse_tag() dan ExpressionTagStream untuk mengenali tag [SESSION_CHAT:<query>] (default 'tail 10').
+- core/telemetry/session_logger.py (+84 baris): Menambahkan metode read_session_chat(query='tail 10', fallback_memory=None, max_chars=8000) dengan pembacaan berjenjang dari conversation.json sesi aktif, cache self._conversations, hingga fallback ke SessionMemory._turns. Mendukung mode 'tail [N]', 'head [N]', 'all', dan pencarian kata kunci dengan batas potong otomatis 8.000 karakter.
+- core/llm/prompt_builder.py: Membersihkan struktur perakitan pesan sistem pada KVCachePromptBuilder.
+
+1.1.2. Arsitektur Prompting, Proteksi Injeksi Chat, & Multi-Round <tools_guide/>
+Konteks Masalah:
+Pesan penonton yang diteruskan ke Gemini Web berisiko menyisipkan instruksi palsu (prompt injection), sementara penyertaan skema database lengkap di setiap turn memboroskan token dan memperbesar latensi.
+Hasil/Perubahan:
+- core/llm/gemini_web_client.py: Menambahkan _wrap_viewer() untuk menghapus tag HTML/XML mentah dan membungkus pesan penonton dalam <chat_penonton>...</chat_penonton> disertai aturan VIEWER_RULE.
+- Menerapkan on-demand <tools_guide/>: system prompt disisipi TOOL_HINT; saat LLM memicu tag <tools_guide/>, client memuat data/instructions/tools_guide.txt dan mengirimkannya kembali hingga batas MAX_GUIDE_ROUNDS = 5 ronde.
+- Menambahkan _strip_tags() untuk menyaring tag kontrol (<tools_guide/>, <sql>, <search>, <note>, <memory>) sebelum dikirim ke TTS, serta _split_speech() untuk memecah balasan teks menjadi potongan kalimat bertahap.
+- data/instructions/tools_guide.txt: Mendokumentasikan struktur 5 tabel utama (products, faqs, viewer_memory, stream_notes, japan_kuji_releases) beserta panduan kueri admin.db.
+
+1.1.3. Eksekusi SQL Terkendali via SQLite Authorizer & Memori Persisten
+Konteks Masalah:
+LLM memerlukan akses baca katalog/FAQ dan simpan ingatan penonton atau catatan siaran langsung ke SQLite tanpa membuka celah perintah destruktif (DROP/ALTER/ATTACH) atau perubahan tabel sensitif.
+Hasil/Perubahan:
+- core/llm/db_tools.py (baru, 128 baris): Mengimplementasikan run_sql() dengan sqlite3 connection.set_authorizer() yang memvalidasi setiap operasi di tingkat engine SQLite.
+- Whitelist operasi dibatasi hanya pada SQLITE_SELECT, SQLITE_INSERT, SQLITE_UPDATE, SQLITE_DELETE, dan SQLITE_READ sesuai hak akses tabel sesi streaming, serta mencatat setiap eksekusi ke tabel sql_logs.
+
+1.1.4. Migrasi Antrean Chat dari RAM ke SQLite (core/engine/chat_store.py)
+Konteks Masalah:
+Antrean chat berbasis memori (core/engine/chat_queue.py) hilang saat aplikasi restart dan sulit dipantau secara transaksional oleh modul lain.
+Hasil/Perubahan:
+- core/engine/chat_store.py (baru, 252 baris): Menggantikan chat_queue.py dengan kelas ChatPriorityQueue berbasis tabel pending_queue pada database admin.db.
+- Mempertahankan deduplication pesan serupa, cooldown per pengguna, TTL pesan kedaluwarsa, serta pemulihan otomatis tugas berstatus 'processing' saat startup.
+- core/scripts/config.py: Menambahkan konfigurasi CATALOG_DB_PATH (vilulu.db), ADMIN_DB_PATH (admin.db), TOOLS_GUIDE_PATH, dan mengubah CHAT_QUEUE_MAX_SIZE dari 300 menjadi 5.
+- core/engine/orchestrator.py & core/engine/idle_manager.py: Diarahkan ke core.engine.chat_store dengan pembaruan status queue.mark_done(task.task_id, status='answered') saat sukses dan status='skipped' pada blok finally bila gagal.
+
+1.1.5. Persistensi Target Tab Gemini, UI Slint, & Endpoint Admin Web
+Konteks Masalah:
+Target tab/URL browser Gemini sebelumnya hanya dibaca dari file .env saat startup sehingga tidak dapat diubah secara langsung dari dashboard maupun bertahan setelah restart.
+Hasil/Perubahan:
+- core/db/admin_db.py (+80 baris): Menambahkan tabel system_state beserta fungsi get_gemini_tab_target(), set_gemini_tab_target(), dan has_system_state() untuk kunci wmb_relay_tab_target (termasuk penyimpanan nilai kosong eksplisit '').
+- core/engine/orchestrator.py: Menginisialisasi GeminiWebRelayClient(tab_target=get_gemini_tab_target()) dan menambahkan metode apply_gemini_tab_target(value).
+- frontend/dashboard/app.slint & frontend/dashboard/dashboard.py: Menambahkan callback gemini_target_changed(string) pada komponen LineEdit sehingga perubahan langsung tersimpan ke admin.db.
+- frontend/web/server.py (+38 baris): Menambahkan endpoint POST /api/settings/gemini-target dan POST /api/admin/chat dengan verifikasi VILULU_ADMIN_TOKEN.
+- tests/test_admin_state_smoke.py (baru, 45 baris): Menambahkan 3 smoke test terisolasi untuk verifikasi persistensi state admin.db.
+
+1.1.6. Fallback Katalog SQLite & Sinkronisasi Indeks RAG Otomatis
+Konteks Masalah:
+Sistem RAG sebelumnya bergantung pada berkas JSON katalog/FAQ statis sehingga pembaruan data pada vilulu.db tidak otomatis menyegarkan indeks di memori.
+Hasil/Perubahan:
+- core/rag/ingest.py (+110 baris) & core/rag/catalog_sync.py (+30 baris): Menambahkan fallback pembacaan katalog dan FAQ langsung dari vilulu.db apabila berkas JSON tidak tersedia, serta pemantauan waktu modifikasi (mtime) vilulu.db untuk membangun ulang indeks hybrid di RAM secara otomatis.
+
+1.1.7. Isolasi Port vilulu-bridge ke Seri 219x & Cadangan Konfigurasi
+Konteks Masalah:
+Port seri 819x masih berpotensi bersinggungan dengan layanan bridge lokal lain di mesin pengembangan.
+Hasil/Perubahan:
+- core/tools/vilulu-bridge/ (constants.js, vilulu_bridge.py, vilulu_launcher.pyw, servers.json, install_service.py, AGENTS.md, README.md) & .env: Menggeser port jembatan MCP ke seri 219x (2199 kontrol, 2198 launcher, 2191/2193 MCP) dan menyimpan cadangan di core/tools/vilulu-bridge/server/backup_20261214/.
+
+1.1.8. Subsistem Rekaman Video Otomatis & Lip-Sync Berbasis Fonem/Vokal
+Konteks Masalah:
+Diperlukan alur terpisah untuk memproduksi video konten Lulu secara otomatis menggunakan VTube Studio dan virtual camera tanpa mengganggu sesi live utama, sekaligus meningkatkan presisi bentuk mulut vokal (a, i, u, e, o) dan konsonan bilabial (m, b, p, f, v).
+Hasil/Perubahan:
+- assets/rekaman_lulu/: Menambahkan runner/rekam_lulu.py (401 baris), rekam.bat, config/phonemes.json (133 baris), runner/tts_config.json, serta skrip kalibrasi vokal/audio; berhasil menghasilkan output uji assets/rekaman_lulu/output/skenario_3kalimat_20261215_024036.mov (14.299.399 byte).
+- core/avatar/lipsync.py (204 baris): Menambahkan tabel PHONE_SHAPES (10 simbol fonem), fungsi clause_phones_abs() dan _fit_peaks() untuk menyelaraskan posisi vokal ke puncak energi RMS sinyal PCM, serta parameter opsional phones pada analyze_pcm_frames().
+- core/audio/audio_router.py & core/engine/orchestrator.py: Meneruskan atribut next_phones ke callback _pcm_listener dan menambahkan kompensasi latensi +0.40 detik pada feed_frames (start_ts=time.monotonic() + 0.40).
+
+1.2. STATUS SISTEM & VALIDASI PEMROSESAN
+-----------------------------------------------
+- Skenario A (Eksekusi SQL Terkendali & Pencatatan Memori via <tools_guide/>):
+  * Sebelum: Skema database harus disisipkan penuh setiap turn dan perintah SQL LLM tidak dibatasi di level engine.
+  * Sesudah: LLM memuat panduan sesuai kebutuhan hingga 5 ronde dan menyimpan memori lewat SQLite authorizer.
+  * Bukti Validasi (data/logs/vilulu.log, 14 Des 14:09 - 14:49 WIB):
+    - [INFO] [ViLulu.core.llm.gemini_web] sql db=catalog ronde 1/5..5/5: 14 karakter hasil
+    - [INFO] [ViLulu.core.llm.gemini_web] catatan/memory tersimpan lewat run_sql: 2 dari 2
+    - [INFO] [ViLulu.core.llm.gemini_web] catatan/memory tersimpan lewat run_sql: 1 dari 1
+
+- Skenario B (Pemulihan Antrean Chat SQLite Pasca-Restart):
+  * Sebelum: Tugas chat yang sedang diproses di RAM hilang seluruhnya saat aplikasi berhenti mendadak.
+  * Sesudah: Baris berstatus 'processing' di tabel pending_queue (admin.db) otomatis dipulihkan saat startup.
+  * Bukti Validasi (data/logs/vilulu.log): 'Recovered 1 stale processing chat tasks on startup'.
+
+- Skenario C (Persistensi Target Tab Gemini & Sinkronisasi Indeks RAG):
+  * Sebelum: Target tab Gemini selalu tertimpa nilai .env saat restart dan indeks RAG bergantung pada file JSON statis.
+  * Sesudah: 3 smoke test pada tests/test_admin_state_smoke.py lulus (save DB sementara, override .env, live update/clear), dan perubahan vilulu.db memicu rebuild otomatis ('Saved hybrid catalog index (26 products)' pada 15:25:36 WIB).
+
+1.3. IMPLEMENTASI KODE BARU
+-----------------------------------------------
+- core/llm/db_tools.py: Fungsi run_sql() dengan callback sqlite3 set_authorizer() untuk memblokir operasi DDL/sistem di level C-engine SQLite dan mencatat riwayat kueri ke tabel sql_logs.
+- core/engine/chat_store.py: Kelas ChatPriorityQueue berbasis SQLite (pending_queue) dengan batas antrean maksimal 5 item aktif (CHAT_QUEUE_MAX_SIZE = 5), deduplikasi, cooldown pengguna, dan pemulihan stale task.
+- core/avatar/lipsync.py: Konstanta PHONE_SHAPES serta fungsi clause_phones_abs() dan _fit_peaks() untuk pemetaan waktu vokal ke puncak energi RMS suku kata pada jendela PCM 20 ms.
+- core/telemetry/session_logger.py: Metode read_session_chat() untuk mengambil riwayat percakapan sesi secara bertingkat (file JSON -> cache RAM -> fallback SessionMemory).
+- assets/rekaman_lulu/runner/rekam_lulu.py: Pipeline otomatisasi rekaman video skenario JSON dengan validasi perangkat CABLE Input dan VTube Studio Virtual Camera.
+
+1.4. ANALISIS LOG APLIKASI (SESI DEBUGGING)
+-----------------------------------------------
+- Sesi 14:09 - 14:49 WIB (data/logs/vilulu.log): Terkonfirmasi alur multi-round <tools_guide/> berjalan hingga 5 ronde dan penyimpanan viewer_memory/stream_notes lewat run_sql() berhasil (2/2 dan 1/1 baris).
+- Sesi Startup Pasca-Migrasi Antrean: Log mencatat 'Recovered 1 stale processing chat tasks on startup' dan pembangunan ulang indeks katalog 'Saved hybrid catalog index (26 products)' pada 15:25:36 WIB.
+- Sesi Kalibrasi Rekaman (hingga 15 Des 02:40 WIB): Berhasil merender skenario_3kalimat_20261215_024036.mov (14.299.399 byte), namun sinkronisasi waktu tag vokal [V:...] masih memerlukan penyetelan lanjutan.
+
+1.5. PERUBAHAN KESELURUHAN PROYEK
+-----------------------------------------------
+- Ketahanan & Keamanan Runtime: Isolasi input penonton (<chat_penonton>), authorizer SQLite native, dan migrasi antrean ke admin.db meningkatkan keamanan eksekusi LLM sekaligus mencegah hilangnya antrean saat restart.
+- Fleksibilitas Operasional: Pengaturan target tab Gemini kini persisten dan dapat diubah langsung dari UI Slint maupun REST API, didukung pembaruan indeks RAG otomatis dari vilulu.db.
+- Ekspansi Fitur Konten Offline: Terbentuknya subsistem assets/rekaman_lulu/ dan lip-sync berbasis fonem membuka jalur produksi video non-live secara terpisah dari mesin streaming utama.
+
+1.6. IDENTIFIKASI MASALAH
+-----------------------------------------------
+- [POTENSI] Kerusakan Berkas frontend/web/dashboard/index.html (Regresi Kritis, commit c05c976): Seluruh struktur HTML pada berkas tersebut tertimpa teks mentah hasil salin-tempel tampilan layar (termasuk string 'Unimplemented node type: 7') sehingga Control Deck pada port 2090 gagal dirender. Perlu dipulihkan segera dari commit e50261d.
+- [POTENSI] Race Condition Status pending_queue antara Orchestrator & LLM: Orchestrator memanggil mark_done() dengan syarat WHERE id = ? AND status = 'processing', sedangkan panduan di tools_guide.txt mengizinkan LLM menjalankan UPDATE pending_queue SET status = 'answered' WHERE id IN (...) tanpa filter status = 'queued'.
+- [POTENSI] Kontaminasi Artefak Non-Sumber di Git: Direktori .pytest_cache/, berkas database biner (data/admin.db, data/vilulu.db), indeks vektor (.pkl), log (*.log), token VTS (vts_token.txt), rekaman video 14,3 MB (.mov), serta puluhan berkas cadangan (*.bak_sebelum_*, *.sebelum_revert) ikut ter-commit pada c05c976 dan cc1ce53.
+- [POTENSI] Duplikasi Komentar di core/llm/gemini_web_client.py (commit cc1ce53): Baris komentar '# Catatan: Gemini Web tidak streaming per token...' tertulis ganda di atas definisi async def stream_chat().
+- [POTENSI] Penyelarasan Vokal & Tag Otomatis Belum Selesai (commit cc1ce53): Akurasi waktu tag vokal [V:...] pada skenario_3kalimat masih dalam tahap kalibrasi di assets/rekaman_lulu/runner/.
+- [STABIL] Persistensi State Target Tab Gemini & Fallback RAG SQLite: Terverifikasi berjalan sesuai harapan melalui smoke test terisolasi dan log pembangunan indeks katalog (26 produk).
+- [SELESAI] Migrasi Port vilulu-bridge ke Seri 219x: Seluruh konfigurasi dan skrip launcher telah dipindahkan ke port 2191-2199 dengan cadangan tersimpan di backup_20261214/.
+
+1.7. DEEP DIVE
+-----------------------------------------------
+- Penyelarasan Vokal ke Puncak Energi Suku Kata (clause_phones_abs):
+  Fungsi clause_phones_abs() memotong sinyal PCM menjadi jendela 20 ms, mendeteksi segmen aktif di atas ambang RMS 0.01, lalu mencari puncak energi lokal (minimal 30% dari puncak maksimum dengan jarak antar-puncak minimal 3 frame / 60 ms). Apabila jumlah puncak tidak sama dengan jumlah tag vokal, _fit_peaks() memangkas puncak terlemah atau membelah celah terlebar di titik tengah agar jumlah puncak tepat menyamai jumlah vokal, kemudian membagi batas waktu antar-vokal pada titik tengah dua puncak berdekatan.
+- Keamanan Kueri SQL LLM via SQLite Authorizer:
+  Alih-alih menyaring string SQL dengan regex, core/llm/db_tools.py memasang callback authorizer langsung pada koneksi SQLite sehingga setiap tabel dan kolom yang diparsing engine C SQLite diperiksa terhadap whitelist sesi sebelum byte-code dieksekusi.
+- Siklus Hidup Tugas Antrean pada SQLite (pending_queue):
+  Pesan masuk disimpan dengan status 'queued', berubah menjadi 'processing' saat diambil worker orchestrator, lalu ditutup menjadi 'answered' (atau 'skipped' di blok finally bila gagal). Jika proses berhenti mendadak saat status 'processing', startup berikutnya otomatis memulihkan baris tersebut agar tidak menggantung.
+
+1.8. DOKUMENTASI ADMINISTRASI & DATA
+-----------------------------------------------
+Statistik Commit (14 Desember 2026):
+- 687f912 (03:06 WIB): 7 file diubah (+236 / -80) — Parser [SESSION_CHAT:...] & read_session_chat().
+- e50261d (13:31 WIB): 10 file diubah (+2065 / -3040) — Proteksi <chat_penonton> & <tools_guide/>.
+- c05c976 (18:51 WIB): 62 file diubah (+3520 / -453) — Migrasi SQLite chat_store, db_tools, admin_db, RAG SQLite, port 219x, & modul rekaman.
+- cc1ce53 (14 Des 2026): 42 file diubah (+4199 / -90) — Lip-sync fonem/vokal, offset +0.40s, & kalibrasi rekaman.
+
+File Terdampak:
+- core/engine/chat_store.py
+- core/engine/orchestrator.py
+- core/engine/idle_manager.py
+- core/scripts/config.py
+- core/llm/db_tools.py
+- core/llm/gemini_web_client.py
+- core/llm/prompt_builder.py
+- data/instructions/tools_guide.txt
+- core/avatar/lipsync.py
+- core/avatar/expression_tags.py
+- core/audio/audio_router.py
+- core/db/admin_db.py
+- core/rag/ingest.py
+- core/rag/catalog_sync.py
+- core/telemetry/session_logger.py
+- frontend/dashboard/app.slint
+- frontend/dashboard/dashboard.py
+- frontend/web/server.py
+- frontend/web/dashboard/index.html
+- tests/test_admin_state_smoke.py
+- core/tools/vilulu-bridge/constants.js
+- core/tools/vilulu-bridge/vilulu_bridge.py
+- core/tools/vilulu-bridge/vilulu_launcher.pyw
+- core/tools/vilulu-bridge/servers.json
+- core/tools/vilulu-bridge/install_service.py
+- core/tools/vilulu-bridge/AGENTS.md
+- core/tools/vilulu-bridge/README.md
+- .env
+- assets/rekaman_lulu/runner/rekam_lulu.py
+- assets/rekaman_lulu/rekam.bat
+- assets/rekaman_lulu/config/phonemes.json
+- assets/rekaman_lulu/runner/tts_config.json
+
+1.9. PENCAPAIAN HARI INI
+-----------------------------------------------
+- Pengamanan jalur prompt penonton melalui pembungkus <chat_penonton> dan penguncian akses SQL LLM menggunakan SQLite authorizer beserta audit log.
+- Peningkatan keandalan antrean chat dengan migrasi penyimpanan ke admin.db dan pemulihan otomatis tugas 'processing' pasca-restart.
+- Dukungan pembaruan langsung dan persistensi target tab Gemini dari UI Slint maupun API, disertai sinkronisasi indeks RAG otomatis saat vilulu.db berubah.
+- Tersusunnya prototipe pipeline rekaman video otomatis dan lip-sync berbasis fonem vokal dengan hasil render perdana berformat .mov (13,6 MB).
+
+===============================================
+RENCANA BESOK — Selasa, 15 Desember 2026
+Jam Kerja: 11:00 - 20:00 WIB
+===============================================
+PROYEK 1: VILULU
+-----------------------
+- [ ] Pulihkan frontend/web/dashboard/index.html dari commit e50261d dan verifikasi tampilan Control Deck pada http://127.0.0.1:2090.
+- [ ] Tambahkan filter AND status = 'queued' pada aturan UPDATE pending_queue di data/instructions/tools_guide.txt agar tidak bentrok dengan mark_done() di orchestrator.
+- [ ] Selesaikan kalibrasi penyelarasan vokal pada core/avatar/lipsync.py dan assets/rekaman_lulu/runner/rekam_lulu.py serta verifikasi ulang hasil render .mov.
+- [ ] Hapus komentar duplikat di core/llm/gemini_web_client.py, bersihkan file cadangan (*.bak_*, *.sebelum_revert), dan perbarui .gitignore agar artefak biner/log/video tidak ter-commit.
+- [ ] Jalankan ulang seluruh suite pengujian (pytest tests/unit tests/test_admin_state_smoke.py) untuk memastikan seluruh modul lulus uji.
+
+GENERAL
+-----------------------
+- [ ] Rapikan tracking Git (git rm --cached) untuk berkas database lokal, cache pytest, dan output video uji.

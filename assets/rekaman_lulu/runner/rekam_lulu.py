@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'''Rekam Lulu: tanpa OBS. Gerakan memakai MotionDirector dari sistem utama (hanya dibaca, tidak diubah).
+'''Rekam Lulu: tanpa OBS. Gerakan memakai MotionDirector + Keyframe Timeline Studio.
 
 Pemakaian:
   python runner/rekam_lulu.py input/skenario.json --tts   buat suara saja
@@ -20,13 +20,17 @@ import numpy as np
 import soundfile as sf
 import websocket
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(file).resolve().parent
 BASE = HERE.parent
-MAIN = Path('C:/AI/ViLulu')
+MAIN = next((p for p in (Path('D:/MyProjects/ViLulu'), Path('C:/AI/ViLulu'), BASE.parent.parent) if (p / 'core' / 'avatar' / 'lipsync.py').exists()), Path('D:/MyProjects/ViLulu'))
 if str(MAIN) not in sys.path:
     sys.path.insert(0, str(MAIN))
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
+
 from core.avatar.lipsync import analyze_pcm_frames, clause_phones_abs
 from core.avatar.motion_director import MotionDirector
+from studio.interpolator import evaluate_timeline
 
 AUDIO_DIR = BASE / 'input' / 'audio'
 WORK_DIR = BASE / 'output' / 'work'
@@ -120,13 +124,12 @@ def bentuk_otomatis(data):
     return data, segmen
 
 
-
 def load_skenario(path, cek_audio):
     data = json.loads(Path(path).read_text(encoding='utf-8-sig'))
     if 'kalimat' in data:
         return bentuk_otomatis(data)
     total = float(data['durasi_detik'])
-    segmen = sorted(data['segmen'], key=lambda s: float(s['mulai']))
+    segmen = sorted(data.get('segmen', []), key=lambda s: float(s['mulai']))
     akhir = -1.0
     for i, s in enumerate(segmen, 1):
         mulai, selesai = float(s['mulai']), float(s['selesai'])
@@ -234,7 +237,7 @@ def lebar_pcm(path):
 
 
 class Vts:
-    def __init__(self, url):
+    def init(self, url):
         self.ws = websocket.create_connection(url, timeout=60)
         self._warned = set()
         token = TOKEN_FILE.read_text(encoding='utf-8').strip() if TOKEN_FILE.exists() else ''
@@ -282,11 +285,15 @@ class Vts:
 
 
 class Sink:
-    def __init__(self, vts):
+    def init(self, vts, has_keyframes=False):
         self.vts = vts
+        self.has_keyframes = has_keyframes
 
     async def send_parameters(self, values):
-        self.vts.inject(MAP(values))
+        mapped = MAP(values)
+        if self.has_keyframes:
+            mapped = {k: v for k, v in mapped.items() if k in ('MouthOpen', 'MouthSmile')}
+        self.vts.inject(mapped)
 
 
 def play_wav(path):
@@ -344,8 +351,13 @@ def siapkan_suara(segmen, nama):
             continue
         if s.get('suara'):
             wav = AUDIO_DIR / s['suara']
+        elif s.get('audio_file') and (BASE / s['audio_file']).exists():
+            wav = BASE / s['audio_file']
+            tagged = _tag_otomatis(s['teks'])
+            bersih = bersih(tagged)
+            PHONE_INFO[str(wav)] = (syms(tagged), bersih)
         else:
-            wav = kerja / ('seg_%02d.wav' % i)
+            wav = kerja / ('seg%02d.wav' % i)
             print('  membuat suara segmen ' + str(i) + '...')
             buat_suara(s['teks'], wav)
         durasi = sf.info(str(wav)).duration
@@ -370,9 +382,31 @@ async def tutup_mulut(director, delay):
     director.clear_timeline()
 
 
+async def loop_keyframes(keyframes, segmen, durasi, vts, t0):
+    while True:
+        elapsed = time.monotonic() - t0
+        if elapsed > durasi:
+            break
+        pose = evaluate_timeline(keyframes, elapsed)
+        speaking = any(
+            is_bicara(s) and float(s['mulai']) <= elapsed <= float(s['selesai'])
+            for s in segmen
+        )
+        if speaking:
+            pose.pop('MouthOpen', None)
+            pose.pop('MouthSmile', None)
+        vts.inject(pose)
+        await asyncio.sleep(1.0 / 35.0)
+
+
 async def jalankan(data, segmen, peta, vts, t0):
-    director = MotionDirector(Sink(vts))
+    keyframes = data.get('keyframes') or []
+    has_kf = len(keyframes) > 0
+    director = MotionDirector(Sink(vts, has_keyframes=has_kf))
     director.start()
+    kf_task = None
+    if has_kf:
+        kf_task = asyncio.create_task(loop_keyframes(keyframes, segmen, float(data['durasi_detik']), vts, t0))
     try:
         for i, s in enumerate(segmen, 1):
             await asyncio.sleep(max(0.0, t0 + float(s['mulai']) - time.monotonic()))
@@ -382,11 +416,17 @@ async def jalankan(data, segmen, peta, vts, t0):
                 director.feed_text(s['teks'])
             if i in peta:
                 pcm, sr = lebar_pcm(peta[i])
-                director.feed_frames(analyze_pcm_frames(pcm, sr, phones=_phones_for(peta[i], pcm, sr)), start_ts=time.monotonic())
+                director.feed_frames(analyze_pcm_frames(pcm, sr, phones=phones_for(peta[i], pcm, sr)), start_ts=time.monotonic())
                 TUGAS.append(asyncio.ensure_future(tutup_mulut(director, len(pcm) / 2 / sr + LATENSI)))
                 mainkan(peta[i])
         await asyncio.sleep(max(0.0, t0 + float(data['durasi_detik']) - time.monotonic()))
     finally:
+        if kf_task:
+            kf_task.cancel()
+            try:
+                await kf_task
+            except asyncio.CancelledError:
+                pass
         await director.stop()
         vts.inject(MAP({'ParamMouthOpenY': 0.0}))
 
@@ -401,7 +441,7 @@ def rekam(data, segmen, peta, nama):
         input('Tekan Enter untuk tetap merekam (suara Lulu tidak akan ikut terekam), atau Ctrl+C untuk batal... ')
     vts = Vts(VTS_URL)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    tujuan = OUTPUT_DIR / (nama + '_' + time.strftime('%Y%m%d_%H%M%S') + '.mov')
+    tujuan = OUTPUT_DIR / (nama + '' + time.strftime('%Y%m%d%H%M%S') + '.mov')
     perekam = mulai_perekam(tujuan)
     try:
         t0 = time.monotonic()
@@ -419,8 +459,9 @@ def main():
     args = ap.parse_args()
 
     data, segmen = load_skenario(args.skenario, cek_audio=args.run)
-    nama = re.sub('[^A-Za-z0-9_-]+', '_', data['nama'])
-    print('Video: ' + data['nama'] + ' (' + str(data['durasi_detik']) + ' detik)')
+    nama = re.sub('[^A-Za-z0-9-]+', '', data['nama'])
+    kfs = data.get('keyframes') or []
+    print('Video: ' + data['nama'] + ' (' + str(data['durasi_detik']) + ' detik, ' + str(len(kfs)) + ' keyframe)')
     for s in segmen:
         if s.get('suara'):
             isi = 'suara ' + s['suara']
@@ -442,5 +483,5 @@ def main():
     rekam(data, segmen, peta, nama)
 
 
-if __name__ == '__main__':
+if name == 'main':
     main()

@@ -1,0 +1,42 @@
+=== STRUKTUR TABEL DATABASE VILULU ===
+
+1. TABEL: products (Master Catalog Produk)
+- id (INTEGER PRIMARY KEY)
+- name (TEXT) -> Nama barang/figure/card
+- category (TEXT) -> Kategori (e.g., 'figure', 'card', 'merch')
+- price (INTEGER) -> Harga dalam Rupiah
+- stock (INTEGER) -> Jumlah stok tersisa
+- description (TEXT) -> Deskripsi singkat produk
+
+2. TABEL: faqs (Informasi Umum Stream & Toko)
+- id (INTEGER PRIMARY KEY)
+- question (TEXT) -> Topik pertanyaan umum (e.g., 'pengiriman', 'garansi')
+- answer (TEXT) -> Jawaban resmi toko
+
+3. TABEL: viewer_memory (Ingatan Preferensi Penonton)
+- id (INTEGER PRIMARY KEY)
+- viewer_name (TEXT) -> Username penonton
+- fact_key (TEXT) -> Topik ingatan (e.g., 'favorite_char', 'last_search')
+- fact_value (TEXT) -> Isi preferensi penonton
+
+4. TABEL: stream_notes (Catatan Konteks Live Stream Long-Term)
+- id (INTEGER PRIMARY KEY)
+- session_id (TEXT) -> ID sesi live stream
+- viewer_name (TEXT) -> Username terkait (jika ada)
+- note_content (TEXT) -> Poin ringkasan topik/konteks percakapan
+- created_at (TIMESTAMP)
+
+5. TABEL: japan_kuji_releases (Katalog Kuji Jepang Terbaru)
+- id (INTEGER PRIMARY KEY)
+- title (TEXT) -> Judul Ichiban Kuji/HomeKuji
+- franchise (TEXT) -> Seri (e.g., 'Dragon Ball', 'Genshin Impact', 'One Piece')
+- publisher (TEXT) -> Pembuat (e.g., 'Bandai Spirits')
+- release_date (TEXT) -> Tanggal rilis Jepang
+- ticket_price_yen (INTEGER) -> Harga per tiket dalam Yen
+- prizes_summary (TEXT) -> Ringkasan lineup hadiah (Prize A, B, Last One)
+
+=== ATURAN FORMAT OUTPUT LLM ===
+- Gunakan tag <speak>teks ucapan</speak> untuk memberikan respons sapaan/jawaban ke penonton.
+- Gunakan tag <sql>SELECT ... FROM ...;</sql> jika membutuhkan informasi dari tabel database lokal di atas (Read-Only).
+- Gunakan tag <search>kata kunci pencarian</search> jika penonton menanyakan info real-time / kuji terbaru yang BELUM ada di database lokal.
+- Gunakan tag <note>poin ringkas konteks/topik percakapan</note> untuk mencatat konteks percakapan penting agar tidak lupa.

@@ -1,2 +1,4 @@
 *\__pycache__
 *\.pt
+*\.safetensors
+assets/live2d/video

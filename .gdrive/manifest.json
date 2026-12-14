@@ -1,6 +1,13 @@
 {
-  "updated_at": "2026-12-11T18:39:34Z",
+  "updated_at": "2026-12-14T06:01:42Z",
   "files": {
+    ".agents/AGENTS.md": {
+      "size": 1870,
+      "mtime_ns": 1797223482195395400,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "ef19d5c7f011d05dbb022d533a2d82502b672997a39147d16ba31f3206c744c3",
+      "md5": "78571c1afdfcb6a71d6ec0b97958e8d2"
+    },
     ".agents/pyproject.toml": {
       "size": 240,
       "mtime_ns": 1796023674546120500,
@@ -506,25 +513,25 @@
       "md5": "c6afaf6ebceb162206f6a2e5b0ed653c"
     },
     ".env": {
-      "size": 288,
-      "mtime_ns": 1796898474954635300,
-      "mtime": "2026-12-10T10:27:54Z",
-      "sha256": "c9c07a27e53b2421f8f93525e59d311a036a51c876de1ee43ef19dfc3c2dc8b1",
-      "md5": "42065394a354e016577f070b48f535ca"
+      "size": 430,
+      "mtime_ns": 1797223482216513200,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "7105eeed621f7ffc5311cdc8dd58c173f7efd834390302a6e4e4bf2e6923b592",
+      "md5": "905ecbbc2dbf04a4a60f8669aa3fec8f"
     },
     ".git/COMMIT_EDITMSG": {
       "size": 2,
-      "mtime_ns": 1796910697407512300,
-      "mtime": "2026-12-10T13:51:37Z",
-      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
-      "md5": "26ab0db90d72e28ad0ba1e22ee510510"
+      "mtime_ns": 1797070169498561500,
+      "mtime": "2026-12-12T10:09:29Z",
+      "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "md5": "6d7fce9fee471194aa8b5b6e47267f03"
     },
     ".git/FETCH_HEAD": {
-      "size": 93,
-      "mtime_ns": 1796984238409313100,
-      "mtime": "2026-12-11T10:17:18Z",
-      "sha256": "195170022fc535cb0dcb1063bddedea71648bab78f27c0521da309390ab35fd0",
-      "md5": "22c93daf4964ef325a0432f9415d4950"
+      "size": 186,
+      "mtime_ns": 1797226311653630900,
+      "mtime": "2026-12-14T05:31:51Z",
+      "sha256": "20c088337712fc267fa2061cc6f1fc5ca344d5dfdca8c4a373e7860e63661e3b",
+      "md5": "9c3c623db97399d050b64a21f1df2e64"
     },
     ".git/HEAD": {
       "size": 21,
@@ -535,10 +542,10 @@
     },
     ".git/ORIG_HEAD": {
       "size": 41,
-      "mtime_ns": 1796910702106719900,
-      "mtime": "2026-12-10T13:51:42Z",
-      "sha256": "1f6b8f72e87ed8b8d5b3c9d5be2ba2c47c689c47de3333c02793b3242f82c889",
-      "md5": "955d8d6ebccadf29dc18fbdde3cc1214"
+      "mtime_ns": 1797226305579256700,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "b6ba4174a268142888b8262017ee98b69d63bc661d4e2cdb1853930e32cf4006",
+      "md5": "a043f9964fa2c86f8f225617426dd9d9"
     },
     ".git/config": {
       "size": 329,
@@ -653,11 +660,11 @@
       "md5": "647ae13c682f7827c22f5fc08a03674e"
     },
     ".git/index": {
-      "size": 60768,
-      "mtime_ns": 1796910697406606400,
-      "mtime": "2026-12-10T13:51:37Z",
-      "sha256": "9296e2549bf0b5e19299d333c679781be48065e6090847f74e5748b03f26e3c1",
-      "md5": "72a7db197368948c9a0418b6fbd22c12"
+      "size": 52214,
+      "mtime_ns": 1797226474460153300,
+      "mtime": "2026-12-14T05:34:34Z",
+      "sha256": "6fb329bf5d819de60e7cb0a54a664527a42986a183e9faab128d39e7d98a49c3",
+      "md5": "c80ea172a53ebdbd5be2f25da4690f26"
     },
     ".git/info/exclude": {
       "size": 240,
@@ -667,18 +674,18 @@
       "md5": "036208b4a1ab4a235d75c181e685e5a3"
     },
     ".git/logs/HEAD": {
-      "size": 2782,
-      "mtime_ns": 1796910697417180400,
-      "mtime": "2026-12-10T13:51:37Z",
-      "sha256": "c73d280192386c5b66b1acfa7d81facc4f8fbbd3bdf9d3aa7a2bc9af0a21d64a",
-      "md5": "8d3b2d39582ded8fd8259f9dcdf67209"
+      "size": 3273,
+      "mtime_ns": 1797226309756567500,
+      "mtime": "2026-12-14T05:31:49Z",
+      "sha256": "ba7b24868a5a65ab8385f86ff5125384e4fd31be85bf164767501f8c39578793",
+      "md5": "1ddee7dab50fd594e758e4c9869631db"
     },
     ".git/logs/refs/heads/main": {
-      "size": 2782,
-      "mtime_ns": 1796910697417180400,
-      "mtime": "2026-12-10T13:51:37Z",
-      "sha256": "c73d280192386c5b66b1acfa7d81facc4f8fbbd3bdf9d3aa7a2bc9af0a21d64a",
-      "md5": "8d3b2d39582ded8fd8259f9dcdf67209"
+      "size": 3273,
+      "mtime_ns": 1797226309756567500,
+      "mtime": "2026-12-14T05:31:49Z",
+      "sha256": "ba7b24868a5a65ab8385f86ff5125384e4fd31be85bf164767501f8c39578793",
+      "md5": "1ddee7dab50fd594e758e4c9869631db"
     },
     ".git/logs/refs/remotes/origin/HEAD": {
       "size": 141,
@@ -688,11 +695,11 @@
       "md5": "c9b037dc0518a70ebc26b568046448bf"
     },
     ".git/logs/refs/remotes/origin/main": {
-      "size": 2275,
-      "mtime_ns": 1796910725984245700,
-      "mtime": "2026-12-10T13:52:05Z",
-      "sha256": "fc68d030b3976d83a868b0b007ed83ab8d4ce7e1f0b95fe52171560f74fb0dc4",
-      "md5": "369d5cc25115d19efe0f876daa03b8f9"
+      "size": 2759,
+      "mtime_ns": 1797226305504982700,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "44c9c4fd849bb7f79a8367b2d1449798bb8f2dcd900828ce125520675d576d1e",
+      "md5": "b7d600e7e14486eeea784a4fabb89dbf"
     },
     ".git/objects/00/05266988d5e8d021a58875227c852b8d42581b": {
       "size": 2844,
@@ -778,6 +785,13 @@
       "sha256": "cf64078d323a1925f8a08e55c95643e5c718c6b71dc827ca10a978ad527d3663",
       "md5": "b53c0d8b0c82b43f9a8cae4f90878958"
     },
+    ".git/objects/02/0534a8ee613bb879706f747013346ade8e2086": {
+      "size": 103,
+      "mtime_ns": 1797226291984807800,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "a944cbe0889e8978a5fdab022ec971fcca1731c840a6109477e602fb5434eb65",
+      "md5": "d5e8c17af777e39d64aa2a58175dbb09"
+    },
     ".git/objects/02/085dd1e9d36d55f1ece98048d7c10b4dde7de9": {
       "size": 1246,
       "mtime_ns": 1796364441729137000,
@@ -855,6 +869,13 @@
       "sha256": "777bb6a8c69557c40af12a9ade5faae4370304cf05cd9e34f35a4b65f874d244",
       "md5": "fe8807852b329ef0f61d1aaa6aad8711"
     },
+    ".git/objects/04/3f00905b245a766daf4079d6197608fe1af084": {
+      "size": 348,
+      "mtime_ns": 1797226311576596300,
+      "mtime": "2026-12-14T05:31:51Z",
+      "sha256": "a4186df5ff8d281a148f2e50f6fcc21ae00559ffd07983b95597746019fec749",
+      "md5": "49be85b1711f1f724c1888651bf185f9"
+    },
     ".git/objects/04/6b3756c0a580f23d10ea23fa17c7f535ce6985": {
       "size": 2734,
       "mtime_ns": 1796897730021195900,
@@ -910,6 +931,13 @@
       "mtime": "2026-12-01T12:50:30Z",
       "sha256": "9315c47539719ca95c5aa98f268acd185f4eb3bb23b0d57743c44a8b8b05728b",
       "md5": "5317db68e0a77acf0e24269035c4f04d"
+    },
+    ".git/objects/06/9c2bda6f5b6cb046a54de7891c2b5a2c0fb434": {
+      "size": 105,
+      "mtime_ns": 1797226291984807800,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "e8c8e6f5f5f0a4aae10f4b50f30cc2a40f59f727b94c896124e6c428e662817f",
+      "md5": "51432dbea0b5f9033d071a47acc703c7"
     },
     ".git/objects/06/df2d9b5fb4720b0a96b6ec54f77988aa2a3e07": {
       "size": 190,
@@ -967,6 +995,13 @@
       "sha256": "e92a2d1a11eaa8d42ff91a14d1855e8f53108e5f40fdf5361d6c2f9a5a9b920c",
       "md5": "481af1bcb112a608e2a636b28643485e"
     },
+    ".git/objects/07/b715d88873612510bafb927efdf916e2ebd41d": {
+      "size": 57,
+      "mtime_ns": 1797226268234079700,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "2936d62502865aa52534aa4ea99e7a3d53944a919f2832090c2854c445adb49c",
+      "md5": "0aee4897ee73502858b035634abf42fb"
+    },
     ".git/objects/07/e32d463db50034e9aa55c31a0e7dddb96f6f22": {
       "size": 401726,
       "mtime_ns": 1796057230301315300,
@@ -980,6 +1015,13 @@
       "mtime": "2026-11-30T16:47:10Z",
       "sha256": "691317aa9a23ff091003cacbe2983de5902638cf40f04d8ba3a32e4acbddbfaf",
       "md5": "bf69cd9b79c574f09cdf32f8a00b300a"
+    },
+    ".git/objects/08/19f43f61c192a05e1dab4ba229a45414c0d532": {
+      "size": 86,
+      "mtime_ns": 1797226268230935500,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "42056eeacea0f22df66a2b299f179b128606aab19881eaa8286d154a6eb245e9",
+      "md5": "3a00d7d8c48f7742ca8b8386ec5bba5f"
     },
     ".git/objects/08/4dd472f886d8409a5cd6a01491aacc3dc3efd8": {
       "size": 14004,
@@ -1092,6 +1134,13 @@
       "mtime": "2026-12-10T10:09:47Z",
       "sha256": "de7ad15fe4ead3594982b45dba4fccdabc835851e9638f3930dae0c9d411d5c1",
       "md5": "a4d10d72b2ef2ddc3aadeb28b99e50de"
+    },
+    ".git/objects/0b/99188f04d648c288f2daf846525200b485d18a": {
+      "size": 64609413,
+      "mtime_ns": 1797226277859540900,
+      "mtime": "2026-12-14T05:31:17Z",
+      "sha256": "5c63d8ca19bb655532805d3fd8d5b6b9557714a108609b16a87ce0ae66fd8ba0",
+      "md5": "3c2f957459b207a33784e11f161f0ddd"
     },
     ".git/objects/0b/9a1ff899676489bbe05ab0f6b3406e4ab24ec2": {
       "size": 185,
@@ -1274,6 +1323,13 @@
       "mtime": "2026-11-30T16:47:10Z",
       "sha256": "67d4436417ff68d4dd7f72317dc289edebaf0e9d02f90975bf2320abf1a903d4",
       "md5": "abeba1b0f29eb85ed4f55adf26cc9166"
+    },
+    ".git/objects/0f/6f5f96d573c36f4e014e646113ec7c5a90e31e": {
+      "size": 368,
+      "mtime_ns": 1797226268232447100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "141ae1d1556feab521b1ad6d7af605700bcfd521e63a6a603611c3dd4e857318",
+      "md5": "9e5194ff862cd6d37a1e97781093e350"
     },
     ".git/objects/0f/97aefa20b5bad5553b7646638b2a9486349642": {
       "size": 202,
@@ -1583,6 +1639,13 @@
       "sha256": "020e3000af3d382423497acc26a5eb036f3c8becc39d98767eb40663a7ddb913",
       "md5": "39e14ac6ff5a23a34e4c07cf8509b5ce"
     },
+    ".git/objects/18/df2ccf48d4087b7f7ad4234ec9c5c8466fc4d9": {
+      "size": 25997009,
+      "mtime_ns": 1797226290285391700,
+      "mtime": "2026-12-14T05:31:30Z",
+      "sha256": "66ef3d015112847d6ca94f9e596efb2bee8229181f7513015528aff6633ade57",
+      "md5": "037c0c9856da6a21d3cb70a5524b6dee"
+    },
     ".git/objects/18/eb371521a82d5395469ac9ff093e72481f0da5": {
       "size": 1033,
       "mtime_ns": 1796305237357530100,
@@ -1750,6 +1813,13 @@
       "mtime": "2026-12-03T13:40:37Z",
       "sha256": "4ff7662a62637dab5977c6573a868fed780e3cc90b09e0723ea1c9b0a9879c2c",
       "md5": "57271281cc83dd476a7ff2ef0618129b"
+    },
+    ".git/objects/1e/26040b6e1cf9ff27280b4b82e063c4562a57b0": {
+      "size": 56,
+      "mtime_ns": 1797070169426013400,
+      "mtime": "2026-12-12T10:09:29Z",
+      "sha256": "6490f681c411f38386a299a49c5d39b7a5b7f81cc7d2502b274b3d0642f1d522",
+      "md5": "decaf3f1cb21962e1dc0f238d9906b51"
     },
     ".git/objects/1e/586191e820df3161461649ecd29fe2a103891d": {
       "size": 24748,
@@ -2108,6 +2178,13 @@
       "sha256": "da7f0ffb1bd089c56bbd5a19abc05836af9f97836ea4f211601afc81ddfdc65f",
       "md5": "7fb2ddbd58cc4f492e699ffe76df715c"
     },
+    ".git/objects/29/eea03ad33f106aa0ab4e74007038da32974049": {
+      "size": 1972,
+      "mtime_ns": 1797226311573883700,
+      "mtime": "2026-12-14T05:31:51Z",
+      "sha256": "fa312753c02f38be956b6ffae2c5efc78870eadbedab8d203a536e1293cd2560",
+      "md5": "ff5382e5befafac078e4565dbb51a4d8"
+    },
     ".git/objects/2a/0abe0a3bd83f96cc8a0279b599e27333c5b091": {
       "size": 129,
       "mtime_ns": 1796100994506548600,
@@ -2142,6 +2219,20 @@
       "mtime": "2026-12-03T13:40:37Z",
       "sha256": "f3626fc1a56f07c08165d68ff52492a1c3784abab8a35c2b5ef2004e1c6e90cb",
       "md5": "782564f2289b5a937ee285ab7ff5564d"
+    },
+    ".git/objects/2b/893a20f4b682ae17ee764cfa49a32e0eb2b24b": {
+      "size": 154,
+      "mtime_ns": 1797070169500086800,
+      "mtime": "2026-12-12T10:09:29Z",
+      "sha256": "6dfcebdf25394796a8fc834004c6c6edc1fac54ece7edf9a688a779ae0e57829",
+      "md5": "85a5b9e286135d79cba449fc054dfdeb"
+    },
+    ".git/objects/2b/927574f362cc41ca52cb6e863dbf47e664febb": {
+      "size": 158,
+      "mtime_ns": 1797226268240349800,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "eec392506f17a654cef54664ee9c8b9ac294581c6195b51dec845d44fffd310e",
+      "md5": "daf34a34e8b8141cadfe164d8b618b6f"
     },
     ".git/objects/2b/c385c61cb95ad869e931ca2d6908e73e8b385b": {
       "size": 1295,
@@ -2388,6 +2479,13 @@
       "sha256": "73a10fb51d9b800e55d94831a3873fd6f24cdf7d9b0715380546ddffd7cbb73b",
       "md5": "5859b07e2440006a5272421590039244"
     },
+    ".git/objects/33/71b4b9e8b13b67e83fb1c84df38ac1c114658d": {
+      "size": 481916,
+      "mtime_ns": 1797226290293056800,
+      "mtime": "2026-12-14T05:31:30Z",
+      "sha256": "2d27e5c97523fd51ad089b402fbfd6af5d350b8f29785aceaaea2e9284aa83ef",
+      "md5": "08c920104b5096f4cb524dcaf996f172"
+    },
     ".git/objects/33/9cc7540172d4e07f56b74b36fe193d3cb1ce51": {
       "size": 3766,
       "mtime_ns": 1796218745346526500,
@@ -2493,6 +2591,13 @@
       "sha256": "3529c5e43252c2cf8f88b40fb8683e5aab89a5a82edf7487cee33887effab54a",
       "md5": "c47fb24b973a5ba40f9755c2b87039af"
     },
+    ".git/objects/37/56b3c0dbcfa7ce7b6cf0bd0fc8b63d9c303887": {
+      "size": 53,
+      "mtime_ns": 1797226268240881600,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "33cc9687e2564460534edb1c5ecb4e5bcf685e8e41fa3aa7cfdd31e68e128f50",
+      "md5": "8ca4384c9374c577586385f41c9fb0b0"
+    },
     ".git/objects/37/aa5fb79a79a3c18527c96629da1e3346e85ff9": {
       "size": 1744,
       "mtime_ns": 1796910697217527900,
@@ -2513,6 +2618,13 @@
       "mtime": "2026-11-30T16:47:10Z",
       "sha256": "ee9db7c9b248ec2f264bebcda4feb7221c8afe1ab6e5b3f31abedd4508e8457d",
       "md5": "03beaa5442bdeb3c78253e56a1b04610"
+    },
+    ".git/objects/38/32c5918b78431cd0a61867c1f5f9efcf140257": {
+      "size": 103,
+      "mtime_ns": 1797226268243425700,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "b3d638a9191ece9361bb20783b4bbcef23a14bf073326a3eb49fb01e6cd5df60",
+      "md5": "055c0081d32b4f64070bc38490698bb9"
     },
     ".git/objects/38/94a78c5a99b621a08a24ae850120d28483b023": {
       "size": 97,
@@ -2556,6 +2668,20 @@
       "sha256": "98a07ac40ef46800e0c82282974d378ba108bd91cc814ef7a7626f1a3ca2ca84",
       "md5": "42ab2c762506624b36ae17a090e6cc74"
     },
+    ".git/objects/3a/06defac045491b49c7c4cbb0c3d620b84deccc": {
+      "size": 106,
+      "mtime_ns": 1797226291984807800,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "6693d3c2f80682d2896e80deb822bbfdbb7b69edf9595d818edf7b34969cdb80",
+      "md5": "6de36bb196235608dcb989ea03dbb71e"
+    },
+    ".git/objects/3a/2e858c943dec2fd6be10bd1c33dd67f460a784": {
+      "size": 1454,
+      "mtime_ns": 1797226268234613300,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "4c762b0e31abd91ee0b0575f183bf8e4c18b077ac3540925e704d6c42c49f7b6",
+      "md5": "8e5f80ed4cba71038ad1c8782d79a0b8"
+    },
     ".git/objects/3a/3e2e588a66001521f0b474877700dbbced3960": {
       "size": 156,
       "mtime_ns": 1796393603637944500,
@@ -2569,6 +2695,13 @@
       "mtime": "2026-12-03T04:16:43Z",
       "sha256": "5f93e493e2738c502354d570aa7d351d65cc3640f81cdda325d48ba418d6914c",
       "md5": "5c667e2af494f28766eecf465aa1330f"
+    },
+    ".git/objects/3a/ac47bea4028359230547bb7c4dc44e8015ae35": {
+      "size": 35,
+      "mtime_ns": 1797226268227909500,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "ab42a549251b23006edbb62417b3a4dddad7f115bae37908fa49b2c85159ef19",
+      "md5": "f5acb849a2bd284e893b911307fc4a1f"
     },
     ".git/objects/3b/1f3b555515dbef1303e04b6ffedd251cd4b687": {
       "size": 37317,
@@ -2660,6 +2793,13 @@
       "mtime": "2026-12-07T09:52:48Z",
       "sha256": "83f19503f556ff95e37502148b39c938671887df7fc127645e07578d95e51541",
       "md5": "9c152634a1cd894ba2040567a6443e0f"
+    },
+    ".git/objects/3d/d5367e08550db7f0eadb7868d2adbbb81f4db4": {
+      "size": 254,
+      "mtime_ns": 1797226268240881600,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "ea0de4c3ec9c3588fe67a272780a80abd77b1b15e099bba2305089b713ff41ca",
+      "md5": "8cb407d1e03851b849dc0b4d2bf0ff49"
     },
     ".git/objects/3d/eb05e45b3c77777abe4e28bc1260d317062d9d": {
       "size": 183,
@@ -3193,6 +3333,13 @@
       "sha256": "efe4c939b7f5877758cd956d1a9a4ef3c59c63b47efab1c6d34ee3d9ce4c65ac",
       "md5": "78d9aa408d714da3057ce241c3701a1d"
     },
+    ".git/objects/52/0124f82ba5bf5e68af72d643e32f8b8660fc12": {
+      "size": 149,
+      "mtime_ns": 1797226268236670100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "0af9de716d0d96a68c3740cd827fa21b945bf307b000dde18b9a1326283684e2",
+      "md5": "dc1800d77c6e1eca3228eb58bd5f40f9"
+    },
     ".git/objects/52/043a53df5cc9e8a15a170a73aa09c4023782f6": {
       "size": 250,
       "mtime_ns": 1796129430198576400,
@@ -3389,6 +3536,13 @@
       "sha256": "f8a7d38b5297673ad187fe079efefcc9dd80caf43a252ae82e1a8fae9b97361e",
       "md5": "a8e59b28d6e61ceda7bf0f500eb13e65"
     },
+    ".git/objects/56/8c3416532d316e02565b138bce0fdcaee80a8f": {
+      "size": 65,
+      "mtime_ns": 1797226277863113100,
+      "mtime": "2026-12-14T05:31:17Z",
+      "sha256": "c3096f6a70cadba0dc513218196b760f78a83ffa37c3bfd0a9628f1eaed2027f",
+      "md5": "b1bf27f47f06c148da025b600bac87ba"
+    },
     ".git/objects/56/b6a4806b74d61ab87cfebcf726734d477bfca5": {
       "size": 803,
       "mtime_ns": 1796910697237527400,
@@ -3423,6 +3577,13 @@
       "mtime": "2026-12-01T12:48:59Z",
       "sha256": "e24154e09b0931cef85d8201b67d2feb962f9c5bb73b9a0896cfe574ced4b0ed",
       "md5": "cf7412a40570b4c51211b2b5de16dac3"
+    },
+    ".git/objects/58/d91ee902debdbe1c3956d160ea6dfb4ce0ede9": {
+      "size": 91,
+      "mtime_ns": 1797226291983803200,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "11f580df24aa707dada5ec6e6f1f7678aa5ad03c778c122fe7869905ded6cd16",
+      "md5": "cc31d0bd3ada469bec639fb0b3803fb5"
     },
     ".git/objects/58/fc4bc9131b60d74410a6c827c6a428bd966cbb": {
       "size": 101,
@@ -3571,6 +3732,13 @@
       "sha256": "30e75aa0818e5ae8d87fd2007072b7b8d332b5b125fd388df1935b433380524f",
       "md5": "d64207e25aed94e93ecd0fb8ba70242d"
     },
+    ".git/objects/5c/3b805866075b5057f5d9ffd96c6b0bda860a9d": {
+      "size": 91,
+      "mtime_ns": 1797226268242418600,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "58ee3ea25d48dfae27c85a6908edfdc3e2ccd517173c4f7334fb80e38e5dbe98",
+      "md5": "0e6c577115762839e4fb93ac3bdab82b"
+    },
     ".git/objects/5c/5f1f90f9bd70090f7b1317538fcb97cb96b15d": {
       "size": 123,
       "mtime_ns": 1796100994502986100,
@@ -3683,6 +3851,13 @@
       "sha256": "5adf6b13aebc27b8f20f1ac93aaa646b3bbc34aca9adb57d42e1a9c0e6edb216",
       "md5": "5cbb05b4ff7e80ec64bd82da72ff2c4d"
     },
+    ".git/objects/61/226571eb48006114cf9990eafb5846b99e9d5d": {
+      "size": 96,
+      "mtime_ns": 1797226268243933100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "4b345b674572283779d8fcf0d377aeef8006130b52caea8a703ae91069806e8f",
+      "md5": "eb67cb457195295bce6403b35077c3e7"
+    },
     ".git/objects/61/2e6ef3a5768464914b27fafe63c937d27a3372": {
       "size": 184,
       "mtime_ns": 1796305237476614500,
@@ -3696,6 +3871,13 @@
       "mtime": "2026-11-30T16:47:10Z",
       "sha256": "f4fa677b6d1b99570897483910ca8deb8925b56437cc26267fbc5d550bb9ee6a",
       "md5": "2cf6734b652cce1237a1cffb13527186"
+    },
+    ".git/objects/61/f4978e63d637656a75c604df6ded4abd59a245": {
+      "size": 381,
+      "mtime_ns": 1797226268236670100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "1c8116cdaf0ff8c196c9656b5ce71d961c114e9a0c77bf6d94a35acc0dd174d8",
+      "md5": "c8fafca40e5fd57b285d9e5e62e110c7"
     },
     ".git/objects/62/1d95dcbf924af7bcd03aa3ff33c96ea293127d": {
       "size": 629,
@@ -3753,6 +3935,13 @@
       "sha256": "b19c1a35665fb4f58e6e4f70e6e854a1c9b54665e5a623234bd453b57ddd0f08",
       "md5": "20a7cdef58cb1ec0240268b1034c51ba"
     },
+    ".git/objects/63/eac379554ebca92a2563e814f74e7c7b8edf94": {
+      "size": 192,
+      "mtime_ns": 1797226291983803200,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "48b5399a8f72763770ca1d92421ee343d7f607a5e4e0e5555493d61421b4532b",
+      "md5": "0f9d6a96ca6f491ebc12629f7181ec07"
+    },
     ".git/objects/64/14a3f50bb69680492a1ddfbc7ea25a9bc91051": {
       "size": 389,
       "mtime_ns": 1796100994506548600,
@@ -3780,6 +3969,13 @@
       "mtime": "2026-12-02T13:39:05Z",
       "sha256": "c5cd0b2f56146893057b631b76c88b71ad737b93e9ae21188adb8a77db445d85",
       "md5": "d206d1ea2ac53e66ca5324d5380fed1c"
+    },
+    ".git/objects/65/05592126a3a86aa7e9499fe0320de3a4893950": {
+      "size": 157,
+      "mtime_ns": 1797226268227909500,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "81112972497d1ef5bd66222a04c14bbb595ee7b5362ab512f1db653dde0d9881",
+      "md5": "61347bb73594f9676ff76992bb08eec7"
     },
     ".git/objects/65/248fa2b54acb58d02721fe47cddf79b580ada4": {
       "size": 407652,
@@ -3886,12 +4082,26 @@
       "sha256": "3aec6180300f63324d1c22dba3a389dea84c7322680027c073eb1d356de4ca36",
       "md5": "8f1dd7fe5f54a17e3fb0e846270ac894"
     },
+    ".git/objects/68/31d46e20d48b57be653029ce667a32dfac97db": {
+      "size": 91,
+      "mtime_ns": 1797226268240881600,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "21d84041a25e72fed329ac0f246507a3687746088b5664175820ba58268e2b57",
+      "md5": "82cce1c8d45f38d1e204f7f36dd004d7"
+    },
     ".git/objects/68/71770720d3dd7a284c545e20b97b613635f36f": {
       "size": 2177,
       "mtime_ns": 1796057230120571200,
       "mtime": "2026-11-30T16:47:10Z",
       "sha256": "206e14f123e492591aaaeaf0c871fdec3ebb9eff2cf5bc2cb8c9cefb64b654a8",
       "md5": "d9a5e882ea86e3c5a808be0447bddb73"
+    },
+    ".git/objects/68/bc873edb7e432cb66452708cd1e038ea25ef76": {
+      "size": 860,
+      "mtime_ns": 1797226268230935500,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "3abcecb13df9e76b3525f66bf7b247d5a723fb8160d752ab8a9de1db08cb6175",
+      "md5": "a5098140f3bc9a041f82478e35191b95"
     },
     ".git/objects/69/2ed08a132d8e540d41c0510de648788bb23599": {
       "size": 14376,
@@ -3948,6 +4158,13 @@
       "mtime": "2026-12-02T13:39:05Z",
       "sha256": "62f79c00f531a2a1f8ad8a1717c76eff72f22cac6499eeec4ca03c4981ddfe3f",
       "md5": "eff57601858b9ce067c9f881d163ce82"
+    },
+    ".git/objects/6a/f88760ed4ef7ceef2feaeafde826f8592ab607": {
+      "size": 557,
+      "mtime_ns": 1797226311574890600,
+      "mtime": "2026-12-14T05:31:51Z",
+      "sha256": "208cf6a8beba8c7e2ad19c00dd3ed5d67d1fae8df6c12d7b71e986630d21689d",
+      "md5": "db8df3d647e629f562ecd6b0341d7c8c"
     },
     ".git/objects/6b/246d6c4419ac2cc18f05b6ef66d321fe7f7451": {
       "size": 213,
@@ -4145,6 +4362,13 @@
       "sha256": "2def86dafde1804a45151ad70ecd82ba2bfd69ccc22962e66641df8952eee3e2",
       "md5": "589b5b5c3fbfcd9561f7898299bef316"
     },
+    ".git/objects/72/5f3225557e74ecd5413e28e6c241c368f672dd": {
+      "size": 104,
+      "mtime_ns": 1797226291984807800,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "91d9325bba6e3ef27d332f04eed63a1e3892ecc500b1538451c0a5046f9aefd9",
+      "md5": "640b3478c6701785a6a179c4015a1e70"
+    },
     ".git/objects/72/9811c759c6c395030a5f7c5eea0e6f51fe9b5c": {
       "size": 7596,
       "mtime_ns": 1796100994436009000,
@@ -4158,6 +4382,20 @@
       "mtime": "2026-12-07T09:52:48Z",
       "sha256": "c6e416c8d82e83e2d975acaa9e89e69397b8959f8855ac773e20e9368bf553e4",
       "md5": "ac7946a1d37b378359ebe3e1215ee834"
+    },
+    ".git/objects/72/e39d0c16576619b35a2280912f82ba673c1a62": {
+      "size": 155,
+      "mtime_ns": 1797226291980745200,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "fdfca75792816893dc7d677e345ed5bd72c8fdca9cbb9f002d10c6be170ccb9d",
+      "md5": "ef2fd02f9f2aa190a8f015a3ef0fcbd4"
+    },
+    ".git/objects/72/fa46d1d841f9d2dc6dc2fdfcf953b6b4867baf": {
+      "size": 119,
+      "mtime_ns": 1797226268229422800,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "1e150906f6950fa37e10032ce38eb418fd7eeedee370cf56533e15d95d9b20de",
+      "md5": "3854c01fa5aa9cfca5a150676f5d5d33"
     },
     ".git/objects/73/1a5476844d780368201fa26a62b9dd95e55b89": {
       "size": 62,
@@ -4607,12 +4845,26 @@
       "sha256": "d03e4c26f58e8afb4d349efbb0c1d51c7978082cb8ac725bce31892309c0abb0",
       "md5": "f3204643726cd7d98eb5e1f1a7d84de6"
     },
+    ".git/objects/81/67205e7a6affa4184ff5e7422316192eed84bd": {
+      "size": 191,
+      "mtime_ns": 1797070169411641800,
+      "mtime": "2026-12-12T10:09:29Z",
+      "sha256": "85c2075f3ff5789f13bfa3acbadc42eb55f65382a613e5ad771b6e304b74db41",
+      "md5": "1e317c3189b2a4ade0a42d92e6674dda"
+    },
     ".git/objects/81/a6c83158f4f910eb716522f2e3d3dd122f4274": {
       "size": 813,
       "mtime_ns": 1796823346307940200,
       "mtime": "2026-12-09T13:35:46Z",
       "sha256": "1322c9009e36fb9c1dea46f64da45aa0b695c81958f955f222faece464b08f2f",
       "md5": "955512c2262fde7f23534158cb8313f0"
+    },
+    ".git/objects/81/b4842a1aa18a81e6096e11eeec26e1c128cc57": {
+      "size": 179,
+      "mtime_ns": 1797226268234613300,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "6df1b013c6f5f671e4a46f69e58b9e90e4e0ee8cd192a51277983c0adfba51be",
+      "md5": "487bf22234f9a1b22bba2124c4ee4af6"
     },
     ".git/objects/81/c949ec419f33926674d5d0e76c423e84cb262d": {
       "size": 291,
@@ -4663,6 +4915,13 @@
       "sha256": "a3d934df56ed8724342558c0f0fb3478b09657cffa0443f9fdff7d90c211d682",
       "md5": "a039d51e318e883b1aaecdf27fdfebbc"
     },
+    ".git/objects/83/ad96cfcb11e4960e00b8523926ddc509bb2d86": {
+      "size": 206,
+      "mtime_ns": 1797226268235153100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "aeef09706b9e0914b0eb21aa5f58f5ddf0d547f8b3697b2d1f436d86cc727de1",
+      "md5": "5211095432ab38979f5f1109ed42f9f4"
+    },
     ".git/objects/83/cbbdf1e9192e39be48234cf71628c47c7d13ff": {
       "size": 10176,
       "mtime_ns": 1796305237340733800,
@@ -4690,6 +4949,13 @@
       "mtime": "2026-12-04T06:07:21Z",
       "sha256": "91e337a63a97ae081bea45426e0f965d5b367fbd201d691d845b16d2726c9dd3",
       "md5": "1d73186daaa5edf8545eb8bbe24f2cea"
+    },
+    ".git/objects/85/1e622b127a77034d8cc780042ab962aa16b048": {
+      "size": 92,
+      "mtime_ns": 1797226268243933100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "e7885f77a98e25dc7f506a1e50e9c27937ef994871b0aa80051f1dde87f9c706",
+      "md5": "87de2c7e12c77a9b49393a87c2ca0b22"
     },
     ".git/objects/85/75707e674a67dd7c93be1cd42c7ff12ec2703f": {
       "size": 725,
@@ -4753,6 +5019,13 @@
       "mtime": "2026-12-01T08:51:34Z",
       "sha256": "11a0fc32572b2eaf942414220ccf33afcb827f72b3aa1cd3beefb50c75f5abab",
       "md5": "2d3c7a011d89dfb4531a28917b4d18ac"
+    },
+    ".git/objects/87/f81259bc9a726bed3812e3fbc79ce34749aa10": {
+      "size": 74,
+      "mtime_ns": 1797226268242418600,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "dfb03d505ac114803cdaa05a85d03616975076d760608b01932435daee1b823f",
+      "md5": "ff603f5d392e717d3a867fd0bdd3aca0"
     },
     ".git/objects/88/208c66bffa83bfa17a9a1585d08d75628bc742": {
       "size": 2531,
@@ -4935,6 +5208,13 @@
       "mtime": "2026-12-01T08:51:34Z",
       "sha256": "b30f2b7e030716b7638bfb081ba1711b144759365eb6a992238ee6bc419dfb58",
       "md5": "c4e190eb1bddf363bc068c040a7f064d"
+    },
+    ".git/objects/8e/3dc4356c3e2282e682462cf64547e39615c89f": {
+      "size": 54,
+      "mtime_ns": 1797226291982280800,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "d3a33f3fbaa8d55f7081e6bc24f81c98876d19903d2bd36de990a3210782a5fe",
+      "md5": "b66b205460d00090d0736cbf687e8d47"
     },
     ".git/objects/8e/c057fb948246d4d2aa61397702613c61d321c7": {
       "size": 1156,
@@ -5139,6 +5419,13 @@
       "sha256": "4d6c1b2fee64cf7d1f73f8e5079330e2a750d8a1da2b3f319b2168a195cfc7fd",
       "md5": "d2bb049e2e70ba428344bd7133097b10"
     },
+    ".git/objects/94/ad0e598f7b2edb1662f7438efbbc6e9f3d1c6f": {
+      "size": 160,
+      "mtime_ns": 1797226268242418600,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "45577a44f197939f1bd7fa82cae4df1176b1f1105c1501a24e88b5126733e0c8",
+      "md5": "ba82c6f289a3c412300c7886cf00db44"
+    },
     ".git/objects/94/b59361d2e6839152e880897698f6d593e48bb7": {
       "size": 118,
       "mtime_ns": 1796305237357530100,
@@ -5174,6 +5461,13 @@
       "sha256": "89815ef5a4e63596626b9a3663a6114d299cb5040cba6c5f5cc9dd2334262b2a",
       "md5": "08b2519115bfdb04fa83903e927b0cf6"
     },
+    ".git/objects/95/8ef4795ced93e46918271ba5a7612dba162ca0": {
+      "size": 54,
+      "mtime_ns": 1797226268238317100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "7c76fae0a53fb04c0958b3abef3d4680fd7b27967042a9eb3d582e082d560f62",
+      "md5": "7c5af225cb1e8273f9207847f65f4cbe"
+    },
     ".git/objects/95/aa93d2bdf030be3f09ebad31f3038e6feb5bde": {
       "size": 119,
       "mtime_ns": 1796305237477125700,
@@ -5195,12 +5489,26 @@
       "sha256": "ec38ef01a1eb5492e92b1a8224140808e08e68a1e6abb63143e83252c43f7564",
       "md5": "ca34499322fd30d88ab256b36ef72732"
     },
+    ".git/objects/95/fc9d5f36b15dd094e1e83e8d48896d4128c6ee": {
+      "size": 123,
+      "mtime_ns": 1797070169490427400,
+      "mtime": "2026-12-12T10:09:29Z",
+      "sha256": "4300c13d37d97dcc4446909d38ff9434433c221d17ad0c2637bb908314b2ce0b",
+      "md5": "a2c368883e6f19eb0579593a394b1878"
+    },
     ".git/objects/96/19f580b9c091a2809b23b1c780789b9cd0e8f1": {
       "size": 357,
       "mtime_ns": 1796305237440793600,
       "mtime": "2026-12-03T13:40:37Z",
       "sha256": "62cf58f859bf27d52533d5622b0673493de4140e8d9358defd38eb274b34b760",
       "md5": "05fd9375641bdb4e3d32ce7e9c6fdcb2"
+    },
+    ".git/objects/96/26b2793f3c8f8aa08a7fa7462d77f993006fc2": {
+      "size": 72,
+      "mtime_ns": 1797226268236670100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "0527a87da499eae9f3ef5a50b3e7963e01c543624d3f67d9b6571dea5e618468",
+      "md5": "68cedfd33f654233b0cfa5196cc23a2f"
     },
     ".git/objects/96/9c40fff58e3afac53a0c5367ab9d3f944254e9": {
       "size": 74,
@@ -5243,6 +5551,13 @@
       "mtime": "2026-12-01T04:56:34Z",
       "sha256": "e3dfd1d483e282fdb4678c2657c9817a479341e97b6cfc27c847b5c412e498eb",
       "md5": "06abf7bc61b24bce587190f8ea7a8678"
+    },
+    ".git/objects/98/fbb01469cae408c9519c23f4a43f906b038032": {
+      "size": 141,
+      "mtime_ns": 1797070169410118600,
+      "mtime": "2026-12-12T10:09:29Z",
+      "sha256": "a66f1d633130fbbef0d5232bbf6acc84c2b032ce8352d9e031057feb73bc9d20",
+      "md5": "4c38e0f8bee5a00645585717454c7c88"
     },
     ".git/objects/99/224acd58e9123fcdc91b96550c9418ee9999eb": {
       "size": 8802,
@@ -5349,6 +5664,20 @@
       "sha256": "ccaa831a281678b0a71383c658349c6b32460164cd3140899426eb2e97a9330d",
       "md5": "401065d5e0198b5d33090fc0786a9c5e"
     },
+    ".git/objects/9c/e0c95d87b648d622fb89a12df82333c977ebf7": {
+      "size": 1916,
+      "mtime_ns": 1797226268238317100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "ed5481020fbf3e61e4b7cf3b6b50056e7ac6a4ad9e7ddf1f8632d476823dd978",
+      "md5": "4a2d40f9a4de9c2f79a38128f39b0668"
+    },
+    ".git/objects/9c/f15925d881fbdd7d9e8ea9fd0c496533c2784c": {
+      "size": 1019,
+      "mtime_ns": 1797226268238317100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "6bd16f43008bc8ff824c044f02034ecd3ef7b141878309dc66a487a9c78c280e",
+      "md5": "1c4a1ed40a008505455feece55b26d47"
+    },
     ".git/objects/9d/2029971df232a72ff6584d264c104490521742": {
       "size": 541449,
       "mtime_ns": 1796057230101931100,
@@ -5362,6 +5691,13 @@
       "mtime": "2026-12-01T12:48:59Z",
       "sha256": "ddad67e4009acbbb708e8cf1471fa2d1e213275c8cc2a3d6d24f64a8f52b190b",
       "md5": "495e49a277c3b7984d78c5c79a405ee8"
+    },
+    ".git/objects/9d/57bb99bd5cae33bdc5e9a47de5fe8e13199fb3": {
+      "size": 287,
+      "mtime_ns": 1797226311576596300,
+      "mtime": "2026-12-14T05:31:51Z",
+      "sha256": "660b0cf33ca0a7244ef85a9b40d584f0c4b86c573a58681fff4a4c211183f025",
+      "md5": "d2a4fe459a1c017ca0f3aa820f305d6e"
     },
     ".git/objects/9d/590a7f983db73ec2fc443514e3a50c011a21b9": {
       "size": 897,
@@ -5643,6 +5979,13 @@
       "sha256": "320411de4c336f1c85b00fba3b6b6959de65c6217c77c241c76c2cb94eff11d0",
       "md5": "08591f616d4644c251b6de177cfeb292"
     },
+    ".git/objects/a5/c0750243a93ae84b6b65ca548f8479e43d9d3d": {
+      "size": 481540,
+      "mtime_ns": 1797226290299252100,
+      "mtime": "2026-12-14T05:31:30Z",
+      "sha256": "d89ac1f74178fe829da55bb01db9cc2006a12bca74f11df1e3cae5ef20f157f3",
+      "md5": "621b7265e135d38d07d3981b65ebcdc5"
+    },
     ".git/objects/a5/cfc5712fbc5d01c82e56ec3a0718fdac5683b8": {
       "size": 217,
       "mtime_ns": 1796910697364301800,
@@ -5720,6 +6063,13 @@
       "sha256": "3ae9458d99bf9e68a8c1fc81e4009510187091b228241211ab83e561a0f12ebe",
       "md5": "fd026d5d7c99b8c8282da0ed2189de0e"
     },
+    ".git/objects/a7/dbf782563012a5725d08745f82b7230403fc03": {
+      "size": 104,
+      "mtime_ns": 1797226290299252100,
+      "mtime": "2026-12-14T05:31:30Z",
+      "sha256": "d04e37e13fb60f6eed00a5c4b732ff6c748f9d19c1042a90ad366cd48a0118d8",
+      "md5": "2a4bc239e0636b272c1939257b3e03bc"
+    },
     ".git/objects/a7/dd70a5a48df456cd53b8a470dfbee2c1f96824": {
       "size": 779405,
       "mtime_ns": 1796129339368299900,
@@ -5782,6 +6132,13 @@
       "mtime": "2026-12-01T06:24:21Z",
       "sha256": "12a51238e1de0c25f5399743487baa586e31f799e485cea62ae3787d9363d28c",
       "md5": "872757afcf0879f67734821b370a7ac6"
+    },
+    ".git/objects/a8/f01b8306801ef41f3a98a06e5ecfa5c981a837": {
+      "size": 105,
+      "mtime_ns": 1797226268245468500,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "ac2ded98e1060fc7ab6ddb495e2ec87c847cf7293d9c28efa970c4d5e899647b",
+      "md5": "b703c3cb1dd595a10af1a17a61fa03ae"
     },
     ".git/objects/a9/233e04ac804a2dbaa294fef77e05cea608b72e": {
       "size": 149914,
@@ -5902,6 +6259,13 @@
       "sha256": "21e0d134adc3be43b2f91fa1eff525f86e2a081a589bd5ed24d9f20e96ae4719",
       "md5": "f028ef7a274597f35de5bc48b9bf23b5"
     },
+    ".git/objects/ad/78e6520084d24def1ba490d73fa6c7cd8480f0": {
+      "size": 50491067,
+      "mtime_ns": 1797226308231520900,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "d3295a9c9d9cf9dc1acf28cefaec830c24c6ae33fa972067a1df090c9db2d429",
+      "md5": "da3705639c4671c7e804c94dc42791b2"
+    },
     ".git/objects/ad/db7a4ff56ea6a909d6c3aae7d11b4b230fbd66": {
       "size": 145,
       "mtime_ns": 1796115093427887500,
@@ -5971,6 +6335,13 @@
       "mtime": "2026-12-01T12:50:30Z",
       "sha256": "e228273b61a0dd5845b54b18bafcd658c070649d7a61afcb9a0314547ccd1af8",
       "md5": "a0358ead641d5ef131bc679dfaadb361"
+    },
+    ".git/objects/af/320aa48d35915703169fb2db06c7a0792bb3ab": {
+      "size": 115,
+      "mtime_ns": 1797070169407489200,
+      "mtime": "2026-12-12T10:09:29Z",
+      "sha256": "eb993c1630887d4eec1c57c51183703f3f5d8202e2ce35cb96e87f6e1f0140e0",
+      "md5": "345403b14754b27f90fa48047572c18b"
     },
     ".git/objects/af/5965cace831797b21f20e1c8d7ca37e9dec62a": {
       "size": 1120,
@@ -6203,6 +6574,13 @@
       "sha256": "55e699c175c1c331c69d5ffa689f4379ed39dd42a3c352dc4a5250b770e479fe",
       "md5": "a6814c966422e8a1758c83efa1bf6f04"
     },
+    ".git/objects/b8/9018ced91c0a8af7f3f23ce8901870da89f3a0": {
+      "size": 224,
+      "mtime_ns": 1797226268229422800,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "0b0cec6a11d469bbe45715e8f84089d2410ad19fbb1e19aaa9d3430e8434d137",
+      "md5": "fc166ed50dad885ef271820ab2a949a4"
+    },
     ".git/objects/b8/90e6990a67ee0d0c19135e7fdc11b351a5daf7": {
       "size": 1023,
       "mtime_ns": 1796100994446060800,
@@ -6294,6 +6672,13 @@
       "sha256": "96c50049ed91f983372a624c7783fed05b938f97280ce31f674124d3b5aff674",
       "md5": "2c6fd4b6bc3327beff2c1209284b404f"
     },
+    ".git/objects/bc/929363c0ad7bc29f1bdf8d99396463d0a0dccc": {
+      "size": 43,
+      "mtime_ns": 1797226268232447100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "bcfbc97c6a4386cb668cedd3191975fc46286dfc53eca70efb4d6ff30ac37b07",
+      "md5": "141240979fd614aa39a2469d3e2e1def"
+    },
     ".git/objects/bc/b011d54f10b47b15edd9b89cb14c68b1e20e83": {
       "size": 30123,
       "mtime_ns": 1796129339671142600,
@@ -6343,12 +6728,33 @@
       "sha256": "1f225e6a04b8b35efc82ed2cd4d30118c10769bbfba1d3a93d50727f2b825f91",
       "md5": "23f2c5b5ad6bf30641cd8048066f2f21"
     },
+    ".git/objects/be/892610095fe51eac8239b5cb32706d7e8a1493": {
+      "size": 2383,
+      "mtime_ns": 1797226268232447100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "a43bc515c7bd60f2511903c0e2021e1de007f2439ce66bbf5f619b958b0752c0",
+      "md5": "12340dde97dbcae59c161d61fdbba5b2"
+    },
+    ".git/objects/bf/252027c64812cde2763048a05f4cbc96dcf69a": {
+      "size": 14449160,
+      "mtime_ns": 1797226291979690900,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "756935d3f0d59ea5d9e5df5219f2682318847375f51102d4d4ff913c36e27e71",
+      "md5": "cb44eb57be1cc653e4fe9411e89d2107"
+    },
     ".git/objects/bf/3d2e4fdaea6fe06fb2018d68ded1e873ff9e8b": {
       "size": 578,
       "mtime_ns": 1796100994422649200,
       "mtime": "2026-12-01T04:56:34Z",
       "sha256": "364a5285194f287695c0d28b3ae4b9917c01e3893dbb9f5d9db8fe44badc0e90",
       "md5": "f5bc532a0cdd4b6c22be2f7e528f2027"
+    },
+    ".git/objects/bf/bfddb5d226983d46298f229a624c4f1aa58e74": {
+      "size": 203,
+      "mtime_ns": 1797226311578154600,
+      "mtime": "2026-12-14T05:31:51Z",
+      "sha256": "a38678c6679934514a3d5016432ab64c78af9501d72a0a4f6d2d306d6fc13600",
+      "md5": "33a464fed462884e15339139ab012766"
     },
     ".git/objects/bf/eafd1bfb6268966639f0b6cacbaea5b4a92ce6": {
       "size": 290,
@@ -6602,6 +7008,13 @@
       "sha256": "eee3b81fd2a2f4da73c6efd867c1ac9008c544c1d62ac116c752c04e5fca10e6",
       "md5": "0ade8202bc46b876d9ec1e541d6535ed"
     },
+    ".git/objects/c6/d834d8472a29ef84c5136e27f7af135839ef6f": {
+      "size": 91,
+      "mtime_ns": 1797226291986670500,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "6813a789cc78a154904d339cab4f081f7b9de8e6f9addbdc9dd2ed34d854e980",
+      "md5": "93850fe4e432a207f7ed39ca8e3b046f"
+    },
     ".git/objects/c7/81d0eaeedc9335584f3ba7f9514fadd4f52489": {
       "size": 185972,
       "mtime_ns": 1796129339773450100,
@@ -6700,12 +7113,33 @@
       "sha256": "bdf2a9797968d5d216cd0c4c04be80f26e15753684dba5f9bd2d04dbdfc7cb20",
       "md5": "c9175d6519cea4df22e753719ac1843c"
     },
+    ".git/objects/c9/e84a2386381f56a2cf0475d8f8569021abf72b": {
+      "size": 550,
+      "mtime_ns": 1797226311576596300,
+      "mtime": "2026-12-14T05:31:51Z",
+      "sha256": "d7f130cb17c7874f527521c215c4c2152747dbfa1b35bd8533d84114de0f0932",
+      "md5": "40ad88007e2dd359c227ebc0552892ac"
+    },
+    ".git/objects/ca/87b44bbc658f718edb3328518b18ff5c601527": {
+      "size": 104,
+      "mtime_ns": 1797070169488912100,
+      "mtime": "2026-12-12T10:09:29Z",
+      "sha256": "79df03e4237e26dc8f743b83c96c4c1b1328f3cb81f779d137d53f79ab9c003e",
+      "md5": "12b2494022bd62de5fbeb92dcfbffcd5"
+    },
     ".git/objects/ca/9e4ec949c40d606b4b920abc28375abb6124df": {
       "size": 407494,
       "mtime_ns": 1796305237240528300,
       "mtime": "2026-12-03T13:40:37Z",
       "sha256": "b975a88feedc6f23fedfa31f29151308a1f5ee0d4b3cf8fea98ebae5cc6021bf",
       "md5": "bbc02c3e205d49660c1e1fe0cb3b68d1"
+    },
+    ".git/objects/ca/abace8b005260ed0733ffff3a6e2ca2b874399": {
+      "size": 246,
+      "mtime_ns": 1797226268230935500,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "f98380cacfbff3001b0c413fdbf55ea0b018d7bfaa2db02fc697795214bb8725",
+      "md5": "0ddd864b79abcf01b3d56da636291f56"
     },
     ".git/objects/ca/ad7163f7924c4e7785121f200ed8dc9e59449b": {
       "size": 149834,
@@ -6734,6 +7168,13 @@
       "mtime": "2026-11-30T16:47:10Z",
       "sha256": "0caec8c50a55e31d3ec194efcd1c685b4807c15f1c0763c285b42731218f9c5a",
       "md5": "151220ff33c0ed209c1504f193dae29f"
+    },
+    ".git/objects/cb/a8d04e15e148cdf4ef2bd330f371d68b799429": {
+      "size": 91,
+      "mtime_ns": 1797226291982280800,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "0942fc61671c4458e234fde788f1ebc43b8847ce9ecce689330c10c2ec727295",
+      "md5": "15e4905d01e0074175638e9ed6f09e2f"
     },
     ".git/objects/cc/19371f0ed8f32d6f7a684c1f67381cfc88c86d": {
       "size": 62,
@@ -6776,6 +7217,13 @@
       "mtime": "2026-12-01T06:24:21Z",
       "sha256": "c17743bd59152f8f5f23e43cc77942a009af1c412b24f50457fab31490fa3a02",
       "md5": "0bfe3318517cde052182385141025c6f"
+    },
+    ".git/objects/cd/9c5fc827b2e7e2e72261227a0ba41bd7970f9a": {
+      "size": 57,
+      "mtime_ns": 1797226268239834200,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "0d6f14b4dac25d85229fb254502cdac032d87d63fda2c19f6386e42781bd47ce",
+      "md5": "348e6b679136827c2d006dcd67121655"
     },
     ".git/objects/cd/ce08327275f5f5a1085b1525908e0379ef7c7d": {
       "size": 39,
@@ -6833,6 +7281,13 @@
       "sha256": "32617e485686b3c0cdd2d2ba4853cc6355e76ca5fec104653c42411238dd91c2",
       "md5": "8f940516df6c225285b8c70544168419"
     },
+    ".git/objects/ce/cf71866c774afba4b167eada68466a9f3a9cd2": {
+      "size": 12818927,
+      "mtime_ns": 1797226310185648400,
+      "mtime": "2026-12-14T05:31:50Z",
+      "sha256": "1d8cf6da1206c1f509cfe2ca8293442d3341e63e118d8a5788007c616ec02e9f",
+      "md5": "1ca1ecc88cd2c9f11ba0e16bfadae0ff"
+    },
     ".git/objects/ce/tmp_obj_Tk3gNs": {
       "size": 456937472,
       "mtime_ns": 1796129339313457200,
@@ -6860,6 +7315,13 @@
       "mtime": "2026-11-30T16:47:10Z",
       "sha256": "c7b21c9afbb0fe9491a86a62a5d1fc5ac3d8a138e700e8cb4d5bd78548db0528",
       "md5": "61c0c9f3f6488b7c6f3506fd479dc3cc"
+    },
+    ".git/objects/d0/11ca16e3b2885304a9836dbe1775daafbb347f": {
+      "size": 182161,
+      "mtime_ns": 1797070169424484300,
+      "mtime": "2026-12-12T10:09:29Z",
+      "sha256": "5873fb33079f33adf44df88c358d66cf6178c379fdb470ed3f7490d175ce65b4",
+      "md5": "286aa50f30cc0142c2129a4db24a8739"
     },
     ".git/objects/d0/7b4bd59cebdb51a9b73ef7ce5c9f92e5286476": {
       "size": 2646391,
@@ -6930,6 +7392,13 @@
       "mtime": "2026-12-03T13:40:37Z",
       "sha256": "aa8a48e983e15c135099784ac66177a2769bbadec769431308d8df6fa4a3d4d1",
       "md5": "26e01a0e8ad9ba8279cc579db9d63a5f"
+    },
+    ".git/objects/d2/c4ed5065fdf689d7674203760a50b250c94b45": {
+      "size": 64609369,
+      "mtime_ns": 1797226287394713400,
+      "mtime": "2026-12-14T05:31:27Z",
+      "sha256": "3c547b024381b7d0383ff9b326243e4c548a8c199ac07f89d57c942b72a01ec6",
+      "md5": "22873bb8a8cc865faad4d86f4deff54b"
     },
     ".git/objects/d2/ec67a68a772192c0d6cc8dc4737d4a27f4014f": {
       "size": 8855,
@@ -7323,6 +7792,13 @@
       "sha256": "56d1a35797e7cf41e00ca3f21aa99c24e2c1d9550e64958cd702b159dc63e985",
       "md5": "e239b158450ec1c66c20821f580bc825"
     },
+    ".git/objects/dd/af02641f834ed97ac5f19a8184868693c48b49": {
+      "size": 445,
+      "mtime_ns": 1797226311574890600,
+      "mtime": "2026-12-14T05:31:51Z",
+      "sha256": "cdcb4496b7a5111208d582f6c3ad12b2855d65a043a52fcd533c81b680597308",
+      "md5": "8690f5b0409c35e44f34bb0982eb53ca"
+    },
     ".git/objects/dd/d956debdb26355f3bff2d919cafd2cf7fbec7a": {
       "size": 700,
       "mtime_ns": 1796910697200623300,
@@ -7435,6 +7911,13 @@
       "sha256": "3aba97e0f5fc47f172972de45f2ba8516ec5233edee3b9654e6e7fad792c2e32",
       "md5": "ae3bc37032f329749bf599986238716a"
     },
+    ".git/objects/e2/c6dc1753b483f16c77fd925e3782f09eba048c": {
+      "size": 183,
+      "mtime_ns": 1797226291986670500,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "4d72b596c3cd7dfcf5e7f6ac4acf2154d60f26e7d8a9113ab9ea1c772d360c82",
+      "md5": "624746dd06e5f6fbd8fd121c1bec8524"
+    },
     ".git/objects/e3/11e1f1ef20789375b3c276c74f3bd94c8cd0db": {
       "size": 63125,
       "mtime_ns": 1796637168123927200,
@@ -7497,6 +7980,13 @@
       "mtime": "2026-11-30T16:47:10Z",
       "sha256": "db4223534472021bea3d7203517f05456daadf18cc5cbb1991b1170e04884722",
       "md5": "8c496f8f36837e34926c79c05a2d5644"
+    },
+    ".git/objects/e4/cabf22ce346f306a4f3dddf0e004affc3a4c50": {
+      "size": 133,
+      "mtime_ns": 1797226291983803200,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "f0df082626f13653d45801befe6b87072edb33f379e184000afac2e44ee33d22",
+      "md5": "2932878e0bbd51e53ecb4516d53383df"
     },
     ".git/objects/e5/5b0710c2a6872cd9df1c48bf2035717ee14864": {
       "size": 484157,
@@ -7659,6 +8149,13 @@
       "sha256": "a49b012415aa5cc8b4945677cb5d2b3dd6cd3297a2ee4e69794681de28ea543b",
       "md5": "06491667a1b8e8898f36364a61f79ec6"
     },
+    ".git/objects/e8/c3f668b5bf7f91e22c3992ad9490267d83183d": {
+      "size": 434,
+      "mtime_ns": 1797226268235153100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "c977c7a6698fd55e429d00bb5126eee019178b54a9130e2c845a3b2a160d4194",
+      "md5": "f2eaa9287c7352257b514119d4f1422d"
+    },
     ".git/objects/e9/22d54bea95cc2fcf120ca0edb6cefd1c6c8776": {
       "size": 154,
       "mtime_ns": 1796129339431858900,
@@ -7679,6 +8176,13 @@
       "mtime": "2026-12-04T06:07:22Z",
       "sha256": "7f9175581f5f6ed60a0777f3172666632c8babb10951902cdfc63798872eae53",
       "md5": "aa66d1750a258470a155bef75508bb78"
+    },
+    ".git/objects/e9/afe7f3614e45bc95682305f351285842ffc648": {
+      "size": 48,
+      "mtime_ns": 1797226268238317100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "94b5598500f2f8f94d42b642d8871bb479ce81fe7a21f4c459818078d8493fd8",
+      "md5": "de830d36a7f358f4905520f4dc56f767"
     },
     ".git/objects/ea/0a3889b282c53b4396bfd25429e7c6031b5570": {
       "size": 62,
@@ -7742,6 +8246,13 @@
       "mtime": "2026-12-01T12:50:30Z",
       "sha256": "723b377218518215a23f7ce3792cee352c06a73fcc8e8960cbda1d2aa8b683be",
       "md5": "7f22b6e78e92aa593680a72a28419182"
+    },
+    ".git/objects/eb/31e1225245d9e02c484603f7c112c3e528552e": {
+      "size": 87,
+      "mtime_ns": 1797226290286904000,
+      "mtime": "2026-12-14T05:31:30Z",
+      "sha256": "68ea1addbf96b7e2bd780dedc1c8d0fb21fbe856236ba970115869878716f42f",
+      "md5": "811d6f87836f9b34ef536733738b264f"
     },
     ".git/objects/eb/41c2df2ea344de8532857e9f2b6ebbd0b841fa": {
       "size": 18698,
@@ -7854,6 +8365,13 @@
       "mtime": "2026-12-01T12:48:59Z",
       "sha256": "f2d4aa8b6e8ceb038b1fde0c9bf0fe893c35cd7f52ca2ee15a94e187c106d1b3",
       "md5": "8a23d80984281d77ab5ad494cdfe2adb"
+    },
+    ".git/objects/ed/b7801fe0d5a52a315c88ccee1d2a7102886158": {
+      "size": 47,
+      "mtime_ns": 1797226268229422800,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "9794c33c5160b56cdcdd325cee03725dd67f0490405635855174584058d7fac9",
+      "md5": "ab5c3a8d765b4506ec836fa52c8a0d4f"
     },
     ".git/objects/ed/d6aa8f41238292733920b0a4931f12a3bee5b1": {
       "size": 1424,
@@ -8079,6 +8597,13 @@
       "sha256": "30d85144bd033116f8b4c625978df42a18e3d6389460f4796f7257fe2571d372",
       "md5": "ed0bd545e87c25b4006b85476037a25f"
     },
+    ".git/objects/f5/b38ed1490ad20c44de92013d4ebd0c67d8394b": {
+      "size": 535,
+      "mtime_ns": 1797070169492954600,
+      "mtime": "2026-12-12T10:09:29Z",
+      "sha256": "5957c01aa6b10c082668f2a7bd32e52282610cb00d7c51d49fb7ed508b769cab",
+      "md5": "54c79e252582a6d0869c5c2822b68daa"
+    },
     ".git/objects/f5/cee2ad58dfe049fe8354d955fd898f4417c17c": {
       "size": 935,
       "mtime_ns": 1796106261377036400,
@@ -8205,6 +8730,13 @@
       "sha256": "6b1bb7d3aced39ae9be405a4578e86ac924ca2887c91e72b140daa829326117a",
       "md5": "56da83e16d32684428d96d23033ddae1"
     },
+    ".git/objects/fa/c27df250ddaa2f3e82af428e34562da62209a2": {
+      "size": 82,
+      "mtime_ns": 1797226291986670500,
+      "mtime": "2026-12-14T05:31:31Z",
+      "sha256": "782b03159341fb2bf2e49c35e95c737f20880ac51d8a5c2e0d82d8b111a6e809",
+      "md5": "766132cd9488b233e6616b0f5087fe07"
+    },
     ".git/objects/fa/d16d77d8bba56c8b439ed64523b1c3704064d9": {
       "size": 73,
       "mtime_ns": 1796305237437000100,
@@ -8261,12 +8793,26 @@
       "sha256": "5d66cd283874926af466731c96e4815dc7c85df6984b96f3ab31869d89a8ebed",
       "md5": "635dede5b7483b22be270831d4a5c31a"
     },
+    ".git/objects/fc/e15ad7eaa74e5682b644c84efb75334c112f95": {
+      "size": 159,
+      "mtime_ns": 1797226268229422800,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "49d21b4885e70ad25a0ab7171ddc6ee40cacac70cec40e7e63b7c70bd70bf97a",
+      "md5": "844619180bd6bc0bd5d777b870f86453"
+    },
     ".git/objects/fc/f8c69a851deac092907888ecda6a30d7dc9955": {
       "size": 1258,
       "mtime_ns": 1796100994421134100,
       "mtime": "2026-12-01T04:56:34Z",
       "sha256": "b7c7b9bcc6c0220e7fe02842364ffdcc0b5836df60b85349dcd602feaa5adfd4",
       "md5": "637099ad85379c5b133181885040bf34"
+    },
+    ".git/objects/fd/8c93104bb18cec6b59874a4585175e245bc7b0": {
+      "size": 15245186,
+      "mtime_ns": 1797226311572358500,
+      "mtime": "2026-12-14T05:31:51Z",
+      "sha256": "7a033e8680707f5f2388c4f30ac64af5aaa99a133fed9941964db9ec71dee468",
+      "md5": "e3fa257ae9cabf42a2734cf5d47628aa"
     },
     ".git/objects/fd/9004662635cc150e20fff49d8657b52134b2e5": {
       "size": 334,
@@ -8352,12 +8898,47 @@
       "sha256": "f3046890209abc0bcf4f7cdcb6b4ac5ad60000ff87e0b80a6d2783addf797537",
       "md5": "8be26616d0fdddb4ce7d847e7dcafc4b"
     },
+    ".git/objects/ff/860b358e157b0451427e46fa50cc47c7da9419": {
+      "size": 57,
+      "mtime_ns": 1797070169491944600,
+      "mtime": "2026-12-12T10:09:29Z",
+      "sha256": "a612fafa008392901833db5a4054f9f6568e90cc49564138e3c4e91728472ba8",
+      "md5": "f920037a9b61e5e7a4592abdb4e83e2b"
+    },
     ".git/objects/ff/909cce82ef0f377e01d37048d5d620434c0301": {
       "size": 2186,
       "mtime_ns": 1796271403836290600,
       "mtime": "2026-12-03T04:16:43Z",
       "sha256": "01091035c1ac2a3c833440b644d9910acab097d39aa9a855b2211cf9cde94cb6",
       "md5": "6ba58abaeb6550adbb6e775f4524beb4"
+    },
+    ".git/objects/ff/a72b5b02d810a9868b91637ea2b269f53ee2a3": {
+      "size": 103,
+      "mtime_ns": 1797226268244438100,
+      "mtime": "2026-12-14T05:31:08Z",
+      "sha256": "192a82fea37bb11ad47b76e3b392de2e064325d3669c3dddfd7e6915e83e31dc",
+      "md5": "15eb48b4d701d0c1a7df16c61d79db68"
+    },
+    ".git/objects/pack/pack-ac68a056420082e8cb1c452fe1deb23180863461.idx": {
+      "size": 9752,
+      "mtime_ns": 1797223457354313700,
+      "mtime": "2026-12-14T04:44:17Z",
+      "sha256": "b99cefc26ff5b6e5141f5da7c51d6f0cdb3308cc71cf6fdeaab63e1724dd1ef8",
+      "md5": "c7d4d4283aa42febbb0c6dce6af915ab"
+    },
+    ".git/objects/pack/pack-ac68a056420082e8cb1c452fe1deb23180863461.pack": {
+      "size": 10214451,
+      "mtime_ns": 1797223457349801500,
+      "mtime": "2026-12-14T04:44:17Z",
+      "sha256": "5d10a98ca10bd85ab6e122f12cecfbe319146173cfac66d174eef1cfd49319c7",
+      "md5": "f18a414dd3a5e13bf3c4741ee61f3ccc"
+    },
+    ".git/objects/pack/pack-ac68a056420082e8cb1c452fe1deb23180863461.rev": {
+      "size": 1292,
+      "mtime_ns": 1797223457358055700,
+      "mtime": "2026-12-14T04:44:17Z",
+      "sha256": "e02eb80d0e7d92f1754aa81f1abd847e86c793483393adf64358c0c0df00f29c",
+      "md5": "64544b6385a5dd6f0b4eb5d15647da5e"
     },
     ".git/refs/codex/turn-diffs/checkpoints/4ac95f4aea4c269844b87e133f76abbf/16c17f2034a4c2e5480183a0dfbb9efd/1796899018081/5af710c9-f116-4f4e-818f-9d3c32f41371": {
       "size": 41,
@@ -8368,10 +8949,10 @@
     },
     ".git/refs/heads/main": {
       "size": 41,
-      "mtime_ns": 1796910697417180400,
-      "mtime": "2026-12-10T13:51:37Z",
-      "sha256": "1f6b8f72e87ed8b8d5b3c9d5be2ba2c47c689c47de3333c02793b3242f82c889",
-      "md5": "955d8d6ebccadf29dc18fbdde3cc1214"
+      "mtime_ns": 1797226309755036300,
+      "mtime": "2026-12-14T05:31:49Z",
+      "sha256": "ea30243c3de816be0386cc076c9a3f449817600e5e66d5b13740e06fa0fd2e3c",
+      "md5": "3672e382cd9461f70dbaafca66849a63"
     },
     ".git/refs/remotes/origin/HEAD": {
       "size": 30,
@@ -8382,17 +8963,17 @@
     },
     ".git/refs/remotes/origin/main": {
       "size": 41,
-      "mtime_ns": 1796910725981416500,
-      "mtime": "2026-12-10T13:52:05Z",
-      "sha256": "1f6b8f72e87ed8b8d5b3c9d5be2ba2c47c689c47de3333c02793b3242f82c889",
-      "md5": "955d8d6ebccadf29dc18fbdde3cc1214"
+      "mtime_ns": 1797226305502334700,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "ea30243c3de816be0386cc076c9a3f449817600e5e66d5b13740e06fa0fd2e3c",
+      "md5": "3672e382cd9461f70dbaafca66849a63"
     },
     ".gitignore": {
-      "size": 273,
-      "mtime_ns": 1796880138585983700,
-      "mtime": "2026-12-10T05:22:18Z",
-      "sha256": "be72c37946b169b0eb6191baf2d6d7afe8e2c85b91de9ee5a4d422ce887b238b",
-      "md5": "70d265f33dd615a42206ea2e06043ead"
+      "size": 57,
+      "mtime_ns": 1797226444772237800,
+      "mtime": "2026-12-14T05:34:04Z",
+      "sha256": "b79498f0671cada47a1b396b174da33e08cbd09d22bd59889f065b1659ff1976",
+      "md5": "d0afd78ac68669eabbafd97027e53be9"
     },
     ".pytest_cache/.gitignore": {
       "size": 37,
@@ -8402,32 +8983,32 @@
       "md5": "ae07caff09568018697eb6087d745223"
     },
     ".pytest_cache/CACHEDIR.TAG": {
-      "size": 191,
-      "mtime_ns": 1796023663100094100,
-      "mtime": "2026-11-30T07:27:43Z",
-      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
-      "md5": "f552fcc7d0ecdb6607533519d6898357"
+      "size": 195,
+      "mtime_ns": 1797226305602713200,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "8722faf8b2d7fd0cfa81df6d37d6bec2efbbbca53adc79e120496c0f065b921f",
+      "md5": "3f9d5e8c3d5624558ec0487723995ff5"
     },
     ".pytest_cache/README.md": {
-      "size": 302,
-      "mtime_ns": 1796023663100094100,
-      "mtime": "2026-11-30T07:27:43Z",
-      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
-      "md5": "7cc7f8d7cb2f2f6ea48da17c4b42c097"
+      "size": 310,
+      "mtime_ns": 1797226305604730600,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "420e808d79a6c25d3cda0af33bc4782314a14949866682c68ce8149e89b66b70",
+      "md5": "11c87436abd496719b2727c87d217993"
     },
     ".pytest_cache/v/cache/lastfailed": {
-      "size": 264,
-      "mtime_ns": 1796295273669072600,
-      "mtime": "2026-12-03T10:54:33Z",
-      "sha256": "a95a315666c762af33db03fff437cec0144d0c67145e5f28a98cc389c2ad5391",
-      "md5": "e6da74878a3171e1d8bf7ab14cd385cf"
+      "size": 437,
+      "mtime_ns": 1797226305607779100,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "c893625f64a31b80622bdbb0fb1dde7e0cea9a90960e2df24d26303ba8d0a922",
+      "md5": "153c08e2f040c755f390027f5b2698cc"
     },
     ".pytest_cache/v/cache/nodeids": {
-      "size": 2075,
-      "mtime_ns": 1796295273669072600,
-      "mtime": "2026-12-03T10:54:33Z",
-      "sha256": "dd288ca187a502efa8ba09fde9b599e74e6b29307393e6d02e6b58c0c72da671",
-      "md5": "c532059f23483fa247ab1923ee8dd239"
+      "size": 2363,
+      "mtime_ns": 1797226305610804300,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "ba3bceee6084f59f5aa47239a0a6b30d821b9744a018ff89d1960aadc9c70c4d",
+      "md5": "2939a629426c5e2f4e392275baeaa52f"
     },
     ".vscode/settings.json": {
       "size": 44,
@@ -8435,6 +9016,13 @@
       "mtime": "2026-12-11T17:58:52Z",
       "sha256": "9f46c0b92be738015393f3d975bebbdcc62838d47b61208e8502a225ac4c105d",
       "md5": "5115535a13079892bfdf6ee9b7f9f29c"
+    },
+    "README.md": {
+      "size": 2285,
+      "mtime_ns": 1797223482231023800,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "0ccf92be1b1aa0a682989719108453bfbd83e195f292820a02728b474a4c7b13",
+      "md5": "97fc6c89b1ba60658229eb7033307536"
     },
     "__pycache__/config.cpython-313.pyc": {
       "size": 22973,
@@ -8792,6 +9380,13 @@
       "mtime": "2026-12-04T10:21:44Z",
       "sha256": "7559bda953b6fe847605991ad01bcd9dee158e9f6f89369e30f096cc23c6032c",
       "md5": "a205fc1ad5c9f8bc7543628c646c494c"
+    },
+    "assets/live2d/base/canvas/icon.jpeg": {
+      "size": 620955,
+      "mtime_ns": 1797223482240039000,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "cafa8da4bd68fffadb6046ab864e0fcf71ed22311efeff326fc7c339bfa53854",
+      "md5": "d07628c38698501d854421e4c7cccb27"
     },
     "assets/live2d/base/canvas/lulu_biside.png": {
       "size": 11448407,
@@ -9438,11 +10033,11 @@
       "md5": "935c76c9f60acc463e6d58fced8e91b9"
     },
     "assets/obs/ViLulu_SceneCollection.json": {
-      "size": 31057,
-      "mtime_ns": 1796910041058627700,
-      "mtime": "2026-12-10T13:40:41Z",
-      "sha256": "79bc241cceab1bce7410655f383c72ec45f8ddd3c6b6338202e32ef05bf5cb60",
-      "md5": "938097cdf35d05c6bc6b0ad39d87c639"
+      "size": 27484,
+      "mtime_ns": 1797223482242047800,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "10baf3a4cee61c89ab6e0fc13bfe8de5057e9e78b0d8c398abcce7bbbd110619",
+      "md5": "bffe4b03a76373ff9ca40a3236f642ad"
     },
     "assets/obs/__pycache__/generate_obs_preset.cpython-313.pyc": {
       "size": 13635,
@@ -9459,18 +10054,18 @@
       "md5": "5a8d3994f6c6a0765942f4b989763ef9"
     },
     "assets/obs/generate_obs_preset.py": {
-      "size": 22300,
-      "mtime_ns": 1796910016229347000,
-      "mtime": "2026-12-10T13:40:16Z",
-      "sha256": "688e620f61d9636b356540979a0d74af6f0f1a9ae2870d107be02f38568fb8e9",
-      "md5": "936a31bca433868046af8eac422a357f"
+      "size": 21325,
+      "mtime_ns": 1797223482250067000,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "b9b319b6ea570c7430b96ee40f97cf52d5e1890876688ad67fc141a6917a5902",
+      "md5": "de51d7d3860af87ef1c9131e783945b4"
     },
     "assets/obs/obs_websocket_v5_config.json": {
-      "size": 135,
-      "mtime_ns": 1796910041074969100,
-      "mtime": "2026-12-10T13:40:41Z",
-      "sha256": "82d07db3d9dd390fe7649a13f173fb64377338c0005a9125981dc8a773cd2ddb",
-      "md5": "116f91b9d57ecbb638c7ad64817e0969"
+      "size": 134,
+      "mtime_ns": 1797223482258200200,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "b364e198581b2c42e4af6c4773c75ff65ed54161ef8aa35ebed665614d5b88f5",
+      "md5": "b4624ec14896391d5298285ddde0544e"
     },
     "assets/obs/profile_ViLulu_9x16_NVENC/basic.ini": {
       "size": 601,
@@ -9480,18 +10075,18 @@
       "md5": "ffa0faa6aca4e93b6cfed88fcf05b5d0"
     },
     "assets/obs/tutorial.md": {
-      "size": 3450,
-      "mtime_ns": 1796910065281090000,
-      "mtime": "2026-12-10T13:41:05Z",
-      "sha256": "534b8c3ce8de6bb509a9042384514027d9847d77660fbd5d032a399dd8eca56a",
-      "md5": "5d27f6a77c33b2b4b59f4b19754df155"
+      "size": 3920,
+      "mtime_ns": 1797223482262196700,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "ffb0036508cc48a4aca190876645cff4c56d1c33d7ba200b858e101682ef9c55",
+      "md5": "caae68e3105080a0a03ab81d65e202da"
     },
     "assets/obs/vilulu_obs_setup.json": {
-      "size": 2828,
-      "mtime_ns": 1796910041078979600,
-      "mtime": "2026-12-10T13:40:41Z",
-      "sha256": "da8f837410bc74509e69654a25fefa25c73cc6530d238a182726a645ef16df87",
-      "md5": "7b8d447ace589c07bc8d9dbf24d2284e"
+      "size": 2646,
+      "mtime_ns": 1797223482271714000,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "f0e32cda764779cd00dec93ca08acbcb43b1416927a3d9eb23e7f24af019afe9",
+      "md5": "277898b3fefec758fbf8247bb13e0834"
     },
     "assets/overlay_media/default_product.svg": {
       "size": 628,
@@ -9542,6 +10137,13 @@
       "sha256": "6ef68a8037ef49a9d7e8333056e19d6f9c52bd118bf50113d72ad5186a428676",
       "md5": "f5cb5e59c2ab650b625d76ad1becef04"
     },
+    "config/phonemes.json": {
+      "size": 1857,
+      "mtime_ns": 1797223482276223100,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "4a269546a5889ede90f9c4cfee383ec4917af2d484f8536304f0ad738c77fb5d",
+      "md5": "860db076ef094dd986157c3ae74dd833"
+    },
     "core/__init__.py": {
       "size": 2671,
       "mtime_ns": 1796104205809165700,
@@ -9584,33 +10186,19 @@
       "sha256": "83f3c6920ed597943174fb6f6e5fd2821c6d0d8d6be14e71ad277ecddd313102",
       "md5": "983d89213d4fbf4b1522407bbab10866"
     },
-    "core/agent/coordinator.py": {
-      "size": 9317,
-      "mtime_ns": 1796367151966257200,
-      "mtime": "2026-12-04T06:52:31Z",
-      "sha256": "e64b062b332718a64ec9efff7dd3ba83378504853b3ed03f38fa34a1c8ac0221",
-      "md5": "f24ec92bd034a7ee636034f121241331"
-    },
     "core/agent/live2d_bridge.py": {
-      "size": 2699,
-      "mtime_ns": 1796367151967270600,
-      "mtime": "2026-12-04T06:52:31Z",
-      "sha256": "5efb42b98e81622fd9f26a22f38c8d626ba0f647e1def8e9deba4eecf3a20e23",
-      "md5": "727357c1e2405dbd650a2d95095cb230"
-    },
-    "core/agent/queue_manager.py": {
-      "size": 4773,
-      "mtime_ns": 1796367151968778400,
-      "mtime": "2026-12-04T06:52:31Z",
-      "sha256": "1ecac7d164aa5fc5852b42959f7586b397eb94022992dc35d4df81c0041a45f0",
-      "md5": "d31ef866b601323be5884aba31f2bc9f"
+      "size": 4633,
+      "mtime_ns": 1797223482280737200,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "bc9a3f8892aa8ffda366633c2b7804271a150ea500aa70c2c65bb762ed511d0c",
+      "md5": "3e0e449e119941db4b73c65e66b3d30b"
     },
     "core/audio/__init__.py": {
-      "size": 1314,
-      "mtime_ns": 1796116882851466400,
-      "mtime": "2026-12-01T09:21:22Z",
-      "sha256": "30b1605c35bc567a866710cc692a227793324f4602072745d5c867daa482fc98",
-      "md5": "ad27796e6c219cf6bd78f2c2d9ffdda8"
+      "size": 1448,
+      "mtime_ns": 1797223482287244600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "6c1520d50d13181918eb0d7155316979289c937292c2020236d8c9e384e8f1e9",
+      "md5": "7e7b8c32763b664244676e62db6cb55d"
     },
     "core/audio/__pycache__/__init__.cpython-313.pyc": {
       "size": 1505,
@@ -9689,19 +10277,26 @@
       "sha256": "f289b742653cef4916a350fa39120fbfb377e0cd1b59f61de33419b2d7a0a907",
       "md5": "c5af229ba9c608f79c5278b04f368c87"
     },
+    "core/audio/arbotts_engine.py": {
+      "size": 4317,
+      "mtime_ns": 1797223482291242600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "838dd04f31d343140b9d3e7c53f6cd2dd75ca1eb26f98db1e5d9ddfa6934c2cb",
+      "md5": "434be3e220df77ac4be6c07edcb5d941"
+    },
     "core/audio/audio_router.py": {
-      "size": 8825,
-      "mtime_ns": 1796304098482869900,
-      "mtime": "2026-12-03T13:21:38Z",
-      "sha256": "501230139df4065ffe04dfd6ab69ff085ae645e61336d1401a09689a031d1ce5",
-      "md5": "1f920ef3dc28422ad482dad3f8f44aae"
+      "size": 9534,
+      "mtime_ns": 1797223482297242400,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "b5980258e5d435163e3d1f1d4d7431d630114aec158fe69fcb5eccd283b06bea",
+      "md5": "de2de1424ef851e5f78d4fe41e040317"
     },
     "core/audio/f5_tts_engine.py": {
-      "size": 7579,
-      "mtime_ns": 1796367151969777600,
-      "mtime": "2026-12-04T06:52:31Z",
-      "sha256": "6dc69dbfe99dc4319353260820e7ec795637c039eba41fd5652203eeb2d392b5",
-      "md5": "21397b45a194b684b39a0d77e970209a"
+      "size": 9340,
+      "mtime_ns": 1797223482302749500,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "671599a9827724c58c9bc72379b5877ed9ce6263f5e14899e5b39c1726137245",
+      "md5": "9f777ca142ce34ef5cd4c72e18ad8561"
     },
     "core/audio/fish_speech_engine.py": {
       "size": 6494,
@@ -9753,11 +10348,11 @@
       "md5": "e0d88e7d2a2dcdb45a626af617d7399c"
     },
     "core/avatar/__init__.py": {
-      "size": 171,
-      "mtime_ns": 1796103823969837400,
-      "mtime": "2026-12-01T05:43:43Z",
-      "sha256": "a43ccec32ce36768d1d00eea96d26e065ab4a6ae054067ff081e47f2bd8d5198",
-      "md5": "9c894827fa90b831c3c61cddddb2be4f"
+      "size": 146,
+      "mtime_ns": 1797223482307753600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "da796060b72c2be3a87222695ac82d6f201ad34cc54acdc1d85575260fcaba51",
+      "md5": "c30cedeb3d516d0040e0cddac78905c1"
     },
     "core/avatar/__pycache__/__init__.cpython-313.pyc": {
       "size": 318,
@@ -9787,26 +10382,47 @@
       "sha256": "4c8f4a7da6fb4c80e2dc5bdf518081430bead7ac6a44f7fdb23fa098e0e30e45",
       "md5": "74b0a2e4327e34430cfc38d611b87bab"
     },
-    "core/avatar/godot_client.py": {
-      "size": 2865,
-      "mtime_ns": 1796103823967837400,
-      "mtime": "2026-12-01T05:43:43Z",
-      "sha256": "19f58a502aa4798856fbc99d590f4702f444ff06e3176ae387bb8d4501b767b7",
-      "md5": "08858bf61c3338e5b5fa6fccc96391f3"
+    "core/avatar/expression_player.py": {
+      "size": 7720,
+      "mtime_ns": 1797223482311309500,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "917753da30be645b79e89442066d7b57c57475b1ba8559f8fd091d467ffa1951",
+      "md5": "ebfe270de4d46543ed839915ea4bc054"
+    },
+    "core/avatar/expression_tags.py": {
+      "size": 4244,
+      "mtime_ns": 1797223482316856400,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "e3705704b0591c9f85f1e87e337922e15f272e4a89eee47cf67afcbcf590fe63",
+      "md5": "7f470fc297b59496d1d95f627ca932f9"
+    },
+    "core/avatar/lipsync.py": {
+      "size": 6125,
+      "mtime_ns": 1797223482320856300,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "f5e609afc3cdddf7c063cfa293818bf8c045b43d4a32ed736d9312fe0a0014b7",
+      "md5": "9bf22f744575683ba00efe4d9c11227e"
     },
     "core/avatar/motion_director.py": {
-      "size": 7436,
-      "mtime_ns": 1796901121304376000,
-      "mtime": "2026-12-10T11:12:01Z",
-      "sha256": "57ad38556c83080ad04620417af56a2603df148490ca8e0ecbd8cb4161cc63f3",
-      "md5": "1cd8fe046fb8d86393b7e797a3bb5d3d"
+      "size": 12260,
+      "mtime_ns": 1797223482325851700,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "655de2b4ecb251ef5d08b566e7c2c80c407c9539f8d57a9c24c1c52ee12e52c4",
+      "md5": "9650f33f4e02bb542251ae1e37b54af7"
     },
     "core/avatar/vts_client.py": {
-      "size": 9557,
-      "mtime_ns": 1796901153187932200,
-      "mtime": "2026-12-10T11:12:33Z",
-      "sha256": "4c0b08eaa0dc48f02d402be7d1450978fa16a6a7af7b1091cd6259e23b805094",
-      "md5": "262e16a3b9cfd919939fda40a3835511"
+      "size": 16512,
+      "mtime_ns": 1797223482331358600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "de4480f4abe5c637114a966d59cdd6d5d0974db636879bf2cfe81d6626b58ca4",
+      "md5": "dbeb350dd4f604813f1542adacae8595"
+    },
+    "core/avatar/vts_client.py.bak": {
+      "size": 16196,
+      "mtime_ns": 1797223482337860700,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "03efeeba47773ae625ca2f4703ad6a7e4f707dd0a5ac9a8b26f1d1cb2a35b5e7",
+      "md5": "b410766acfd2ab69389b39b5d3f432fc"
     },
     "core/db/__init__.py": {
       "size": 25,
@@ -9900,11 +10516,11 @@
       "md5": "aedc83c543b6ca831d58ae2d39f42af2"
     },
     "core/engine/__pycache__/orchestrator.cpython-313.pyc": {
-      "size": 46370,
-      "mtime_ns": 1796901331484576700,
-      "mtime": "2026-12-10T11:15:31Z",
-      "sha256": "0aba567706fc58570ddbf402b5fd5354321a16ec1c27b7a89943a0233cd89db2",
-      "md5": "74beb5c50490c5888ee1a92eaf828000"
+      "size": 50777,
+      "mtime_ns": 1797223500523987100,
+      "mtime": "2026-12-14T04:45:00Z",
+      "sha256": "2d461af9bf0a59392aebb5e889b59a27065782c9d847e90581fcbafe50a2c47d",
+      "md5": "22e22fb7a428699b4ce37debb055bbef"
     },
     "core/engine/__pycache__/state_manager.cpython-313.pyc": {
       "size": 7358,
@@ -9949,11 +10565,11 @@
       "md5": "78d795e29321bf572b38481da0f347f6"
     },
     "core/engine/orchestrator.py": {
-      "size": 31878,
-      "mtime_ns": 1796901313277936900,
-      "mtime": "2026-12-10T11:15:13Z",
-      "sha256": "2bbed254ac37bd116e299e6c2a8fdd93f686b531e0d193132e10488baaff5bd9",
-      "md5": "a0a4d842ec59eb3c2edda27e7a0bdd17"
+      "size": 36773,
+      "mtime_ns": 1797223500501437000,
+      "mtime": "2026-12-14T04:45:00Z",
+      "sha256": "9f8aa95a9209565388736cb53e2e7b2fd2b1548cea9b053137c3f430f6585fa9",
+      "md5": "2d0c06f9d31096240d8f0d7e5a5f23c4"
     },
     "core/engine/state_manager.py": {
       "size": 4936,
@@ -10019,11 +10635,11 @@
       "md5": "a638847fb81c7f520e75f5857b415658"
     },
     "core/llm/gemini_web_client.py": {
-      "size": 4706,
-      "mtime_ns": 1796304310327241300,
-      "mtime": "2026-12-03T13:25:10Z",
-      "sha256": "97f8870809d8f3a3b4978b413c9efd768148bfb9dc71b2f6b8dc80df957a2a54",
-      "md5": "d42e408feabecd59a587c775abdc50bc"
+      "size": 6818,
+      "mtime_ns": 1797227602874790100,
+      "mtime": "2026-12-14T05:53:22Z",
+      "sha256": "d9c3856affe8ad3ce91b97c4a822e0dc3fd2003b70570360b90d3ece9d81b03c",
+      "md5": "4a5a035d315563dba31b58894f7dc8cc"
     },
     "core/llm/mcp_client.py": {
       "size": 2858,
@@ -10047,11 +10663,11 @@
       "md5": "d95ddbc64ffe2c56a2640572c2b3ace0"
     },
     "core/llm/prompt_builder.py": {
-      "size": 2859,
-      "mtime_ns": 1796304326800984100,
-      "mtime": "2026-12-03T13:25:26Z",
-      "sha256": "1bfaf7ff976cbf406f72c58799fae88f1b0563a2bb452d082063f2b9c871841b",
-      "md5": "a2eeb7e66908da3c14bef36eb2f90664"
+      "size": 2812,
+      "mtime_ns": 1797223482356877500,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "a8fa5a2f2feaf6c6fd59aeaee139fca5e9b99d5e45e1b9f42c0d3fb35f587412",
+      "md5": "f7879dcf2c412fe9b13abdb321c6f09e"
     },
     "core/llm/tool_router.py": {
       "size": 3682,
@@ -10299,18 +10915,32 @@
       "md5": "6a0f796ac4e836049b789b964c7982c3"
     },
     "core/scripts/check_environment.py": {
-      "size": 2970,
-      "mtime_ns": 1796103823981695400,
-      "mtime": "2026-12-01T05:43:43Z",
-      "sha256": "1f647d68315a763039dd7644a6b1e191ac87c91be785d4e3083c3c345d03dd34",
-      "md5": "fff6c22bbd6d938c0acfda568d009bd7"
+      "size": 3510,
+      "mtime_ns": 1797223482360877900,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "c86e7351e1de25476b6754a8488f940c1211aedce76b9cdc3db4a5c3317176f5",
+      "md5": "0a76897f395d90459bca46e5a71e5565"
     },
     "core/scripts/config.py": {
-      "size": 30268,
-      "mtime_ns": 1796897713641522100,
-      "mtime": "2026-12-10T10:15:13Z",
-      "sha256": "86b973974097a82e323973bd718908a5b10ec268a3059d822cd58a414afd585e",
-      "md5": "1c4929d526208b9cc7f08983f1caee52"
+      "size": 28647,
+      "mtime_ns": 1797223482364384300,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "bbeb38a8b4f86cd7965d8ece5ef687421b31579273ca68baa472b5334eedc932",
+      "md5": "7625b547276cddb212af824fb8b39ac6"
+    },
+    "core/scripts/expression_anim.py": {
+      "size": 9198,
+      "mtime_ns": 1797223482372383600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "2c3623c0a828b9b3060f9821ce4f12784c4593158fd154235ee0d908577afb75",
+      "md5": "e6bb44baccb1139269146d6a5960366b"
+    },
+    "core/scripts/expression_tester.py": {
+      "size": 4767,
+      "mtime_ns": 1797223482376886600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "e6ede1f2b54bae3a091c9a651813db8749031e06e3a97edfd080f10557e56677",
+      "md5": "34ca5b7bf14f84f075b4c47af96c915b"
     },
     "core/scripts/migrate_to_sqlite.py": {
       "size": 4347,
@@ -10318,6 +10948,13 @@
       "mtime": "2026-12-04T06:52:31Z",
       "sha256": "4357b53eec9a1141a935a75be562a716bd56e64dab4eba73d7f85c9df9d35917",
       "md5": "10298890762d4e115b68946b87d7eb3b"
+    },
+    "core/scripts/param_gui.py": {
+      "size": 4587,
+      "mtime_ns": 1797223482382891900,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "ae5219f98c7710eaa3cd3cafc502166152041088cffb220153fc70abfcab8939",
+      "md5": "815c89e191a2e296c0526161340c265b"
     },
     "core/scripts/prepare_finetune.py": {
       "size": 1887,
@@ -10333,12 +10970,26 @@
       "sha256": "a3b18f2d41feabe6d1fad97eeeb554b3c23476fc04ce690be99225a39166c5e5",
       "md5": "306f510c91610658812620c41fb15c33"
     },
-    "core/scripts/test_coordinator.py": {
-      "size": 3015,
-      "mtime_ns": 1796367151977838600,
-      "mtime": "2026-12-04T06:52:31Z",
-      "sha256": "99402e498f172527950d3c8c8fc7dab5be272640b54b51dee9d10f134b1204cc",
-      "md5": "467a84a082a45fdb6600e1670bffa6c3"
+    "core/scripts/start_all.py": {
+      "size": 23586,
+      "mtime_ns": 1797223482386891700,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "dc63883d42cae0b55795959da95fac6770df995ee642251c90f409e2f9ec3041",
+      "md5": "4c09ec68cb6fe2c7d29aa83994b2bf00"
+    },
+    "core/scripts/test_lipsync.py": {
+      "size": 6372,
+      "mtime_ns": 1797223482395404000,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "3670ac42312fe8db865ee98c8b3171dd2f91261a1716dd76ba06cb7777cac63c",
+      "md5": "dfdfbb70fa83c1a0d6dfc61329fd1fb2"
+    },
+    "core/scripts/vts_list_params.py": {
+      "size": 2584,
+      "mtime_ns": 1797223482399403200,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "d3a3a46c06d38a33be2d2c15400617721d7e63355d07625b1297ad721720abf2",
+      "md5": "4428c6381ad167d82d3a2252dabf0c46"
     },
     "core/scripts/warm_audio_cache.py": {
       "size": 1086,
@@ -10474,11 +11125,11 @@
       "md5": "5b01fbe0e3b16613175e2a83d6069cbe"
     },
     "core/telemetry/analytics.py": {
-      "size": 6167,
-      "mtime_ns": 1796103816490089100,
-      "mtime": "2026-12-01T05:43:36Z",
-      "sha256": "e2fe2279188cf923a6765536b25382c96c455f496cd88e0757b9c134bb392767",
-      "md5": "42102a466489648da0db175c149cd7d0"
+      "size": 6084,
+      "mtime_ns": 1797223482403403000,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "339be2ae16678dd6400490d8b498b5a3cc68c73f293117da756810b1b1625541",
+      "md5": "d6f560943c2edb623a0e9797a0efe028"
     },
     "core/telemetry/latency_tracker.py": {
       "size": 5676,
@@ -10495,18 +11146,25 @@
       "md5": "e44903aa49399dc1e583b1efd2777d48"
     },
     "core/telemetry/session_logger.py": {
-      "size": 3651,
-      "mtime_ns": 1796103823988993400,
-      "mtime": "2026-12-01T05:43:43Z",
-      "sha256": "0638df7ed62e1b7b95abd2b2e65bc39f4bf44954ec622b36b996b0ed5ef24fad",
-      "md5": "b27747dd695f8b7f6fc93b6c99fed42d"
+      "size": 7194,
+      "mtime_ns": 1797223482407915100,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "0f1f671e4ece7a5359953b0dbdd24c6ebc6cf0f5a2bae3488454170b0817e18f",
+      "md5": "fb361d26253f44128fd2bbd72fef640b"
+    },
+    "core/tools/VBCABLE_Driver_Pack46.zip": {
+      "size": 1324680,
+      "mtime_ns": 1797223482418996000,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "bc44e8974191a5a2427d6c979e2dab08dbb09925f3f435dfa2f0ba3e45b6eb90",
+      "md5": "d37c8625fb8a14c4496ff2a21a669819"
     },
     "core/tools/__init__.py": {
-      "size": 342,
-      "mtime_ns": 1796103823990989000,
-      "mtime": "2026-12-01T05:43:43Z",
-      "sha256": "3d215856cee1a7f140f02e7e97490d15cb7f123117be22ab349fc2d19bca2f6f",
-      "md5": "b3aae2889d0046429ce1322f096874b1"
+      "size": 202,
+      "mtime_ns": 1797223482421532900,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "24d4ba8c72e35fdcb6a8988fdcccb87f804f82c8052c2cc82fc3fb41f90b51ca",
+      "md5": "7e2241eac7a00abf906e8f6ab60f46b7"
     },
     "core/tools/__pycache__/__init__.cpython-312.pyc": {
       "size": 468,
@@ -10565,25 +11223,18 @@
       "md5": "ed559d7fb4c04039e21942f79e7f1d22"
     },
     "core/tools/avatar_tools.py": {
-      "size": 1874,
-      "mtime_ns": 1796103823988993400,
-      "mtime": "2026-12-01T05:43:43Z",
-      "sha256": "14402e39612a75c76bc0ede49e0d6c444d73e74aefc1c1f1df7e2dfcc73924d1",
-      "md5": "de534e564426ae06b79871067c7477b3"
+      "size": 2213,
+      "mtime_ns": 1797223482424540700,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "0693b6343f1edbb67dad4c69a2c693c23bbb9f9c2d967cd3d0d95b7930527a14",
+      "md5": "9db3386f91b5a9ea61ca1cc097b0bf3f"
     },
     "core/tools/external_tools.py": {
-      "size": 6281,
-      "mtime_ns": 1796271487118968600,
-      "mtime": "2026-12-03T04:18:07Z",
-      "sha256": "9cd1f135ab6e1b2326c06bec46c6114f3ab5cca20393ebf4a1c1c6fec5779493",
-      "md5": "bdd5d6bf28d7ccc5c1cadf69d2137dec"
-    },
-    "core/tools/faq_tools.py": {
-      "size": 1821,
-      "mtime_ns": 1796367151978840200,
-      "mtime": "2026-12-04T06:52:31Z",
-      "sha256": "d754de8063170d6fc57fd7e0e3757c8e8c526816404da6911f2592d3662de5d9",
-      "md5": "fcdc24b19b43403eedc3f580c7a50e6d"
+      "size": 4421,
+      "mtime_ns": 1797223482427546200,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "8f8145fd20b503faa19c6684c97e854f0b641db101903b2c166c55eb30f6ef0d",
+      "md5": "e7f9ba51952a76b1a9d4177a8f78e05d"
     },
     "core/tools/kuji_importer.py": {
       "size": 7315,
@@ -10592,47 +11243,341 @@
       "sha256": "926ad67d05fcf381bff16b3f89c1b6eb70fbbeb64bda4f0cfcc2084cf7648690",
       "md5": "f1bea9d70f3ca78d3187b85623ac8e97"
     },
-    "core/tools/obs_tools.py": {
-      "size": 2631,
-      "mtime_ns": 1796103823990989000,
-      "mtime": "2026-12-01T05:43:43Z",
-      "sha256": "ac61f270ad6b9c8d85f4f6a4acecf1da135c7c9651c16eccf519b07372b8f6db",
-      "md5": "a665b7de966f6e6c0e5194bf768bc579"
+    "core/tools/setup_all.py": {
+      "size": 6012,
+      "mtime_ns": 1797223482430546200,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "1c314e51abdc5e3b6da27d2e1d2a33ebc92504ca485e40de8ca1c86043c3dac2",
+      "md5": "dbfaf07725942dc17ba88e86de686d26"
     },
-    "core/tools/product_tools.py": {
-      "size": 3304,
-      "mtime_ns": 1796103823990989000,
-      "mtime": "2026-12-01T05:43:43Z",
-      "sha256": "c6f1de90606bc5c73662769f5de3006cd1106dd1b1483838212732dfa94a523e",
-      "md5": "7640809eee37763d98fc9995c88ca147"
+    "core/tools/vilulu-bridge/AGENTS.md": {
+      "size": 2214,
+      "mtime_ns": 1797223482437051100,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "8ea7b90121ee7742cbacecb17d19d291aa5b8a534e4a853fd43229d878153578",
+      "md5": "ab3cabf28fbb224c85b08d577414edd1"
     },
-    "dashboard/__pycache__/dashboard.cpython-313.pyc": {
-      "size": 29935,
-      "mtime_ns": 1796296082045931900,
-      "mtime": "2026-12-03T11:08:02Z",
-      "sha256": "e43c50508e69833b9adb654f4f1f5e4580cf5191a2b9055512f25ccbd97eb7e0",
-      "md5": "d671e66ecfc8f0527554810e0f5873d7"
+    "core/tools/vilulu-bridge/README.md": {
+      "size": 4274,
+      "mtime_ns": 1797223482439569800,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "2ce66125a7afe574bb518f323a80b572472873a6ede1b1a305b72bd47b546fbc",
+      "md5": "9133de1a4cd26a38d9957a7fff5b5140"
     },
-    "dashboard/app.slint": {
-      "size": 9569,
-      "mtime_ns": 1796295592706639400,
-      "mtime": "2026-12-03T10:59:52Z",
-      "sha256": "e6eb5b2c4d3613c79b12743ca684a086ad7c068a85087b27dda8b4540a74d848",
-      "md5": "455e29357f8016d5f7776407f348ea38"
+    "core/tools/vilulu-bridge/background/background.js": {
+      "size": 30179,
+      "mtime_ns": 1797223482444077500,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "0a38de0f4d246a8954dab5e8e01195b96f615942024c12e6d24627d1c32f1fd8",
+      "md5": "059d367e353544974e9a92460d719190"
     },
-    "dashboard/dashboard.py": {
-      "size": 20592,
-      "mtime_ns": 1796296073676242100,
-      "mtime": "2026-12-03T11:07:53Z",
-      "sha256": "fe8978349056816b597bd2731c623e67ad3ae4db189250fb9404493d501d6864",
-      "md5": "782429e3a2909485ec9728f70e28a8ba"
+    "core/tools/vilulu-bridge/background/ws_client.js": {
+      "size": 6062,
+      "mtime_ns": 1797223482451583700,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "25f5577a2feca4a3c59d71c11f3f2bf497016dd522ad43b0b4d6fd7211e3538f",
+      "md5": "eb42d646e5beb1de578bf81c9593a0ba"
+    },
+    "core/tools/vilulu-bridge/content_scripts/adapters/base_adapter.js": {
+      "size": 15674,
+      "mtime_ns": 1797223482455590100,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "be7406d886308380358115e72f5362848d097c8960c3c291262e8c3e60d86468",
+      "md5": "aa6102d2e585ad115b8e813c18c1503f"
+    },
+    "core/tools/vilulu-bridge/content_scripts/adapters/chatgpt.js": {
+      "size": 11613,
+      "mtime_ns": 1797223482461591400,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "ec5a9cd2cf3448d0cadd9b1141e955a39459dcbb18721e353035f7e96d6e1706",
+      "md5": "2f50b583b92f5031c5f54bfad70f83dd"
+    },
+    "core/tools/vilulu-bridge/content_scripts/adapters/claude.js": {
+      "size": 1310,
+      "mtime_ns": 1797223482467090100,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "c4a1d41076c21a37ef987030e63d839ce452407ec5adf2bd60ff5bbc4b832274",
+      "md5": "a6a634760f366e096663c00f1726495e"
+    },
+    "core/tools/vilulu-bridge/content_scripts/adapters/deepseek.js": {
+      "size": 8255,
+      "mtime_ns": 1797223482471098200,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "5feae44f23eae2695c7937d3a177389abb763b040758e2983c9110cfdbc3c027",
+      "md5": "736dd6984584cc3bdae005b65120c028"
+    },
+    "core/tools/vilulu-bridge/content_scripts/adapters/gemini.js": {
+      "size": 6291,
+      "mtime_ns": 1797223482475093900,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "db815d0d4647289237e177c8f56228f83fb6eb86649b54439fc3ded6d779865e",
+      "md5": "93485c061b8877970025a345d185468d"
+    },
+    "core/tools/vilulu-bridge/content_scripts/adapters/grok.js": {
+      "size": 2512,
+      "mtime_ns": 1797223482480600600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "52f8c5ea689827defe4bc5f8a72b1fd39fef7494650153d1f2b00a94fdb98a9d",
+      "md5": "46cd9b2fedf60c719ddd1a2547be6336"
+    },
+    "core/tools/vilulu-bridge/content_scripts/adapters/kimi.js": {
+      "size": 3201,
+      "mtime_ns": 1797223482487127900,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "89724bc050b3bb0feb344a606ff99622660b12c524a53d22e560eff87f0a1297",
+      "md5": "ba9479f31ffe257108b6265a2227158d"
+    },
+    "core/tools/vilulu-bridge/content_scripts/adapters/qwen.js": {
+      "size": 2033,
+      "mtime_ns": 1797223482493127600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "96912fa1d61218288f3eacf2515b0821ef6749f80a01e75c7d6edd470d8777d9",
+      "md5": "4b76cba1e73724cda517311dcced4baa"
+    },
+    "core/tools/vilulu-bridge/content_scripts/adapters/zai.js": {
+      "size": 1715,
+      "mtime_ns": 1797223482498640400,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "cbd69d2ef55c290fe7bba1b1775b0716e31697645cf33ed01d80c48013ac2a53",
+      "md5": "6da28b2e7b909c55c76615a4a9f3a7e9"
+    },
+    "core/tools/vilulu-bridge/content_scripts/core_bridge.js": {
+      "size": 16408,
+      "mtime_ns": 1797223482502640900,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "68f3b4872480d8f867dc013a3f30758a05b141498e82cb128edeb5d1e8ccf9ee",
+      "md5": "aa0ad054906f76a1f2f8cceb5ee6154d"
+    },
+    "core/tools/vilulu-bridge/content_scripts/mcp_parser.js": {
+      "size": 12530,
+      "mtime_ns": 1797223482512675200,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "7aedb840a469ef35f5e5593cbb17a650606f892a409faf886454b58b6c9602e7",
+      "md5": "d219215888b0d26b40b46f2baa208a39"
+    },
+    "core/tools/vilulu-bridge/content_scripts/prompt_builder.js": {
+      "size": 5084,
+      "mtime_ns": 1797223482519691300,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "2c1078961615761761682a9197eedbdc42c51cefc0dbb19072d11146f70eaddc",
+      "md5": "94574aab8f7e06892b3ba6b505946d1f"
+    },
+    "core/tools/vilulu-bridge/content_scripts/tool_catalog.js": {
+      "size": 11497,
+      "mtime_ns": 1797223482524697000,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "627094cfcf6b68c49024d2ac03bb540322b27ce4fb825bb95342058bd14dc527",
+      "md5": "cfaac87cc7f86ba443375e3c8f80a8ca"
+    },
+    "core/tools/vilulu-bridge/content_scripts/utils.js": {
+      "size": 14398,
+      "mtime_ns": 1797223482533204500,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "edc7dc1997881c537c5064448c7927a4547556e93c68d127ae8f05612405db36",
+      "md5": "740485fc60d6e59a29e0ef01b96fd56f"
+    },
+    "core/tools/vilulu-bridge/icons/icon128.png": {
+      "size": 33073,
+      "mtime_ns": 1797223482538709000,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "124cbdd7aa10c0efd8c02f62246faf580513129c5274bfb5138e72043ff77444",
+      "md5": "f0505fe081ace5987f784c691d0a9b75"
+    },
+    "core/tools/vilulu-bridge/icons/icon16.png": {
+      "size": 766,
+      "mtime_ns": 1797223482539716600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "8267c18466d08f47ab53f35640bfe8f499a7196a55b7cdafa8d29df5567290a4",
+      "md5": "4ede0a7c7e98b3fe685c6c16b94aebef"
+    },
+    "core/tools/vilulu-bridge/icons/icon48.png": {
+      "size": 5372,
+      "mtime_ns": 1797223482540715400,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "f87151a1fea20d4902acdfb72a99e037710f295d779450bb2dddb5049ce79726",
+      "md5": "7c376672b86b4120a86c374a5fd9ed15"
+    },
+    "core/tools/vilulu-bridge/manifest.json": {
+      "size": 5286,
+      "mtime_ns": 1797223482542718600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "6be943f0b1b428dfa6aaed55fc4eae4956275f0141777e1e1b11971a6bb000f8",
+      "md5": "b0ca409335464d095b1b8a0e8e4f26da"
+    },
+    "core/tools/vilulu-bridge/package.json": {
+      "size": 202,
+      "mtime_ns": 1797223482546238500,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "2224821d40b63d4c85007cd24b8bbfe68dddd2f077b60dc5b8313d1c37bc1a1b",
+      "md5": "15e0854e8b13db994301654e1d3b4031"
+    },
+    "core/tools/vilulu-bridge/popup/popup.css": {
+      "size": 17381,
+      "mtime_ns": 1797223482550236700,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "1ec778de503832eba4db70d25056495b7ca692e6cb407d5db4e50c96b7f0b857",
+      "md5": "fbd9f5984d95fc2a1cdf8fd49afae26e"
+    },
+    "core/tools/vilulu-bridge/popup/popup.html": {
+      "size": 10218,
+      "mtime_ns": 1797223482555233600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "0514254ffb2453990a27f440537120409ffacdeaf3ca2eeb8b20928f4a9a001f",
+      "md5": "d328071f2bae39b36c99cf85e7a9d833"
+    },
+    "core/tools/vilulu-bridge/popup/popup.js": {
+      "size": 21485,
+      "mtime_ns": 1797223482563744300,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "ec2edb2a08a0869e47c6ef4273de78d7d639b520933f6d5b5e57c55039994525",
+      "md5": "20f9b0d52e222a904401826b8c75da5d"
+    },
+    "core/tools/vilulu-bridge/server/.paused": {
+      "size": 28,
+      "mtime_ns": 1797226305618002100,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "c0d63eca2786e7c2d26315ee11436c7022178aa8168a06892bf18aadf067aad8",
+      "md5": "d1d9034b1c43a9a91299dc8683a50e4c"
+    },
+    "core/tools/vilulu-bridge/server/bridge.cmd": {
+      "size": 4531,
+      "mtime_ns": 1797223482574268200,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "f8064f0f71e6c680ce3e53fe836c7ab1183949aa471b6b3842ab2c49bbf465a2",
+      "md5": "709a132f5b9a3a58b6c40b63ab3cd92d"
+    },
+    "core/tools/vilulu-bridge/server/bridge.log": {
+      "size": 13281,
+      "mtime_ns": 1797226305619512600,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "c498517829587b1db5aa48293681b6ee4c40f9930ad9bf4a9525986280bc1c13",
+      "md5": "9c81a73230b17a2e9ec697fc40637aca"
+    },
+    "core/tools/vilulu-bridge/server/bridge_status.cmd": {
+      "size": 88,
+      "mtime_ns": 1797223482607311000,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "93f6f82f6e05d37bcc51c543ba912e5f1a85c5725f1e7538f77ec0c7f25cbd18",
+      "md5": "e55a36e7adf03a7191f537b0efbb9f05"
+    },
+    "core/tools/vilulu-bridge/server/dev_supervisor.py": {
+      "size": 843,
+      "mtime_ns": 1797223482618325900,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "9242a64b40df43a8f40044e0f10d279b1aa3d9cc6857d2dff3898021d8717cb6",
+      "md5": "540dc137291ae26c012be2ca273e7766"
+    },
+    "core/tools/vilulu-bridge/server/examples/demo_mcp_server.py": {
+      "size": 5825,
+      "mtime_ns": 1797223482623835000,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "907171f83a382dfb45236f9086279d5d010682dd71fc53a7b1bebe4e07e60da6",
+      "md5": "028867ffe6ae0bd3914396a82bd29707"
+    },
+    "core/tools/vilulu-bridge/server/install.cmd": {
+      "size": 427,
+      "mtime_ns": 1797223482628835200,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "b7dba67d80a4693db3f56f95b95204d5a259ce5b30dd3276d7333c3f29716a61",
+      "md5": "3875a64f8b47510dcf36e6072d002cd9"
+    },
+    "core/tools/vilulu-bridge/server/install_service.py": {
+      "size": 9910,
+      "mtime_ns": 1797223482638371300,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "031e88f864d7910a30cecb002023ff59fdf374c4fe85a64439b7cbd65654b9d4",
+      "md5": "ab87cf67277fca5ad8ccc4d17f06df26"
+    },
+    "core/tools/vilulu-bridge/server/loop.log": {
+      "size": 1539,
+      "mtime_ns": 1797226305623609100,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "70091056f600aeec3018b9525b34175f2ed8506a3a02e6cc1467f35f4ca52358",
+      "md5": "a27e34b921830dba37bb0b2ca493f680"
+    },
+    "core/tools/vilulu-bridge/server/requirements.txt": {
+      "size": 18,
+      "mtime_ns": 1797223482643898400,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "d108e6ee816a376cd813e1c36d7735021c9bfb93c52e5c3dedee8a94fd1df871",
+      "md5": "9f774771639c8957bed1f08930f6a1ef"
+    },
+    "core/tools/vilulu-bridge/server/restart_bridge.cmd": {
+      "size": 217,
+      "mtime_ns": 1797223482645898400,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "aa1330c80316e5074eeccfcc59825ba6a343ba0592e77238ed26989aecb75852",
+      "md5": "5c95907bd6b1190a9eff80957eac2374"
+    },
+    "core/tools/vilulu-bridge/server/run_out.txt": {
+      "size": 0,
+      "mtime_ns": 1797223482654403100,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "core/tools/vilulu-bridge/server/servers.example.json": {
+      "size": 177,
+      "mtime_ns": 1797223482654403100,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "682341fb92e6d68e0cb45ab8fd6447362b0898530f419c6860e2db5ffdb62a4e",
+      "md5": "5f55f07edd1dc568b9dfdb21fe201c00"
+    },
+    "core/tools/vilulu-bridge/server/servers.json": {
+      "size": 52,
+      "mtime_ns": 1797226305624621600,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "a005f7bd2bb134581924113393e562c6674a5640ef0c263311853b971f2aa958",
+      "md5": "1ba715f8ac56335517e06190cb22342a"
+    },
+    "core/tools/vilulu-bridge/server/vilulu_bridge.py": {
+      "size": 40311,
+      "mtime_ns": 1797223482657403200,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "7200ab41c6dfe5fbc552bdb256de9a2296b5aa79f293cd684d754d9cde44315a",
+      "md5": "dc0f69bad5ef280e5371cd9f0fb68b9e"
+    },
+    "core/tools/vilulu-bridge/server/vilulu_launcher.pyw": {
+      "size": 15294,
+      "mtime_ns": 1797223482663904700,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "1a8c13aef9b92fb0360da055db8110b804a03933af00c13eeb3a1d1db36a515c",
+      "md5": "1b51982fe7116e794ec286846a97c3a8"
+    },
+    "core/tools/vilulu-bridge/shared/constants.js": {
+      "size": 1679,
+      "mtime_ns": 1797223482668913500,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "dd6ce33f61859992e4a8643b80f6e0aac4e11c61534270f0f51107e9d448c3f9",
+      "md5": "a82e84da562201b5b5da0eac170a239c"
+    },
+    "core/tools/vilulu-bridge/shared/i18n.js": {
+      "size": 42274,
+      "mtime_ns": 1797223482673906900,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "a63a716eafbf8568982d8df89a11b2e40f8ad41f50144e6f4f8599f5a4057285",
+      "md5": "a88b0087d6e464ca7551c9e97a155378"
     },
     "data/admin.db": {
-      "size": 24576,
-      "mtime_ns": 1796367151978840200,
-      "mtime": "2026-12-04T06:52:31Z",
-      "sha256": "6f837ab716e066a28709d7b989b6ade9bb6e69344461b974f99252e1f99777b6",
-      "md5": "df8bcceefaad3e8e2f3a6923ec692b5a"
+      "size": 925696,
+      "mtime_ns": 1797223482686916700,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "346ab9aa00662640c98f80cb42225258e16fab822401dc040ce1a20105a213a4",
+      "md5": "806b8baa2bdcad15e1eae62bc8788d02"
+    },
+    "data/admin.db-shm": {
+      "size": 32768,
+      "mtime_ns": 1797226890593494100,
+      "mtime": "2026-12-14T05:41:30Z",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "md5": "b7c14ec6110fa820ca6b65f5aec85911"
+    },
+    "data/admin.db-wal": {
+      "size": 0,
+      "mtime_ns": 1797226890591993600,
+      "mtime": "2026-12-14T05:41:30Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/audio_cache/faq_FAQ-001.pcm": {
       "size": 499712,
@@ -10676,40 +11621,19 @@
       "sha256": "23fce21bd2cbce30402b7f53b9088208f26647a90ef9637609ce01cc74474b65",
       "md5": "f4252471e7fecb93437403d8c2407910"
     },
-    "data/audio_cache/manifest.json": {
-      "size": 1668,
-      "mtime_ns": 1796292591537570500,
-      "mtime": "2026-12-03T10:09:51Z",
-      "sha256": "34f72d13a7015cc4bba9f8019e86974a1bcb18f8bd5f751f2e4c79774309f6a9",
-      "md5": "08cce076491fa24d31745970c3506744"
-    },
-    "data/catalog/faq.json": {
-      "size": 2065,
-      "mtime_ns": 1796023206280026200,
-      "mtime": "2026-11-30T07:20:06Z",
-      "sha256": "15a609f96c95b53d798d81d9d6b41e5d3b4b472bfabdb1f8f3098af6d641d0cd",
-      "md5": "7ea77cec684e91daa6ccaded02c42a0d"
-    },
-    "data/catalog/products.json": {
-      "size": 24876,
-      "mtime_ns": 1796038581150541800,
-      "mtime": "2026-11-30T11:36:21Z",
-      "sha256": "f70724c730f8c1d2c5fbda3bb5358e9cb65fcba334e81d42caff1307370d37c9",
-      "md5": "c12e40c0be792a38dae0cb11f0f15d79"
-    },
     "data/instructions/tools_guide.txt": {
       "size": 2055,
-      "mtime_ns": 1796367151979839000,
-      "mtime": "2026-12-04T06:52:31Z",
+      "mtime_ns": 1797226473557853500,
+      "mtime": "2026-12-14T05:34:33Z",
       "sha256": "4c2d84b1936c7ca096e2e6a8d1978268b2a1aea1d8b79efd69c8e64a70e5a54e",
       "md5": "e81a45a0e94ca716e7f352bfb23fdd70"
     },
     "data/logs/cloudflared.log": {
-      "size": 317536,
-      "mtime_ns": 1796904076815587000,
-      "mtime": "2026-12-10T12:01:16Z",
-      "sha256": "9617aefe8c48eb23807623b7980db26495658af1b07bac70b368125d8deff7bd",
-      "md5": "442b9bf2cbb462ad059abb13e5ee4e1c"
+      "size": 318620,
+      "mtime_ns": 1797223482692916700,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "c419d9238a475351ea5d36bb1940b7090f7d23720d558557f98c3c3f4bcbad8f",
+      "md5": "aeb43f456a214cddc2a4f46b31cb2c59"
     },
     "data/logs/fish_speech.log": {
       "size": 286958,
@@ -10718,1013 +11642,19 @@
       "sha256": "680886a4fc943c05f279496ad89a722161602c79c22d1dcd65cc8c904bf21609",
       "md5": "98726e991cf5037755b3a560b54ca4c5"
     },
-    "data/logs/latency_telemetry.jsonl": {
-      "size": 166645,
-      "mtime_ns": 1796905505472708600,
-      "mtime": "2026-12-10T12:25:05Z",
-      "sha256": "2515ff53ff2c583536f517c1e8bb9ef8088cce5d8cc4a098a045f072e07e711a",
-      "md5": "8ab04d15fc76daf322c5f408c3c1b028"
-    },
-    "data/logs/moderation_audit.jsonl": {
-      "size": 3723,
-      "mtime_ns": 1796201150501665100,
-      "mtime": "2026-12-02T08:45:50Z",
-      "sha256": "6a10391d826d99e043cdcb7ac1488a501fb7c04089ae327afec903c202a2b8fb",
-      "md5": "3db30cbc2bf109359c2a12c8a6bc5b4f"
-    },
-    "data/logs/session_interactions.jsonl": {
-      "size": 386625,
-      "mtime_ns": 1796905505486058600,
-      "mtime": "2026-12-10T12:25:05Z",
-      "sha256": "1aa0d6f0772bb811f96b7f5c26f3edb4c5a640637120577542261b140ba48a15",
-      "md5": "fce515e3dc071b4fb0a50aab5a4f3cb9"
-    },
-    "data/logs/sessions/session_20261130_170920/conversation.json": {
-      "size": 2975,
-      "mtime_ns": 1796033409831639800,
-      "mtime": "2026-11-30T10:10:09Z",
-      "sha256": "2bc83658c58f4030ba2268baabc99602d85d4d7e5e041662cdcc2b6d9383c195",
-      "md5": "218c6d6c956ce59fbffd7731072b703f"
-    },
-    "data/logs/sessions/session_20261130_171312/conversation.json": {
-      "size": 3136,
-      "mtime_ns": 1796033636239550900,
-      "mtime": "2026-11-30T10:13:56Z",
-      "sha256": "ad59919dcc4bf13be2b85f3958f8c70c975427fa8f600dbc5036c6fe4bb514fe",
-      "md5": "8dac8a044bd5443ea2f16cca77cffe52"
-    },
-    "data/logs/sessions/session_20261130_171510/conversation.json": {
-      "size": 2984,
-      "mtime_ns": 1796033758355183800,
-      "mtime": "2026-11-30T10:15:58Z",
-      "sha256": "306762972e65a940ac9f11fdf8775cf90762e10677620a0747c282137462ecce",
-      "md5": "e9482c9b15632e9b087169c92f2238de"
-    },
-    "data/logs/sessions/session_20261130_172649/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796034409293167600,
-      "mtime": "2026-11-30T10:26:49Z",
-      "sha256": "8aec82932496fe14e0b76c332b593c676119ea437aa1c80f622c75330f309e96",
-      "md5": "653d6f19d357a155fe44f93f0d0a7529"
-    },
-    "data/logs/sessions/session_20261130_174359/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796035439862949300,
-      "mtime": "2026-11-30T10:43:59Z",
-      "sha256": "bd2edc28165e396be2293446611c5fc3462550ea686b3b4f925fbcc8c8d7a23e",
-      "md5": "b7703b249543b19a3842fb2c6a23c20b"
-    },
-    "data/logs/sessions/session_20261130_180313/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796036593544980300,
-      "mtime": "2026-11-30T11:03:13Z",
-      "sha256": "f02ec4bc45ecdc8bbb7c107976157c4a7330dccf70a424683a3f0e9e4021e3ab",
-      "md5": "ec58fb34b8446832da946a06b359cfcf"
-    },
-    "data/logs/sessions/session_20261130_180721/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796036841295152600,
-      "mtime": "2026-11-30T11:07:21Z",
-      "sha256": "5d45b5f7602fed0a38a6e298925ace7c1de99325e1782593838c26fd7e0c5336",
-      "md5": "aeb4af1d157e2be584f61f275d38d4cd"
-    },
-    "data/logs/sessions/session_20261130_180756/conversation.json": {
-      "size": 24606,
-      "mtime_ns": 1796037351566594300,
-      "mtime": "2026-11-30T11:15:51Z",
-      "sha256": "d43ba0df0b080edec8d30abf1f077153f993f0a1b94894f1608a4f9f800410fb",
-      "md5": "946d9aabc48c2ab761213f3d24ed5c60"
-    },
-    "data/logs/sessions/session_20261130_181612/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796037372880660000,
-      "mtime": "2026-11-30T11:16:12Z",
-      "sha256": "d682106a85decb34a8851b40ba62f6e4e6d5a629369b732f8cdd72c52fb692b4",
-      "md5": "b066eca8464aa82f2b46db89066a2387"
-    },
-    "data/logs/sessions/session_20261130_182609/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796037969186814600,
-      "mtime": "2026-11-30T11:26:09Z",
-      "sha256": "bef7f72c677465f30aa22b6e03d60a7abb0f462238ae02f9687a6a3844ea0496",
-      "md5": "5a07d2e39a26833ed8fcd953414db6a0"
-    },
-    "data/logs/sessions/session_20261130_183211/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796038331687295300,
-      "mtime": "2026-11-30T11:32:11Z",
-      "sha256": "884439d8e129abcfc267db6237391a0f194e4d117ce40c0918d1d495f6d56676",
-      "md5": "27ed30ea888b8dfb7bcec337aacb563a"
-    },
-    "data/logs/sessions/session_20261130_183804/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796038684990724500,
-      "mtime": "2026-11-30T11:38:04Z",
-      "sha256": "c1ed1a7f538886d43ec2c616ae2e61d8418f35667bcce7295a38653c3f144595",
-      "md5": "14cbee75f45977d514b86eebfc2934b2"
-    },
-    "data/logs/sessions/session_20261130_183927/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796038767989050300,
-      "mtime": "2026-11-30T11:39:27Z",
-      "sha256": "0e37988e3ac87b7838b7b270bb2b66ddbac65299c49fb0588e13b1ca0022a216",
-      "md5": "1dd386d1d8aa0b4e4366b900be8f7a92"
-    },
-    "data/logs/sessions/session_20261130_184340/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796039020582634100,
-      "mtime": "2026-11-30T11:43:40Z",
-      "sha256": "2e7ed3d2a75fe90f9b088646bc3635ebe5ac20d009eecb06585f8ec9f090dba2",
-      "md5": "57653f28696a8034b2b665abdacf741e"
-    },
-    "data/logs/sessions/session_20261130_184451/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796039091932104300,
-      "mtime": "2026-11-30T11:44:51Z",
-      "sha256": "4544098ca4b15730d192dc2652bc32af1d121a3e70317169f3658a8b758695aa",
-      "md5": "6a6c312a4bdc2cb7b6082477a0ded201"
-    },
-    "data/logs/sessions/session_20261130_184711/conversation.json": {
-      "size": 8059,
-      "mtime_ns": 1796039507263978600,
-      "mtime": "2026-11-30T11:51:47Z",
-      "sha256": "8fabfd19e03883b674e8bb418b3ca00ca01f1c743692a867a10a79cbb4790aaf",
-      "md5": "a9f2106ad8792450e28d522d2ff2dfd7"
-    },
-    "data/logs/sessions/session_20261130_184711/decisions.jsonl": {
-      "size": 186,
-      "mtime_ns": 1796039371517981000,
-      "mtime": "2026-11-30T11:49:31Z",
-      "sha256": "fb8439e2186914ae2520db5bd432558fcfed1ec0d5e14fcf229dfa462516dcfd",
-      "md5": "396324e3c954ee364e1cdc0f0edfbe94"
-    },
-    "data/logs/sessions/session_20261130_193857/conversation.json": {
-      "size": 15867,
-      "mtime_ns": 1796042574274559800,
-      "mtime": "2026-11-30T12:42:54Z",
-      "sha256": "46f991d26fe511e2dce32f890490921d74783ff29d017bb98acec900d72c0e7d",
-      "md5": "f8f33188130cfa1c736813faa64c9e04"
-    },
-    "data/logs/sessions/session_20261130_193857/decisions.jsonl": {
-      "size": 175,
-      "mtime_ns": 1796042361770109800,
-      "mtime": "2026-11-30T12:39:21Z",
-      "sha256": "7b9cb31a1e00d26b6153fb4bdaad23dc2181b8d0f0241c66998084ba4facb850",
-      "md5": "3e39d52ad380fcf4852378d8f9380e34"
-    },
-    "data/logs/sessions/session_20261130_194306/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796042586459811100,
-      "mtime": "2026-11-30T12:43:06Z",
-      "sha256": "d0fd7cbed149ef7d4efec3110f45ed6163b13f3362a7c6bb554ba073181fd613",
-      "md5": "e13027f078dcfc80ba5c710de5ee523e"
-    },
-    "data/logs/sessions/session_20261130_194544/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796042744778756600,
-      "mtime": "2026-11-30T12:45:44Z",
-      "sha256": "6934a64cfcef58c073322a7cd3a9a3f44826fed0f856c5b07c883704fdee6f7f",
-      "md5": "e892edc4ba1e70d2a9b047ee1769609a"
-    },
-    "data/logs/sessions/session_20261130_194632/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796042792472071700,
-      "mtime": "2026-11-30T12:46:32Z",
-      "sha256": "7a4ca5f5d4a06185158cae87cb05a4c7a966b57e6f9df99bd942a68d8da4d882",
-      "md5": "56b6cc922ac82c834f49dcc1f2ee6a39"
-    },
-    "data/logs/sessions/session_20261130_194837/conversation.json": {
-      "size": 3508,
-      "mtime_ns": 1796043114940428500,
-      "mtime": "2026-11-30T12:51:54Z",
-      "sha256": "ad8eba4f0368cc2995166878b2b42eec21a50b1fc834ca07d13175462763b74c",
-      "md5": "38bf9bced8afb030a1b16c892b77a789"
-    },
-    "data/logs/sessions/session_20261130_194837/decisions.jsonl": {
-      "size": 705,
-      "mtime_ns": 1796043110695816400,
-      "mtime": "2026-11-30T12:51:50Z",
-      "sha256": "88f2322b07a9a13d2b4c8e5a44f517209a437a6ffdde683d35ea663b7131167c",
-      "md5": "ac791b0fb7504cb7d59e214e6a3550d6"
-    },
-    "data/logs/sessions/session_20261130_200058/conversation.json": {
-      "size": 3936,
-      "mtime_ns": 1796043729153187700,
-      "mtime": "2026-11-30T13:02:09Z",
-      "sha256": "52c75cf650c5e72ae4c4dd4ee302fa87fd86c5c2c0e223abc92622dc9ac9d1fc",
-      "md5": "c6d858fa113e9c277c8c12ad4dd7b96c"
-    },
-    "data/logs/sessions/session_20261130_200724/conversation.json": {
-      "size": 1426,
-      "mtime_ns": 1796044065781850800,
-      "mtime": "2026-11-30T13:07:45Z",
-      "sha256": "aa620de844a8507b3a69326522252d654c70c04bd95354f257dd31ddbb043ebd",
-      "md5": "0e390a3492153503063b385753939292"
-    },
-    "data/logs/sessions/session_20261130_201037/conversation.json": {
-      "size": 10266,
-      "mtime_ns": 1796044524841885800,
-      "mtime": "2026-11-30T13:15:24Z",
-      "sha256": "70b8b014f04ea0691f0c8901ce66fc40908a2b4fe8376ec3973b0a5e8b13d5e9",
-      "md5": "27eaa2620f34aff6a2259ea6eddfdca2"
-    },
-    "data/logs/sessions/session_20261130_201713/conversation.json": {
-      "size": 32003,
-      "mtime_ns": 1796045211192641400,
-      "mtime": "2026-11-30T13:26:51Z",
-      "sha256": "61686e169ea444ae0ecfca2a8c12a6f49f0001866496ecd33c1c09d3ef60584f",
-      "md5": "f34f09e2ebf642824fb7dcf723a3ebfe"
-    },
-    "data/logs/sessions/session_20261130_201713/decisions.jsonl": {
-      "size": 1122,
-      "mtime_ns": 1796044836425102500,
-      "mtime": "2026-11-30T13:20:36Z",
-      "sha256": "aba67c27ea476d7eb43d8d9a1988c4634be343bb7f4ad8e0b497f31478c4b654",
-      "md5": "076a65013fb6bb73cc7cfe9bf916d1dd"
-    },
-    "data/logs/sessions/session_20261130_203405/conversation.json": {
-      "size": 21939,
-      "mtime_ns": 1796046088537959400,
-      "mtime": "2026-11-30T13:41:28Z",
-      "sha256": "cd0ac0f25da7acb8f85923302e8a8f5e4b9ad65e392e4d315a589cf66f8b870e",
-      "md5": "38c83d553a48e950f2f70e777ccdd693"
-    },
-    "data/logs/sessions/session_20261130_203405/decisions.jsonl": {
-      "size": 186,
-      "mtime_ns": 1796045657438550800,
-      "mtime": "2026-11-30T13:34:17Z",
-      "sha256": "64935656fbf0cdc13be6c325f3b7deaacf4d12f826ae8a5a1a4adb17f0b918cb",
-      "md5": "7c6e3790e70350c003c3c53f841bb469"
-    },
-    "data/logs/sessions/session_20261130_204002/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796046002382200600,
-      "mtime": "2026-11-30T13:40:02Z",
-      "sha256": "2a82ca02f359cf550f0d0aaff92dd8cb1f4085fc99c240d412f86f0dc86591eb",
-      "md5": "0f0bdf69d796957754800f05717e310b"
-    },
-    "data/logs/sessions/session_20261130_204139/conversation.json": {
-      "size": 20190,
-      "mtime_ns": 1796046580332707200,
-      "mtime": "2026-11-30T13:49:40Z",
-      "sha256": "b4f9c25bbb3734e7953dcee8f66500186b012a0bd2102cea76497d3901b75586",
-      "md5": "9d2fb234407a2fc70086d22d7f42398c"
-    },
-    "data/logs/sessions/session_20261130_204139/decisions.jsonl": {
-      "size": 2574,
-      "mtime_ns": 1796046471514662400,
-      "mtime": "2026-11-30T13:47:51Z",
-      "sha256": "b6af4a5977c871f2eded5a9fba0e657f8cd5f2fb22e62fa2d13faae3ae51ba05",
-      "md5": "bc99a09ad98433f780d50a8813c9d324"
-    },
-    "data/logs/sessions/session_20261201_124421/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796103861571734500,
-      "mtime": "2026-12-01T05:44:21Z",
-      "sha256": "8eea133e06e5b12c9c91d09e1034e2a627b9fd2b1fcf7b3ff4665be48f2e337c",
-      "md5": "b75d894113f18d4dd758dedada678e13"
-    },
-    "data/logs/sessions/session_20261201_124431/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796103871364970200,
-      "mtime": "2026-12-01T05:44:31Z",
-      "sha256": "cc6a8e041defbdb146fc53e0d1544bbfec4716d375058971d31f4e3dd0679f61",
-      "md5": "2dd1542aec41fde2eabc1931be88680a"
-    },
-    "data/logs/sessions/session_20261201_124439/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796103879895780000,
-      "mtime": "2026-12-01T05:44:39Z",
-      "sha256": "0c996823c12a951e885961b2e459fdff31454c3b3b9e38138d592cd584002329",
-      "md5": "2296eadbba44cae91cfe6e1ee32a1fcf"
-    },
-    "data/logs/sessions/session_20261201_124449/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796103889833243000,
-      "mtime": "2026-12-01T05:44:49Z",
-      "sha256": "dbf93680bf479fb4d81cf816132d75cad3d9da0ca14df917bdbf753ba3dc5caa",
-      "md5": "388cb37d3dd25f0f981bc95ea85d5c80"
-    },
-    "data/logs/sessions/session_20261201_124521/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796103921342008600,
-      "mtime": "2026-12-01T05:45:21Z",
-      "sha256": "91eca21141af134d8db3b5915f69a2613f925dbbf5bb961da67c152fd115e5c4",
-      "md5": "93f4e7409529cffe1bc54e7106ac4be9"
-    },
-    "data/logs/sessions/session_20261201_124547/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796103947828126900,
-      "mtime": "2026-12-01T05:45:47Z",
-      "sha256": "d22cb8947c4a6501934dffea7ae2b0f49c1fb996e6dd2ae771575b5e6bf50d43",
-      "md5": "73ee4c7391cbdfdae012dd6ef599a3f5"
-    },
-    "data/logs/sessions/session_20261201_124631/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796103991238391100,
-      "mtime": "2026-12-01T05:46:31Z",
-      "sha256": "0599d68cc2b330906b0716c39261053be149f3bba0c179d454285658a890e662",
-      "md5": "e9bff611f139fda2f0ed999581b66b9e"
-    },
-    "data/logs/sessions/session_20261201_130036/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796104836042312700,
-      "mtime": "2026-12-01T06:00:36Z",
-      "sha256": "31ac0b4ab4308458625c475c1d817d60073ebf5628296f329f0fe36819a26216",
-      "md5": "788a174ad6b8ceba270bd54f18f455ef"
-    },
-    "data/logs/sessions/session_20261201_130100/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796104860674054800,
-      "mtime": "2026-12-01T06:01:00Z",
-      "sha256": "7b8e662e1fd302c961e5e3f9a0cf45cde610da7d365b62c910dbcc8a75dce7ba",
-      "md5": "c980e26834f32a865e05b3b804d594be"
-    },
-    "data/logs/sessions/session_20261201_130110/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796104870777515800,
-      "mtime": "2026-12-01T06:01:10Z",
-      "sha256": "486766dcffd37bec32637f2a438f60b94477788ddd741c45de9b5a97b185b30a",
-      "md5": "6c1fcecd0a632f3cc5ed7f926ec51f09"
-    },
-    "data/logs/sessions/session_20261201_130116/conversation.json": {
-      "size": 17949,
-      "mtime_ns": 1796105268866606600,
-      "mtime": "2026-12-01T06:07:48Z",
-      "sha256": "cd26a5ef615f6d1482fe3937100c9da353e5f4907ba0c55124ca65ec2ed36cbe",
-      "md5": "3251d4271f8eaea65b32c2cdbc08b15f"
-    },
-    "data/logs/sessions/session_20261201_130116/decisions.jsonl": {
-      "size": 175,
-      "mtime_ns": 1796104944789293900,
-      "mtime": "2026-12-01T06:02:24Z",
-      "sha256": "4a77fe4c41fabcf1dfff21fb0015b645770c12405d809df8ec2ef409b93dd0b4",
-      "md5": "9825e51d581de6a41dd97f808ad5c592"
-    },
-    "data/logs/sessions/session_20261201_130819/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796105299612044300,
-      "mtime": "2026-12-01T06:08:19Z",
-      "sha256": "25cea90ee700e5579b2c7b4e70880ea23ea55b190bfe39e708f632fc3047b0cb",
-      "md5": "05e4f80fcf26a538093a94ca2e8b4db9"
-    },
-    "data/logs/sessions/session_20261201_130940/conversation.json": {
-      "size": 2100,
-      "mtime_ns": 1796105427577704300,
-      "mtime": "2026-12-01T06:10:27Z",
-      "sha256": "1e7441b7bf40dc82b701533b8927cf33a830ff664d64711d26e19c39461a57f5",
-      "md5": "276826dafcc9934f0326e1f500fe5be5"
-    },
-    "data/logs/sessions/session_20261201_131355/conversation.json": {
-      "size": 11617,
-      "mtime_ns": 1796105875023540400,
-      "mtime": "2026-12-01T06:17:55Z",
-      "sha256": "69a20c837e64e6202d9a23dd7cb29d0f906b9c588bd6c327db6cce63d0bde23b",
-      "md5": "463adabbd538a04999ba9c73f1be405e"
-    },
-    "data/logs/sessions/session_20261201_131355/decisions.jsonl": {
-      "size": 205,
-      "mtime_ns": 1796105766439688500,
-      "mtime": "2026-12-01T06:16:06Z",
-      "sha256": "8c0528340ae4a4d8584d14f28f5ae5c73dd7574e5a575bf9d805d58a7e0e6ad6",
-      "md5": "31527bf9ac9108c46a47831aa4e93554"
-    },
-    "data/logs/sessions/session_20261201_134736/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543551323900,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "fae865b99447c0536080a6282b92c2b179f9be5f314eb284fdc96ae07d7e5b5d",
-      "md5": "7401df98ff39a40c8e940a771b87376a"
-    },
-    "data/logs/sessions/session_20261201_135013/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543551323900,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "791143d30e1c817ff9d332de653c6f2331f723e0d19125c73f1af338624ef7c6",
-      "md5": "3b6445dee0f5cc87fff459d73dcf8475"
-    },
-    "data/logs/sessions/session_20261201_135251/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543551323900,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "cef4c2152ac06e10c5308825abfcf6a907318889bce305fa5528bf9a182daa15",
-      "md5": "6fc4aae143bfd1429f395e3ea2b9870d"
-    },
-    "data/logs/sessions/session_20261201_135330/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543551323900,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "622d28bfbb44f7878662ca03e2cfa05c87bc5785f35f403406ea24dae5ce5f86",
-      "md5": "8e8f3be7267ad8d4a9e3dd249f7d7a56"
-    },
-    "data/logs/sessions/session_20261201_135619/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543551323900,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "532891c08c41d4a29a052b04d3d2aea616b2f85880090132f288c4bacf4aecea",
-      "md5": "439e1ad70f56b47aefca6fcf4afeaa5e"
-    },
-    "data/logs/sessions/session_20261201_135648/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543551323900,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "ebe1b0adaede8e6d830ece364929a5fd26f5aa8dd1eb717db78f1f9186550485",
-      "md5": "da656b2523e2d1c8fa4fa28fe72a664d"
-    },
-    "data/logs/sessions/session_20261201_144758/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543558513600,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "e4325d234bc63ff7d26ed045beddbaeabae094bbcab2b6092401ec47fcadc418",
-      "md5": "f20819a7489074220051a6dd7d8623e8"
-    },
-    "data/logs/sessions/session_20261201_145236/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543559540000,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "419e2a1e24e9bab9c32c567af1ab220d6b1aa0c37618073e5899dd4cc8b326fb",
-      "md5": "f05e5ec3bd0d31e48a8d7ed98c2847e3"
-    },
-    "data/logs/sessions/session_20261201_150132/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543559540000,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "57c2c250f11c5980707092dbb7b7d10f6d82ca7c86c704c1aca072b62aa63adf",
-      "md5": "3c65a0f051d7acb7b5d8752ececfea2d"
-    },
-    "data/logs/sessions/session_20261201_150132/decisions.jsonl": {
-      "size": 175,
-      "mtime_ns": 1796115543560687300,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "8d5b4202de55321056c9833104b5f5dd63d80a7e666ae19376957e673849894b",
-      "md5": "4ec586e8fb685d3418e9c0be11040224"
-    },
-    "data/logs/sessions/session_20261201_150227/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543560687300,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "9cc921bfea310a69f0a59ac6e67628bc3eb31c6cbb9993aee49829fc118db7bd",
-      "md5": "bd79ceb3765de77705149b61ff23281c"
-    },
-    "data/logs/sessions/session_20261201_150227/decisions.jsonl": {
-      "size": 175,
-      "mtime_ns": 1796115543560687300,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "e39dc73be19528922328052e383206386bba677896e2bfd09454cefc4b922d59",
-      "md5": "fc09b04a527c3f6a30148e1d63a79c6f"
-    },
-    "data/logs/sessions/session_20261201_150252/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543560687300,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "8ebec41c7d77094b7912fc516ef47c87335d125e6bb6bb3a9f3449b55a9d44ce",
-      "md5": "1b5796a9926e2219df2c040bbc616fa7"
-    },
-    "data/logs/sessions/session_20261201_150320/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543560687300,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "a59cba3496468cc3f8fa3c651c9d6dc393494c30994f49f79880da419bd99e74",
-      "md5": "77daaaafe637293ca309f5ac2ff3eadd"
-    },
-    "data/logs/sessions/session_20261201_150320/decisions.jsonl": {
-      "size": 175,
-      "mtime_ns": 1796115543560687300,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "c8292bb7682dd828d15bdba7550965c76f0c842144e38395a0b1a244cfecd11c",
-      "md5": "3c0fc0b1c64dacb551f7a0d941007484"
-    },
-    "data/logs/sessions/session_20261201_151020/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543560687300,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "6f64307f4dc2a11a0df03f3b5c2d6a2c505b79642c1a024597fa319f032c09c1",
-      "md5": "dd136edc24f4be508e80321add6f2e20"
-    },
-    "data/logs/sessions/session_20261201_151020/decisions.jsonl": {
-      "size": 175,
-      "mtime_ns": 1796115543560687300,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "15682fd1808d99fe848c45f8b19d5f63d9a2bab4f60cf9ae4e8b43a018a9704b",
-      "md5": "5cb99952796952e455afc6fab8818a1b"
-    },
-    "data/logs/sessions/session_20261201_151129/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543560687300,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "a8b0230bb31f86c2948267e9a4e15fe60fc0c49309c6066ebd6090f05f4e1ed6",
-      "md5": "933d4b356ec10973781413500a37ae0d"
-    },
-    "data/logs/sessions/session_20261201_151129/decisions.jsonl": {
-      "size": 175,
-      "mtime_ns": 1796115543560687300,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "212d8bb35a874c91d9a489c1fd8aa49f809ed6ea800928f19a07f2b91a694178",
-      "md5": "f90b0743c4cfc8aede81a5f0f0ed3f23"
-    },
-    "data/logs/sessions/session_20261201_151755/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543567734800,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "9ecff64e5f30a54b5326a623ba35b0736fa742304b0d5ab6c03e5380da1f20fe",
-      "md5": "b3b9e65555105eeca3ca259ba361d538"
-    },
-    "data/logs/sessions/session_20261201_151755/decisions.jsonl": {
-      "size": 175,
-      "mtime_ns": 1796115543567734800,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "97e8b402bc728f2efe9a3bc5fd844dc92de886ef23c5b59e1ba41b6c77f6f2bf",
-      "md5": "ac51f5626810024deabc1791e6588714"
-    },
-    "data/logs/sessions/session_20261201_153710/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796115543567734800,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "5c18801eb25d4bc65d6e988138349bbcc89346a16d328a4bfe7e1ca6f5a45814",
-      "md5": "5c6b665529e9da0a02f28d3fa0319da0"
-    },
-    "data/logs/sessions/session_20261201_153710/decisions.jsonl": {
-      "size": 175,
-      "mtime_ns": 1796115543567734800,
-      "mtime": "2026-12-01T08:59:03Z",
-      "sha256": "757be5aaad9466498fd894ded6bbdb418add4b28c9f2faae96b2f782e082de10",
-      "md5": "863f921c2e32946f3f0d26c449f0424a"
-    },
-    "data/logs/sessions/session_20261201_155921/conversation.json": {
-      "size": 5724,
-      "mtime_ns": 1796115717602838300,
-      "mtime": "2026-12-01T09:01:57Z",
-      "sha256": "6d54ec2c9746356182d81ec40eafc569d478f589d876417b08778201fba6c53f",
-      "md5": "b4b3182222ee106332ffbba3c42288d4"
-    },
-    "data/logs/sessions/session_20261201_155921/decisions.jsonl": {
-      "size": 351,
-      "mtime_ns": 1796115629173524600,
-      "mtime": "2026-12-01T09:00:29Z",
-      "sha256": "c086b68501bf65fca08c946957b336a42e882dbcc6b607277ead200fd4fc49e1",
-      "md5": "57e933fbfb812b5cb3ef60fcc29bdaf0"
-    },
-    "data/logs/sessions/session_20261201_161056/conversation.json": {
-      "size": 1844,
-      "mtime_ns": 1796116284522622400,
-      "mtime": "2026-12-01T09:11:24Z",
-      "sha256": "02316c03eb43cfc9bb25a84db6048efe23e9091010aa6aa0b604085bef79d697",
-      "md5": "dce7e4f1963e5233f3e3e0465d0a3737"
-    },
-    "data/logs/sessions/session_20261201_161137/conversation.json": {
-      "size": 10417,
-      "mtime_ns": 1796116458113195700,
-      "mtime": "2026-12-01T09:14:18Z",
-      "sha256": "7b2a1b14c738e5edeb8dcc127cae2ae53d892623537f77b18f3d4ec5f06e811d",
-      "md5": "74ecc8224db1451a35f6948361e0a561"
-    },
-    "data/logs/sessions/session_20261201_161137/decisions.jsonl": {
-      "size": 369,
-      "mtime_ns": 1796116340782586200,
-      "mtime": "2026-12-01T09:12:20Z",
-      "sha256": "1c7587ed3728cad4d6480b0f38ded5e1c6a588ce9171a544a8ffabd011456ec6",
-      "md5": "28a7f73273b80f73c46b38e672a2ef70"
-    },
-    "data/logs/sessions/session_20261201_161434/conversation.json": {
-      "size": 4222,
-      "mtime_ns": 1796116536149293200,
-      "mtime": "2026-12-01T09:15:36Z",
-      "sha256": "869e0786aa502e119da160ccef9189acd575bd1730df268efa16e9219fe69789",
-      "md5": "2bc4385f8646bcb357547c5d74767316"
-    },
-    "data/logs/sessions/session_20261201_161552/conversation.json": {
-      "size": 1934,
-      "mtime_ns": 1796116594450465300,
-      "mtime": "2026-12-01T09:16:34Z",
-      "sha256": "65bc31003e9bc866580e3329deb77c1626673e46d2eb2192252bb62786aa869b",
-      "md5": "9fa055c906e637b7eb2405dad2e0e40c"
-    },
-    "data/logs/sessions/session_20261201_161645/conversation.json": {
-      "size": 1836,
-      "mtime_ns": 1796116650023406800,
-      "mtime": "2026-12-01T09:17:30Z",
-      "sha256": "b644c1ba69d842578804a2d5630dbd0d8a849c0de60c81beb7d0669fb73c672c",
-      "md5": "441fe464e48ecdc36eea2c7d5609607b"
-    },
-    "data/logs/sessions/session_20261201_161741/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796116661932332700,
-      "mtime": "2026-12-01T09:17:41Z",
-      "sha256": "a05d61ecbefde51d9fe697bdfa67489dd5e1f0407f68e087b2ce3ac3093337f1",
-      "md5": "932f8bbfcbad1768bc3734d65aee92e0"
-    },
-    "data/logs/sessions/session_20261201_161829/conversation.json": {
-      "size": 4394,
-      "mtime_ns": 1796116829076852800,
-      "mtime": "2026-12-01T09:20:29Z",
-      "sha256": "5f1a8daef6101f01c2e6c3cac3656187687aa1ee3ed3cafec80d23433a60373c",
-      "md5": "7abeaea816927489a2e4069f18141c71"
-    },
-    "data/logs/sessions/session_20261201_165709/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796119029676420400,
-      "mtime": "2026-12-01T09:57:09Z",
-      "sha256": "f90822661d072cd7913f9242c74ec6e7aab9a8fb4351dd1ebf913004410ef85e",
-      "md5": "7d18169f382ce4abe4ca62ec252b4486"
-    },
-    "data/logs/sessions/session_20261201_165709/decisions.jsonl": {
-      "size": 175,
-      "mtime_ns": 1796119053314637200,
-      "mtime": "2026-12-01T09:57:33Z",
-      "sha256": "10a6ddf84c22e719c896b9e93f4d3a704ec285ff1bd7ce7d3eae9e62af5c74de",
-      "md5": "2dce65033b6b68ec8540bae81944b2d4"
-    },
-    "data/logs/sessions/session_20261201_170130/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796119290817360200,
-      "mtime": "2026-12-01T10:01:30Z",
-      "sha256": "8d5ce0150f974144e676dd38e277cd6cb0f3c65bcab3f1869ebd602dc69893dd",
-      "md5": "993b75d856f07ab8c42d438f1478c66a"
-    },
-    "data/logs/sessions/session_20261201_170130/decisions.jsonl": {
-      "size": 175,
-      "mtime_ns": 1796119297951476100,
-      "mtime": "2026-12-01T10:01:37Z",
-      "sha256": "d793b299edc15dac649338c862013802e8e6e1124f677086e0832af38363ed78",
-      "md5": "625a49c958053aa7fc9535fc5ac45ca5"
-    },
-    "data/logs/sessions/session_20261201_170201/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796119321401370900,
-      "mtime": "2026-12-01T10:02:01Z",
-      "sha256": "67cfc908c10423cf1b06761bc4d59c8a0642ddb874857b381896541da263454f",
-      "md5": "88ee4193803ed09f11e3b255aa71d7f2"
-    },
-    "data/logs/sessions/session_20261201_170201/decisions.jsonl": {
-      "size": 175,
-      "mtime_ns": 1796119327131961800,
-      "mtime": "2026-12-01T10:02:07Z",
-      "sha256": "b439bf8d24bb2780a6c7115c489e461864394518328d915eeebdfd4e7e28e968",
-      "md5": "6be8abe86a24b2e93a4554e64b3a3842"
-    },
-    "data/logs/sessions/session_20261201_170424/conversation.json": {
-      "size": 3653,
-      "mtime_ns": 1796119621704582900,
-      "mtime": "2026-12-01T10:07:01Z",
-      "sha256": "af0b4c70045992965eb604bb204877be9795f0515c6f27468225a729ef3f6fef",
-      "md5": "c1d0025faf1e293e4714331f3263b10f"
-    },
-    "data/logs/sessions/session_20261201_170424/decisions.jsonl": {
-      "size": 175,
-      "mtime_ns": 1796119477237754400,
-      "mtime": "2026-12-01T10:04:37Z",
-      "sha256": "95becfcd6aea727b585966808af0c4326044d9676c0dd6c65eb23204d438ab62",
-      "md5": "a13bb14d5fd2312ce29e2a8d8f06ebd6"
-    },
-    "data/logs/sessions/session_20261201_170745/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796119665730830400,
-      "mtime": "2026-12-01T10:07:45Z",
-      "sha256": "526e6199484dba6d9a545ee3c8be753ee79b0be38ebc78898c93653b5216673a",
-      "md5": "c221103495c953e497d831b0cf199ff9"
-    },
-    "data/logs/sessions/session_20261202_151026/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796199026047506600,
-      "mtime": "2026-12-02T08:10:26Z",
-      "sha256": "f913c0a9c33258e9d207b3d6864bdbe31e13aec112a413be90d79a596131cdc2",
-      "md5": "c5d9f2a91175d141cf389a9052283750"
-    },
-    "data/logs/sessions/session_20261202_151816/conversation.json": {
-      "size": 2797,
-      "mtime_ns": 1796199619250652600,
-      "mtime": "2026-12-02T08:20:19Z",
-      "sha256": "5ae9d070a53ec096bb0c55564e968342d2ab0a6b04fb34c947432b4c43c3f8dd",
-      "md5": "2c6836e58659c69c03a56ad39b2f571d"
-    },
-    "data/logs/sessions/session_20261202_152852/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796200132179581600,
-      "mtime": "2026-12-02T08:28:52Z",
-      "sha256": "2ab2debbcded2cd458ced131d134d276ffdba5b9507281d6e517897a9b8fcfdc",
-      "md5": "605d075ab0112ab23b51fa877c5d33f8"
-    },
-    "data/logs/sessions/session_20261202_153216/conversation.json": {
-      "size": 10295,
-      "mtime_ns": 1796200589597819900,
-      "mtime": "2026-12-02T08:36:29Z",
-      "sha256": "b8fe4eaf0fb4f92a441d9e23c097c386c204a9532c6e2ce5921931e379ec3cff",
-      "md5": "0555beb6c22dcf4998ecdd4ee0c9cad9"
-    },
-    "data/logs/sessions/session_20261202_153642/conversation.json": {
-      "size": 126045,
-      "mtime_ns": 1796203318660159000,
-      "mtime": "2026-12-02T09:21:58Z",
-      "sha256": "0ac6a9f8a684301a9876b45b5fc09729ce2cecb0f78ec1fcf645be5a4933d7c9",
-      "md5": "8d3158fb20e3878e299e8c56ec6f6b18"
-    },
-    "data/logs/sessions/session_20261202_153642/decisions.jsonl": {
-      "size": 6545,
-      "mtime_ns": 1796201208666199900,
-      "mtime": "2026-12-02T08:46:48Z",
-      "sha256": "28f45770deab21ea8989df15047531682f60163ddfcb09a832aae1890a5ef2b9",
-      "md5": "9d82e71b5e55f6cb8aa6eee58bb084a3"
-    },
-    "data/logs/sessions/session_20261202_165010/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796205010009298000,
-      "mtime": "2026-12-02T09:50:10Z",
-      "sha256": "10be5818dd376fa082dcc885bca83d6159867871b3620efd3ecd2bf0170c8785",
-      "md5": "8c4f538fc978e1ec5b60556c5e648741"
-    },
-    "data/logs/sessions/session_20261202_165609/conversation.json": {
-      "size": 3534,
-      "mtime_ns": 1796205525508123100,
-      "mtime": "2026-12-02T09:58:45Z",
-      "sha256": "d199ac9df5058ed7868c9ab6933ecdcd8c93b5153fe64930fd9a70274247ea16",
-      "md5": "5432cf64163fb92eb32f6e5848c1dc6c"
-    },
-    "data/logs/sessions/session_20261202_232726/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796271487123985000,
-      "mtime": "2026-12-03T04:18:07Z",
-      "sha256": "1c4eca6fb01a0de754fdd0bb0e045de00c0d2f5a4b341b80c68b3ca8e9a439ec",
-      "md5": "d93e80ea15eb8c25eb2d0accc3f15445"
-    },
-    "data/logs/sessions/session_20261202_233000/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796271487125383900,
-      "mtime": "2026-12-03T04:18:07Z",
-      "sha256": "e6d12ef60900a88b6d6b01a6a26847d1f8cd9b17ea9d63e51254223532755d85",
-      "md5": "6cff10b19143dc5e9a163bf1e9040308"
-    },
-    "data/logs/sessions/session_20261202_233259/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796271487125865700,
-      "mtime": "2026-12-03T04:18:07Z",
-      "sha256": "50f1dfca424b71b9e7eb3ce71f3efc3b447d7c85cb84949ec84312d9bdcf9ad3",
-      "md5": "e4ebb7ca42331cd51e404b0041819675"
-    },
-    "data/logs/sessions/session_20261203_140156/conversation.json": {
-      "size": 7220,
-      "mtime_ns": 1796281478516789200,
-      "mtime": "2026-12-03T07:04:38Z",
-      "sha256": "36f90952cceb63ef499c32cdee9d474cff8ce579070f470d3770eeb35b5cdb75",
-      "md5": "b2dee14389d59c24caf5e0a7f698a57a"
-    },
-    "data/logs/sessions/session_20261203_180032/conversation.json": {
-      "size": 8666,
-      "mtime_ns": 1796295861387613000,
-      "mtime": "2026-12-03T11:04:21Z",
-      "sha256": "de3aef0ef237238ac4d4e785e777b049b26005d7ba348c50b7af8104350fc227",
-      "md5": "e0883105ab5bd3cf3a0b8e1e9492078b"
-    },
-    "data/logs/sessions/session_20261203_183049/conversation.json": {
-      "size": 37488,
-      "mtime_ns": 1796298274961620400,
-      "mtime": "2026-12-03T11:44:34Z",
-      "sha256": "9cfe97d7410fef5e23610fecc9df464fa26e1aa75349c3daee06d57575a1b7c9",
-      "md5": "c7accc9c570496231722781498be5e33"
-    },
-    "data/logs/sessions/session_20261203_183049/decisions.jsonl": {
-      "size": 1051,
-      "mtime_ns": 1796298243390530500,
-      "mtime": "2026-12-03T11:44:03Z",
-      "sha256": "5a145445ab2f38a6fa128b0dc9d9421f393662854c9933ca7fd05f9f699581c1",
-      "md5": "73ee48cea4b2db3940219fdb01437a63"
-    },
-    "data/logs/sessions/session_20261203_185227/conversation.json": {
-      "size": 12797,
-      "mtime_ns": 1796299027901238700,
-      "mtime": "2026-12-03T11:57:07Z",
-      "sha256": "58d80bd67c54977912a5a6b19ebb848b2b642a547858cea0df778d922308d7b2",
-      "md5": "b5dd5dddc0ab95574c2a87da0634ad1e"
-    },
-    "data/logs/sessions/session_20261203_185227/decisions.jsonl": {
-      "size": 242,
-      "mtime_ns": 1796298953709951300,
-      "mtime": "2026-12-03T11:55:53Z",
-      "sha256": "c7d908d7a54cfe64b5cae99544eb8f5d3373462373383bba6b12f3c0c7e613de",
-      "md5": "39b9f428279115d61eb1995fba0a4fef"
-    },
-    "data/logs/sessions/session_20261203_185850/conversation.json": {
-      "size": 20371,
-      "mtime_ns": 1796299647882265700,
-      "mtime": "2026-12-03T12:07:27Z",
-      "sha256": "6a56d9fba3d14711c5878aa28bf63bd41be4e96b91e57a7b5e51f41d6b6b896c",
-      "md5": "c7adff9e54ba2d96e5aa634e2a496c2c"
-    },
-    "data/logs/sessions/session_20261203_191154/conversation.json": {
-      "size": 10037,
-      "mtime_ns": 1796300109927527900,
-      "mtime": "2026-12-03T12:15:09Z",
-      "sha256": "d9250eb688f45bb6cd3654c0da31d3490ae382f58247763dec3ba58fae6c77af",
-      "md5": "412c990e7a5f7f332a1be1da17d2e4e0"
-    },
-    "data/logs/sessions/session_20261203_191154/decisions.jsonl": {
-      "size": 1084,
-      "mtime_ns": 1796300020445410400,
-      "mtime": "2026-12-03T12:13:40Z",
-      "sha256": "8bfa7eca6b848581c3cba522d98f3cda1f01464915d8d385af73f3661e808013",
-      "md5": "2cd949657f58ac0d32b538c4dd56b25e"
-    },
-    "data/logs/sessions/session_20261203_192935/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796300975162136400,
-      "mtime": "2026-12-03T12:29:35Z",
-      "sha256": "ac37032165b3c9d5b9d8e8dbaad17f12e51c2edb322ea054dd5c0d3e415df97a",
-      "md5": "ed08bbe7d25e66b01c95f7c8eaf7dacc"
-    },
-    "data/logs/sessions/session_20261203_193531/conversation.json": {
-      "size": 3492,
-      "mtime_ns": 1796301447376100600,
-      "mtime": "2026-12-03T12:37:27Z",
-      "sha256": "231fad265813ad5e30af8fa88cb1bf3f9235dd43fdee615f5b84b84b38c95fb2",
-      "md5": "0355f11ab3e663dbcc9091d7a8c8eb5e"
-    },
-    "data/logs/sessions/session_20261203_193855/conversation.json": {
-      "size": 1591,
-      "mtime_ns": 1796301590529291200,
-      "mtime": "2026-12-03T12:39:50Z",
-      "sha256": "715d9b6c504c627a91df7bc954b9bb032e07be6ab80898e230e99f154609bafa",
-      "md5": "17ada299f6a254d2756b918586ea4aa7"
-    },
-    "data/logs/sessions/session_20261203_193855/decisions.jsonl": {
-      "size": 184,
-      "mtime_ns": 1796301559131561500,
-      "mtime": "2026-12-03T12:39:19Z",
-      "sha256": "cb7d1f77b817a239861509f5bfeb595a152e729c0ae3e23c9f5b4c5e1322ad60",
-      "md5": "e8234f9b6ea6cec83efe944779803995"
-    },
-    "data/logs/sessions/session_20261203_194142/conversation.json": {
-      "size": 14142,
-      "mtime_ns": 1796302119705393000,
-      "mtime": "2026-12-03T12:48:39Z",
-      "sha256": "ac0a419006dab32f107c3c0bad7dcd35bf7655b2516e0e37df41108211ca456a",
-      "md5": "6f5f75020a43f8dcec2f60117edf905f"
-    },
-    "data/logs/sessions/session_20261203_195232/conversation.json": {
-      "size": 28135,
-      "mtime_ns": 1796303394744240800,
-      "mtime": "2026-12-03T13:09:54Z",
-      "sha256": "358930aac89c1e3c9f2fbc08fd647f0e8c69984d5a5799df081e13284c64a660",
-      "md5": "2fe5584f5d59d5bb353f76b2bddb1bd7"
-    },
-    "data/logs/sessions/session_20261203_195232/decisions.jsonl": {
-      "size": 2193,
-      "mtime_ns": 1796303254273898700,
-      "mtime": "2026-12-03T13:07:34Z",
-      "sha256": "d6fd11dea09c174f1af1d9ee6bf66f3db9b76761a3a55005a5286256c9ce35f5",
-      "md5": "ee38f2709096570c241912c20ea8d71e"
-    },
-    "data/logs/sessions/session_20261203_201232/conversation.json": {
-      "size": 8612,
-      "mtime_ns": 1796303798207216000,
-      "mtime": "2026-12-03T13:16:38Z",
-      "sha256": "f4b9c3437c36080b5f5f42063e99950fcba62b0ceca18e44d2528a5190ea6f6b",
-      "md5": "3265147c40b310ee4d755053957ac82b"
-    },
-    "data/logs/sessions/session_20261203_201822/conversation.json": {
-      "size": 11453,
-      "mtime_ns": 1796304290572718100,
-      "mtime": "2026-12-03T13:24:50Z",
-      "sha256": "f301849beb57220745feca461e32b9aca076dc29edc35a0ad9c924f2ab48b020",
-      "md5": "3bf6b3986f4aad3135ca3434a68cbe42"
-    },
-    "data/logs/sessions/session_20261203_201822/decisions.jsonl": {
-      "size": 4151,
-      "mtime_ns": 1796304177663954400,
-      "mtime": "2026-12-03T13:22:57Z",
-      "sha256": "b4b5e1928584f0f14344ae09110d65414796dd9910b5a14a5c885899f42f7219",
-      "md5": "80a0a7882354e0dc3367e0274ffeac49"
-    },
-    "data/logs/sessions/session_20261203_203245/conversation.json": {
-      "size": 6401,
-      "mtime_ns": 1796305081333723700,
-      "mtime": "2026-12-03T13:38:01Z",
-      "sha256": "7c650d03156f5a272fab77932639eb91e87e2b9cbac2cfaa14f93f021659324d",
-      "md5": "6f418725f097e24088febab07654a691"
-    },
-    "data/logs/sessions/session_20261203_203245/decisions.jsonl": {
-      "size": 227,
-      "mtime_ns": 1796304883639562100,
-      "mtime": "2026-12-03T13:34:43Z",
-      "sha256": "769a3e4266de6bd6217ae8c80e78505e737734ab5ec6074036fa5558956f657e",
-      "md5": "6d42b713fcff9a536962bbd03c0d6608"
-    },
-    "data/logs/sessions/session_20261204_010246/conversation.json": {
-      "size": 9686,
-      "mtime_ns": 1796367151988585800,
-      "mtime": "2026-12-04T06:52:31Z",
-      "sha256": "874ab8b42eeb96ec56a5203d745fec0797abbfbd6432346728a9057eb6615d66",
-      "md5": "e9010eecd6c88868d2dde6217957ba4a"
-    },
-    "data/logs/sessions/session_20261210_165355/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796896435207687700,
-      "mtime": "2026-12-10T09:53:55Z",
-      "sha256": "491c46e11bca01dbf38fcd3f8805576e6c1dd4f4d20acdca59d814a54c0dabd4",
-      "md5": "b6a1492286204d1e95801adc0bb32881"
-    },
-    "data/logs/sessions/session_20261210_165437/conversation.json": {
-      "size": 5975,
-      "mtime_ns": 1796896635862754000,
-      "mtime": "2026-12-10T09:57:15Z",
-      "sha256": "e37a4e72317c6df9c8b2d42e6265ee3c6e1cbd7e4f21ee5dea34db8313254199",
-      "md5": "a04d2ef789f6e64735ce21b0128dc2c0"
-    },
-    "data/logs/sessions/session_20261210_171053/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796897453582482400,
-      "mtime": "2026-12-10T10:10:53Z",
-      "sha256": "56e049563795845f9ba4b1e520cd7ff88936c07ed5acdd59b9335d5981bc03c3",
-      "md5": "c7401c1b3b93715abc7673afc8f26a24"
-    },
-    "data/logs/sessions/session_20261210_171133/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796897493965855700,
-      "mtime": "2026-12-10T10:11:33Z",
-      "sha256": "9e2ad6316244c15d01b17cd39338e53e0aec17f1c8f20b3d5b3ccb0203c8f1dc",
-      "md5": "a0de3ee3f179e8626f28efecf529ee63"
-    },
-    "data/logs/sessions/session_20261210_171457/conversation.json": {
-      "size": 137,
-      "mtime_ns": 1796897697545710400,
-      "mtime": "2026-12-10T10:14:57Z",
-      "sha256": "10338a467fa25551ddcd23a9a4107f9d71b18c1ee1cf5b8bde52680c657c4cf2",
-      "md5": "c0689617a10f8f59927c9627371990c8"
-    },
-    "data/logs/sessions/session_20261210_171903/conversation.json": {
-      "size": 5335,
-      "mtime_ns": 1796898064679823200,
-      "mtime": "2026-12-10T10:21:04Z",
-      "sha256": "1eed62bd16e4cabc2f99a94707fb42fe649c5684163fe630282f5f3290f54b74",
-      "md5": "9c2a0d8ecd2db141d60f9ea1e37dea25"
-    },
-    "data/logs/sessions/session_20261210_171903/decisions.jsonl": {
-      "size": 174,
-      "mtime_ns": 1796898029762208600,
-      "mtime": "2026-12-10T10:20:29Z",
-      "sha256": "00a672a53a5db93108844f52f012fbf6766c223f20eba7a6eca1918db139237f",
-      "md5": "13cce3dff78a0b27d654c0b16f8e72ea"
-    },
-    "data/logs/sessions/session_20261210_171903/tiktok_events.jsonl": {
-      "size": 204,
-      "mtime_ns": 1796898029758435900,
-      "mtime": "2026-12-10T10:20:29Z",
-      "sha256": "ffbaadc72604c62b76674bb6375e33a68a12c6a6d7be8098d2b1da78096d32f6",
-      "md5": "a5730162f0197a2f40a6a1f78c315d4c"
-    },
-    "data/logs/sessions/session_20261210_173813/conversation.json": {
-      "size": 7772,
-      "mtime_ns": 1796899362412333000,
-      "mtime": "2026-12-10T10:42:42Z",
-      "sha256": "2efebf87084cd81a2c97aeb808c3dd59cc6dcaf4b5157ff52652ff4d7b2ae860",
-      "md5": "620fab3a327c5ac4c5d3043c2960ba5c"
-    },
-    "data/logs/sessions/session_20261210_173813/decisions.jsonl": {
-      "size": 174,
-      "mtime_ns": 1796899167866757300,
-      "mtime": "2026-12-10T10:39:27Z",
-      "sha256": "22d137df7715ca7e0ed804a4d46bd3d41bba79163f2ba8ba3782deaa52980bf6",
-      "md5": "e39b1b3390b0bb996e8fa9135c2f0132"
-    },
-    "data/logs/sessions/session_20261210_173813/tiktok_events.jsonl": {
-      "size": 204,
-      "mtime_ns": 1796899167863083200,
-      "mtime": "2026-12-10T10:39:27Z",
-      "sha256": "07dab7b3a7f11b0d8a8a81704d0985d0a99c1aa0b8b559ff13583b8c2d3f5d31",
-      "md5": "620a5414c44927f0bb6c8d4ef28a1512"
-    },
-    "data/logs/sessions/session_20261210_181749/conversation.json": {
-      "size": 4578,
-      "mtime_ns": 1796901633594421400,
-      "mtime": "2026-12-10T11:20:33Z",
-      "sha256": "ea1b7f4e9ccaf868a525c237c5543486bb916cb7ef32bc131dfaee8a762e6eae",
-      "md5": "8bc0b493983dd7a62479a4a416f985d6"
-    },
-    "data/logs/sessions/session_20261210_190118/conversation.json": {
-      "size": 22559,
-      "mtime_ns": 1796905505501200500,
-      "mtime": "2026-12-10T12:25:05Z",
-      "sha256": "80e7da3a5d2f553eee0916b788bddc2b7ed11280367719a7dedbcdec4948a7b6",
-      "md5": "eb4721a6ddecdabbd82335969837eae2"
-    },
-    "data/logs/sessions/session_20261210_190118/decisions.jsonl": {
-      "size": 924,
-      "mtime_ns": 1796905171524485100,
-      "mtime": "2026-12-10T12:19:31Z",
-      "sha256": "682aa46de88f671fd55c8551ed2addd3ede21cdd2d0dacef538265bee141634e",
-      "md5": "36b5cec94c8033e97b1d9f5c4590ef50"
-    },
-    "data/logs/sessions/session_20261210_190118/tiktok_events.jsonl": {
-      "size": 1074,
-      "mtime_ns": 1796905171521291000,
-      "mtime": "2026-12-10T12:19:31Z",
-      "sha256": "503e462883bb464f240fee3ee6f7e9d59e61a9f379210c6e0346ac27d6f3c732",
-      "md5": "77753e330c2829f89097715dd8c8cc43"
+    "data/logs/startup.log": {
+      "size": 8806,
+      "mtime_ns": 1797226305627747200,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "522dffe6df0e399ffe8b83c9570dc314599b6c994e9520c4a16a569a3af1310b",
+      "md5": "a302ca64ec30efe5d93c5736aad712a5"
     },
     "data/logs/vilulu.log": {
-      "size": 33260,
-      "mtime_ns": 1796905626534718600,
-      "mtime": "2026-12-10T12:27:06Z",
-      "sha256": "7ae8decdf9668c3faf098602bf9c021a65785e7c3112ec598d5a0f8e0b1ca701",
-      "md5": "302d9345f14bda6ddc285df7e369547a"
+      "size": 0,
+      "mtime_ns": 1797223482697421100,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/logs/wav_transcripts.txt": {
       "size": 556,
@@ -11733,250 +11663,705 @@
       "sha256": "2585287873a60fa26b5a064f6badf263782dfbc9c39a22ffa05e7bfc6034c58e",
       "md5": "1bc93738f8a6f52f75f8ea26f6211431"
     },
-    "data/tts_benchmark/chatterbox_id.png": {
+    "data/tmp/expression_anim_ratings.json": {
+      "size": 2253,
+      "mtime_ns": 1797226305630829300,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "885412aa028ae2ab2f987dc9cce9a97a0346523392470e5ba0d0674acd344248",
+      "md5": "005e7503f107bea5f1c7b50b98eebd45"
+    },
+    "data/tmp/expression_ratings.json": {
+      "size": 1147,
+      "mtime_ns": 1797226305638366400,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "abc16008659f6e686debf3ea907e3d0417a7f5a1f16ef40153ecdce2af9a683a",
+      "md5": "7eae9f7dcc8ff31091c768f111824d75"
+    },
+    "data/tmp/tests/conftest.py": {
+      "size": 961,
+      "mtime_ns": 1797226305642967100,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "fed78b505852d5df783843671e71a7c939ca4126729fbe59c5ed7cf6b3d229e1",
+      "md5": "588a861ae24bf25209a48c9fbf51664b"
+    },
+    "data/tmp/tests/e2e/test_100_catalog_scenarios.py": {
+      "size": 3551,
+      "mtime_ns": 1797226305647077800,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "f3c553213ea1965e9bc6f9865d3658bf7e5c2cda8ca2c0f3a78105a0cc9c6933",
+      "md5": "b149e73dcc8833292c50a70e7bd7e834"
+    },
+    "data/tmp/tests/integration/test_orchestrator_and_web.py": {
+      "size": 5133,
+      "mtime_ns": 1797226305651749200,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "431ab56bb851eb6f05ec6631bc4fdacb265abb25809e403dd654db7903c8ad8b",
+      "md5": "a3fbd4895f0eb018c73c7742f89c01cc"
+    },
+    "data/tmp/tests/unit/test_chat_queue_and_idle.py": {
+      "size": 3346,
+      "mtime_ns": 1797226305655298600,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "01df41e9c6b27f4a4cab41ac3373fb8bc50c3d661b992da7e01d53fb75385ebe",
+      "md5": "c4ebd0ec1ca26305b68687d91583e7f7"
+    },
+    "data/tmp/tests/unit/test_chunker_memory_breaker.py": {
+      "size": 2704,
+      "mtime_ns": 1797226305657873100,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "dcf0f1463859b4239e42fde04066d088aadd38b6ea44cbb1316f9f101bbb44bf",
+      "md5": "d2e6e4eda7871fcca6ec939b1251483a"
+    },
+    "data/tmp/tests/unit/test_moderation.py": {
+      "size": 2153,
+      "mtime_ns": 1797226305661005200,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "83edd922c67567089e02ebd247138af3fa6e36187dea96ca3dae303b217949d4",
+      "md5": "1bc16f805c690207f88d937fcf3b9f5b"
+    },
+    "data/tmp/tests/unit/test_new_features.py": {
+      "size": 2982,
+      "mtime_ns": 1797226305665576300,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "17244ef3434e90f0dda232e024ece50f167649f980d4906268ebd747c8dc8f22",
+      "md5": "937c1ec923136a9c68a35835edab71a0"
+    },
+    "data/tmp/tests/unit/test_rag_and_faq.py": {
+      "size": 1446,
+      "mtime_ns": 1797226305668733300,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "89d0ddead38cbbb814f4954915dd14fb4c661762c46cc489e08b230d7e06770c",
+      "md5": "762c2384fe226ae627235a1f9f1da71b"
+    },
+    "data/tmp/tests/unit/test_vts_mapping.py": {
+      "size": 4106,
+      "mtime_ns": 1797226305671776600,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "f9bc5f8c85704d6c86a4e71f676d014a9f755ffc169dbf3d886cb24fe5629a5e",
+      "md5": "31167bddb319441e9ee333236aa9be56"
+    },
+    "data/tmp/tts_benchmark/arbo_kokoro_id_20261212.wav": {
+      "size": 318044,
+      "mtime_ns": 1797226305676385800,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "0cbcfcd6e1762ac2ac278a8aa789917c820d6df46f5ae4f9d0bfc0a0c85d9551",
+      "md5": "0cb767915437d6dd067fb36f5f0f92a6"
+    },
+    "data/tmp/tts_benchmark/arbo_nina_int8_20261212.wav": {
+      "size": 188378,
+      "mtime_ns": 1797226305679451100,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "f7051cd0c0c31d4c8a5e9495b2666ae32ea71e6f53c77ada00df32c2074687d4",
+      "md5": "a9b611b1b9338169af295564a07f9489"
+    },
+    "data/tmp/tts_benchmark/arbo_omar_int8_20261212.wav": {
+      "size": 187354,
+      "mtime_ns": 1797226305682517700,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "f13a8b0a49a63dd131cc8cfc1120c827f9f479ec07ad3d608883233683f00889",
+      "md5": "5aad476031d9347e57e0b5306592db0b"
+    },
+    "data/tmp/tts_benchmark/arbotts/.cache/huggingface/CACHEDIR.TAG": {
+      "size": 195,
+      "mtime_ns": 1797226305684051200,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f",
+      "md5": "0b5df6871c7c102611d45326cff62c81"
+    },
+    "data/tmp/tts_benchmark/chatterbox_id.png": {
       "size": 431175,
-      "mtime_ns": 1796128299500452800,
-      "mtime": "2026-12-01T12:31:39Z",
+      "mtime_ns": 1797226305688272300,
+      "mtime": "2026-12-14T05:31:45Z",
       "sha256": "c9ad2293e21079ed34c78aa6f05de9c111f7c4fb2d9dba6c1bea9e1f70a1cb43",
       "md5": "7b81b07dd03a0b86b651eae877c314b5"
     },
-    "data/tts_benchmark/chatterbox_id.wav": {
+    "data/tmp/tts_benchmark/chatterbox_id.wav": {
       "size": 336044,
-      "mtime_ns": 1796128299055129100,
-      "mtime": "2026-12-01T12:31:39Z",
+      "mtime_ns": 1797226305693456000,
+      "mtime": "2026-12-14T05:31:45Z",
       "sha256": "a4994aaa62e9f4ddf9da48a8f4d6f1dc9aa6f5defebd64625725bfb02c2431e6",
       "md5": "770da0b0b305f7f18b5a08fb04c5aadd"
     },
-    "data/tts_benchmark/chatterbox_id/.cache/huggingface/.gitignore": {
+    "data/tmp/tts_benchmark/chatterbox_id/.cache/huggingface/.gitignore": {
       "size": 1,
       "mtime_ns": 1796127589967169000,
       "mtime": "2026-12-01T12:19:49Z",
       "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
       "md5": "3389dae361af79b04c9c8e7057f60cc6"
     },
-    "data/tts_benchmark/chatterbox_id/.cache/huggingface/CACHEDIR.TAG": {
+    "data/tmp/tts_benchmark/chatterbox_id/.cache/huggingface/CACHEDIR.TAG": {
       "size": 195,
       "mtime_ns": 1796127589912958200,
       "mtime": "2026-12-01T12:19:49Z",
       "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f",
       "md5": "0b5df6871c7c102611d45326cff62c81"
     },
-    "data/tts_benchmark/chatterbox_id/.cache/huggingface/download/model.safetensors.metadata": {
+    "data/tmp/tts_benchmark/chatterbox_id/.cache/huggingface/download/model.safetensors.metadata": {
       "size": 128,
       "mtime_ns": 1796128228999969900,
       "mtime": "2026-12-01T12:30:28Z",
       "sha256": "c0a9c3e196b31d429c390477e9b4879e5cc0e6012595dabe81b1a63ba2e9efd3",
       "md5": "c011f742d168dd74e15ab34220fb76d3"
     },
-    "data/tts_benchmark/chatterbox_id/.cache/huggingface/download/s3gen.safetensors.metadata": {
+    "data/tmp/tts_benchmark/chatterbox_id/.cache/huggingface/download/s3gen.safetensors.metadata": {
       "size": 128,
       "mtime_ns": 1796128104382415100,
       "mtime": "2026-12-01T12:28:24Z",
       "sha256": "713a5474eb08d4bbe752f105bab5bd8f9e50ba4f25e79c912d8d911b8e52bac3",
       "md5": "4909372279da91e44ba88ff61655f535"
     },
-    "data/tts_benchmark/chatterbox_id/.cache/huggingface/download/t3_cfg.safetensors.metadata": {
+    "data/tmp/tts_benchmark/chatterbox_id/.cache/huggingface/download/t3_cfg.safetensors.metadata": {
       "size": 128,
       "mtime_ns": 1796128018825443600,
       "mtime": "2026-12-01T12:26:58Z",
       "sha256": "d8154ecf2a7b30792cbd6f0943fcd3df2665a40bf115b20bdc0a34a6018b524f",
       "md5": "7ed0ee910a4980dd580f602bbe5b7823"
     },
-    "data/tts_benchmark/chatterbox_id/.cache/huggingface/download/tokenizer.json.metadata": {
+    "data/tmp/tts_benchmark/chatterbox_id/.cache/huggingface/download/tokenizer.json.metadata": {
       "size": 104,
       "mtime_ns": 1796127590792653900,
       "mtime": "2026-12-01T12:19:50Z",
       "sha256": "e66aa23872dc953296747b641ecfd31afe28a8713b81c11765e75465e2b00c05",
       "md5": "37b587578aba8a1e5f5c9ba1125bcda5"
     },
-    "data/tts_benchmark/chatterbox_id/.cache/huggingface/download/ve.safetensors.metadata": {
+    "data/tmp/tts_benchmark/chatterbox_id/.cache/huggingface/download/ve.safetensors.metadata": {
       "size": 128,
       "mtime_ns": 1796127597255645700,
       "mtime": "2026-12-01T12:19:57Z",
       "sha256": "c642cd95f597f5feea59449424389d3b63aab20f2bab8f3d01de6e8b05ba9c5a",
       "md5": "8304d225bc5bf9a4883cf20da01a9624"
     },
-    "data/tts_benchmark/chatterbox_id/.cache/huggingface/trees/15027c10d34ac7bbb2796ec5cd727a17a3bf862b.json": {
+    "data/tmp/tts_benchmark/chatterbox_id/.cache/huggingface/trees/15027c10d34ac7bbb2796ec5cd727a17a3bf862b.json": {
       "size": 2403,
       "mtime_ns": 1796127589900700300,
       "mtime": "2026-12-01T12:19:49Z",
       "sha256": "a278a5be50d44cb93457884e86606ebd03dfde21e2dbb2a7eafca858c57091b5",
       "md5": "83004de4783a9b13b150b0b03f858785"
     },
-    "data/tts_benchmark/chatterbox_id/model.safetensors": {
+    "data/tmp/tts_benchmark/chatterbox_id/model.safetensors": {
       "size": 2129654648,
       "mtime_ns": 1796128228990509800,
       "mtime": "2026-12-01T12:30:28Z",
       "sha256": "ddb564194abd700a0ce0c971533cc7c20605abc9454b9461b35971ca59426c24",
       "md5": "05bf9ea1a022cc07e9d4c3d5a46fff02"
     },
-    "data/tts_benchmark/chatterbox_id/s3gen.safetensors": {
+    "data/tmp/tts_benchmark/chatterbox_id/s3gen.safetensors": {
       "size": 1056484620,
       "mtime_ns": 1796128104371453000,
       "mtime": "2026-12-01T12:28:24Z",
       "sha256": "2b78103c654207393955e4900aac14a12de8ef25f4b09424f1ef91941f161d4e",
       "md5": "cbf8e7eff2c2881e79d30958861fa4fa"
     },
-    "data/tts_benchmark/chatterbox_id/t3_cfg.safetensors": {
+    "data/tmp/tts_benchmark/chatterbox_id/t3_cfg.safetensors": {
       "size": 2129653744,
       "mtime_ns": 1796128018815097000,
       "mtime": "2026-12-01T12:26:58Z",
       "sha256": "7e67bd5f085f6aecf55ce38b220281161014edc022ce8f4d8eb8ffaad9ab4c1f",
       "md5": "a91a89b3aeeaad851082dfbcafb2fc05"
     },
-    "data/tts_benchmark/chatterbox_id/tokenizer.json": {
-      "size": 25470,
-      "mtime_ns": 1796127590788112000,
-      "mtime": "2026-12-01T12:19:50Z",
-      "sha256": "d71e3a44eabb1784df9a68e9f95b251ecbf1a7af6a9f50835856b2ca9d8c14a5",
-      "md5": "d14a9f03efa097b5e8e2cb2305ceff9b"
-    },
-    "data/tts_benchmark/chatterbox_id/ve.safetensors": {
+    "data/tmp/tts_benchmark/chatterbox_id/ve.safetensors": {
       "size": 5695784,
       "mtime_ns": 1796127597247451100,
       "mtime": "2026-12-01T12:19:57Z",
       "sha256": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c",
       "md5": "88725d94ea7bb17eb35f17ae733b5f1a"
     },
-    "data/tts_benchmark/edge_tts.png": {
+    "data/tmp/tts_benchmark/config/phonemes.json": {
+      "size": 1857,
+      "mtime_ns": 1797226305701138300,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "4a269546a5889ede90f9c4cfee383ec4917af2d484f8536304f0ad738c77fb5d",
+      "md5": "860db076ef094dd986157c3ae74dd833"
+    },
+    "data/tmp/tts_benchmark/edge_tts.png": {
       "size": 443764,
-      "mtime_ns": 1796119897428983300,
-      "mtime": "2026-12-01T10:11:37Z",
+      "mtime_ns": 1797226305707937900,
+      "mtime": "2026-12-14T05:31:45Z",
       "sha256": "de0a6419999b08617f4a962ff76d3bb2bb5e5250154eb264dc513126302a0b02",
       "md5": "2a9824b033f8e15a6c11b5a50336535a"
     },
-    "data/tts_benchmark/edge_tts.wav": {
+    "data/tmp/tts_benchmark/edge_tts.wav": {
       "size": 385964,
-      "mtime_ns": 1796119897003017800,
-      "mtime": "2026-12-01T10:11:37Z",
+      "mtime_ns": 1797226305712516400,
+      "mtime": "2026-12-14T05:31:45Z",
       "sha256": "af001f56ea4fd5e9c57bed74455cb61a9965781fe1771b55382e2f984b3a9b23",
       "md5": "3bd91d5b0a7ba6bea4b731758767ec5b"
     },
-    "data/tts_benchmark/f5_tts.png": {
+    "data/tmp/tts_benchmark/f5_tts.png": {
       "size": 463729,
-      "mtime_ns": 1796119938017789900,
-      "mtime": "2026-12-01T10:12:18Z",
+      "mtime_ns": 1797226305716016800,
+      "mtime": "2026-12-14T05:31:45Z",
       "sha256": "633fe249e6ba302e99b4e8a4f29e03e1081310c05a9a937ef19c77c50f011f83",
       "md5": "0b97907431936967b5b9e5131eba949f"
     },
-    "data/tts_benchmark/f5_tts.wav": {
+    "data/tmp/tts_benchmark/f5_tts.wav": {
       "size": 320556,
-      "mtime_ns": 1796119937671239400,
-      "mtime": "2026-12-01T10:12:17Z",
+      "mtime_ns": 1797226305719618000,
+      "mtime": "2026-12-14T05:31:45Z",
       "sha256": "3a1b5962c055aa1f18d6cf06a8936fbb3de47c69c329f552c4c5dd297ca507e4",
       "md5": "9b261a4b6a7dcaac71bb30c1ab16552b"
     },
-    "data/tts_benchmark/fish_speech.png": {
+    "data/tmp/tts_benchmark/fish_speech.png": {
       "size": 494020,
-      "mtime_ns": 1796119985508058900,
-      "mtime": "2026-12-01T10:13:05Z",
+      "mtime_ns": 1797226305722739600,
+      "mtime": "2026-12-14T05:31:45Z",
       "sha256": "02f81aed39d4c2b2913df8dd2fd6125de1a70b81d5d2d64106742b09f039d1a5",
       "md5": "1cd184ade31d8591a99d1ade473e2e0a"
     },
-    "data/tts_benchmark/fish_speech.wav": {
+    "data/tmp/tts_benchmark/fish_speech.wav": {
       "size": 474846,
-      "mtime_ns": 1796119985185110000,
-      "mtime": "2026-12-01T10:13:05Z",
+      "mtime_ns": 1797226305728362200,
+      "mtime": "2026-12-14T05:31:45Z",
       "sha256": "161a7c1f8124bd9ee33ee3762c8ddc863498751744939d732b3db590cf23985e",
       "md5": "a17b022a279469e018f19dcf1c39b432"
     },
-    "data/tts_benchmark/fish_speech_ja.png": {
+    "data/tmp/tts_benchmark/fish_speech_ja.png": {
       "size": 498450,
-      "mtime_ns": 1796123117205711400,
-      "mtime": "2026-12-01T11:05:17Z",
+      "mtime_ns": 1797226305731430600,
+      "mtime": "2026-12-14T05:31:45Z",
       "sha256": "be80a56530d9785710d92a42f5b0d5318aded10ae36d358377526bc860253d9c",
       "md5": "101012bf8e0be16bbbc9210512435a31"
     },
-    "data/tts_benchmark/fish_speech_ja.wav": {
+    "data/tmp/tts_benchmark/fish_speech_ja.wav": {
       "size": 448096,
-      "mtime_ns": 1796123116871822600,
-      "mtime": "2026-12-01T11:05:16Z",
+      "mtime_ns": 1797226305737069400,
+      "mtime": "2026-12-14T05:31:45Z",
       "sha256": "d30274881c1172648d9d68765a3fa7ea90341c1167eb5d8b87e2635a6e3b4bc4",
       "md5": "4b3d396009e800f74caeb5e2992e59cb"
     },
-    "data/tts_benchmark/piper_id.png": {
-      "size": 441446,
-      "mtime_ns": 1796121327010940500,
-      "mtime": "2026-12-01T10:35:27Z",
-      "sha256": "7512e8d21718be87927272d48dfd8afb56cd829dae5a0353dae8a95d09f15f91",
-      "md5": "f8b122b8fc9a148e255a6b54cc15bbd5"
-    },
-    "data/tts_benchmark/piper_id.wav": {
-      "size": 251436,
-      "mtime_ns": 1796121326513516300,
-      "mtime": "2026-12-01T10:35:26Z",
-      "sha256": "9b90d8791f376b2e41693eb848b5b9e1a81359cbc2790890772d6ca8439934d5",
-      "md5": "082f1b10e1b40b240e669da31043deca"
-    },
-    "data/tts_benchmark/piper_id/.cache/huggingface/.gitignore": {
+    "data/tmp/tts_benchmark/huggingface/.gitignore": {
       "size": 1,
       "mtime_ns": 1796121294281391800,
       "mtime": "2026-12-01T10:34:54Z",
       "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
       "md5": "3389dae361af79b04c9c8e7057f60cc6"
     },
-    "data/tts_benchmark/piper_id/.cache/huggingface/CACHEDIR.TAG": {
+    "data/tmp/tts_benchmark/huggingface/CACHEDIR.TAG": {
       "size": 195,
       "mtime_ns": 1796121294281391800,
       "mtime": "2026-12-01T10:34:54Z",
       "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f",
       "md5": "0b5df6871c7c102611d45326cff62c81"
     },
-    "data/tts_benchmark/piper_id/.cache/huggingface/download/id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx.json.metadata": {
+    "data/tmp/tts_benchmark/huggingface/download/id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx.json.metadata": {
       "size": 104,
       "mtime_ns": 1796121304551875800,
       "mtime": "2026-12-01T10:35:04Z",
       "sha256": "a997c8ed4b6e682fedba2909666396124b3a85ad2e937eead8e0a53b693c2466",
       "md5": "7adbff3c77240f57f22fa97e2e2f0e15"
     },
-    "data/tts_benchmark/piper_id/.cache/huggingface/download/id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx.metadata": {
+    "data/tmp/tts_benchmark/huggingface/download/id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx.metadata": {
       "size": 128,
       "mtime_ns": 1796121303609135400,
       "mtime": "2026-12-01T10:35:03Z",
       "sha256": "2c13787aa0e376d1a2449fc3b489528b7c8d77d5faac8732335536e6f37850a6",
       "md5": "9b37fa38ec5061d333e4ed5847916479"
     },
-    "data/tts_benchmark/piper_id/id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx": {
+    "data/tmp/tts_benchmark/kokoro/.cache/huggingface/CACHEDIR.TAG": {
+      "size": 195,
+      "mtime_ns": 1797226305740124800,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f",
+      "md5": "0b5df6871c7c102611d45326cff62c81"
+    },
+    "data/tmp/tts_benchmark/kokoro/.cache/huggingface/download/config.json.metadata": {
+      "size": 103,
+      "mtime_ns": 1797226305742706500,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "72a3816d888cb09edfff6394e107690e23289852da3bcdbbdfa2cb67020af083",
+      "md5": "e86561cb5f57ce28a27fe9c6298788d8"
+    },
+    "data/tmp/tts_benchmark/kokoro/.cache/huggingface/download/onnx/model_quantized.onnx.metadata": {
+      "size": 127,
+      "mtime_ns": 1797226305744766500,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "4a61a65f0ff28b151b8d44f931c468fd756014fe35a9945311d519bede00e8dc",
+      "md5": "acbb56f9c2815c10ae74171d49208aca"
+    },
+    "data/tmp/tts_benchmark/kokoro/.cache/huggingface/download/tokenizer.json.metadata": {
+      "size": 104,
+      "mtime_ns": 1797226305746798900,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "109302676e43cdc8d0f737c536b0b8b1d2ffb0312c64674d11f2228a9b4c6045",
+      "md5": "8875c1a1dbfafbea238a2ee8647ece35"
+    },
+    "data/tmp/tts_benchmark/kokoro/.cache/huggingface/download/voices/af_bella.bin.metadata": {
+      "size": 127,
+      "mtime_ns": 1797226305748336300,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "e3fc24c37b7c7beda00704fb2f76e2c33161e4e1088f525f305638c989d9dd56",
+      "md5": "4568ad5eb6fa6ad9a2708be0bfdec72f"
+    },
+    "data/tmp/tts_benchmark/kokoro/.cache/huggingface/download/voices/af_sarah.bin.metadata": {
+      "size": 128,
+      "mtime_ns": 1797226305749351400,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "96a3983977d7715dcf598da5aca086c1d575a7388eb031865ab999caed539a07",
+      "md5": "c811a5f190d9fd1bf1e733f58330d974"
+    },
+    "data/tmp/tts_benchmark/kokoro/config.json": {
+      "size": 46,
+      "mtime_ns": 1797226305751134900,
+      "mtime": "2026-12-14T05:31:45Z",
+      "sha256": "a399979188eb039dd173e0b91496a36f869d1ae43f173c45ca7afdf4b1255f99",
+      "md5": "68da9eb462ff21428d551b1f2e4caa5d"
+    },
+    "data/tmp/tts_benchmark/kokoro/kokoro-v1.0.int8.onnx": {
+      "size": 92361271,
+      "mtime_ns": 1797226306537459300,
+      "mtime": "2026-12-14T05:31:46Z",
+      "sha256": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb",
+      "md5": "d40664acc9ea4263f888890983886f27"
+    },
+    "data/tmp/tts_benchmark/kokoro/onnx/model_quantized.onnx": {
+      "size": 92361116,
+      "mtime_ns": 1797226307313075700,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+      "md5": "7d69053599134b7a38b2ec1dddbe92fd"
+    },
+    "data/tmp/tts_benchmark/kokoro/tokenizer.json": {
+      "size": 3671,
+      "mtime_ns": 1797226307322778100,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "9f68dbdb417aa98003e8a740aaaaca5bc2cbefc46d61532fc92f0513d9328afe",
+      "md5": "13b9c66b5d66176ccb1522a5a3e4bd82"
+    },
+    "data/tmp/tts_benchmark/kokoro/voices-v1.0.bin": {
+      "size": 28214398,
+      "mtime_ns": 1797226307574605000,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+      "md5": "29895103243c07818862043c051e1db0"
+    },
+    "data/tmp/tts_benchmark/kokoro/voices/af_bella.bin": {
+      "size": 522240,
+      "mtime_ns": 1797226307580233200,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "f69d836209b78eb8c66e75e3cda491e26ea838a3674257e9d4e5703cbaf55c8b",
+      "md5": "d9beec371efefe4696d695cd9fe1320f"
+    },
+    "data/tmp/tts_benchmark/kokoro/voices/af_sarah.bin": {
+      "size": 522240,
+      "mtime_ns": 1797226307590999800,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "4409fbc125afabacc615d94db5398d847006a737b0247d6892b7a9a0007a2f0a",
+      "md5": "67c4d24560bdb0f9fc18a11d31c40219"
+    },
+    "data/tmp/tts_benchmark/kokoro_sarah.wav": {
+      "size": 474156,
+      "mtime_ns": 1797226307596157600,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "d59946e8493a030ca7bbaa3270255b848ecdc2a2697996f539e4a4c4e52d8461",
+      "md5": "aa3dbed9e6cc6b3162f15583f2022c64"
+    },
+    "data/tmp/tts_benchmark/listening/01_kalimat_pendek_titik.wav": {
+      "size": 79178,
+      "mtime_ns": 1797226307599253400,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "5407a497f349df53733007a77f09e279eef0352d9907f557c1146d23cb5ccf60",
+      "md5": "93881c5aa7e790543897eb3b5f01fe59"
+    },
+    "data/tmp/tts_benchmark/listening/02_kalimat_pendek_tanpa_titik.wav": {
+      "size": 82522,
+      "mtime_ns": 1797226307600846200,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "4f7d9a7c9e8c3e8e0bde069d4d42fdcea0a9fd090d70fd2362ac7197d2bb44d2",
+      "md5": "408ee11c3c1512369b61ccce81352bc2"
+    },
+    "data/tmp/tts_benchmark/listening/03_tanya.wav": {
+      "size": 118746,
+      "mtime_ns": 1797226307602882400,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "c725b41f4e4e3be8e8965b7cf10b83c756cef8b7530216af145861a326fc3338",
+      "md5": "dee38ca009265131b25c25e5147e0cd1"
+    },
+    "data/tmp/tts_benchmark/listening/04_seru.wav": {
+      "size": 93110,
+      "mtime_ns": 1797226307603403800,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "e381f1cdb2b5126bd995206b92cdfddd508ee322b382d5090eaf02b7041dbd31",
+      "md5": "843343c5be280d5db2f003da6cf4ad26"
+    },
+    "data/tmp/tts_benchmark/listening/05_kalimat_sedang_titik.wav": {
+      "size": 288158,
+      "mtime_ns": 1797226307606476200,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "8ef4dc22e7f24ed375de0da9f41f174d76ab7ecf606a7ab49b18bd400cafb43a",
+      "md5": "7ebea7938196806173736e3b7bc3e9f8"
+    },
+    "data/tmp/tts_benchmark/listening/06_kalimat_sedang_tanpa_titik.wav": {
+      "size": 272554,
+      "mtime_ns": 1797226307608038300,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "f604237399ef1c10512e49c772db5cba0d19cd8add49fb1751eaf5917645f6fe",
+      "md5": "d8744e915e0551ba133c6bf88c63740f"
+    },
+    "data/tmp/tts_benchmark/listening/07_angka_harga.wav": {
+      "size": 226300,
+      "mtime_ns": 1797226307609577300,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "e15b34e7e76ac82bc07aaed53dc297b20693970095ba7171635c0e2aa3ece31f",
+      "md5": "01eb517af33b13a266d50098f6800381"
+    },
+    "data/tmp/tts_benchmark/listening/08_paragraf_2_kalimat.wav": {
+      "size": 250174,
+      "mtime_ns": 1797226307611094600,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "bf87011d74e4fc5d7e8d19f75e0b39042ada3b94e282e2b2b6e1799c0c80ccdb",
+      "md5": "95a3dc99ec82054503eb06b2ba3163f8"
+    },
+    "data/tmp/tts_benchmark/listening/09_paragraf_4_kalimat.wav": {
+      "size": 597738,
+      "mtime_ns": 1797226307615138100,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "5a9eaf9a6d380169bb3dd6eccdacb0e642a1494cdcc1b02b99afbe88c8a97abe",
+      "md5": "ce7b0aacba7ce5809c6fe43ffd8cdb73"
+    },
+    "data/tmp/tts_benchmark/listening/10_paragraf_panjang.wav": {
+      "size": 1673730,
+      "mtime_ns": 1797226307623835400,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "00d7e2b845b875196b1df9456caba27ea03e096f28fd85d96101f3d20816056b",
+      "md5": "374044b5d48991057e298b026622aca5"
+    },
+    "data/tmp/tts_benchmark/listening/index.json": {
+      "size": 2996,
+      "mtime_ns": 1797226307625349700,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "dc0e30aa961e8158e3fd7524f8b25fb895c0bf2b3864455f460b8cfab97cbbb7",
+      "md5": "fe3a74a01e2e99954c015c97513bb611"
+    },
+    "data/tmp/tts_benchmark/listening/index.txt": {
+      "size": 1539,
+      "mtime_ns": 1797226307625868500,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "304256bbbbb6376f670ad2a537533da7044d78b31a85e4112db2c732939bc41c",
+      "md5": "9fd4179d44b3e98c1610832bed747cc8"
+    },
+    "data/tmp/tts_benchmark/nina_cuda_check.wav": {
+      "size": 208378,
+      "mtime_ns": 1797226307626383200,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "5e62f76d2408cec6f4e2a8d25aaf933e1fb73866c10984931f71a9bef3b9639b",
+      "md5": "581e58c7bf91e2defa5d71e05b2efdd7"
+    },
+    "data/tmp/tts_benchmark/nina_factory_check.wav": {
+      "size": 208936,
+      "mtime_ns": 1797226307627917300,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "8a6ab6c14dd489ff392dcfad90b44a46a58e271bbe88bc77823c512bc30c5507",
+      "md5": "42bf5cb38c67d9c9e201faf2f05bc2d0"
+    },
+    "data/tmp/tts_benchmark/piper_id.png": {
+      "size": 441446,
+      "mtime_ns": 1797226307632505800,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "7512e8d21718be87927272d48dfd8afb56cd829dae5a0353dae8a95d09f15f91",
+      "md5": "f8b122b8fc9a148e255a6b54cc15bbd5"
+    },
+    "data/tmp/tts_benchmark/piper_id.wav": {
+      "size": 251436,
+      "mtime_ns": 1797226307636041800,
+      "mtime": "2026-12-14T05:31:47Z",
+      "sha256": "9b90d8791f376b2e41693eb848b5b9e1a81359cbc2790890772d6ca8439934d5",
+      "md5": "082f1b10e1b40b240e669da31043deca"
+    },
+    "data/tmp/tts_benchmark/piper_id/id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx": {
       "size": 62950044,
-      "mtime_ns": 1796121303599179500,
-      "mtime": "2026-12-01T10:35:03Z",
+      "mtime_ns": 1797226308169420400,
+      "mtime": "2026-12-14T05:31:48Z",
       "sha256": "ed8f02aa593f7af6b19acbdb8142e0da0dd72f46194eb33d38e0eb10a52597e8",
       "md5": "17de01db7ac654655436b6e509893c72"
     },
-    "data/tts_benchmark/piper_id/id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx.json": {
-      "size": 5050,
-      "mtime_ns": 1796121304551875800,
-      "mtime": "2026-12-01T10:35:04Z",
-      "sha256": "1ef677072668a5e172e0759b1d3871f129009d1167f093325a17607f7add5ad7",
-      "md5": "c023cfa031cc9ed4cf5dd8d2ef1e48ed"
+    "data/tmp/tts_benchmark/piper_id/id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx.json": {
+      "size": 5561,
+      "mtime_ns": 1797226308175040100,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "34dc2204e375882caa4879b07bca881ff4b565de08dccb478b51fbb3d3b31f4b",
+      "md5": "9d5378916d4cbc322480f5ef4051f7ba"
     },
-    "data/tts_benchmark/results.json": {
-      "size": 2716,
-      "mtime_ns": 1796128299805899700,
-      "mtime": "2026-12-01T12:31:39Z",
-      "sha256": "bbd8fed534b2851cf9fb27e3deb7d75c1f784c3b6037450bce518995b3414ffd",
-      "md5": "43352e8795baa077da231e7dc4267159"
+    "data/tmp/tts_benchmark/piper_news/id_ID-news_tts-medium-q8.onnx": {
+      "size": 16511319,
+      "mtime_ns": 1797226308368026100,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "cb18ababdd66fd6562b4b8b5c186865d6122a0ade0755c8483c44467f3dacf27",
+      "md5": "e0c223989e8f9272951e668f73dfdbd0"
     },
-    "data/vector_store/catalog_index.pkl": {
-      "size": 173059,
-      "mtime_ns": 1796103947860271100,
-      "mtime": "2026-12-01T05:45:47Z",
-      "sha256": "6c9d01deb203ad9f05b50574bd4f791a42224c8c2b7c4e7fb3e43cba2b9e5b91",
-      "md5": "fd17debf42a39106c1e6b9724977925b"
+    "data/tmp/tts_benchmark/piper_news/id_ID-news_tts-medium-q8.onnx.json": {
+      "size": 5561,
+      "mtime_ns": 1797226308371042200,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "34dc2204e375882caa4879b07bca881ff4b565de08dccb478b51fbb3d3b31f4b",
+      "md5": "9d5378916d4cbc322480f5ef4051f7ba"
+    },
+    "data/tmp/tts_benchmark/piper_news_20261212.wav": {
+      "size": 195628,
+      "mtime_ns": 1797226308372559600,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "d9be8048651be17c6451231669e29b5639a7ef8942984083fcf4403aec9a3a03",
+      "md5": "17035960b155f0317fe85c4a04fcb97d"
+    },
+    "data/tmp/tts_benchmark/piper_news_test.wav": {
+      "size": 196652,
+      "mtime_ns": 1797226308374589200,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "28db34bfca449c89c69bd05f5480c97834d5aa027bdeb60029ff375c75bf9dbb",
+      "md5": "b71d9933c5d4eb506c75bdcc92a90086"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind.wav": {
+      "size": 291884,
+      "mtime_ns": 1797226308376620700,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "04a0701e57de44b73e56afec44f72bebd8b460b115df8536bfefe1b5692fcfda",
+      "md5": "853dd9a4dcbcd6284993991b77610da7"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind/.cache/huggingface/CACHEDIR.TAG": {
+      "size": 195,
+      "mtime_ns": 1797226308378169800,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f",
+      "md5": "0b5df6871c7c102611d45326cff62c81"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind/.cache/huggingface/download/indonesian_6l.yaml.metadata": {
+      "size": 104,
+      "mtime_ns": 1797226308380704400,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "28071fcad9b42f9e38845a6fc19eef4571887938d09a9b819a9ab91e6bee852e",
+      "md5": "2f0177ef085fde1b6ea225b699f40f6a"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind/.cache/huggingface/download/onnx/flow_lm_main_int8.onnx.metadata": {
+      "size": 128,
+      "mtime_ns": 1797226308381208100,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "4601945a6c49c43af286052847925fcb69cdef0eda26b1d12fc0ab92e058f830",
+      "md5": "eeb1c9d0d8dcedc5ab44fc2f1e2239aa"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind/.cache/huggingface/download/onnx/mimi_decoder_int8.onnx.metadata": {
+      "size": 128,
+      "mtime_ns": 1797226308382213200,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "8894d733c2d6549f9ca5ef624e667aa328aa4269cb02ce534d1d6ac7e011a667",
+      "md5": "5772e37323053a058bec7844c11f352b"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind/.cache/huggingface/download/onnx/text_conditioner.onnx.metadata": {
+      "size": 127,
+      "mtime_ns": 1797226308383916500,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "984cfd970ade4714a6f0d662ec4425c8ef059aa8933f1382b358c48065c8030a",
+      "md5": "3818d8761d0cba3520b34ca923c64dad"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind/.cache/huggingface/download/onnx/tokenizer.model.metadata": {
+      "size": 128,
+      "mtime_ns": 1797226308383916500,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "88ac4342a26cc6e824e37542cf9ea93ddaf28cdf640bde1e1447677f5c618f9a",
+      "md5": "eab72b95321f0653237741238b8ca46f"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind/.cache/huggingface/download/voices/common_voice_id_19961910.mp3.metadata": {
+      "size": 103,
+      "mtime_ns": 1797226308384923400,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "f9746085775d903b5aa48bec54e909b136a7a454b8dd662ba8c9ff05ac9a99eb",
+      "md5": "536d8261268572cc9ca066df1cad6441"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind/indonesian_6l.yaml": {
+      "size": 1378,
+      "mtime_ns": 1797226308386484300,
+      "mtime": "2026-12-14T05:31:48Z",
+      "sha256": "a94f767567509cf6c503d5fe3f4af48cfc691dbaa5f77ef80b52cf4db2cbf0e6",
+      "md5": "1e882e9ea3a6195c24d83fa8828a1fa0"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind/onnx/flow_lm_main_int8.onnx": {
+      "size": 75865936,
+      "mtime_ns": 1797226309351349900,
+      "mtime": "2026-12-14T05:31:49Z",
+      "sha256": "dba97a71fdb9f099165298f930936d170a42d14967d1fb0ab6853a84a7fef026",
+      "md5": "cbc3f5d15bd02b658278491aa05cfc5d"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind/onnx/mimi_decoder_int8.onnx": {
+      "size": 22616918,
+      "mtime_ns": 1797226309589836200,
+      "mtime": "2026-12-14T05:31:49Z",
+      "sha256": "a05a81992037d3322e8945c3c7884e7a1f31b31932bdb550e5ee2861f2a6f79d",
+      "md5": "034044ae2fc319178f505cb06a8cf09b"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind/onnx/text_conditioner.onnx": {
+      "size": 16388310,
+      "mtime_ns": 1797226309730991800,
+      "mtime": "2026-12-14T05:31:49Z",
+      "sha256": "f3927e4c01994d1aaad306820aead1033cabc30bb3ac43469ff9919a3d2006e7",
+      "md5": "50fb06c9d94bf778c126b1b8be075589"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind/onnx/tokenizer.model": {
+      "size": 311347,
+      "mtime_ns": 1797226309735044300,
+      "mtime": "2026-12-14T05:31:49Z",
+      "sha256": "3ae0af2658bf8f54c6720603b4d965cad97d67cb0f245636d0eb23ff4f865fd8",
+      "md5": "7ad29224d44dacecd747d703b831248b"
+    },
+    "data/tmp/tts_benchmark/pocket_tts_ind/voices/common_voice_id_19961910.mp3": {
+      "size": 36909,
+      "mtime_ns": 1797226309737796800,
+      "mtime": "2026-12-14T05:31:49Z",
+      "sha256": "3634489c1d07479c2c758e5c197a96bb66077d110e636040edaeb18a41ab7f12",
+      "md5": "d5c58a7f95804801139d18b2d3fffe15"
+    },
+    "data/tmp/tts_benchmark/rekomendasi_tts_baru.txt": {
+      "size": 1809,
+      "mtime_ns": 1797226309737796800,
+      "mtime": "2026-12-14T05:31:49Z",
+      "sha256": "cb3999c4b180b48e2d763d254ab1e92e6ad5abb5b5158edc9b9ba327f14d379f",
+      "md5": "190031410312eb9ec5f962e3cb227aa2"
+    },
+    "data/tmp/tts_benchmark/results.json": {
+      "size": 5588,
+      "mtime_ns": 1797226309739309700,
+      "mtime": "2026-12-14T05:31:49Z",
+      "sha256": "3ca79fbad5e11442ffd19a6039f0ffb14678db2effbefba91d0bc7894d5f6bc3",
+      "md5": "2d2da71a306e1ed360e4b7a965c57afc"
+    },
+    "data/tmp/tts_benchmark/results.json.bak": {
+      "size": 4899,
+      "mtime_ns": 1797226309739309700,
+      "mtime": "2026-12-14T05:31:49Z",
+      "sha256": "897f2af734ec41e000975e7ca8ca274b568d9b6e65b3f2619a7a66d7e7092854",
+      "md5": "95676ba9daaf42a1d53690d9d80bf606"
+    },
+    "data/tmp/vts_params_dump.json": {
+      "size": 30343,
+      "mtime_ns": 1797226309740821600,
+      "mtime": "2026-12-14T05:31:49Z",
+      "sha256": "d99ea5f409355d118167a55a9ce989e8274182296490dd45f435646ae4f5456d",
+      "md5": "d17470c0ba49862c9d98cc981e31fc3c"
     },
     "data/vilulu.db": {
-      "size": 53248,
-      "mtime_ns": 1796367151990593600,
-      "mtime": "2026-12-04T06:52:31Z",
-      "sha256": "45d9beddeec3dedc92bc88880abbf5f60df343f59688e449ae396a64b550238c",
-      "md5": "d69cf3d8612a4b0eb6d016c5f1f103fa"
+      "size": 102400,
+      "mtime_ns": 1797223482698421100,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "43f2714c0f315384f321b5fa0dadfb578f2b5550cc2c2c18705fd73b7f044c06",
+      "md5": "20a4ed5de88adb3344d081b707dc75b2"
     },
-    "data/vts_token.txt": {
-      "size": 64,
-      "mtime_ns": 1796897953759507300,
-      "mtime": "2026-12-10T10:19:13Z",
-      "sha256": "67a6b510ef5090c4c4614a67b39996c3e32f47a29384ec133f237ab7609cc066",
-      "md5": "33c0b1bb29c0b4894ab1702b05b56753"
+    "data/vilulu.db-shm": {
+      "size": 32768,
+      "mtime_ns": 1797226901586834500,
+      "mtime": "2026-12-14T05:41:41Z",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "md5": "b7c14ec6110fa820ca6b65f5aec85911"
+    },
+    "data/vilulu.db-wal": {
+      "size": 0,
+      "mtime_ns": 1797226901585833300,
+      "mtime": "2026-12-14T05:41:41Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "docs/ROADMAP_VOICE_MOTION_VTUBE_STUDIO.md": {
+      "size": 18586,
+      "mtime_ns": 1797223482703421500,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "0baed626751d0699d3b768b14be8c52edb65da76794a57ddcbfad7c8282d8515",
+      "md5": "1b837caad4a70b8fedb2b47271a90ec9"
     },
     "docs/Spesifikasi_Arsitektur_dan_Roadmap_End_to_End_Project_ViLulu.docx": {
       "size": 1098961,
@@ -11986,53 +12371,95 @@
       "md5": "ff1644c1b3265487d978a4b441bad702"
     },
     "docs/Spesifikasi_Arsitektur_dan_Roadmap_End_to_End_Project_ViLulu.md": {
-      "size": 42588,
-      "mtime_ns": 1796022749607553700,
-      "mtime": "2026-11-30T07:12:29Z",
-      "sha256": "bc4e4f4a4e617a0592f9e368922b39d8d11c7ff881d42843be698e927a9f5de0",
-      "md5": "fda639a960a8d21dacad6be5d65309f4"
+      "size": 40371,
+      "mtime_ns": 1797223482709426600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "caba586d65a034f0ab6cf1d2593708a9c8ceb44aa3cfa714bfa74ee1f1008167",
+      "md5": "70205557ac0c6872fa95e0de5dba4c20"
     },
-    "docs/assets/gambar_2_1_arsitektur_sistem.png": {
-      "size": 514008,
-      "mtime_ns": 1796022749577861400,
-      "mtime": "2026-11-30T07:12:29Z",
-      "sha256": "71d2a1a60b5d914595383889175a5001d4619c97ea6d6267db6c022291bfdf5f",
-      "md5": "d8b45f4286eb797d2b5453f5e6a59633"
+    "docs/laporan/2026/121226.txt": {
+      "size": 37171,
+      "mtime_ns": 1797223482717936100,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "1071af6b1973e5b2d74855345bbbaa54464d71c3e80e4f11310e8653ee625983",
+      "md5": "cfdeb577de0c6fe05afef00de4f5864d"
     },
-    "docs/assets/gambar_3_1_perbandingan_latensi.png": {
-      "size": 364269,
-      "mtime_ns": 1796022749580852700,
-      "mtime": "2026-11-30T07:12:29Z",
-      "sha256": "cca508f0b57bf1629be58280ada23ae97a368f88da04ed5f6505a2965793dbd6",
-      "md5": "4253222f33cfc7a28e2db8989d389953"
+    "frontend/__init__.py": {
+      "size": 5,
+      "mtime_ns": 1797223482725441500,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+      "md5": "3bab25a3e651a9e4a00473d2257b99f9"
     },
-    "docs/assets/gambar_6_1_roadmap_pengembangan.png": {
-      "size": 254887,
-      "mtime_ns": 1796022749583913000,
-      "mtime": "2026-11-30T07:12:29Z",
-      "sha256": "45a7c9fee4f2845acff2031ea82c5c8901a8533fafc09d85638a65c1dc0f2e73",
-      "md5": "9ee5b0e14d101cfc371b5a0f48539557"
+    "frontend/dashboard/app.slint": {
+      "size": 9569,
+      "mtime_ns": 1797223482727441400,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "e6eb5b2c4d3613c79b12743ca684a086ad7c068a85087b27dda8b4540a74d848",
+      "md5": "455e29357f8016d5f7776407f348ea38"
     },
-    "docs/change.log": {
-      "size": 4440,
-      "mtime_ns": 1796367151991785500,
-      "mtime": "2026-12-04T06:52:31Z",
-      "sha256": "0628f475b3ffcac814d228bea9958e866ff60b98e7abf963d5109b5ac68419ec",
-      "md5": "3c231247edac855061e70f6ce8cdede4"
+    "frontend/dashboard/dashboard.py": {
+      "size": 21112,
+      "mtime_ns": 1797223482731441600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "1c91d1a94f858ef941ffe294f3f452109e082e9bb20ac7b49c6c204db6c9f890",
+      "md5": "144b7c43ccee2741b56f19b27a87e72b"
+    },
+    "frontend/web/__init__.py": {
+      "size": 159,
+      "mtime_ns": 1797223482744961800,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "d2e1da35197b7c832cde0a7c1eacd4066735adeb6413ee0fe546e34ec750e488",
+      "md5": "a7c5d750255e300715dd8dc4e3a8ffcc"
+    },
+    "frontend/web/dashboard/dashboard.css": {
+      "size": 19520,
+      "mtime_ns": 1797223482748963800,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "9f2e524fab397ba861f3dfa887bb1886038e022f2f8117c0c109235101a4ad7d",
+      "md5": "1f0fc94128cec55c2924b89917efec42"
+    },
+    "frontend/web/dashboard/dashboard.js": {
+      "size": 36560,
+      "mtime_ns": 1797223482755464600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "5a2ca5c475f711e0825e2c3387a45cb8e4be2ef6b940db6cb9fde0a457c293f4",
+      "md5": "40130d72aa2560b8bc23a5f0a0fbc06f"
+    },
+    "frontend/web/dashboard/index.html": {
+      "size": 16426,
+      "mtime_ns": 1797223482774975400,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "d31a404371630ffe042b39004c87a5713a8ca3ca638ace3a82a7ad29969426a0",
+      "md5": "ce63beadb8c1b9df69e53eee0e2039a2"
+    },
+    "frontend/web/live2d_viewer.html": {
+      "size": 13752,
+      "mtime_ns": 1797223482781481900,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "649230f4486e6fd80a8ead5591160722b8a1f743b59ac75f2a202560c0e220ee",
+      "md5": "ca9742b1138c38eac984088cc9821b95"
+    },
+    "frontend/web/server.py": {
+      "size": 18110,
+      "mtime_ns": 1797223482799997000,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "e28e2ff657252d5e37450b513bf1f0b13216aaddda997bf1ebd26a9c878dd1d0",
+      "md5": "9209bc86304d7119bf4a68c465a5f764"
+    },
+    "install.bat": {
+      "size": 3131,
+      "mtime_ns": 1797223482807507600,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "1b799912cec320f927e15af9670a3329e096b9bbdcec5a1fe4cce41ff6a84e71",
+      "md5": "b334299db9c6200849aef6f2df4006fa"
     },
     "main.py": {
-      "size": 3550,
-      "mtime_ns": 1796103937830837800,
-      "mtime": "2026-12-01T05:45:37Z",
-      "sha256": "dadf47f53faa3a10309b3150070c59446132fdb2b691a55a43be93a8da2d65af",
-      "md5": "4c33c6bd9ae081d9e5fc551627f63f82"
-    },
-    "main_agent.py": {
-      "size": 6107,
-      "mtime_ns": 1796367151992791800,
-      "mtime": "2026-12-04T06:52:31Z",
-      "sha256": "ce2b1cf1bd5f8e865dd33c0ad52d32725cde235398b0911b616f4c5910649b65",
-      "md5": "b96d907b193803b66f2b8e2582c3d078"
+      "size": 3794,
+      "mtime_ns": 1797223482840559900,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "a19b547dee791ea325f7d4220eb6250647b3f1aef94856a881e5bd3502fb82a1",
+      "md5": "fe3d58e27d09d32323870479ac81886d"
     },
     "requirements.txt": {
       "size": 197,
@@ -12042,11 +12469,11 @@
       "md5": "03c829c41a527361a254d0f5936ab3e8"
     },
     "run_vilulu.bat": {
-      "size": 483,
-      "mtime_ns": 1796271487128378300,
-      "mtime": "2026-12-03T04:18:07Z",
-      "sha256": "1cf39851d2a25cd4666b7f438697c4cee43244a0e06a15bc96e23544d10f9608",
-      "md5": "42f43e483e1605740acc8e2d3296b81c"
+      "size": 520,
+      "mtime_ns": 1797223482845570800,
+      "mtime": "2026-12-14T04:44:42Z",
+      "sha256": "f8e1ed7f4e266b2f4aecaf688e7fcb1d80588e924314fc77d7f3838cc0453b53",
+      "md5": "bb0f45d2513dfd784bb1735e68b7a11d"
     },
     "tests/__pycache__/conftest.cpython-313-pytest-9.2.0.pyc": {
       "size": 820,
@@ -12055,13 +12482,6 @@
       "sha256": "cceab787423c90ef2f53436f75cdd7631a03a0cda9baed9b3a45827e63065de2",
       "md5": "a7d88fe19800e3be36c73c967f733419"
     },
-    "tests/conftest.py": {
-      "size": 323,
-      "mtime_ns": 1796023639711087700,
-      "mtime": "2026-11-30T07:27:19Z",
-      "sha256": "d0b89da8ab32994d47592425a9ad7c42ae45ab6561621cfd222eb19e9059064c",
-      "md5": "04e6d12b9fca1a524f25fbb09bccfdad"
-    },
     "tests/e2e/__pycache__/test_100_catalog_scenarios.cpython-313-pytest-9.2.0.pyc": {
       "size": 10067,
       "mtime_ns": 1796023660616261100,
@@ -12069,26 +12489,12 @@
       "sha256": "59deef5f8300542abab0ea2fb1ce7227d1273dee7b16367ee7c399102e5af706",
       "md5": "e44145cd0a4d920db82a3de9cb592269"
     },
-    "tests/e2e/test_100_catalog_scenarios.py": {
-      "size": 3447,
-      "mtime_ns": 1796023644196054800,
-      "mtime": "2026-11-30T07:27:24Z",
-      "sha256": "a55cf863e4b1d36fd07e63f3f67efedb2cc55787f00418573b757a28fa6d07b0",
-      "md5": "e035509d2d2bdae175cd5fd0f31a82c5"
-    },
     "tests/integration/__pycache__/test_orchestrator_and_web.cpython-313-pytest-9.2.0.pyc": {
       "size": 10648,
       "mtime_ns": 1796033877387495800,
       "mtime": "2026-11-30T10:17:57Z",
       "sha256": "549f5aa668c11a7874fe7799109898a95c847a4c7368446e23afc2c195014a21",
       "md5": "42df33b6afadac7d13ad98bbb63fdc74"
-    },
-    "tests/integration/test_orchestrator_and_web.py": {
-      "size": 4955,
-      "mtime_ns": 1796033874693563100,
-      "mtime": "2026-11-30T10:17:54Z",
-      "sha256": "cbaf20a503218585d92e1712d87dcbac23bc0ed4d5f91a6ca4da0d19f823cf76",
-      "md5": "b0c5a0df0454ea6df7e8374a152507de"
     },
     "tests/unit/__pycache__/test_chat_queue_and_idle.cpython-313-pytest-9.2.0.pyc": {
       "size": 18265,
@@ -12125,55 +12531,6 @@
       "sha256": "819165e105ac723b2d4dda1d9e6ed7127154bdc35a0c595a88f442c44ff64d9a",
       "md5": "7298426ace115985016c5f146c0296fd"
     },
-    "tests/unit/test_chat_queue_and_idle.py": {
-      "size": 3234,
-      "mtime_ns": 1796023641035815100,
-      "mtime": "2026-11-30T07:27:21Z",
-      "sha256": "4916d68cfae41e62bb58255418df58d0765dd0a704345faa99e319736d883da1",
-      "md5": "87284012778c62351e1bbeb42acc7033"
-    },
-    "tests/unit/test_chunker_memory_breaker.py": {
-      "size": 2603,
-      "mtime_ns": 1796023998320542400,
-      "mtime": "2026-11-30T07:33:18Z",
-      "sha256": "91284e46962600b92b6301b6757722105ed136e04b1dc56cae11b94a98778823",
-      "md5": "69326a913a40a256847e70e84d54f41b"
-    },
-    "tests/unit/test_moderation.py": {
-      "size": 2080,
-      "mtime_ns": 1796023640511481000,
-      "mtime": "2026-11-30T07:27:20Z",
-      "sha256": "90269ce67bf59756647ad64a164d51181a5313b4d03a1ec1ce6f0a6cf72d650a",
-      "md5": "e920dd2b85d5c1019e93d56d8679bb4e"
-    },
-    "tests/unit/test_new_features.py": {
-      "size": 2892,
-      "mtime_ns": 1796030956083149800,
-      "mtime": "2026-11-30T09:29:16Z",
-      "sha256": "dc2c507e7214522ae6c6d13e3310aa2cff41c552211608ec78a4fd5efb4eb46c",
-      "md5": "c7ae2044bc8403a8623e0acda3fc0f07"
-    },
-    "tests/unit/test_rag_and_faq.py": {
-      "size": 1393,
-      "mtime_ns": 1796023641857978000,
-      "mtime": "2026-11-30T07:27:21Z",
-      "sha256": "fe78edfff8d27414cbc5aaa747e289f9dcc98826036c191b35bf8d1fc49b682f",
-      "md5": "72d26563d919de845f3c13e8a9430bb7"
-    },
-    "tmp/auto_enter.ps1": {
-      "size": 1299,
-      "mtime_ns": 1796367151994309900,
-      "mtime": "2026-12-04T06:52:31Z",
-      "sha256": "a8fd1e33c4e6b40f53f2eb9da4b1255c7408847556965620424165f30fa9f561",
-      "md5": "da55c3b695005e8affd61f4e51370a73"
-    },
-    "web/__init__.py": {
-      "size": 142,
-      "mtime_ns": 1796023605761093300,
-      "mtime": "2026-11-30T07:26:45Z",
-      "sha256": "9ad1dc0aa81d4e4c397e683f3a72c768d7339166cec40c4190f578dd4994e2c6",
-      "md5": "2a6d2db385d7f02015ab718e820adc43"
-    },
     "web/__pycache__/__init__.cpython-313.pyc": {
       "size": 289,
       "mtime_ns": 1796023686424330700,
@@ -12187,41 +12544,6 @@
       "mtime": "2026-12-03T13:38:02Z",
       "sha256": "26a5bf7aaadf57795153d8c8f9e81aa2a6b6e37034357c9f3074d2c6678e372e",
       "md5": "48c0319af70ba23d89e07647a0e91eec"
-    },
-    "web/dashboard/dashboard.css": {
-      "size": 16971,
-      "mtime_ns": 1796099994724145700,
-      "mtime": "2026-12-01T04:39:54Z",
-      "sha256": "c2a15adcde96cd2a9cee116af85010a8bb0d80e4a2a9a4722d7f694440fed906",
-      "md5": "c2a13bca8168ca61e642cd179cbd61f0"
-    },
-    "web/dashboard/dashboard.js": {
-      "size": 30023,
-      "mtime_ns": 1796305081037723800,
-      "mtime": "2026-12-03T13:38:01Z",
-      "sha256": "8d40e8d32b11fb8be69caaf44c86dfee5ae3a714180ac5e9774dc4bc6fddb41a",
-      "md5": "cc975af1dcb6b3a09e2da332fadf4d3c"
-    },
-    "web/dashboard/index.html": {
-      "size": 12341,
-      "mtime_ns": 1796200560573568600,
-      "mtime": "2026-12-02T08:36:00Z",
-      "sha256": "c67c408982738eb7d536307bb8f0989589d35543ca3e93f19ccd14f9ec24bda2",
-      "md5": "bf0f973d53e13abdf199d4a1be462000"
-    },
-    "web/live2d_viewer.html": {
-      "size": 6344,
-      "mtime_ns": 1796367151994309900,
-      "mtime": "2026-12-04T06:52:31Z",
-      "sha256": "4e1a7f0dd3cd0b8c44419a3ce51f0b6543956ee79d35aa834a3d5c1e99959e5f",
-      "md5": "5da37cadd968c37adcf01c8fefc33ac4"
-    },
-    "web/server.py": {
-      "size": 16776,
-      "mtime_ns": 1796305079583603300,
-      "mtime": "2026-12-03T13:37:59Z",
-      "sha256": "514c0bc58f679a0e40f7a30c3191096c658d345dba86c5dd74722f6f9da1e4c4",
-      "md5": "bc078706ef920aa427ec8f4ea8a670a6"
     }
   }
 }

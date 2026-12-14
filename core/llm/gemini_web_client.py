@@ -213,6 +213,8 @@ class GeminiWebRelayClient:
         _log.info('relay chat: balasan %d karakter diterima', len(raw))
         return raw
 
+    # Catatan: Gemini Web tidak streaming per token. Balasan utuh diterima sekaligus lewat _relay_chat, lalu dipecah jadi potongan <speak>.
+    # Catatan: Gemini Web tidak streaming per token. Balasan utuh diterima sekaligus lewat _relay_chat, lalu dipecah jadi potongan <speak>.
     async def stream_chat(
         self,
         messages: list[dict[str, Any]],

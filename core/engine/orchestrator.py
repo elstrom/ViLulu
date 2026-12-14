@@ -110,7 +110,7 @@ class ViLuluOrchestrator:
             # Analyze the chunk once, then schedule the frame timeline so the mouth
             # follows each syllable instead of holding one level for the whole clause.
             frames = analyze_pcm_frames(pcm_bytes, sample_rate)
-            self.motion_director.feed_frames(frames)
+            self.motion_director.feed_frames(frames, start_ts=time.monotonic() + 0.40)
 
         self.audio_router.set_pcm_listener(_audio_listener)
         self.audio_router.set_on_flush(self.motion_director.clear_timeline)

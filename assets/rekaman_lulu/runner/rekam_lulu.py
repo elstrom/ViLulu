@@ -25,7 +25,7 @@ BASE = HERE.parent
 MAIN = Path('C:/AI/ViLulu')
 if str(MAIN) not in sys.path:
     sys.path.insert(0, str(MAIN))
-from core.avatar.lipsync import analyze_pcm_frames
+from core.avatar.lipsync import analyze_pcm_frames, clause_phones_abs
 from core.avatar.motion_director import MotionDirector
 
 AUDIO_DIR = BASE / 'input' / 'audio'
@@ -168,9 +168,54 @@ def resample(mono, src, dst):
         return np.interp(idx, np.arange(len(mono)), mono).astype(np.float32)
 
 
+PHONE_INFO = {}
+VOKAL_BIBIR = 'aeioumbpfv'
+
+
+def _tag_otomatis(teks):
+    if '[V:' in teks:
+        return teks
+    out = ''
+    for c in teks:
+        if c.lower() in VOKAL_BIBIR:
+            out += '[V:' + c.lower() + ']'
+        out += c
+    return out
+
+
+def _bersih(teks):
+    while '[V:' in teks:
+        i0 = teks.index('[V:')
+        i1 = teks.index(']', i0)
+        teks = teks[:i0] + teks[i1 + 1:]
+    return teks
+
+
+def _syms(teks):
+    res = []
+    i = 0
+    while True:
+        k = teks.find('[V:', i)
+        if k < 0:
+            return res
+        res.append(teks[k + 3])
+        i = k + 4
+
+
+def _phones_for(path, pcm, sr):
+    info = PHONE_INFO.get(str(path))
+    if not info:
+        return None
+    syms, bersih = info
+    return clause_phones_abs(pcm, syms, sr, text=bersih)
+
+
 def buat_suara(teks, out_path):
+    tagged = _tag_otomatis(teks)
+    bersih = _bersih(tagged)
+    PHONE_INFO[str(out_path)] = (_syms(tagged), bersih)
     engine = load_nina()
-    audio, _latency = engine.synthesize(teks, lang=TTS_CFG.get('lang', 'id'), speaker=TTS_CFG.get('speaker', 'arbo'))
+    audio, _latency = engine.synthesize(bersih, lang=TTS_CFG.get('lang', 'id'), speaker=TTS_CFG.get('speaker', 'arbo'))
     mono = np.asarray(audio, dtype=np.float32).squeeze()
     if mono.ndim > 1:
         mono = mono.mean(axis=0)
@@ -337,7 +382,7 @@ async def jalankan(data, segmen, peta, vts, t0):
                 director.feed_text(s['teks'])
             if i in peta:
                 pcm, sr = lebar_pcm(peta[i])
-                director.feed_frames(analyze_pcm_frames(pcm, sr), start_ts=time.monotonic() + LATENSI)
+                director.feed_frames(analyze_pcm_frames(pcm, sr, phones=_phones_for(peta[i], pcm, sr)), start_ts=time.monotonic())
                 TUGAS.append(asyncio.ensure_future(tutup_mulut(director, len(pcm) / 2 / sr + LATENSI)))
                 mainkan(peta[i])
         await asyncio.sleep(max(0.0, t0 + float(data['durasi_detik']) - time.monotonic()))

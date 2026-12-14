@@ -1,0 +1,50 @@
+[
+  {
+    "time": "2026-12-13T03:49:41",
+    "expression": "happy",
+    "score": "2",
+    "note": "2"
+  },
+  {
+    "time": "2026-12-13T03:50:42",
+    "expression": "happy",
+    "score": "3",
+    "note": "mulutnya senyum tapi kurang tutup bgausnay tutup aja"
+  },
+  {
+    "time": "2026-12-13T03:51:38",
+    "expression": "excited",
+    "score": "3",
+    "note": "matanya jnagan dikasih eye smile"
+  },
+  {
+    "time": "2026-12-13T03:52:30",
+    "expression": "surprised",
+    "score": "kena wajah doang sih badan kan bisa face lean bodi roatio  body xyz kenapa pelit amat sih",
+    "note": "nilai 1"
+  },
+  {
+    "time": "2026-12-13T03:52:54",
+    "expression": "thinking",
+    "score": "4",
+    "note": "oke lah tapi body statis"
+  },
+  {
+    "time": "2026-12-13T03:53:21",
+    "expression": "explaining",
+    "score": "4",
+    "note": "cukup"
+  },
+  {
+    "time": "2026-12-13T03:54:02",
+    "expression": "sad",
+    "score": "2",
+    "note": "statis pala kan bisa nunduk"
+  },
+  {
+    "time": "2026-12-13T03:54:19",
+    "expression": "angry",
+    "score": "1",
+    "note": "malah muka sedih"
+  }
+]

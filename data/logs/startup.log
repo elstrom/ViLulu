@@ -1,0 +1,118 @@
+[2026-12-12 22:14:55] ============================================================
+[2026-12-12 22:14:55] Menyalakan ViLulu: bridge -> relay -> aplikasi -> dashboard
+[2026-12-12 22:14:55] Bridge ViLulu: memeriksa port kontrol 8199…
+[2026-12-12 22:14:56] [OK]    Bridge ViLulu: sudah jalan (pid 13692, v1.8.1)
+[2026-12-12 22:14:56] [GAGAL] Relay Gemini: extension belum polling. Buka Chrome, pastikan extension Bridge ViLulu aktif, lalu reload tab Gemini.
+[2026-12-12 22:14:56] ViLulu: memeriksa port web 8090…
+[2026-12-12 22:14:57]   menjalankan main.py…
+[2026-12-12 22:15:13] [OK]    ViLulu (main.py): dinyalakan di port 8090
+[2026-12-12 22:15:15] [OK]    Dashboard: sudah jalan
+[2026-12-12 22:15:15] ------------------------------------------------------------
+[2026-12-12 22:15:15]   OK     Bridge ViLulu: sudah jalan (pid 13692, v1.8.1)
+[2026-12-12 22:15:15]   GAGAL  Relay Gemini: extension belum polling. Buka Chrome, pastikan extension Bridge ViLulu aktif, lalu reload tab Gemini.
+[2026-12-12 22:15:15]   OK     ViLulu (main.py): dinyalakan di port 8090
+[2026-12-12 22:15:15]   OK     Dashboard: sudah jalan
+[2026-12-12 22:15:15] Ringkasan: 3/4 komponen siap.
+[2026-12-12 22:15:15] Yang perlu diperiksa: Relay Gemini
+[2026-12-12 22:15:15] Detail lengkap ada di data/logs/startup.log dan log masing-masing komponen.
+[2026-12-12 22:15:29] ============================================================
+[2026-12-12 22:15:29] Menyalakan ViLulu: bridge -> relay -> aplikasi -> dashboard
+[2026-12-12 22:15:29] Bridge ViLulu: memeriksa port kontrol 8199…
+[2026-12-12 22:15:30] [OK]    Bridge ViLulu: sudah jalan (pid 13692, v1.8.1)
+[2026-12-12 22:15:30] [OK]    Relay Gemini: extension tersambung (tab gemini: 0)
+[2026-12-12 22:15:30] ViLulu: memeriksa port web 8090…
+[2026-12-12 22:15:30] [OK]    ViLulu (main.py): sudah jalan di port 8090
+[2026-12-12 22:15:31] [OK]    Dashboard: sudah jalan
+[2026-12-12 22:15:31] ------------------------------------------------------------
+[2026-12-12 22:15:31]   OK     Bridge ViLulu: sudah jalan (pid 13692, v1.8.1)
+[2026-12-12 22:15:31]   OK     Relay Gemini: extension tersambung (tab gemini: 0)
+[2026-12-12 22:15:32]   OK     ViLulu (main.py): sudah jalan di port 8090
+[2026-12-12 22:15:32]   OK     Dashboard: sudah jalan
+[2026-12-12 22:15:32] Ringkasan: 4/4 komponen siap, 0 peringatan.
+[2026-12-12 22:15:32] Semua komponen siap.
+[2026-12-12 22:15:45] ============================================================
+[2026-12-12 22:15:45] Menyalakan ViLulu: bridge -> relay -> aplikasi -> dashboard
+[2026-12-12 22:15:45] Bridge ViLulu: memeriksa port kontrol 8199…
+[2026-12-12 22:15:47] [OK]    Bridge ViLulu: sudah jalan (pid 13692, v1.8.1)
+[2026-12-12 22:15:47] [OK]    Relay Gemini: extension tersambung (tab gemini: 1)
+[2026-12-12 22:15:47] ViLulu: memeriksa port web 8090…
+[2026-12-12 22:15:47] [OK]    ViLulu (main.py): sudah jalan di port 8090
+[2026-12-12 22:15:48] [OK]    Dashboard: sudah jalan
+[2026-12-12 22:15:48] ------------------------------------------------------------
+[2026-12-12 22:15:48]   OK     Bridge ViLulu: sudah jalan (pid 13692, v1.8.1)
+[2026-12-12 22:15:48]   OK     Relay Gemini: extension tersambung (tab gemini: 1)
+[2026-12-12 22:15:48]   OK     ViLulu (main.py): sudah jalan di port 8090
+[2026-12-12 22:15:48]   OK     Dashboard: sudah jalan
+[2026-12-12 22:15:48] Ringkasan: 4/4 komponen siap, 0 peringatan.
+[2026-12-12 22:15:48] Semua komponen siap.
+[2026-12-12 22:33:00] ============================================================
+[2026-12-12 22:33:00] Menyalakan ViLulu: bridge -> relay -> aplikasi -> dashboard
+[2026-12-12 22:33:00] Bridge ViLulu: memeriksa port kontrol 8199…
+[2026-12-12 22:33:01] [OK]    Bridge ViLulu: sudah jalan (pid 19584, v1.8.1)
+[2026-12-12 22:33:01] [OK]    Relay Gemini: extension tersambung (tab gemini: 1)
+[2026-12-12 22:33:01] [OK]    VTube Studio: VTube Studio tersambung di port 8001
+[2026-12-12 22:33:01] [OK]    OBS WebSocket: tersambung di port 4455
+[2026-12-12 22:33:01] ViLulu: memeriksa port web 8090…
+[2026-12-12 22:33:02]   menjalankan main.py…
+[2026-12-12 22:33:18] [OK]    ViLulu (main.py): dinyalakan di port 8090
+[2026-12-12 22:33:20] [OK]    Dashboard: sudah jalan
+[2026-12-12 22:33:20] ------------------------------------------------------------
+[2026-12-12 22:33:20]   OK     Bridge ViLulu: sudah jalan (pid 19584, v1.8.1)
+[2026-12-12 22:33:20]   OK     Relay Gemini: extension tersambung (tab gemini: 1)
+[2026-12-12 22:33:20]   OK     VTube Studio: VTube Studio tersambung di port 8001
+[2026-12-12 22:33:20]   OK     OBS WebSocket: tersambung di port 4455
+[2026-12-12 22:33:20]   OK     ViLulu (main.py): dinyalakan di port 8090
+[2026-12-12 22:33:20]   OK     Dashboard: sudah jalan
+[2026-12-12 22:33:20] Ringkasan: 6/6 komponen siap, 0 peringatan.
+[2026-12-12 22:33:20] Semua komponen siap.
+[2026-12-12 22:34:16] ============================================================
+[2026-12-12 22:34:16] Menyalakan ViLulu: bridge -> relay -> aplikasi -> dashboard
+[2026-12-12 22:34:16] Bridge ViLulu: memeriksa port kontrol 8199…
+[2026-12-12 22:34:17] [OK]    Bridge ViLulu: sudah jalan (pid 19584, v1.8.1)
+[2026-12-12 22:34:17] [OK]    Relay Gemini: extension tersambung (tab gemini: 1)
+[2026-12-12 22:34:17] [OK]    VTube Studio: tersambung di port 8001
+[2026-12-12 22:34:18]   menjalankan OBS: C:\Program Files\obs-studio\bin\64bit\obs64.exe
+[2026-12-12 22:34:20] [OK]    OBS WebSocket: dinyalakan, port 4455 siap
+[2026-12-12 22:34:20] ViLulu: memeriksa port web 8090…
+[2026-12-12 22:34:21]   menjalankan main.py…
+[2026-12-12 22:34:43] [OK]    ViLulu (main.py): dinyalakan di port 8090
+[2026-12-12 22:34:48] [OK]    Dashboard: sudah jalan
+[2026-12-12 22:34:48] ------------------------------------------------------------
+[2026-12-12 22:34:48]   OK     Bridge ViLulu: sudah jalan (pid 19584, v1.8.1)
+[2026-12-12 22:34:48]   OK     Relay Gemini: extension tersambung (tab gemini: 1)
+[2026-12-12 22:34:48]   OK     VTube Studio: tersambung di port 8001
+[2026-12-12 22:34:48]   OK     OBS WebSocket: dinyalakan, port 4455 siap
+[2026-12-12 22:34:48]   OK     ViLulu (main.py): dinyalakan di port 8090
+[2026-12-12 22:34:48]   OK     Dashboard: sudah jalan
+[2026-12-12 22:34:48] Ringkasan: 6/6 komponen siap, 0 peringatan.
+[2026-12-12 22:34:48] Semua komponen siap.
+[2026-12-13 00:13:54] ============================================================
+[2026-12-13 00:13:54] Menyalakan ViLulu: bridge -> relay -> aplikasi -> dashboard
+[2026-12-13 00:13:54] Bridge ViLulu: memeriksa port kontrol 8199…
+[2026-12-13 00:13:54] [OK]    Bridge ViLulu: sudah jalan (pid 19584, v1.8.1)
+[2026-12-13 00:13:54] [OK]    Relay Gemini: extension tersambung (tab gemini: 1)
+[2026-12-13 00:13:55]   menjalankan VTube Studio: D:\SteamLibrary\steamapps\common\VTube Studio\VTube Studio.exe
+[2026-12-13 00:14:15] [OK]    VTube Studio: dinyalakan, port 8001 siap
+[2026-12-13 00:14:16]   WebSocket OBS tadinya mati, sudah dinyalakan di konfigurasinya
+[2026-12-13 00:14:16]   menjalankan OBS: C:\Program Files\obs-studio\bin\64bit\obs64.exe
+[2026-12-13 00:14:20] [OK]    OBS WebSocket: dinyalakan, port 4455 siap
+[2026-12-13 00:14:20] ViLulu: memeriksa port web 8090…
+[2026-12-13 00:14:20] [OK]    ViLulu (main.py): sudah jalan di port 8090
+[2026-12-13 00:14:22] [OK]    Dashboard: sudah jalan
+[2026-12-13 00:14:22] ------------------------------------------------------------
+[2026-12-13 00:14:22]   OK     Bridge ViLulu: sudah jalan (pid 19584, v1.8.1)
+[2026-12-13 00:14:22]   OK     Relay Gemini: extension tersambung (tab gemini: 1)
+[2026-12-13 00:14:22]   OK     VTube Studio: dinyalakan, port 8001 siap
+[2026-12-13 00:14:22]   OK     OBS WebSocket: dinyalakan, port 4455 siap
+[2026-12-13 00:14:22]   OK     ViLulu (main.py): sudah jalan di port 8090
+[2026-12-13 00:14:22]   OK     Dashboard: sudah jalan
+[2026-12-13 00:14:22] Ringkasan: 6/6 komponen siap, 0 peringatan.
+[2026-12-13 00:14:22] Semua komponen siap.
+[2026-12-13 15:01:37] ============================================================
+[2026-12-13 15:01:37] Menyalakan ViLulu: bridge -> relay -> aplikasi -> dashboard
+[2026-12-13 15:01:37] Bridge ViLulu: memeriksa port kontrol 8199…
+[2026-12-13 15:01:40]   bridge belum merespons: URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+[2026-12-13 15:01:40]   menjalankan launcher: D:\MyProjects\ViLulu\core\tools\vilulu-bridge\server\vilulu_launcher.pyw
+[2026-12-13 15:01:54] ============================================================
+[2026-12-13 15:01:54] Menyalakan ViLulu: bridge -> relay -> aplikasi -> dashboard
+[2026-12-13 15:01:54] Bridge ViLulu: memeriksa port kontrol 8199…

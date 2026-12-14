@@ -1,0 +1,1299 @@
+{
+  "input": {
+    "modelLoaded": true,
+    "modelName": "lulu",
+    "modelID": "218b9791c28948aaa9a10dc31b2680bc",
+    "defaultParameters": [
+      {
+        "name": "FacePositionX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -15.0,
+        "max": 15.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "FacePositionY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -15.0,
+        "max": 15.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "FacePositionZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "FaceAngleX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "FaceAngleY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "FaceAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -90.0,
+        "max": 90.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MouthSmile",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MouthOpen",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "Brows",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "TongueOut",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "CheekPuff",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "FaceAngry",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "BrowLeftY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "BrowRightY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "EyeOpenLeft",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "EyeOpenRight",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "EyeLeftX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "EyeLeftY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "EyeRightX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "EyeRightY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MousePositionX",
+        "addedBy": "VTube Studio",
+        "value": -0.1968749761581421,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MousePositionY",
+        "addedBy": "VTube Studio",
+        "value": -0.3370370864868164,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "VoiceVolume",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "VoiceFrequency",
+        "addedBy": "VTube Studio",
+        "value": 0.5,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "VoiceVolumePlusMouthOpen",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "VoiceFrequencyPlusMouthSmile",
+        "addedBy": "VTube Studio",
+        "value": 0.5,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "VoiceA",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "VoiceI",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "VoiceU",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "VoiceE",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "VoiceO",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "VoiceSilence",
+        "addedBy": "VTube Studio",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MouthX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandLeftFound",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandRightFound",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "BothHandsFound",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandDistance",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandLeftPositionX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandLeftPositionY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandLeftPositionZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandRightPositionX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandRightPositionY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandRightPositionZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandLeftAngleX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -180.0,
+        "max": 180.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandLeftAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -180.0,
+        "max": 180.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandRightAngleX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -180.0,
+        "max": 180.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandRightAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -180.0,
+        "max": 180.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandLeftOpen",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandRightOpen",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandLeftFinger_1_Thumb",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandLeftFinger_2_Index",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandLeftFinger_3_Middle",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandLeftFinger_4_Ring",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandLeftFinger_5_Pinky",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandRightFinger_1_Thumb",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandRightFinger_2_Index",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandRightFinger_3_Middle",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandRightFinger_4_Ring",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "HandRightFinger_5_Pinky",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiConnected",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiHipAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiAngleX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiAngleY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiBodyAngleX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiBodyAngleY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiBodyAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiBodyPositionX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiBodyPositionY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiBodyPositionZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiUpperArmLeftAngleY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -90.0,
+        "max": 90.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiUpperArmLeftAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -180.0,
+        "max": 180.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiUpperArmRightAngleY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -90.0,
+        "max": 90.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiUpperArmRightAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -180.0,
+        "max": 180.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiLowerArmLeftAngleX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -180.0,
+        "max": 180.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiLowerArmLeftAngleY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -90.0,
+        "max": 90.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiLowerArmLeftAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -180.0,
+        "max": 180.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiLowerArmRightAngleX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -180.0,
+        "max": 180.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiLowerArmRightAngleY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -90.0,
+        "max": 90.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiLowerArmRightAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -180.0,
+        "max": 180.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiUpperLegLeftAngleY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiUpperLegLeftAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiUpperLegRightAngleY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiUpperLegRightAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiLowerLegLeftAngleY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiLowerLegLeftAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiLowerLegRightAngleY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "MocopiLowerLegRightAngleZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerStickLeftX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerStickLeftY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerStickRightX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerStickRightY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerStickPressLeft",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerStickPressRight",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerDPadX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerDPadY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerTriangle",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerCross",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerSquare",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerCircle",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerShoulderLeft",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerShoulderRight",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerTriggerLeft",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerTriggerRight",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerOptionLeft",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerOptionRight",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerHome",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerTouchPadPress",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerButtonsAnyLeft",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerButtonsAnyRight",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerButtonCountLeft",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 4.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerButtonCountRight",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 4.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerLean",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerThumbPosLeft",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 3.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerThumbPosRight",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 3.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerFingerPosLeft",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 2.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerFingerPosRight",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 2.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerTouchPadTouchCount",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 2.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerTouchPadFingerLeftActive",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerTouchPadFingerRightActive",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerTouchPadFingerLeftX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerTouchPadFingerLeftY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerTouchPadFingerRightX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerTouchPadFingerRightY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerOrientationX",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -60.0,
+        "max": 60.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerOrientationY",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -60.0,
+        "max": 60.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ControllerOrientationZ",
+        "addedBy": "VTube Studio",
+        "value": 0.0,
+        "min": -60.0,
+        "max": 60.0,
+        "defaultValue": 0.0
+      }
+    ],
+    "customParameters": [
+      {
+        "name": "ViLuluBodyX",
+        "addedBy": "ViLuluController",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ViLuluBodyY",
+        "addedBy": "ViLuluController",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ViLuluBodyZ",
+        "addedBy": "ViLuluController",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ViLuluEyeSmile",
+        "addedBy": "ViLuluController",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ViLuluCheek",
+        "addedBy": "ViLuluController",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ViLuluBreath",
+        "addedBy": "ViLuluController",
+        "value": 0.5,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.5
+      }
+    ]
+  },
+  "live2d": {
+    "modelLoaded": true,
+    "modelName": "lulu",
+    "modelID": "218b9791c28948aaa9a10dc31b2680bc",
+    "parameters": [
+      {
+        "name": "Param",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "Param2",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "Param3",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "Param4",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamAngleX",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamAngleY",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamAngleZ",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamEyeLOpen",
+        "value": 1.899999976158142,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 1.0
+      },
+      {
+        "name": "ParamEyeLSmile",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamEyeROpen",
+        "value": 1.899999976158142,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 1.0
+      },
+      {
+        "name": "ParamEyeRSmile",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamEyeBallX",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamEyeBallY",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamBrowLY",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamBrowRY",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamBrowLX",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamBrowRX",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamBrowLAngle",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamBrowRAngle",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamBrowLForm",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamBrowRForm",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamMouthForm",
+        "value": 0.0,
+        "min": -1.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamMouthOpenY",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamCheek",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamBodyAngleX",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamBodyAngleY",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamBodyAngleZ",
+        "value": 0.0,
+        "min": -10.0,
+        "max": 10.0,
+        "defaultValue": 0.0
+      },
+      {
+        "name": "ParamBreath",
+        "value": 0.09526979923248291,
+        "min": 0.0,
+        "max": 1.0,
+        "defaultValue": 0.0
+      }
+    ]
+  },
+  "model": {
+    "modelLoaded": true,
+    "modelName": "lulu",
+    "modelID": "218b9791c28948aaa9a10dc31b2680bc",
+    "vtsModelName": "lulu.vtube.json",
+    "vtsModelIconName": "",
+    "live2DModelName": "lulu.model3.json",
+    "modelLoadTime": 4599,
+    "timeSinceModelLoaded": 84723,
+    "numberOfLive2DParameters": 28,
+    "numberOfLive2DArtmeshes": 56,
+    "hasPhysicsFile": true,
+    "numberOfTextures": 1,
+    "textureResolution": 8192,
+    "modelPosition": {
+      "positionX": 0.0,
+      "positionY": 0.0,
+      "rotation": 360.0,
+      "size": -74.49664306640625
+    }
+  }
+}

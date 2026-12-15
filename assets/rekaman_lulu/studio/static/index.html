@@ -32,6 +32,12 @@
       </div>
 
       <div class="status-bar">
+        <select id="exportFormatSelect" title="Format video export">
+          <option value="mov">MOV (HEVC NVENC + PCM)</option>
+          <option value="mp4">MP4 (H.264 NVENC + AAC)</option>
+        </select>
+        <button id="btnExportVideo" class="btn btn-export" title="Render & export video langsung dari timeline ini">● Export Video</button>
+        <button id="btnHardRefresh" class="btn btn-xs btn-secondary" title="Restart backend server & hard reload UI tanpa cache">↻ Hard Refresh</button>
         <span id="autosaveBadge" class="pill pill-saved">Auto-Saved</span>
         <span id="vtsBadge" class="pill pill-warn">VTS: Menghubungkan...</span>
       </div>
@@ -64,26 +70,61 @@
         </div>
 
         <div class="inspector-body">
-          <div class="stage-card">
-            <div class="stage-visual">
-              <div class="avatar-radar" id="avatarRadar">
+          <div class="program-monitor" id="programMonitor">
+            <div class="monitor-topbar">
+              <div class="monitor-title">
+                <span class="rec-dot" id="monitorLiveDot"></span>
+                <strong>PROGRAM MONITOR — VTubeStudioCam</strong>
+                <span class="monitor-tc" id="playheadReadout">0.00s</span>
+              </div>
+              <div class="monitor-controls">
+                <select id="monitorDeviceSelect" title="Pilih perangkat kamera virtual VTS"></select>
+                <select id="monitorBgSelect" title="Latar belakang preview monitor">
+                  <option value="checker">Checkerboard (Alpha)</option>
+                  <option value="dark">Studio Gelap</option>
+                  <option value="green">Chroma Green</option>
+                </select>
+                <button id="btnToggleGuides" class="btn btn-xs btn-ghost" title="Tampilkan garis batas aman">Safe Guides</button>
+                <button id="btnToggleCam" class="btn btn-xs btn-accent" title="Hubungkan / Refresh feed VTubeStudioCam">◉ Live Cam</button>
+              </div>
+            </div>
+
+            <div class="monitor-viewport bg-checker" id="monitorViewport">
+              <video id="vtsCamVideo" autoplay playsinline muted></video>
+              <img id="vtsCamFallbackImg" alt="VTubeStudioCam Stream" style="display:none;" />
+
+              <div class="monitor-safe-guides" id="monitorSafeGuides" style="display:none;">
+                <div class="safe-action"></div>
+                <div class="safe-title"><span>9:16 VERTICAL SAFE</span></div>
+                <div class="safe-cross-h"></div>
+                <div class="safe-cross-v"></div>
+              </div>
+
+              <div class="monitor-placeholder" id="monitorPlaceholder">
+                <div class="placeholder-icon">🎥</div>
+                <div class="placeholder-title" id="camPlaceholderTitle">Menghubungkan ke VTubeStudioCam...</div>
+                <p class="muted" id="camPlaceholderDesc">Aktifkan <strong>Virtual Webcam</strong> di VTube Studio agar preview live muncul langsung di sini.</p>
+                <button id="btnRetryCam" class="btn btn-xs btn-primary">Hubungkan Kamera VTS</button>
+              </div>
+
+              <div class="avatar-radar-pip" id="avatarRadar" title="Rig Telemetry Radar (35 Hz)">
                 <div class="radar-ring"></div>
                 <div class="radar-head" id="radarHead">
                   <div class="radar-eyes">
                     <span class="eye" id="radarEyeL"></span>
                     <span class="eye" id="radarEyeR"></span>
-                   </div>
+                  </div>
                   <div class="radar-mouth" id="radarMouth"></div>
                 </div>
               </div>
-              <div class="stage-info">
-                <div class="stage-title">Live VTube Studio Injection (35 Hz)</div>
-                <p id="vtsDetailText" class="muted">Pastikan VTube Studio terbuka dengan model Lulu aktif. Geser slider di kiri untuk menggerakkan tubuh &amp; ekspresi Lulu secara langsung.</p>
-                <div class="stage-metrics">
-                  <span>Playhead: <strong id="playheadReadout">0.00s</strong></span>
-                  <span>Total Keyframe: <strong id="kfCountReadout">1</strong></span>
-                  <span>Target JSON: <code id="jsonPathReadout">input/lulu_intro_01.json</code></span>
-                </div>
+            </div>
+
+            <div class="monitor-footer">
+              <span id="vtsDetailText" class="muted" style="margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Menunggu VTube Studio...</span>
+              <div class="stage-metrics">
+                <span id="camResReadout" class="cam-badge">CAM: Offline</span>
+                <span>KF: <strong id="kfCountReadout">1</strong></span>
+                <span>JSON: <code id="jsonPathReadout">input/lulu_intro_01.json</code></span>
               </div>
             </div>
           </div>
@@ -119,6 +160,24 @@
               <button id="btnClearKeyframeText" class="btn btn-ghost">Hapus Teks</button>
               <audio id="localAudioPlayer" controls class="mini-audio"></audio>
             </div>
+          </div>
+
+          <div class="export-box" id="exportBox">
+            <div class="export-box-header">
+              <strong>Video Render & Export (VTubeStudioCam + CABLE Output)</strong>
+              <span id="exportStatusBadge" class="audio-meta">Siap Export</span>
+            </div>
+            <div class="export-progress-wrap">
+              <div class="export-progress-bar" id="exportProgressBar" style="width: 0%"></div>
+            </div>
+            <div class="export-footer">
+              <span id="exportStatusText" class="muted" style="margin:0;">Klik "Export Video" di kanan atas untuk merekam langsung ke folder output/.</span>
+              <div class="export-actions">
+                <button id="btnCancelExport" class="btn btn-xs btn-danger" style="display:none;">Batal Render</button>
+                <a id="btnDownloadExport" class="btn btn-xs btn-accent" style="display:none;" download>Download Video</a>
+              </div>
+            </div>
+            <div class="export-history" id="exportHistoryList"></div>
           </div>
         </div>
       </section>
@@ -163,7 +222,7 @@
             <span class="track-dot dot-audio"></span>
             <div>
               <strong>TTS Voice &amp; Lip-Sync</strong>
-              <small>ArboTTS + Mouth Analyzer<small>
+              <small>ArboTTS + Mouth Analyzer</small>
             </div>
           </div>
         </div>

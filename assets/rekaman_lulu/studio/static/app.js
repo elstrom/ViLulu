@@ -45,6 +45,48 @@
 
   const $ = (id) => document.getElementById(id);
 
+  function sendClientLog(level, source, message, stack = "") {
+    try {
+      fetch("/api/logs/client", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          level,
+          source,
+          message: String(message),
+          url: window.location.href,
+          stack: String(stack || "")
+        }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  window.addEventListener("error", (ev) => {
+    sendClientLog("ERROR", "window.onerror", ev.message || "Script error", ev.error?.stack || `${ev.filename}:${ev.lineno}:${ev.colno}`);
+  });
+
+  window.addEventListener("unhandledrejection", (ev) => {
+    const r = ev.reason;
+    sendClientLog("ERROR", "unhandledrejection", r?.message || String(r), r?.stack || "");
+  });
+
+  // Detect rapid reload loops using sessionStorage
+  (() => {
+    try {
+      const now = Date.now();
+      const raw = sessionStorage.getItem("lulu_studio_loads") || "[]";
+      const loads = JSON.parse(raw).filter((ts) => now - ts < 10000);
+      loads.push(now);
+      sessionStorage.setItem("lulu_studio_loads", JSON.stringify(loads));
+      sendClientLog("INFO", "page.load", `Page loaded (count_10s=${loads.length})`);
+      if (loads.length >= 4) {
+        sendClientLog("ERROR", "reload.loop", `Detected ${loads.length} reloads within 10s! Halting automatic reload.`);
+      }
+    } catch (_) {}
+  })();
+
+
   function toast(msg) {
     const el = document.createElement('div');
     el.className = 'toast';
@@ -580,6 +622,309 @@
     }
   }
 
+
+  let exportPollTimer = null;
+
+  async function refreshExportHistory() {
+    try {
+      const res = await fetch('/api/exports');
+      const data = await res.json();
+      const box = $('exportHistoryList');
+      if (!box) return;
+      const items = data.exports || [];
+      if (!items.length) {
+        box.innerHTML = '<div class="muted" style="font-size:11px;margin:0;">Belum ada file video di folder output/.</div>';
+        return;
+      }
+      box.innerHTML = items.slice(0, 6).map((it) => `
+        <div class="export-item">
+          <span><code>${it.filename}</code> (${it.size_mb} MB)</span>
+          <a href="${it.url}" download="${it.filename}">Download</a>
+        </div>
+      `).join('');
+    } catch (_) {}
+  }
+
+  function applyExportUIState(st) {
+    const badge = $('exportStatusBadge');
+    const bar = $('exportProgressBar');
+    const txt = $('exportStatusText');
+    const btnExport = $('btnExportVideo');
+    const btnCancel = $('btnCancelExport');
+    const btnDl = $('btnDownloadExport');
+    if (!badge) return;
+
+    const status = st.status || 'idle';
+    const pct = Math.max(0, Math.min(100, Number(st.progress || 0)));
+    bar.style.width = `${pct}%`;
+    txt.textContent = st.message || 'Siap export.';
+
+    const busy = ['preparing', 'recording', 'finalizing'].includes(status);
+    btnExport.disabled = busy;
+    btnExport.textContent = busy ? `Rendering ${pct.toFixed(0)}%...` : '● Export Video';
+    btnCancel.style.display = busy ? 'inline-block' : 'none';
+
+    if (status === 'done' && st.output_url) {
+      badge.textContent = `Selesai (${pct.toFixed(0)}%)`;
+      btnDl.href = st.output_url;
+      btnDl.download = st.output_file || 'lulu_export.mov';
+      btnDl.style.display = 'inline-block';
+    } else if (status === 'error') {
+      badge.textContent = 'Error Export';
+      btnDl.style.display = 'none';
+    } else if (status === 'cancelled') {
+      badge.textContent = 'Dibatalkan';
+      btnDl.style.display = 'none';
+    } else if (busy) {
+      badge.textContent = `${status.toUpperCase()} (${pct.toFixed(0)}%)`;
+      btnDl.style.display = 'none';
+    } else {
+      badge.textContent = 'Siap Export';
+    }
+  }
+
+  function startExportPolling() {
+    if (exportPollTimer) clearInterval(exportPollTimer);
+    exportPollTimer = setInterval(async () => {
+      try {
+        const res = await fetch('/api/export/status');
+        const st = await res.json();
+        applyExportUIState(st);
+        if (st.status === 'recording') {
+          setPlayhead(st.t || 0, false);
+        }
+        if (!['preparing', 'recording', 'finalizing'].includes(st.status)) {
+          clearInterval(exportPollTimer);
+          exportPollTimer = null;
+          const dot = $('monitorLiveDot');
+          if (dot && camMode === 'webrtc') dot.className = 'rec-dot live';
+          if (camMode === 'off' && $('camPlaceholderTitle')?.textContent?.includes('Merekam')) {
+            startVtsCameraFeed($('monitorDeviceSelect')?.value || null);
+          }
+          if (st.status === 'done') {
+            toast(st.message || 'Video selesai di-export!');
+            await refreshExportHistory();
+          } else if (st.status === 'error') {
+            toast(`Export gagal: ${st.message}`);
+          }
+        }
+      } catch (_) {}
+    }, 350);
+  }
+
+  async function startVideoExport() {
+    if (state.isPlaying) {
+      await stopPlayback(false);
+    }
+    if (camMode === 'mjpeg') {
+      stopVtsCameraFeed(true, 'Merekam ke File Video...', 'FFmpeg sedang mengambil alih VTubeStudioCam untuk render video.');
+    }
+    const dot = $('monitorLiveDot');
+    if (dot && camMode === 'webrtc') dot.className = 'rec-dot recording';
+    await saveProjectNow();
+    const dur = parseFloat($('durationInput').value) || 15.0;
+    const fmt = $('exportFormatSelect').value || 'mov';
+    const res = await fetch('/api/export/start', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nama: $('projectNameInput').value.trim() || state.project.nama,
+        durasi_detik: dur,
+        fps: state.project.fps || 30,
+        keyframes: state.project.keyframes,
+        format: fmt,
+        skip_cable_check: true
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      toast(data.detail || 'Gagal memulai export video');
+      return;
+    }
+    applyExportUIState(data.state || { status: 'preparing', progress: 2, message: 'Memulai render...' });
+    startExportPolling();
+    toast('Rendering & perekaman video dimulai...');
+  }
+
+  async function cancelVideoExport() {
+    const res = await fetch('/api/export/cancel', { method: 'POST' });
+    const data = await res.json();
+    if (data.state) applyExportUIState(data.state);
+    toast('Render video dibatalkan');
+  }
+
+
+  async function hardRefreshStudio(restartServer = true) {
+    const btn = $('btnHardRefresh');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '↻ Restarting...';
+    }
+    try {
+      await saveProjectNow();
+    } catch (_) {}
+    if (restartServer) {
+      try {
+        await fetch('/api/system/restart', { method: 'POST' });
+      } catch (_) {}
+      for (let i = 0; i < 25; i++) {
+        await new Promise((r) => setTimeout(r, 300));
+        try {
+          const probe = await fetch(`/api/meta?t=${Date.now()}`, { cache: 'no-store' });
+          if (probe.ok) break;
+        } catch (_) {}
+      }
+    }
+    if ('caches' in window) {
+      try {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      } catch (_) {}
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set('_r', Date.now().toString());
+    window.location.replace(url.toString());
+  }
+
+
+  let camStream = null;
+  let camMode = 'off';
+
+  function stopVtsCameraFeed(showPlaceholder = true, title = 'Feed Kamera Dijeda', desc = 'Klik Live Cam untuk menyambungkan kembali VTubeStudioCam.') {
+    if (camStream) {
+      try { camStream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+      camStream = null;
+    }
+    const vid = $('vtsCamVideo');
+    const img = $('vtsCamFallbackImg');
+    if (vid) { vid.srcObject = null; vid.style.display = 'none'; }
+    if (img) { img.removeAttribute('src'); img.style.display = 'none'; }
+    camMode = 'off';
+    const dot = $('monitorLiveDot');
+    if (dot) dot.className = 'rec-dot';
+    const resBadge = $('camResReadout');
+    if (resBadge) resBadge.textContent = 'CAM: Offline';
+    const ph = $('monitorPlaceholder');
+    if (ph) {
+      ph.style.display = showPlaceholder ? 'flex' : 'none';
+      if ($('camPlaceholderTitle')) $('camPlaceholderTitle').textContent = title;
+      if ($('camPlaceholderDesc')) $('camPlaceholderDesc').innerHTML = desc;
+    }
+  }
+
+  function startMjpegFallback() {
+    const vid = $('vtsCamVideo');
+    const img = $('vtsCamFallbackImg');
+    const ph = $('monitorPlaceholder');
+    const dot = $('monitorLiveDot');
+    const resBadge = $('camResReadout');
+    if (vid) { vid.srcObject = null; vid.style.display = 'none'; }
+    if (!img) return;
+    img.onload = () => {
+      camMode = 'mjpeg';
+      if (ph) ph.style.display = 'none';
+      if (dot) dot.className = 'rec-dot live';
+      if (resBadge) resBadge.textContent = `CAM: ${img.naturalWidth}x${img.naturalHeight} (Stream)`;
+    };
+    img.onerror = () => {
+      stopVtsCameraFeed(true, 'VTubeStudioCam Tidak Terdeteksi', 'Buka VTube Studio → Settings → Camera → aktifkan <strong>Virtual Webcam</strong>, lalu klik Hubungkan.');
+    };
+    img.style.display = 'block';
+    img.src = `/api/cam/mjpeg?fps=24&t=${Date.now()}`;
+  }
+
+  async function populateCameraDevices() {
+    const sel = $('monitorDeviceSelect');
+    if (!sel || !navigator.mediaDevices?.enumerateDevices) return null;
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const cams = devices.filter((d) => d.kind === 'videoinput');
+    const prev = sel.value;
+    sel.innerHTML = '';
+    let vtsCam = null;
+    cams.forEach((c, idx) => {
+      const opt = document.createElement('option');
+      opt.value = c.deviceId;
+      const label = c.label || `Camera #${idx + 1}`;
+      opt.textContent = label;
+      if (/vtube/i.test(label)) vtsCam = c;
+      sel.appendChild(opt);
+    });
+    if (vtsCam) {
+      sel.value = vtsCam.deviceId;
+    } else if (prev && cams.some((c) => c.deviceId === prev)) {
+      sel.value = prev;
+    }
+    return vtsCam;
+  }
+
+  async function startVtsCameraFeed(preferredDeviceId = null) {
+    const vid = $('vtsCamVideo');
+    const img = $('vtsCamFallbackImg');
+    const ph = $('monitorPlaceholder');
+    const dot = $('monitorLiveDot');
+    const resBadge = $('camResReadout');
+    if (!vid) return;
+
+    stopVtsCameraFeed(true, 'Menghubungkan ke VTubeStudioCam...', 'Meminta akses video feed dari VTube Studio Virtual Webcam...');
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      startMjpegFallback();
+      return;
+    }
+
+    try {
+      let targetId = preferredDeviceId;
+      if (!targetId) {
+        const found = await populateCameraDevices();
+        if (found) targetId = found.deviceId;
+      }
+
+      const constraints = targetId
+        ? { video: { deviceId: { exact: targetId }, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } }, audio: false }
+        : { video: { width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false };
+
+      let stream = await navigator.mediaDevices.getUserMedia(constraints);
+      await populateCameraDevices();
+
+      const sel = $('monitorDeviceSelect');
+      const activeTrack = stream.getVideoTracks()[0];
+      if (!preferredDeviceId && sel && sel.value && activeTrack && !/vtube/i.test(activeTrack.label || '')) {
+        const vtsOpt = Array.from(sel.options).find((o) => /vtube/i.test(o.textContent));
+        if (vtsOpt) {
+          stream.getTracks().forEach((t) => t.stop());
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { deviceId: { exact: vtsOpt.value }, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } },
+            audio: false
+          });
+          sel.value = vtsOpt.value;
+        }
+      }
+
+      camStream = stream;
+      if (img) { img.removeAttribute('src'); img.style.display = 'none'; }
+      vid.srcObject = stream;
+      vid.style.display = 'block';
+      await vid.play().catch(() => {});
+
+      camMode = 'webrtc';
+      if (ph) ph.style.display = 'none';
+      if (dot) dot.className = 'rec-dot live';
+
+      const updateDims = () => {
+        if (vid.videoWidth && resBadge) {
+          const track = stream.getVideoTracks()[0];
+          const fps = Math.round(track?.getSettings?.().frameRate || 30);
+          resBadge.textContent = `CAM: ${vid.videoWidth}x${vid.videoHeight} @ ${fps}fps`;
+        }
+      };
+      vid.onloadedmetadata = updateDims;
+      setTimeout(updateDims, 250);
+    } catch (err) {
+      sendClientLog('WARN', 'vts.cam', `WebRTC getUserMedia fallback to MJPEG: ${err?.message || err}`);
+      startMjpegFallback();
+    }
+  }
+
   function bindEvents() {
     $('projectSelect').addEventListener('change', (e) => loadProject(e.target.value));
     $('projectNameInput').addEventListener('change', scheduleAutosave);
@@ -612,6 +957,33 @@
       toast(`Skenario baru dibuat: ${slug}.json`);
     });
 
+
+    $('btnToggleCam')?.addEventListener('click', () => {
+      if (camMode !== 'off') {
+        stopVtsCameraFeed(true, 'Preview Kamera Dimatikan', 'Klik <strong>Live Cam</strong> untuk mengaktifkan kembali tampilan VTubeStudioCam.');
+      } else {
+        startVtsCameraFeed($('monitorDeviceSelect')?.value || null);
+      }
+    });
+    $('btnRetryCam')?.addEventListener('click', () => startVtsCameraFeed($('monitorDeviceSelect')?.value || null));
+    $('monitorDeviceSelect')?.addEventListener('change', (e) => startVtsCameraFeed(e.target.value));
+    $('monitorBgSelect')?.addEventListener('change', (e) => {
+      const vp = $('monitorViewport');
+      if (!vp) return;
+      vp.classList.remove('bg-checker', 'bg-dark', 'bg-green');
+      vp.classList.add(`bg-${e.target.value}`);
+    });
+    $('btnToggleGuides')?.addEventListener('click', () => {
+      const g = $('monitorSafeGuides');
+      if (!g) return;
+      const show = g.style.display === 'none';
+      g.style.display = show ? 'block' : 'none';
+      $('btnToggleGuides').classList.toggle('btn-primary', show);
+    });
+
+    $('btnHardRefresh').addEventListener('click', () => hardRefreshStudio(true));
+    $('btnExportVideo').addEventListener('click', startVideoExport);
+    $('btnCancelExport').addEventListener('click', cancelVideoExport);
     $('btnDuplicateProject').addEventListener('click', async () => {
       const copyName = `${state.project.nama}_copy`;
       $('projectNameInput').value = copyName;
@@ -742,8 +1114,10 @@
     connectWS();
 
     await refreshProjectDropdown();
+    await refreshExportHistory();
     const firstProj = state.projects[0]?.nama || 'lulu_intro_01';
     await loadProject(firstProj);
+    startVtsCameraFeed();
   }
 
   init();

@@ -1,0 +1,15 @@
+INFO:     127.0.0.1:62483 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62483 - "GET /static/styles.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64530 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59341 - "GET /api/meta HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59634 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59341 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59341 - "GET /api/exports HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59341 - "GET /api/projects/ui_debug_20menit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59341 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59265 - "GET /static/styles.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63843 - "POST /api/projects/save HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63843 - "POST /api/system/restart HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63843 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63843 - "GET /api/meta?t=1797310868797 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63843 - "GET /?_r=1797310868807 HTTP/1.1" 200 OK

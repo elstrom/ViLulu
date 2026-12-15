@@ -20,7 +20,7 @@ import numpy as np
 import soundfile as sf
 import websocket
 
-HERE = Path(file).resolve().parent
+HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 MAIN = next((p for p in (Path('D:/MyProjects/ViLulu'), Path('C:/AI/ViLulu'), BASE.parent.parent) if (p / 'core' / 'avatar' / 'lipsync.py').exists()), Path('D:/MyProjects/ViLulu'))
 if str(MAIN) not in sys.path:
@@ -237,7 +237,7 @@ def lebar_pcm(path):
 
 
 class Vts:
-    def init(self, url):
+    def __init__(self, url):
         self.ws = websocket.create_connection(url, timeout=60)
         self._warned = set()
         token = TOKEN_FILE.read_text(encoding='utf-8').strip() if TOKEN_FILE.exists() else ''
@@ -285,7 +285,7 @@ class Vts:
 
 
 class Sink:
-    def init(self, vts, has_keyframes=False):
+    def __init__(self, vts, has_keyframes=False):
         self.vts = vts
         self.has_keyframes = has_keyframes
 
@@ -354,8 +354,8 @@ def siapkan_suara(segmen, nama):
         elif s.get('audio_file') and (BASE / s['audio_file']).exists():
             wav = BASE / s['audio_file']
             tagged = _tag_otomatis(s['teks'])
-            bersih = bersih(tagged)
-            PHONE_INFO[str(wav)] = (syms(tagged), bersih)
+            bersih_txt = _bersih(tagged)
+            PHONE_INFO[str(wav)] = (_syms(tagged), bersih_txt)
         else:
             wav = kerja / ('seg%02d.wav' % i)
             print('  membuat suara segmen ' + str(i) + '...')
@@ -416,7 +416,7 @@ async def jalankan(data, segmen, peta, vts, t0):
                 director.feed_text(s['teks'])
             if i in peta:
                 pcm, sr = lebar_pcm(peta[i])
-                director.feed_frames(analyze_pcm_frames(pcm, sr, phones=phones_for(peta[i], pcm, sr)), start_ts=time.monotonic())
+                director.feed_frames(analyze_pcm_frames(pcm, sr, phones=_phones_for(peta[i], pcm, sr)), start_ts=time.monotonic())
                 TUGAS.append(asyncio.ensure_future(tutup_mulut(director, len(pcm) / 2 / sr + LATENSI)))
                 mainkan(peta[i])
         await asyncio.sleep(max(0.0, t0 + float(data['durasi_detik']) - time.monotonic()))
@@ -483,5 +483,5 @@ def main():
     rekam(data, segmen, peta, nama)
 
 
-if name == 'main':
+if __name__ == '__main__':
     main()

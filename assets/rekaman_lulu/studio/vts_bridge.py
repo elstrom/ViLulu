@@ -25,7 +25,7 @@ CUSTOM_PARAMS = [
 
 
 class VTSBridge:
-    def init(self, url: str = VTS_URL) -> None:
+    def __init__(self, url: str = VTS_URL) -> None:
         self.url = url
         self.ws: Any = None
         self.connected: bool = False

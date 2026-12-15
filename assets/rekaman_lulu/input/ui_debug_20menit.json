@@ -1,0 +1,48 @@
+{
+  "nama": "ui_debug_20menit",
+  "durasi_detik": 1200.0,
+  "fps": 30,
+  "keyframes": [
+    {
+      "id": "kf_000",
+      "waktu": 0.0,
+      "easing": "ease_in_out",
+      "params": {
+        "ViLuluBodyX": 2.5,
+        "ViLuluBodyY": 2.0,
+        "ViLuluBodyZ": -3.0,
+        "ViLuluBreath": 0.5,
+        "FaceAngleX": 5.0,
+        "FaceAngleY": 6.0,
+        "FaceAngleZ": 12.0,
+        "FacePositionX": 0.0,
+        "FacePositionY": 0.0,
+        "FacePositionZ": 0.0,
+        "EyeOpenLeft": 1.0,
+        "EyeOpenRight": 1.0,
+        "EyeLeftX": 0.0,
+        "EyeLeftY": 0.0,
+        "Brows": 0.75,
+        "BrowLeftY": 0.5,
+        "BrowRightY": 0.5,
+        "MouthSmile": 0.85,
+        "MouthOpen": 0.0,
+        "ViLuluEyeSmile": 0.75,
+        "ViLuluCheek": 0.65,
+        "CheekPuff": 0.0,
+        "FaceAngry": 0.0,
+        "TongueOut": 0.0
+      },
+      "teks": "Halo semuanya! Ini adalah uji coba langsung dari antarmuka Lulu Motion Studio untuk sesi dua puluh menit.",
+      "label": "Sapaan Pembuka 20 Menit"
+    }
+  ],
+  "segmen": [
+    {
+      "mulai": 0.0,
+      "selesai": 8.125,
+      "teks": "Halo semuanya! Ini adalah uji coba langsung dari antarmuka Lulu Motion Studio untuk sesi dua puluh menit.",
+      "keyframe_id": "kf_000"
+    }
+  ]
+}

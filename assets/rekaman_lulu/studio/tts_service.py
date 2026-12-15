@@ -100,10 +100,10 @@ def analyze_wav_lipsync(wav_path: Path, teks: str = "") -> list[dict[str, float]
     phones = None
     if teks.strip():
         tagged = tag_otomatis(teks)
-        bersih = bersih(tagged)
-        syms = syms(tagged)
+        bersih_txt = bersih(tagged)
+        syms_list = syms(tagged)
         try:
-            phones = clause_phones_abs(pcm_bytes, syms, sr, text=bersih)
+            phones = clause_phones_abs(pcm_bytes, syms_list, sr, text=bersih_txt)
         except Exception:
             phones = None
     frames = analyze_pcm_frames(pcm_bytes, sample_rate=sr, frame_ms=40, phones=phones)
@@ -121,21 +121,21 @@ def synthesize_keyframe_tts(project_name: str, keyframe_id: str, teks: str) -> d
     clean_text = (teks or "").strip()
     if not clean_text:
         raise ValueError("Teks keyframe kosong")
-    safe_proj = "".join(c if c.isalnum() or c in ("", "-") else "" for c in (project_name or "untitled")).strip("") or "untitled"
-    safe_kf = "".join(c if c.isalnum() or c in ("", "-") else "" for c in (keyframe_id or "kf_000")).strip("") or "kf_000"
+    import re; safe_proj = re.sub(r"[^a-zA-Z0-9_-]+", "_", (project_name or "untitled")).strip("_") or "untitled"
+    safe_kf = re.sub(r"[^a-zA-Z0-9_-]+", "_", (keyframe_id or "kf_000")).strip("_") or "kf_000"
     proj_work = WORK_DIR / safe_proj
     proj_work.mkdir(parents=True, exist_ok=True)
     wav_path = proj_work / f"{safe_kf}.wav"
 
-    tagged = _tag_otomatis(clean_text)
-    bersih = bersih(tagged)
+    tagged = tag_otomatis(clean_text)
+    bersih_txt = bersih(tagged)
     cfg = get_tts_config()
     engine = load_nina()
-    audio, latency = engine.synthesize(bersih, lang=cfg.get("lang", "id"), speaker=cfg.get("speaker", "arbo"))
+    audio, latency = engine.synthesize(bersih_txt, lang=cfg.get("lang", "id"), speaker=cfg.get("speaker", "arbo"))
     mono = np.asarray(audio, dtype=np.float32).squeeze()
     if mono.ndim > 1:
         mono = mono.mean(axis=0)
-    mono = resample(mono, TTS_SR, SR)
+    mono = _resample(mono, TTS_SR, SR)
     peak = float(np.abs(mono).max()) if len(mono) else 0.0
     if peak > 1.0:
         mono = mono / peak

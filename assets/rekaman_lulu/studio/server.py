@@ -41,11 +41,10 @@ _playback_state: dict[str, Any] = {"playing": False, "t": 0.0, "duration": 15.0}
 _lip_cache: dict[str, list[dict[str, float]]] = {}
 
 
-def sanitize_slug(name: str) -> str:
-    clean = "".join(c if c.isalnum() or c in ("", "-") else "" for c in (name or "").strip().lower())
-    while "" in clean:
-        clean = clean.replace("", "")
-    return clean.strip("") or "skenario_lulu"
+def _sanitize_slug(name: str) -> str:
+    import re
+    clean = re.sub(r"[^a-z0-9_-]+", "_", (name or "").strip().lower())
+    return clean.strip("_") or "skenario_lulu"
 
 
 def _default_project(name: str = "skenario_lulu") -> dict[str, Any]:
@@ -184,7 +183,7 @@ async def list_projects() -> dict[str, Any]:
 
 @app.get("/api/projects/{nama}")
 async def load_project(nama: str) -> dict[str, Any]:
-    slug = sanitize_slug(nama)
+    slug = _sanitize_slug(nama)
     target = INPUT_DIR / f"{slug}.json"
     if not target.exists():
         raise HTTPException(status_code=404, detail=f"Project {slug}.json tidak ditemukan")

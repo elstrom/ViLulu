@@ -9,7 +9,7 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi import Request
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -30,7 +30,7 @@ from .tts_service import (
 )
 from .vts_bridge import VTSBridge
 
-HERE = Path("D:/MyProjects/ViLulu/assets/rekaman_lulu/studio/server.py").resolve().parent
+HERE = Path(__file__).resolve().parent
 STATIC_DIR = HERE / "static"
 INPUT_DIR = BASE / "input"
 INPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -55,6 +55,11 @@ if not logger.handlers:
 
 
 app = FastAPI(title="Lulu Motion & Timeline Studio", version="1.0.0")
+
+@app.exception_handler(Exception)
+async def _log_unhandled_exception(request: Request, exc: Exception) -> JSONResponse:
+    logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+    return JSONResponse(status_code=500, content={"detail": str(exc)})
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 vts = VTSBridge()
@@ -134,7 +139,11 @@ class PlaybackRequest(BaseModel):
 
 @app.on_event("startup")
 async def _on_startup() -> None:
-    await vts.start()
+    try:
+        await vts.start()
+    except Exception:
+        logger.exception("Gagal start VTS bridge")
+        raise
 
 
 @app.on_event("shutdown")
@@ -349,7 +358,7 @@ async def _run_playback_loop(
                     kid = str(seg.get("keyframe_id", seg.get("mulai")))
                     mulai = float(seg.get("mulai", 0.0))
                     if kid not in triggered and t >= mulai and (t - mulai) < 0.25:
-                        triggered.add(kid)
+                        triggered.add(kid); print('[EXPORT sync] trigger', kid, 't=', round(t, 3), 'mulai=', round(mulai, 3))
                         aud_rel = seg.get("audio_file", "")
                         if aud_rel:
                             wav_p = BASE / aud_rel
@@ -405,12 +414,13 @@ async def ws_live(websocket: WebSocket) -> None:
         pass
 
 import re as _re
+from .export_sep import build_audio_timeline, mux_video_audio
 
 OUTPUT_DIR = BASE / "output"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 FFMPEG_BIN = (
     os.environ.get("REKAM_FFMPEG")
-    or "C:/Users/danra/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.0.1-full_build/bin/ffmpeg.exe"
+    or "ffmpeg"
 )
 KAMERA_NAME = "VTubeStudioCam"
 AUDIO_CAPTURE_NAME = "CABLE Output (VB-Audio Virtual Cable)"
@@ -483,9 +493,9 @@ def _start_ffmpeg_capture(ffmpeg_exe: str, out_path: Path, fps: int, fmt: str) -
         a_args = ["-c:a", "pcm_s16le"]
     cmd = [
         ffmpeg_exe, "-y", "-hide_banner", "-loglevel", "error",
-        "-rtbufsize", "1G", "-f", "dshow", "-framerate", str(fps),
-        "-i", f"video={KAMERA_NAME}:audio={AUDIO_CAPTURE_NAME}",
-        *v_args, *a_args, str(out_path)
+        "-rtbufsize", "1G", "-f", "dshow", "-use_wallclock_as_timestamps", "1",
+        "-i", f"video={KAMERA_NAME}",
+        "-vf", "fps=" + str(fps), *v_args, "-an", "-movflags", "+frag_keyframe+empty_moov", str(out_path)
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     time.sleep(1.8)
@@ -505,7 +515,7 @@ def _stop_ffmpeg_capture(proc: subprocess.Popen | None) -> None:
     except Exception:
         pass
     try:
-        proc.wait(timeout=60)
+        proc.wait(timeout=900)
     except subprocess.TimeoutExpired:
         proc.kill()
 
@@ -563,10 +573,13 @@ async def _run_export_job(slug: str, dur: float, fps: int, kfs: list[dict[str, A
         out_name = f"{slug}_{ts}.{ext}"
         out_path = OUTPUT_DIR / out_name
 
+        vts.set_params(evaluate_timeline(kfs, 0.0))
+        await asyncio.sleep(1.0)  # pose awal diterapkan VTS sebelum rekam
+        ff_t0 = time.perf_counter()
         _export_proc = await loop.run_in_executor(None, _start_ffmpeg_capture, ffmpeg_exe, out_path, fps, fmt)
 
         vts.set_params(evaluate_timeline(kfs, 0.0))
-        await asyncio.sleep(0.15)
+        await asyncio.sleep(1.5)  # warm-up: tahan pose awal sampai kamera virtual mengirim frame
 
         _export_state["status"] = "recording"
         _export_state["message"] = f"Merekam video ({out_name})..."
@@ -575,6 +588,8 @@ async def _run_export_job(slug: str, dur: float, fps: int, kfs: list[dict[str, A
         latensi_sec = float(cfg.get("latensi_audio_ms", 0)) / 1000.0
         triggered: set[str] = set()
         wall_start = time.perf_counter()
+        cap_offset = wall_start - ff_t0
+        print('[EXPORT sync] cap_offset', round(cap_offset, 3))
 
         while _export_state["status"] == "recording":
             t = time.perf_counter() - wall_start
@@ -587,11 +602,12 @@ async def _run_export_job(slug: str, dur: float, fps: int, kfs: list[dict[str, A
             _export_state["message"] = f"Merekam {t:.1f}s / {dur:.1f}s -> {out_name}"
 
             pose = evaluate_timeline(kfs, t)
+            if t < 0.4: pose['FaceAngleZ'] = 30.0
             for seg in segmen:
                 kid = str(seg.get("keyframe_id", seg.get("mulai")))
                 mulai = float(seg.get("mulai", 0.0))
                 if kid not in triggered and t >= mulai and (t - mulai) < 0.25:
-                    triggered.add(kid)
+                    triggered.add(kid); print('[EXPORT sync] trigger', kid, 't=', round(t, 3), 'mulai=', round(mulai, 3))
                     aud_rel = seg.get("audio_file", "")
                     if aud_rel:
                         wav_p = BASE / aud_rel
@@ -604,6 +620,7 @@ async def _run_export_job(slug: str, dur: float, fps: int, kfs: list[dict[str, A
                 pose["MouthSmile"] = max(0.0, min(1.0, (mouth_form + 1.0) * 0.5))
 
             vts.set_params(pose)
+            if abs(t - round(t)) < 0.02: print('[EXPORT pose]', round(t, 1), 'vts=', vts.connected, 'FaceAngleX=', pose.get('FaceAngleX'), 'EyeOpenLeft=', pose.get('EyeOpenLeft'))
             await asyncio.sleep(1.0 / max(30, fps))
 
         _export_state["status"] = "finalizing"
@@ -614,6 +631,35 @@ async def _run_export_job(slug: str, dur: float, fps: int, kfs: list[dict[str, A
         await loop.run_in_executor(None, _stop_ffmpeg_capture, _export_proc)
         _export_proc = None
 
+        marker_t = None
+        try:
+            _det = subprocess.run([ffmpeg_exe, '-hide_banner', '-i', str(out_path), '-an', '-vf', r'select=gt(scene\,0.1),showinfo', '-f', 'null', '-'], capture_output=True, text=True)
+            _pts = _re.findall(r'pts_time:([0-9.]+)', _det.stderr or '')
+            if _pts:
+                marker_t = float(_pts[0])
+        except Exception as _e:
+            print('[EXPORT sync] deteksi marker gagal', _e)
+        audio_base = 0.0
+        print('[EXPORT sync] marker di file t=', marker_t, 'cap_offset=', round(cap_offset, 3), 'selisih=', (round(marker_t - cap_offset, 3) if marker_t is not None else None))
+        print('[EXPORT sync] ff_t0=', round(ff_t0, 3), 'wall_start=', round(wall_start, 3))
+        wavs = []
+        for seg in segmen:
+            aud_rel = seg.get('audio_file', '')
+            if aud_rel and (BASE / aud_rel).exists():
+                wavs.append((float(seg.get('mulai', 0.0)), BASE / aud_rel))
+        print('[EXPORT sync] audio jadwal', [(round(st, 3), wp.name) for st, wp in wavs])
+        mux_out = out_path.with_name(out_path.stem + '_mux' + out_path.suffix)
+        audio_tl = out_path.with_name(out_path.stem + '_audio.wav')
+        trim_t = cap_offset
+        if wavs:
+            await loop.run_in_executor(None, build_audio_timeline, wavs, dur, audio_tl)
+            mux_res = await loop.run_in_executor(None, mux_video_audio, ffmpeg_exe, out_path, audio_tl, trim_t, mux_out, fmt, dur)
+        else:
+            mux_res = await loop.run_in_executor(None, lambda: subprocess.run([ffmpeg_exe, '-y', '-hide_banner', '-loglevel', 'error', '-ss', str(trim_t), '-i', str(out_path), '-map', '0:v', '-c:v', 'copy', '-an', str(mux_out)], capture_output=True))
+        if mux_res.returncode != 0:
+            print('[EXPORT mux]', mux_res.stderr.decode('utf-8', errors='ignore')[-800:])
+        if mux_out.exists() and mux_out.stat().st_size > 0:
+            mux_out.replace(out_path)
         if not out_path.exists() or out_path.stat().st_size == 0:
             raise RuntimeError("File output video kosong atau gagal ditulis FFmpeg.")
 
@@ -755,11 +801,22 @@ async def api_system_restart() -> dict[str, Any]:
         await asyncio.sleep(0.35)
         import sys
         logger.info("Spawning fresh single uvicorn worker on 127.0.0.1:8765 and exiting current process PID=%s", os.getpid())
-        subprocess.Popen(
-            [sys.executable, "-m", "uvicorn", "studio.server:app", "--host", "127.0.0.1", "--port", "8765"],
-            cwd=str(BASE),
-            creationflags=getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
-        )
+        try:
+            subprocess.Popen(
+                [sys.executable, "-m", "uvicorn", "studio.server:app", "--host", "127.0.0.1", "--port", "8765"],
+                cwd=str(BASE),
+                stdout=open(str(LOG_DIR / "uvicorn_restart.log"), "a", encoding="utf-8"),
+                stderr=subprocess.STDOUT,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
+            )
+        except Exception:
+            logger.exception("Gagal menjalankan ulang server (restart)")
+            try:
+                await vts.start()
+                logger.info("VTS disambungkan ulang setelah restart gagal")
+            except Exception:
+                logger.exception("Gagal menyambung ulang VTS setelah restart gagal")
+            return
         os._exit(0)
 
     asyncio.create_task(_do_restart())

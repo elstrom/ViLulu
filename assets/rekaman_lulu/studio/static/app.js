@@ -124,6 +124,7 @@
   }
 
   function sendWS(payload) {
+  console.log('[KE->VTS]', payload.type, payload.t !== undefined ? ('t='+payload.t) : '');
     if (state.ws && state.ws.readyState === WebSocket.OPEN) {
       state.ws.send(JSON.stringify(payload));
     }
@@ -160,6 +161,12 @@
       const title = document.createElement('div');
       title.className = 'param-group-title';
       title.innerHTML = `<span>${groupName}</span><span>${items.length}</span>`;
+      const rstBtn = document.createElement('button');
+      rstBtn.className = 'btn btn-xs btn-ghost';
+      rstBtn.textContent = 'Reset';
+      rstBtn.title = 'Reset nilai grup ini ke default';
+      rstBtn.addEventListener('click', () => resetGroupValues(items));
+      title.appendChild(rstBtn);
       box.appendChild(title);
 
       const body = document.createElement('div');
@@ -202,7 +209,52 @@
         row.appendChild(lbl);
         row.appendChild(rng);
         row.appendChild(num);
+        const rstP = document.createElement('button');
+        rstP.className = 'btn btn-xs btn-ghost';
+        rstP.textContent = 'Reset';
+        rstP.title = 'Reset nilai ini ke default';
+        rstP.addEventListener('click', () => {
+          const kf = getSelectedKf();
+          if (!kf) return;
+          kf.params[p.id] = p.default;
+          syncSlidersFromParams(kf.params);
+          sendWS({ type: 'set_params', params: kf.params });
+          scheduleAutosave();
+        });
+        row.appendChild(rstP);
         body.appendChild(row);
+        if (p.id === 'ViLuluBreath') {
+          const brRow = document.createElement('div');
+          brRow.className = 'slider-row';
+          const brLab = document.createElement('label');
+          brLab.className = 'checkbox-inline';
+          const brCb = document.createElement('input');
+          brCb.type = 'checkbox';
+          brCb.id = 'chkAutoBreath';
+          const brSp = document.createElement('span');
+          brSp.textContent = 'Auto Breathing';
+          brLab.appendChild(brCb);
+          brLab.appendChild(brSp);
+          brCb.addEventListener('change', (e) => setAutoBreath(e.target.checked));
+          brRow.appendChild(brLab);
+          body.appendChild(brRow);
+        }
+        if (p.id === 'EyeOpenRight') {
+          const blRow = document.createElement('div');
+          blRow.className = 'slider-row';
+          const blLab = document.createElement('label');
+          blLab.className = 'checkbox-inline';
+          const blCb = document.createElement('input');
+          blCb.type = 'checkbox';
+          blCb.id = 'chkAutoBlink';
+          const blSp = document.createElement('span');
+          blSp.textContent = 'Auto Blink';
+          blLab.appendChild(blCb);
+          blLab.appendChild(blSp);
+          blCb.addEventListener('change', (e) => { setAutoBlink(e.target.checked); const s = getSelectedKf(); if (s) applyEyeLock(s); });
+          blRow.appendChild(blLab);
+          body.appendChild(blRow);
+        }
       });
 
       box.appendChild(body);
@@ -210,7 +262,81 @@
     });
   }
 
+  function resetGroupValues(items) {
+    const kf = getSelectedKf();
+    if (!kf) return;
+    items.forEach((p) => { kf.params[p.id] = p.default; });
+    syncSlidersFromParams(kf.params);
+    sendWS({ type: 'set_params', params: kf.params });
+    scheduleAutosave();
+    toast('Nilai grup direset ke default');
+  }
+
+  let blinkOverride = null;
+  let blinkTimer = null;
+  function effectiveAutoBlink(kf) {
+    let st = false;
+    state.project.keyframes.forEach((k) => { if (k.waktu <= kf.waktu && typeof k.auto_blink === 'boolean') st = k.auto_blink; });
+    return st;
+  }
+  function setAutoBlink(on) {
+    const kfs = state.project.keyframes;
+    for (let i = kfs.length - 1; i >= 0; i--) {
+      if (String(kfs[i].id).startsWith('kf_blink_')) kfs.splice(i, 1);
+    }
+    kfs.forEach((kf) => {
+      if (kf.eye_manual) {
+        kf.params.EyeOpenLeft = kf.eye_manual.L;
+        kf.params.EyeOpenRight = kf.eye_manual.R;
+        delete kf.eye_manual;
+      }
+    });
+    const sel = getSelectedKf();
+    if (!sel) return;
+    sel.auto_blink = on;
+    scheduleAutosave();
+    toast(on ? 'Auto blink mulai dari keyframe ini' : 'Auto blink berhenti di keyframe ini');
+  }
+  let breathTimer = null;
+  function applyEyeLock(kf) {
+    const on = effectiveFlag(kf, 'auto_blink');
+    ['EyeOpenLeft', 'EyeOpenRight'].forEach((id) => {
+      const rng = $('rng_' + id);
+      const num = $('num_' + id);
+      if (rng) rng.disabled = on;
+      if (num) { num.disabled = on; num.placeholder = on ? 'auto' : ''; if (on) num.value = ''; }
+    });
+  }
+  function effectiveFlag(kf, key) {
+    let st = false;
+    state.project.keyframes.forEach((k) => { if (k.waktu <= kf.waktu && typeof k[key] === 'boolean') st = k[key]; });
+    return st;
+  }
+  function setAutoBreath(on) {
+    const sel = getSelectedKf();
+    if (!sel) return;
+    sel.auto_breath = on;
+    if (!on) sendWS({ type: 'set_params', params: sel.params });
+    scheduleAutosave();
+    toast(on ? 'Auto breathing mulai dari keyframe ini' : 'Auto breathing berhenti di keyframe ini');
+    startBreathLoop();
+  }
+  function startBreathLoop() {
+    if (breathTimer) return;
+    const t0 = performance.now();
+    breathTimer = setInterval(() => {
+      const kf = getSelectedKf();
+      if (!kf || !effectiveFlag(kf, 'auto_breath')) return;
+      const v = Math.round((0.5 + 0.5 * Math.sin((performance.now() - t0) / 1800 * Math.PI)) * 100) / 100;
+      sendWS({ type: 'set_params', params: { ...kf.params, ViLuluBreath: v, ...(effectiveFlag(kf, 'auto_blink') ? { EyeOpenLeft: 1.0, EyeOpenRight: 1.0 } : {}), ...(blinkOverride || {}) } });
+      const rng = $('rng_ViLuluBreath');
+      const num = $('num_ViLuluBreath');
+      if (rng) rng.value = v;
+      if (num) num.value = v;
+    }, 50);
+  }
   function syncSlidersFromParams(params) {
+    console.log('[KE->UI] slider diisi', 'EyeOpenLeft=', params.EyeOpenLeft, 'FaceAngleX=', params.FaceAngleX, 'ViLuluBreath=', params.ViLuluBreath);
     state.paramDefs.forEach((p) => {
       const val = params[p.id] !== undefined ? Number(params[p.id]) : p.default;
       const rng = $(`rng_${p.id}`);
@@ -266,6 +392,72 @@
     toast(`Preset "${presetKey}" diterapkan ke ${kf.id}`);
   }
 
+  function clampToDef(id, v) {
+    const d = state.paramDefs.find((p) => p.id === id);
+    if (!d) return v;
+    return Math.max(d.min, Math.min(d.max, v));
+  }
+
+  function setPosParam(id, v) {
+    const kf = getSelectedKf();
+    if (!kf) return;
+    applyParamEdit(id, clampToDef(id, Math.round(v * 100) / 100));
+    syncSlidersFromParams(kf.params);
+  }
+
+  function initMonitorDrag() {
+    const vp = $('monitorViewport');
+    if (!vp) return;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    vp.addEventListener('pointerdown', (ev) => {
+      if (state.isPlaying || ev.button !== 0) return;
+      if (ev.target.closest('button, select, input')) return;
+      dragging = true;
+      lastX = ev.clientX;
+      lastY = ev.clientY;
+      vp.setPointerCapture(ev.pointerId);
+    });
+    vp.addEventListener('pointermove', (ev) => {
+      if (!dragging || state.isPlaying) return;
+      const kf = getSelectedKf();
+      if (!kf) return;
+      const dx = ev.clientX - lastX;
+      const dy = ev.clientY - lastY;
+      lastX = ev.clientX;
+      lastY = ev.clientY;
+      if (ev.shiftKey) {
+        setPosParam('ViLuluBodyZ', (kf.params.ViLuluBodyZ || 0) + dx * 0.25);
+      } else {
+        setPosParam('FacePositionX', (kf.params.FacePositionX || 0) - dx * 0.12);
+        setPosParam('FacePositionY', (kf.params.FacePositionY || 0) - dy * 0.12);
+      }
+    });
+    const endDrag = () => { dragging = false; };
+    vp.addEventListener('pointerup', endDrag);
+    vp.addEventListener('pointercancel', endDrag);
+    vp.addEventListener('wheel', (ev) => {
+      if (state.isPlaying) return;
+      const kf = getSelectedKf();
+      if (!kf) return;
+      ev.preventDefault();
+      if (ev.shiftKey) {
+      setPosParam('ViLuluBodyZ', (kf.params.ViLuluBodyZ || 0) - (ev.deltaY || ev.deltaX) * 0.1);
+      } else {
+      setPosParam('FacePositionZ', (kf.params.FacePositionZ || 0) - ev.deltaY * 0.06);
+      }
+    }, { passive: false });
+    vp.addEventListener('dblclick', (ev) => {
+      if (ev.target.closest('button, select, input')) return;
+      const kf = getSelectedKf();
+      if (!kf) return;
+      ['FacePositionX', 'FacePositionY', 'FacePositionZ'].forEach((id) => { kf.params[id] = state.defaultParams[id] || 0; });
+      syncSlidersFromParams(kf.params);
+      sendWS({ type: 'set_params', params: kf.params });
+      scheduleAutosave();
+    });
+  }
   function scheduleAutosave() {
     const badge = $('autosaveBadge');
     badge.className = 'pill pill-saving';
@@ -355,6 +547,10 @@
     $('kfTimeInput').value = kf.waktu;
     $('kfTimeInput').disabled = idx === 0 && kf.waktu === 0;
     $('kfEasingSelect').value = kf.easing || 'ease_in_out';
+      const chkB = $('chkAutoBlink'); if (chkB) chkB.checked = effectiveFlag(kf, 'auto_blink');
+      const chkR = $('chkAutoBreath'); if (chkR) chkR.checked = effectiveFlag(kf, 'auto_breath');
+      applyEyeLock(kf);
+      startBreathLoop();
     $('kfLabelInput').value = kf.label || '';
     $('kfTextInput').value = kf.teks || '';
     $('btnDeleteKeyframe').disabled = idx === 0 && kf.waktu === 0;
@@ -376,7 +572,6 @@
     }
 
     syncSlidersFromParams(kf.params);
-    sendWS({ type: 'set_params', params: kf.params });
     renderTimeline();
   }
 
@@ -485,15 +680,19 @@
       d.style.left = `${leftPx}px`;
       d.title = `#${idx + 1} (${kf.waktu.toFixed(2)}s) ${kf.label || ''}`;
 
+      d.addEventListener('click', (ev) => ev.stopPropagation());
       d.addEventListener('mousedown', (ev) => {
         ev.stopPropagation();
         selectKeyframe(kf.id, true);
-        if (idx === 0 && kf.waktu === 0) return;
+        setPlayhead(kf.waktu, true);
+        console.log('[KE klik] #' + (idx + 1), kf.id, 'waktu', kf.waktu);
+        if (ev.ctrlKey || (idx === 0 && kf.waktu === 0)) return;
 
         const startX = ev.clientX;
         const origTime = kf.waktu;
         const onMove = (mv) => {
           const dx = mv.clientX - startX;
+          if (Math.abs(dx) < 4) return;
           const nextT = Math.max(0.05, Math.min(dur, origTime + dx / zoom));
           kf.waktu = Math.round(nextT * 20) / 20;
           setPlayhead(kf.waktu, true);
@@ -663,6 +862,8 @@
     btnExport.disabled = busy;
     btnExport.textContent = busy ? `Rendering ${pct.toFixed(0)}%...` : '● Export Video';
     btnCancel.style.display = busy ? 'inline-block' : 'none';
+    const btnCancelBar = $('btnCancelExportTop'); if (btnCancelBar) btnCancelBar.style.display = busy ? 'inline-block' : 'none';
+    const btnCancelTop = $('btnCancelExportTop'); if (btnCancelTop) btnCancelTop.style.display = busy ? 'inline-block' : 'none';
 
     if (status === 'done' && st.output_url) {
       badge.textContent = `Selesai (${pct.toFixed(0)}%)`;
@@ -755,6 +956,7 @@
 
 
   async function hardRefreshStudio(restartServer = true) {
+    console.clear();
     const btn = $('btnHardRefresh');
     if (btn) {
       btn.disabled = true;
@@ -767,7 +969,7 @@
       try {
         await fetch('/api/system/restart', { method: 'POST' });
       } catch (_) {}
-      for (let i = 0; i < 25; i++) {
+      for (let i = 0; i < 60; i++) {
         await new Promise((r) => setTimeout(r, 300));
         try {
           const probe = await fetch(`/api/meta?t=${Date.now()}`, { cache: 'no-store' });
@@ -984,6 +1186,8 @@
     $('btnHardRefresh').addEventListener('click', () => hardRefreshStudio(true));
     $('btnExportVideo').addEventListener('click', startVideoExport);
     $('btnCancelExport').addEventListener('click', cancelVideoExport);
+    $('btnCancelExportTop')?.addEventListener('click', cancelVideoExport);
+    $('btnCancelExportTop')?.addEventListener('click', cancelVideoExport);
     $('btnDuplicateProject').addEventListener('click', async () => {
       const copyName = `${state.project.nama}_copy`;
       $('projectNameInput').value = copyName;
@@ -993,6 +1197,7 @@
     });
 
     $('btnResetPose').addEventListener('click', () => applyPreset('neutral'));
+    initMonitorDrag();
     document.querySelectorAll('[data-preset]').forEach((btn) => {
       btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
     });

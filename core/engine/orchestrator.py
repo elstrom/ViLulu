@@ -19,7 +19,7 @@ from core.agent.live2d_bridge import (
     start_bridge_task,
     stop_bridge_server,
 )
-from core.avatar.lipsync import analyze_pcm_frames
+from core.avatar.lipsync import analyze_pcm_frames, vokal_otomatis
 from core.avatar.motion_director import CompositeSink, MotionDirector
 from core.engine.chat_store import ChatPriorityQueue
 from core.engine.event_bus import EventBus
@@ -103,13 +103,13 @@ class ViLuluOrchestrator:
 
         self.overlay_hub = OverlayBroadcastHub()
 
-        async def _audio_listener(pcm_bytes: bytes, sample_rate: int) -> None:
+        async def _audio_listener(pcm_bytes: bytes, sample_rate: int, text: str | None = None) -> None:
             await self.overlay_hub.broadcast_audio_pcm(pcm_bytes, sample_rate)
             if not pcm_bytes:
                 return
             # Analyze the chunk once, then schedule the frame timeline so the mouth
             # follows each syllable instead of holding one level for the whole clause.
-            frames = analyze_pcm_frames(pcm_bytes, sample_rate)
+            frames = vokal_otomatis(text, pcm_bytes, sample_rate) if text else analyze_pcm_frames(pcm_bytes, sample_rate)
             self.motion_director.feed_frames(frames, start_ts=time.monotonic() + 0.40)
 
         self.audio_router.set_pcm_listener(_audio_listener)
@@ -447,7 +447,7 @@ class ViLuluOrchestrator:
                     self.state.last_lulu_speech_text,
                     self.state.current_expression,
                 )
-                if first_stream_task is None:
+                if False:
                     first_stream_task = asyncio.create_task(
                         self._stream_clause_audio(final_text, span, first_audio_event)
                     )
@@ -457,6 +457,7 @@ class ViLuluOrchestrator:
             if first_stream_task is not None:
                 await first_stream_task
             for clause_text, task in pending_tasks:
+                self.audio_router.next_text = clause_text
                 try:
                     pcm = await task
                 except Exception as exc:

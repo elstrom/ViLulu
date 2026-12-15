@@ -163,9 +163,9 @@ class AudioRouter:
         fut = loop.create_future() if loop is not None else None
         self._pcm_queue.put((pcm_bytes, loop, fut))
         if self._pcm_listener is not None:
-            phones = getattr(self, 'next_phones', None)
-            self.next_phones = None
-            await self._pcm_listener(pcm_bytes, config.AUDIO_SAMPLE_RATE, phones)
+            text = getattr(self, 'next_text', None)
+            self.next_text = None
+            await self._pcm_listener(pcm_bytes, config.AUDIO_SAMPLE_RATE, text)
         if fut is not None:
             await fut
         if wait_finished:

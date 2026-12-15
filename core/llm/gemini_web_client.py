@@ -62,10 +62,17 @@ def _speak_parts(raw: str) -> list[str]:
     return [part.strip() for part in _SPEAK_RE.findall(raw) if part.strip()]
 
 
+def _first_and_rest(text: str) -> tuple[str, str]:
+    for idx, ch in enumerate(text):
+        if ch in '.!?' and idx + 1 < len(text) and text[idx + 1] == ' ':
+            return text[: idx + 1], text[idx + 2 :]
+    return text, ''
+
 def _speech_pieces(parts: list[str], emitted: bool) -> list[str]:
     pieces: list[str] = []
     for part in parts:
-        for chunk in _split_speech(part):
+        first, rest = _first_and_rest(part)
+        for chunk in [c for c in (first, rest) if c]:
             pieces.append((' ' + chunk) if emitted else chunk)
             emitted = True
     return pieces

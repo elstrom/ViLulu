@@ -10,11 +10,11 @@ from typing import Any
 import numpy as np
 import soundfile as sf
 
-HERE = Path("D:/MyProjects/ViLulu/assets/rekaman_lulu/studio/tts_service.py").resolve().parent
+HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 
 # Deteksi otomatis repo utama ViLulu
-for candidate in (Path("D:/MyProjects/ViLulu"), Path("C:/AI/ViLulu"), BASE.parent.parent):
+for candidate in (BASE.parent.parent,):
     if (candidate / "core" / "avatar" / "lipsync.py").exists():
         if str(candidate) not in sys.path:
             sys.path.insert(0, str(candidate))

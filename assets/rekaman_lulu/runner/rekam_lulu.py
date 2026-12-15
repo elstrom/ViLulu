@@ -22,13 +22,13 @@ import websocket
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
-MAIN = next((p for p in (Path('D:/MyProjects/ViLulu'), Path('C:/AI/ViLulu'), BASE.parent.parent) if (p / 'core' / 'avatar' / 'lipsync.py').exists()), Path('D:/MyProjects/ViLulu'))
+MAIN = BASE.parent.parent
 if str(MAIN) not in sys.path:
     sys.path.insert(0, str(MAIN))
 if str(BASE) not in sys.path:
     sys.path.insert(0, str(BASE))
 
-from core.avatar.lipsync import analyze_pcm_frames, clause_phones_abs
+from core.avatar.lipsync import analyze_pcm_frames, clause_phones_abs, vokal_otomatis
 from core.avatar.motion_director import MotionDirector
 from studio.interpolator import evaluate_timeline
 
@@ -40,7 +40,7 @@ TTS_CFG = json.loads((HERE / 'tts_config.json').read_text(encoding='utf-8'))
 SR = 24000
 TTS_SR = 22050
 LATENSI = float(TTS_CFG.get('latensi_audio_ms', 0)) / 1000.0
-FFMPEG = os.environ.get('REKAM_FFMPEG', 'C:/Users/danra/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.0.1-full_build/bin/ffmpeg.exe')
+FFMPEG = os.environ.get('REKAM_FFMPEG', 'ffmpeg')
 KAMERA = 'VTubeStudioCam'
 AUDIO_CAPTURE = 'CABLE Output (VB-Audio Virtual Cable)'
 CHROMA = TTS_CFG.get('chroma', '0x00FF00')
@@ -213,22 +213,46 @@ def _phones_for(path, pcm, sr):
     return clause_phones_abs(pcm, syms, sr, text=bersih)
 
 
+def _klausa_info(path):
+    import json
+    p = Path(str(path) + ".klausa.json")
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8"))
+    return [{"mulai": 0.0, "selesai": sf.info(str(path)).duration, "teks": ""}]
+
+
 def buat_suara(teks, out_path):
-    tagged = _tag_otomatis(teks)
-    bersih = _bersih(tagged)
-    PHONE_INFO[str(out_path)] = (_syms(tagged), bersih)
+    import json
+    from core.audio.text_chunker import AdaptiveTextChunker
+    ch = AdaptiveTextChunker()
+    klausa = list(ch.feed(teks))
+    sisa = ch.flush()
+    if sisa:
+        klausa.append(sisa)
+    if not klausa:
+        klausa = [teks]
     engine = load_nina()
-    audio, _latency = engine.synthesize(bersih, lang=TTS_CFG.get('lang', 'id'), speaker=TTS_CFG.get('speaker', 'arbo'))
-    mono = np.asarray(audio, dtype=np.float32).squeeze()
-    if mono.ndim > 1:
-        mono = mono.mean(axis=0)
-    mono = resample(mono, TTS_SR, SR)
+    parts = []
+    info = []
+    t = 0.0
+    for k in klausa:
+        bersih = _bersih(_tag_otomatis(k))
+        audio, _lat = engine.synthesize(bersih, lang=TTS_CFG.get('lang', 'id'), speaker=TTS_CFG.get('speaker', 'arbo'))
+        mono = np.asarray(audio, dtype=np.float32).squeeze()
+        if mono.ndim > 1:
+            mono = mono.mean(axis=0)
+        mono = resample(mono, TTS_SR, SR)
+        parts.append(mono)
+        d = len(mono) / SR
+        info.append({'mulai': round(t, 4), 'selesai': round(t + d, 4), 'teks': k})
+        t += d
+    mono = np.concatenate(parts) if parts else np.zeros(0, dtype=np.float32)
     peak = float(np.abs(mono).max()) if len(mono) else 0.0
     if peak > 1.0:
         mono = mono / peak
     sf.write(str(out_path), mono, SR, subtype='PCM_16')
-    return len(mono) / SR
-
+    Path(str(out_path) + '.klausa.json').write_text(json.dumps(info, ensure_ascii=False), encoding='utf-8')
+    return t
 
 def lebar_pcm(path):
     data, sr = sf.read(str(path), dtype='int16', always_2d=True)
@@ -416,7 +440,10 @@ async def jalankan(data, segmen, peta, vts, t0):
                 director.feed_text(s['teks'])
             if i in peta:
                 pcm, sr = lebar_pcm(peta[i])
-                director.feed_frames(analyze_pcm_frames(pcm, sr, phones=_phones_for(peta[i], pcm, sr)), start_ts=time.monotonic())
+                for kl in _klausa_info(peta[i]):
+                    a = int(kl["mulai"] * sr) * 2
+                    b = int(kl["selesai"] * sr) * 2
+                    director.feed_frames(vokal_otomatis(kl["teks"], pcm[a:b], sr), start_ts=time.monotonic() + 0.40 + kl["mulai"])
                 TUGAS.append(asyncio.ensure_future(tutup_mulut(director, len(pcm) / 2 / sr + LATENSI)))
                 mainkan(peta[i])
         await asyncio.sleep(max(0.0, t0 + float(data['durasi_detik']) - time.monotonic()))

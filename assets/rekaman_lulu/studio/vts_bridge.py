@@ -8,7 +8,7 @@ import websockets
 
 from .interpolator import DEFAULT_PARAMS
 
-HERE = Path("D:/MyProjects/ViLulu/assets/rekaman_lulu/studio/vts_bridge.py").resolve().parent
+HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 TOKEN_FILE = BASE / "runner" / "vts_token.txt"
 VTS_URL = "ws://127.0.0.1:8001"

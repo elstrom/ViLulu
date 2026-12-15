@@ -1,0 +1,28 @@
+Gemini menulis balasan lengkap, dan jawabannya dibungkus <speak>. Sistem menunggu sampai balasan itu selesai, lalu mengambil isi <speak>.
+Teks dipotong dua bagian: kalimat pertama, dan sisanya.
+Dua bagian itu dikerjakan bersamaan. Bagian pertama langsung diubah jadi suara. Bagian kedua juga diubah jadi suara, tapi ikut antre.
+Setiap bagian yang sudah jadi suaranya dibaca lagi dari hurufnya. Setiap huruf a, i, u, e, o, dan m, b, p, f, v diberi tanda, lalu sistem mencari di suara kapan bunyi itu terdengar.
+Dari situ dibuat gerakan mulut. Setiap vokal mendapat bentuk mulut sendiri sesuai tabel: a lebar terbuka, u membulat, dan seterusnya. m, b, p menutup bibir.
+Suara dan gerakan mulut masuk antrean yang sama. Jadi keduanya diputar bersamaan, dan mulut bergerak sesuai suara.
+Bagian yang panjang menunggu sampai bagian sebelumnya selesai diputar, baru ikut diputar.
+
+Ini langkah dari awal sampai akhir, dalam bahasa biasa.
+
+A. Rekaman (dari JSON)
+
+Baca JSON skenario. Isinya daftar kalimat, durasi, dan jeda.
+Pecah tiap kalimat jadi klausa dengan aturan yang sama seperti sistem utama.
+Buat suara tiap klausa, lalu gabungkan jadi satu file audio per kalimat. Batas waktu tiap klausa dicatat di file .klausa.json.
+Cek panjang suara tiap kalimat, supaya tidak melewati jendela waktunya di JSON.
+Mulai rekaman, lalu tunggu sampai waktu tiap kalimat tiba.
+Saat kalimat tiba, audio diputar dan mulut dihitung per klausa dengan vokal_otomatis. Setiap klausa dijadwalkan di waktunya sendiri, dengan jeda 0,40 detik.
+Gerakan lain (gerakan badan, emosi) datang dari keyframe di JSON, berjalan di sampingnya.
+Rekaman berhenti setelah durasi habis, lalu video dan audio digabung jadi file .mov.
+
+B. Streaming (sistem utama, dari LLM)
+
+LLM menulis balasan, dibungkus <speak>. Sistem menunggu balasan utuh lalu mengambil isi <speak>.
+Teks dipecah jadi kalimat pertama dan sisanya, lalu dipecah lagi jadi klausa dengan AdaptiveTextChunker.
+Tiap klausa disintesis TTS dan dimasukkan ke antrian audio, berurutan.
+Mulut dihitung per klausa dengan vokal_otomatis, dan dijadwalkan bersama audionya dengan jeda 0,40 detik.
+Antrian diputar satu per satu. Klausa berikutnya menunggu klausa sebelumnya selesai.

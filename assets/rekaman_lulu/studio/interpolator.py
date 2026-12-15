@@ -2,16 +2,16 @@
 from typing import Any
 
 PARAM_DEFS: list[dict[str, Any]] = [
-    {"id": "ViLuluBodyX", "label": "Body X (Lean)", "min": -10.0, "max": 10.0, "default": 0.0, "step": 0.1, "group": "Body"},
-    {"id": "ViLuluBodyY", "label": "Body Y (Nod)", "min": -10.0, "max": 10.0, "default": 0.0, "step": 0.1, "group": "Body"},
-    {"id": "ViLuluBodyZ", "label": "Body Z (Tilt)", "min": -10.0, "max": 10.0, "default": 0.0, "step": 0.1, "group": "Body"},
+    {"id": "ViLuluBodyX", "label": "Body X (Lean)", "min": -9999.0, "max": 9999.0, "default": 0.0, "step": 0.1, "group": "Body"},
+    {"id": "ViLuluBodyY", "label": "Body Y (Nod)", "min": -9999.0, "max": 9999.0, "default": 0.0, "step": 0.1, "group": "Body"},
+    {"id": "ViLuluBodyZ", "label": "Body Z (Tilt)", "min": -9999.0, "max": 9999.0, "default": 0.0, "step": 0.1, "group": "Body"},
     {"id": "ViLuluBreath", "label": "Breath", "min": 0.0, "max": 1.0, "default": 0.5, "step": 0.01, "group": "Body"},
-    {"id": "FaceAngleX", "label": "Head Yaw (X)", "min": -30.0, "max": 30.0, "default": 0.0, "step": 0.5, "group": "Head"},
-    {"id": "FaceAngleY", "label": "Head Pitch (Y)", "min": -30.0, "max": 30.0, "default": 0.0, "step": 0.5, "group": "Head"},
-    {"id": "FaceAngleZ", "label": "Head Roll (Z)", "min": -30.0, "max": 30.0, "default": 0.0, "step": 0.5, "group": "Head"},
-    {"id": "FacePositionX", "label": "Pos X", "min": -15.0, "max": 15.0, "default": 0.0, "step": 0.1, "group": "Position"},
-    {"id": "FacePositionY", "label": "Pos Y", "min": -15.0, "max": 15.0, "default": 0.0, "step": 0.1, "group": "Position"},
-    {"id": "FacePositionZ", "label": "Zoom (Pos Z)", "min": -10.0, "max": 10.0, "default": 0.0, "step": 0.1, "group": "Position"},
+    {"id": "FaceAngleX", "label": "Head Yaw (X)", "min": -9999.0, "max": 9999.0, "default": 0.0, "step": 0.5, "group": "Head"},
+    {"id": "FaceAngleY", "label": "Head Pitch (Y)", "min": -9999.0, "max": 9999.0, "default": 0.0, "step": 0.5, "group": "Head"},
+    {"id": "FaceAngleZ", "label": "Head Roll (Z)", "min": -9999.0, "max": 9999.0, "default": 0.0, "step": 0.5, "group": "Head"},
+    {"id": "FacePositionX", "label": "Pos X", "min": -9999.0, "max": 9999.0, "default": 0.0, "step": 0.1, "group": "Position"},
+    {"id": "FacePositionY", "label": "Pos Y", "min": -9999.0, "max": 9999.0, "default": 0.0, "step": 0.1, "group": "Position"},
+    {"id": "FacePositionZ", "label": "Zoom (Pos Z)", "min": -9999.0, "max": 9999.0, "default": 0.0, "step": 0.1, "group": "Position"},
     {"id": "EyeOpenLeft", "label": "Eye Open L", "min": 0.0, "max": 1.0, "default": 1.0, "step": 0.01, "group": "Eyes"},
     {"id": "EyeOpenRight", "label": "Eye Open R", "min": 0.0, "max": 1.0, "default": 1.0, "step": 0.01, "group": "Eyes"},
     {"id": "EyeLeftX", "label": "Eye Gaze X", "min": -1.0, "max": 1.0, "default": 0.0, "step": 0.02, "group": "Eyes"},
@@ -41,10 +41,22 @@ def clamp_param(name: str, val: float) -> float:
 
 def apply_easing(alpha: float, mode: str) -> float:
     a = max(0.0, min(1.0, float(alpha)))
-    if mode == "hold":
+    if mode == 'hold':
         return 0.0
-    if mode == "linear":
+    if mode == 'linear':
         return a
+    if mode == 'instant':
+        return 1.0 if a >= 1.0 else 0.0
+    if mode == 'ease_in':
+        return a * a * a
+    if mode == 'ease_out':
+        return 1.0 - (1.0 - a) ** 3
+    if mode == 'ease_in_out_cubic':
+        return 4.0 * a * a * a if a < 0.5 else 1.0 - ((-2.0 * a + 2.0) ** 3) / 2.0
+    if mode == 'ease_out_back':
+        c1 = 1.70158
+        c3 = c1 + 1.0
+        return 1.0 + c3 * (a - 1.0) ** 3 + c1 * (a - 1.0) ** 2
     return a * a * (3.0 - 2.0 * a)
 
 
@@ -85,8 +97,8 @@ def normalize_keyframes(keyframes: list[dict[str, Any]], durasi_detik: float = 1
     return kfs
 
 
-def evaluate_timeline(keyframes: list[dict[str, Any]], t: float) -> dict[str, float]:
-    kfs = normalize_keyframes(keyframes, max(t, 1.0))
+def _evaluate_base(keyframes: list[dict[str, Any]], t: float) -> dict[str, float]:
+    kfs = normalize_keyframes(keyframes, 1e9)
     t_val = max(0.0, float(t))
     if len(kfs) == 1 or t_val <= kfs[0]["waktu"]:
         res = dict(kfs[0]["params"])
@@ -153,3 +165,76 @@ def build_segments_from_keyframes(keyframes: list[dict[str, Any]], durasi_detik:
         segmen.append(item)
         last_end = selesai
     return segmen
+
+import math
+
+BLINK_CLOSE_SEC = 0.2
+BLINK_START_OFFSET = 1.0
+BLINK_OPEN_VALUE = 1.0
+BLINK_CLOSED_VALUE = 0.05
+BREATH_PERIOD_SEC = 3.6
+
+
+def _blink_cycle(seed_key):
+    h = 0
+    for ch in str(seed_key):
+        h = (h * 31 + ord(ch)) % 1000003
+    return 3.0 + (h % 1000) / 1000.0 * 2.0
+
+
+def _auto_flag_source(kfs, t, key):
+    state = False
+    source = None
+    for kf in kfs:
+        if kf['waktu'] > t:
+            break
+        flag = kf.get(key)
+        if isinstance(flag, bool):
+            state = flag
+            source = kf
+    return state, source
+
+
+def _blink_value(rel, seed_key):
+    if rel < 0.0:
+        return BLINK_OPEN_VALUE
+    phase = rel % _blink_cycle(seed_key)
+    if phase >= BLINK_CLOSE_SEC:
+        return BLINK_OPEN_VALUE
+    bump = math.sin(math.pi * phase / BLINK_CLOSE_SEC) ** 2
+    return BLINK_OPEN_VALUE - (BLINK_OPEN_VALUE - BLINK_CLOSED_VALUE) * bump
+
+
+def _single_blink(rel):
+    if rel < 0.0 or rel >= BLINK_CLOSE_SEC:
+        return BLINK_OPEN_VALUE
+    bump = math.sin(math.pi * rel / BLINK_CLOSE_SEC) ** 2
+    return BLINK_OPEN_VALUE - (BLINK_OPEN_VALUE - BLINK_CLOSED_VALUE) * bump
+
+
+def evaluate_timeline(keyframes: list[dict[str, Any]], t: float) -> dict[str, float]:
+    res = _evaluate_base(keyframes, t)
+    kfs = normalize_keyframes(keyframes, 1e9)
+    t_val = max(0.0, float(t))
+    on_b, src_b = _auto_flag_source(kfs, t_val, 'auto_blink')
+    if on_b and src_b is not None:
+        rel = t_val - float(src_b['waktu']) - BLINK_START_OFFSET
+        nilai = _blink_value(rel, src_b.get('id', ''))
+        res['EyeOpenLeft'] = nilai
+        res['EyeOpenRight'] = nilai
+    on_r, src_r = _auto_flag_source(kfs, t_val, 'auto_breath')
+    if on_r and src_r is not None:
+        rel_r = t_val - float(src_r['waktu'])
+        res['ViLuluBreath'] = round(0.5 + 0.5 * math.sin(rel_r / BREATH_PERIOD_SEC * 2.0 * math.pi), 4)
+    seg = None
+    for i in range(len(kfs) - 1):
+        if kfs[i]['waktu'] <= t_val < kfs[i + 1]['waktu']:
+            seg = (kfs[i], kfs[i + 1])
+            break
+    if seg is not None and seg[0].get('easing') == 'blink' and not on_b:
+        a_kf, b_kf = seg
+        mid = (float(a_kf['waktu']) + float(b_kf['waktu'])) / 2.0
+        nilai = _single_blink(t_val - mid + BLINK_CLOSE_SEC / 2.0)
+        res['EyeOpenLeft'] = nilai
+        res['EyeOpenRight'] = nilai
+    return res

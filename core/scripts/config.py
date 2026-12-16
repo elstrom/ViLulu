@@ -73,14 +73,13 @@ WEB_DASHBOARD_DIR: Path = WEB_DIR / "dashboard"
 # ---------------------------------------------------------------------------
 # Core Engine & Local MCP Configuration
 # ---------------------------------------------------------------------------
-ENABLE_OLLAMA: bool = os.environ.get("VILULU_ENABLE_OLLAMA", "false").lower() == "true"
 LLM_PROVIDER: str = os.environ.get("VILULU_LLM_PROVIDER", "gemini_web").strip().lower()
 WMB_RELAY_BASE_URL: str = os.environ.get("VILULU_WMB_RELAY_URL", "http://127.0.0.1:8099")
 WMB_RELAY_TIMEOUT_SECONDS: float = float(os.environ.get("VILULU_WMB_RELAY_TIMEOUT", "90.0"))
 WMB_RELAY_TAB_TARGET: str = os.environ.get("VILULU_WMB_RELAY_TAB_TARGET", "").strip()
 WMB_RELAY_PERSONA_INTERVAL_TURNS: int = int(os.getenv("VILULU_WMB_RELAY_PERSONA_INTERVAL", "5"))
-CLOUDFLARE_TUNNEL_HOST: str = os.environ.get("VILULU_CLOUDFLARE_HOST", "delta.lulabid.com").strip()
-CLOUDFLARE_TUNNEL_NAME: str = os.environ.get("VILULU_CLOUDFLARE_TUNNEL", "delta.lulabid.com").strip()
+CLOUDFLARE_TUNNEL_HOST: str = os.environ.get("VILULU_CLOUDFLARE_HOST", "vilulu.lulabid.com").strip()
+CLOUDFLARE_TUNNEL_NAME: str = os.environ.get("VILULU_CLOUDFLARE_TUNNEL", "vilulu").strip()
 CLOUDFLARE_TUNNEL_TOKEN: str = os.environ.get("VILULU_CLOUDFLARE_TOKEN", "").strip()
 CLOUDFLARE_TUNNEL_TIMEOUT_SECONDS: int = int(os.environ.get("VILULU_CLOUDFLARE_TIMEOUT", "15"))
 USE_LOCAL_MCP: bool = os.environ.get("VILULU_USE_LOCAL_MCP", "true").lower() == "true"
@@ -88,30 +87,8 @@ USE_LOCAL_MCP: bool = os.environ.get("VILULU_USE_LOCAL_MCP", "true").lower() == 
 MCP_SERVERS: dict[str, str] = {}
 
 # ---------------------------------------------------------------------------
-# Ollama / LFM3 Core LLM Configuration
 # ---------------------------------------------------------------------------
-OLLAMA_BASE_URL: str = os.environ.get("VILULU_OLLAMA_BASE_URL", "https://eta.lulabid.com")
-OLLAMA_CHAT_ENDPOINT: str = "/api/chat"
-OLLAMA_TAGS_ENDPOINT: str = "/api/tags"
-OLLAMA_EMBED_ENDPOINT: str = "/api/embeddings"
-OLLAMA_MODEL_NAME: str = os.environ.get("VILULU_OLLAMA_MODEL", "gemma2:latest")
-OLLAMA_FALLBACK_MODEL_NAME: str = os.environ.get("VILULU_OLLAMA_FALLBACK_MODEL", "lfm3-vl:latest")
-OLLAMA_EMBED_MODEL_NAME: str = os.environ.get("VILULU_OLLAMA_EMBED_MODEL", "qwen3-embedding:8b")
-OLLAMA_KEEP_ALIVE: str = "30m"
-OLLAMA_ENABLE_THINKING: bool = False
-OLLAMA_USE_HTTP2: bool = True
-OLLAMA_CONNECT_TIMEOUT_SECONDS: float = 3.0
-OLLAMA_READ_TIMEOUT_SECONDS: float = 12.0
-OLLAMA_FIRST_TOKEN_SOFT_TIMEOUT_SECONDS: float = 1.2
 AUDIO_BRIDGE_ENABLED: bool = False
-OLLAMA_MAX_CONNECTIONS: int = 16
-OLLAMA_MAX_KEEPALIVE_CONNECTIONS: int = 8
-OLLAMA_TEMPERATURE: float = 0.7
-OLLAMA_TOP_P: float = 0.9
-OLLAMA_NUM_CTX: int = 4096
-OLLAMA_NUM_PREDICT: int = 240
-OLLAMA_MAX_TOOL_ROUNDS: int = 2
-OLLAMA_PREWARM_PROMPT: str = "Siap mulai siaran."
 
 # ---------------------------------------------------------------------------
 # KV-Cache & Conversation Memory Configuration
@@ -146,12 +123,10 @@ SESSION_CHAT_TAG_RULES: str = (
 )
 PERSONA_LULU_SYSTEM_PROMPT: str = (
     str(_PERSONA_DATA["system_prompt"]).strip()
-    + "\n\n" + EXPRESSION_TAG_RULES
     + "\n\n" + SESSION_CHAT_TAG_RULES
 )
 
 # ---------------------------------------------------------------------------
-# Native Function Calling JSON Schema (Ollama / LFM3)
 # ---------------------------------------------------------------------------
 TOOLS_SCHEMA: list[dict] = [
     {
@@ -648,3 +623,7 @@ WEB_RECENT_CHAT_LOG_LIMIT: int = 50
 WEB_RECENT_AUDIT_LOG_LIMIT: int = 30
 
 
+
+HTTP_READ_TIMEOUT_SECONDS: float = 12.0
+LLM_FIRST_TOKEN_SOFT_TIMEOUT_SECONDS: float = 1.2
+LLM_MAX_TOOL_ROUNDS: int = 2

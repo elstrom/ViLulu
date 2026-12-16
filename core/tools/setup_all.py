@@ -15,7 +15,6 @@ REQ = ROOT / 'requirements.txt'
 ENV_FILE = ROOT / '.env'
 ENV_EXAMPLE = ROOT / '.env.example'
 VBCABLE_URL = 'https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack45.zip'
-OLLAMA_ID = 'Ollama.Ollama'
 MIN_PY = (3, 10)
 # ----------------------------------------
 
@@ -121,32 +120,6 @@ def check_vbcable():
         problems.append('VB-Cable belum terdeteksi. Restart PC lalu cek Sound settings')
 
 
-# 4. Ollama + model
-def check_ollama(env):
-    if not shutil.which('ollama'):
-        warn('Ollama belum ada, mencoba winget')
-        subprocess.run(['winget', 'install', '-e', '--id', OLLAMA_ID,
-                        '--accept-source-agreements', '--accept-package-agreements'])
-
-    if not shutil.which('ollama'):
-        problems.append('Install Ollama dari https://ollama.com lalu jalankan ulang setup_all.py')
-        return
-    ok('Ollama ditemukan')
-
-    model = env.get('VILULU_OLLAMA_MODEL') or env.get('OLLAMA_MODEL')
-    if not model:
-        warn('Nama model belum diisi di .env (VILULU_OLLAMA_MODEL)')
-        return
-
-    lines = run(['ollama', 'list']).stdout.splitlines()
-    names = [line.split()[0] for line in lines[1:] if line.strip()]
-    if model in names:
-        ok(f'Model {model} sudah ada')
-    else:
-        info(f'Menarik model {model}, ini bisa lama')
-        subprocess.run(['ollama', 'pull', model])
-
-
 # 5. .env
 def check_env():
     if not ENV_FILE.exists():
@@ -164,7 +137,7 @@ def check_env():
     ok(f'LLM provider: {provider or "kosong"}')
     if provider == 'gemini_web' and not env.get('VILULU_WMB_RELAY_TAB_TARGET'):
         warn('VILULU_WMB_RELAY_TAB_TARGET kosong, ini penyebab unknown route')
-        problems.append('Isi VILULU_WMB_RELAY_TAB_TARGET atau ganti provider ke ollama')
+        problems.append('Isi VILULU_WMB_RELAY_TAB_TARGET')
     return env
 
 
@@ -179,7 +152,6 @@ def main():
     setup_venv()
     check_vbcable()
     env = check_env()
-    check_ollama(env)
     check_webmcp()
 
     print()

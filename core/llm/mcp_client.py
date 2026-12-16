@@ -1,4 +1,4 @@
-"""Local MCP Bridge Client replacing remote Ollama HTTP connection."""
+"""Local MCP Bridge Client."""
 
 from __future__ import annotations
 

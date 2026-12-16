@@ -28,6 +28,7 @@ class OverlayBroadcastHub:
 
     def register_dashboard(self, ws: WebSocket) -> None:
         self._dashboard_clients.add(ws)
+        self._audio_client = ws
 
     def unregister_dashboard(self, ws: WebSocket) -> None:
         self._dashboard_clients.discard(ws)
@@ -71,6 +72,7 @@ class OverlayBroadcastHub:
 
     async def broadcast_audio_pcm(self, pcm_bytes: bytes, sample_rate: int) -> None:
         """Push synthesized PCM audio chunk to connected Operator Dashboards."""
+        import logging as _lgo; _lgo.getLogger('ViLulu.overlay').info('[PCM-BCAST] dashboard_clients=%d bytes=%d', len(self._dashboard_clients), len(pcm_bytes))
         if not self._dashboard_clients or not pcm_bytes:
             return
         await self._broadcast(

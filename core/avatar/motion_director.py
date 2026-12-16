@@ -1,4 +1,4 @@
-﻿"""Procedural Live2D motion director.
+"""Procedural Live2D motion director.
 
 Turns TTS prosody (per-frame lip-sync timeline), text cues and idle noise into
 spring-smoothed Live2D parameters. One tick loop drives every output sink
@@ -276,7 +276,8 @@ class MotionDirector:
             for _k, _v in self._expr_override.items():
                 if _k == 'ParamMouthOpenY' and self._timeline:
                     continue
-                targets[_k] = _v
+                lo_, hi_ = _PARAM_SPECS.get(_k, (1.0, -1e9, 1e9))[1:]
+                targets[_k] = min(hi_, max(lo_, float(_v) + 0.15 * targets.get(_k, 0.0)))
             values = {name: spring.step(targets[name], dt) for name, spring in self._springs.items()}
             self._decay_text(dt)
             self.last_values = values

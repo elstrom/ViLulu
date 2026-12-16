@@ -47,7 +47,7 @@ class YouTubeChatBridge(StreamBridgeBase):
                 await asyncio.sleep(5.0)
             return
 
-        async with httpx.AsyncClient(timeout=config.OLLAMA_READ_TIMEOUT_SECONDS) as client:
+        async with httpx.AsyncClient(timeout=config.HTTP_READ_TIMEOUT_SECONDS) as client:
             live_chat_id = await self._fetch_live_chat_id(client)
             if not live_chat_id:
                 raise RuntimeError("No activeLiveChatId found for configured YOUTUBE_VIDEO_ID")

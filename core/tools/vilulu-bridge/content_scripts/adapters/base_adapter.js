@@ -271,14 +271,17 @@
 
     async #confirmSent(text) {
       const marker = this.#marker(text);
-      return Boolean(await WMB.waitFor(() => {
+      const cleared = await WMB.waitFor(() => {
         const composer = this.getComposer();
         if (!composer) return true;
         const current = this.#norm(WMB.dom.getText(composer));
         return current.trim().length < 10 || !marker || !current.includes(marker);
-      }, { timeout: 8000, interval: 250 }));
+      }, { timeout: 8000, interval: 250 });
+      if (!cleared) return false;
+      const started = await WMB.waitFor(() => this.isStreaming() || this.hasReacted(), { timeout: 8000, interval: 250 });
+      if (!started) console.warn('[WMB] kotak ketik kosong tapi tidak ada tanda respons. Pesan kemungkinan tidak terkirim.');
+      return Boolean(started);
     }
-
     #norm(value) { return String(value ?? '').replace(/\s+/g, ' ').trim(); }
     #marker(text) { return this.#norm(text).slice(0, 60); }
 

@@ -3,7 +3,7 @@
 	"FileReferences": {
 		"Moc": "lulu.moc3",
 		"Textures": [
-			"lulu.8192/texture_00.png"
+			"lulu.4096/texture_00.png"
 		],
 		"Physics": "lulu.physics3.json",
 		"DisplayInfo": "lulu.cdi3.json"

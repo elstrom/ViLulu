@@ -1,0 +1,95 @@
+{
+  "session_id": "session_20261216_184338",
+  "updated_at": "2026-12-16T18:45:39.269539+07:00",
+  "total_turns": 3,
+  "turns": [
+    {
+      "timestamp": "2026-12-16T18:43:54.224418+07:00",
+      "task_id": "task-000222",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000222",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 14.08,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.96
+        },
+        "marks": {
+          "total_turn": 14.08
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T18:44:48.763814+07:00",
+      "task_id": "task-000223",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "HAI",
+      "lulu_reply": "Hai juga Tester, selamat datang dan makasih banyak ya udah mampir ke live stream Lulu! Gimana kabarnya hari ini, lagi santai aja atau sambil nemenin aktivitas nih? Yuk gabung ngobrol bareng di kolom chat, kalau ada topik seru yang pengen dibahas langsung tulis aja ya!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000223",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 3247.89,
+        "ttfa_ms": 4273.33,
+        "total_turn_ms": 20216.75,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.28
+        },
+        "marks": {
+          "ttft": 3247.89,
+          "ttfa": 4273.33,
+          "total_turn": 20216.75
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T18:45:39.269522+07:00",
+      "task_id": "task-000224",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "jualan?",
+      "lulu_reply": "Iya dong Tester, di sini Lulu nemenin kalian ngobrol santai sambil nunjukin koleksi hadiah resmi dari seri Ichiban Kuji yang lagi tersedia di etalase toko! Saat ini ada beberapa seri keren yang bisa kalian cek, mulai dari Dragon Ball EX Fierce Battle Tenkaichi Budokai, Naruto Shippuden Bonds of the Ninja, sampai Saint Seiya Gold Saints Arc! Kalau Tester lagi ngincer karakter tertentu atau penasaran sama detail hadiah di salah satu serinya, langsung tanya aja di kolom chat ya, nanti Lulu bantu jelasin!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000224",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 3285.6,
+        "ttfa_ms": 4095.4,
+        "total_turn_ms": 35907.0,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.54
+        },
+        "marks": {
+          "ttft": 3285.6,
+          "ttfa": 4095.4,
+          "total_turn": 35907.0
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

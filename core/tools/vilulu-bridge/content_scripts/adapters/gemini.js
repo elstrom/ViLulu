@@ -36,6 +36,8 @@
             'button.send-button.submit',
             'gem-icon-button.send-button:not(.stop)',
             'button.send-button:not(.stop)',
+            'button[aria-label*="Kirim" i]',
+            'gem-icon-button[aria-label*="Kirim" i]',
             'button[aria-label*="Send message" i]',
             'button[aria-label*="Enviar mensaje" i]',
             'button[aria-label*="Send" i]',
@@ -50,6 +52,7 @@
           stopButton: [
             'gem-icon-button.send-button.stop',
             'button.send-button.stop',
+            'button[aria-label*="Berhenti" i]',
             'button[aria-label*="Stop" i]',
             'button[aria-label*="Detener" i]',
             'button[aria-label*="Parar" i]',

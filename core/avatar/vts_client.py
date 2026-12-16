@@ -1,4 +1,4 @@
-﻿"""VTube Studio Public WebSocket API client: single reader task, requestID routing, parameter translation, and batched injection."""
+"""VTube Studio Public WebSocket API client: single reader task, requestID routing, parameter translation, and batched injection."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ from core.telemetry.logger import get_logger
 _log = get_logger("avatar.vts")
 
 _RECOVERABLE = (ConnectionError, TimeoutError, WebSocketException, ValueError)
+_DBG_KNOWN = frozenset(('ParamMouthOpenY', 'ParamMouthForm', 'ParamAngleX', 'ParamAngleY', 'ParamAngleZ', 'ParamEyeBallX', 'ParamEyeBallY', 'ParamBrowLY', 'ParamBrowRY', 'ParamBodyAngleX', 'ParamBodyAngleY', 'ParamBodyAngleZ', 'ParamEyeLSmile', 'ParamEyeRSmile', 'ParamCheek', 'ParamEyeLOpen', 'ParamEyeROpen', 'ParamBreath'))
 
 # Custom VTS tracking input parameters created via ParameterCreationRequest
 CUSTOM_VTS_PARAMETERS: tuple[dict[str, Any], ...] = (
@@ -141,6 +142,8 @@ class VTSClient:
         self._pending: dict[str, asyncio.Future[dict[str, Any]]] = {}
         self._send_lock = asyncio.Lock()
         self._last_api_error_log_ts: float = 0.0
+        self._dbg_last_ts: float = 0.0
+        self._dbg_busy: bool = False
 
     def _next_id(self) -> str:
         self._req_seq += 1
@@ -362,6 +365,20 @@ class VTSClient:
         """Legacy single-parameter injection. MotionDirector.send_parameters should be used instead."""
         return await self.send_parameters({"ParamMouthOpenY": _clamp(float(value), 0.0, 1.0)})
 
+    async def _dbg_probe(self, data: dict[str, Any]) -> None:
+        '''Kirim satu permintaan berbalasan untuk memastikan VTS menerima semua sumbu.'''
+        self._dbg_busy = True
+        try:
+            resp = await self._request('InjectParameterDataRequest', data)
+            if resp.get('messageType') == 'APIError':
+                _log.warning('[VTS] probe DITOLAK: %s', resp.get('data', {}).get('message'))
+            else:
+                _log.info('[VTS] probe OK: VTS menerima %d sumbu', len(data.get('parameterValues', [])))
+        except _RECOVERABLE as exc:
+            _log.warning('[VTS] probe gagal: %s', exc)
+        finally:
+            self._dbg_busy = False
+
     async def send_parameters(self, values: dict[str, float]) -> bool:
         """Fire-and-forget batched injection translating Cubism Param* outputs to VTS tracking inputs."""
         if not self._authenticated or self._ws is None:
@@ -377,6 +394,15 @@ class VTSClient:
                 "parameterValues": [{"id": name, "value": val} for name, val in vts_values.items()],
             },
         )
+        now = time.monotonic()
+        if now - self._dbg_last_ts >= 2.0:
+            self._dbg_last_ts = now
+            dropped = [k for k in values if k.startswith('Param') and k not in _DBG_KNOWN]
+            if dropped:
+                _log.warning('[VTS] parameter tidak dikenali, dibuang: %s', dropped)
+            _log.info('[VTS] kirim %d sumbu (dari %d input): %s', len(vts_values), len(values), sorted(vts_values)[:8])
+            if not self._dbg_busy:
+                asyncio.get_running_loop().create_task(self._dbg_probe(dict(payload['data'])))
         try:
             await self._send(payload)
             return True

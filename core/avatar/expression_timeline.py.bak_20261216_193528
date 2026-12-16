@@ -1,0 +1,80 @@
+'''Jadwal ekspresi yang berjalan di jam yang sama dengan lipsync.
+
+Setiap klausa dikirim bersama start_ts yang juga dipakai lipsync, sehingga
+suara, mulut, dan badan memakai acuan waktu yang sama. Tag ekspresi klausa
+itu dimasukkan ke antrean dengan waktu mulai tersebut.
+'''
+from __future__ import annotations
+
+import asyncio
+import time
+
+from core.avatar.expression_player import NEUTRAL, PRESETS, to_cubism
+
+FPS = 30
+SETTLE_S = 0.8
+
+
+class ExpressionTimeline:
+    def __init__(self, director) -> None:
+        self._director = director
+        self._state = dict(NEUTRAL)
+        self._queue: list = []
+        self._task = None
+
+    def push(self, due: float, name) -> None:
+        '''name None berarti kembali ke netral.'''
+        self._queue.append((due, name))
+        if self._task is None or self._task.done():
+            self._task = asyncio.get_running_loop().create_task(self._run())
+
+    def clear(self) -> None:
+        self._queue.clear()
+        if self._task is not None and not self._task.done():
+            self._task.cancel()
+        self._task = None
+        self._director.clear_expression_override()
+        self._state = dict(NEUTRAL)
+
+    def _next_due(self) -> bool:
+        return bool(self._queue) and time.monotonic() >= self._queue[0][0]
+
+    async def _run(self) -> None:
+        while self._queue:
+            due, name = self._queue[0]
+            if time.monotonic() < due:
+                await asyncio.sleep(1.0 / FPS)
+                continue
+            self._queue.pop(0)
+            if name is None:
+                await self._settle()
+            else:
+                await self._play_preset(name)
+
+    async def _play_preset(self, name: str) -> None:
+        for dur, kf in PRESETS.get(name, []):
+            if self._next_due():
+                return
+            start = dict(self._state)
+            target = {**start, **kf}
+            steps = max(1, int(dur * FPS))
+            for i in range(1, steps + 1):
+                if self._next_due():
+                    return
+                t = i / steps
+                e = t * t * (3 - 2 * t)
+                self._state = {k: start[k] + (target[k] - start[k]) * e for k in target}
+                self._director.set_expression_override(to_cubism(self._state))
+                await asyncio.sleep(1.0 / FPS)
+
+    async def _settle(self) -> None:
+        start = dict(self._state)
+        steps = max(1, int(SETTLE_S * FPS))
+        for i in range(1, steps + 1):
+            t = i / steps
+            e = t * t * (3 - 2 * t)
+            self._state = {k: start[k] + (NEUTRAL[k] - start[k]) * e for k in NEUTRAL}
+            self._director.set_expression_override(to_cubism(self._state))
+            await asyncio.sleep(1.0 / FPS)
+        self._director.clear_expression_override()
+        self._state = dict(NEUTRAL)

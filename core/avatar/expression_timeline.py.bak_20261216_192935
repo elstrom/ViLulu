@@ -1,0 +1,72 @@
+'''Jadwal ekspresi yang mengikuti waktu audio.
+
+Tag di satu paragraf dibaca di awal. Setiap tag punya waktu mulai relatif
+terhadap audio, yaitu total durasi klausa sebelumnya. Urutannya:
+idle, tween halus ke tag 1, tahan, tween ke tag 2, dan seterusnya.
+'''
+from __future__ import annotations
+
+import asyncio
+import time
+
+from core.avatar.expression_player import NEUTRAL, PRESETS, to_cubism
+
+FPS = 30
+SETTLE_S = 0.8
+
+
+class ExpressionTimeline:
+    def __init__(self, director) -> None:
+        self._director = director
+        self._state = dict(NEUTRAL)
+        self._task = None
+
+    def start(self, anchor: float, cues: list, done: asyncio.Event) -> None:
+        if self._task is not None and not self._task.done():
+            self._task.cancel()
+        self._task = asyncio.get_running_loop().create_task(self.play(anchor, cues, done))
+
+    async def play(self, anchor: float, cues: list, done: asyncio.Event) -> None:
+        '''cues berisi (detik relatif terhadap anchor, nama ekspresi); bisa bertambah saat berjalan.'''
+        idx = 0
+        while True:
+            if idx < len(cues) and time.monotonic() >= anchor + cues[idx][0]:
+                name = cues[idx][1]
+                idx += 1
+                await self._play_preset(name, anchor, cues, idx)
+                continue
+            if done.is_set() and idx >= len(cues):
+                break
+            await asyncio.sleep(1.0 / FPS)
+        await self._settle()
+
+    async def _play_preset(self, name: str, anchor: float, cues: list, next_idx: int) -> None:
+        def cut() -> bool:
+            return next_idx < len(cues) and time.monotonic() >= anchor + cues[next_idx][0]
+
+        for dur, kf in PRESETS.get(name, []):
+            if cut():
+                return
+            start = dict(self._state)
+            target = {**start, **kf}
+            steps = max(1, int(dur * FPS))
+            for i in range(1, steps + 1):
+                if cut():
+                    return
+                t = i / steps
+                e = t * t * (3 - 2 * t)
+                self._state = {k: start[k] + (target[k] - start[k]) * e for k in target}
+                self._director.set_expression_override(to_cubism(self._state))
+                await asyncio.sleep(1.0 / FPS)
+
+    async def _settle(self) -> None:
+        start = dict(self._state)
+        steps = max(1, int(SETTLE_S * FPS))
+        for i in range(1, steps + 1):
+            t = i / steps
+            e = t * t * (3 - 2 * t)
+            self._state = {k: start[k] + (NEUTRAL[k] - start[k]) * e for k in NEUTRAL}
+            self._director.set_expression_override(to_cubism(self._state))
+            await asyncio.sleep(1.0 / FPS)
+        self._director.clear_expression_override()
+        self._state = dict(NEUTRAL)

@@ -142,7 +142,7 @@ class DashboardController:
                     "powershell",
                     "-NoProfile",
                     "-Command",
-                    f"if (Get-CimInstance Win32_Process -Filter \"Name='cloudflared.exe' AND CommandLine LIKE '%{PUBLIC_TUNNEL_HOST}%'\") {{ exit 0 }} else {{ exit 1 }}",
+                    f"if (Get-CimInstance Win32_Process -Filter \"Name='cloudflared.exe' AND CommandLine LIKE '%tunnel%run%'\") {{ exit 0 }} else {{ exit 1 }}",
                 ],
                 capture_output=True,
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
@@ -167,7 +167,8 @@ class DashboardController:
             return
         try:
             token = config.CLOUDFLARE_TUNNEL_TOKEN
-            if not token:
+            cfg_file = Path.home() / ".cloudflared" / f"config-{PUBLIC_TUNNEL_NAME}.yml"
+            if not token and not cfg_file.exists():
                 tok_res = subprocess.run(
                     ["cloudflared", "tunnel", "token", PUBLIC_TUNNEL_NAME],
                     capture_output=True,
@@ -201,11 +202,9 @@ class DashboardController:
                 [
                     "cloudflared",
                     "tunnel",
+                    "--config",
+                    str(cfg_file),
                     "run",
-                    "--url",
-                    f"http://127.0.0.1:{self._port()}",
-                    "--token",
-                    token,
                 ],
                 cwd=str(ROOT_DIR),
                 stdout=self._tunnel_log_handle,
@@ -239,7 +238,7 @@ class DashboardController:
             self._tunnel_log_handle = None
         if sys.platform == "win32":
             ps_kill = (
-                f"Get-CimInstance Win32_Process -Filter \"Name='cloudflared.exe' AND CommandLine LIKE '%{PUBLIC_TUNNEL_HOST}%'\" | "
+                f"Get-CimInstance Win32_Process -Filter \"Name='cloudflared.exe' AND CommandLine LIKE '%tunnel%run%'\" | "
                 "ForEach-Object { taskkill /F /T /PID $_.ProcessId 2>$null }"
             )
             try:
@@ -268,7 +267,7 @@ class DashboardController:
         self.ui.gateway_url = self._gateway_url()
         self.ui.tunnel_url = PUBLIC_DASHBOARD_URL
         self.ui.gemini_tab_target = get_gemini_tab_target()
-        self.ui.engine_info = f"LLM: {config.OLLAMA_MODEL_NAME} | TTS: {config.TTS_ACTIVE_ENGINE}"
+        self.ui.engine_info = f"LLM: {config.LLM_PROVIDER} | TTS: {config.TTS_ACTIVE_ENGINE}"
 
     def _on_gemini_target_changed(self, value: str) -> None:
         clean = set_gemini_tab_target(value)
@@ -376,16 +375,16 @@ class DashboardController:
         threading.Thread(target=_drain_stderr, daemon=True).start()
 
         def _startup_monitor() -> None:
-            self.start_tunnel()
-            for _ in range(60):
+            for _ in range(240):
                 if proc.poll() is not None:
                     return
                 if self.is_vilulu_server_running(port):
+                    self.start_tunnel()
                     _log.info("=" * 60)
                     _log.info("[READY] ViLulu AI Live Stream Shopping Agent SIAP!")
                     _log.info("   Dashboard  : %s", self._gateway_url())
                     _log.info("   Public URL : %s", PUBLIC_DASHBOARD_URL)
-                    _log.info("   LLM / TTS  : %s | %s", config.OLLAMA_MODEL_NAME, config.TTS_ACTIVE_ENGINE)
+                    _log.info("   LLM / TTS  : %s | %s", config.LLM_PROVIDER, config.TTS_ACTIVE_ENGINE)
                     _log.info("=" * 60)
                     return
                 time.sleep(0.5)

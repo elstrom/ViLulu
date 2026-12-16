@@ -579,6 +579,8 @@ async function restartBridge() {
 async function stopViaControlPort() {
   const before = await probeBridge(true);
   if (!before.online) return { ok: true, stopped: true, already: true };
+  // Alasan: bridge dijaga launcher. /shutdown langsung ke bridge dianggap crash dan dinyalakan lagi, jadi minta launcher /stop dulu agar file .paused terpasang.
+  if (before.launcherOnline) { try { await launcherFetch('/stop', { method: 'POST', timeout: 4000 }); } catch {  } }
   try { await bridgeFetch('/shutdown', { method: 'POST', timeout: 4000 }); } catch {  }
   const end = Date.now() + 15_000;
   while (Date.now() < end) {

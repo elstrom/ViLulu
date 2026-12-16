@@ -1,0 +1,35 @@
+(function () {
+  async function loadAdminHistory() {
+    const box = document.getElementById("admin-history");
+    if (!box) return;
+    try {
+      const res = await fetch("/api/admin/history?limit=50", { cache: "no-store" });
+      const data = await res.json();
+      const items = (data && data.items) || [];
+      box.innerHTML = "";
+      if (items.length === 0) {
+        const e = document.createElement("div");
+        e.className = "empty-placeholder";
+        e.textContent = "Belum ada riwayat chat admin.";
+        box.appendChild(e);
+        return;
+      }
+      items.forEach(function (it) {
+        const row = document.createElement("div");
+        row.className = "feed-row";
+        const t = document.createElement("span");
+        t.className = "feed-time tabular";
+        t.textContent = new Date(it.ts * 1000).toLocaleString("id-ID");
+        const m = document.createElement("div");
+        m.textContent = it.message;
+        row.appendChild(t);
+        row.appendChild(m);
+        box.appendChild(row);
+      });
+    } catch (_e) {
+      box.textContent = "Gagal memuat riwayat admin.";
+    }
+  }
+  const tabAdmin = document.getElementById("tab-admin");
+  if (tabAdmin) tabAdmin.addEventListener("click", loadAdminHistory);
+})();

@@ -1,0 +1,75 @@
+{
+  "session_id": "session_20261216_173414",
+  "updated_at": "2026-12-16T17:35:50.946281+07:00",
+  "total_turns": 2,
+  "turns": [
+    {
+      "timestamp": "2026-12-16T17:34:47.463045+07:00",
+      "task_id": "task-000158",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Kalau ngomongin soal turnamen Tenkaichi Budokai di dunia Dragon Ball tadi, Lulu jadi kepikiran betapa serunya momen-momen saat Goku dan Krillin pertama kali ikut bertanding bareng setelah",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000158",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5725.69,
+        "ttfa_ms": 6776.59,
+        "total_turn_ms": 17138.15,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.59
+        },
+        "marks": {
+          "ttft": 5725.69,
+          "ttfa": 6776.59,
+          "total_turn": 17138.15
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:35:50.946269+07:00",
+      "task_id": "task-000159",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball dan petualangan seru di turnamen bela diri tadi, Lulu jadi kepikiran betapa lucunya momen-momen saat para karakter memakai penyamaran unik biar nggak dikenali di atas arena! Mulai dari Master Roshi yang mendadak tampil necis pakai wig dan kacamata sebagai Jackie Chun sampai Yamcha atau Goku yang kadang punya tingkah polos di balik panggung turnamen! Rasanya tuh bumbu komedi kayak gitu yang bikin cerita Dragon Ball klasik selalu terasa hangat, ringan, dan beda dari cerita pertarungan biasa. Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira penyamaran atau momen kocak di dunia anime mana sih yang paling sering bikin kalian ketawa tiap kali diingat?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000159",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4105.67,
+        "ttfa_ms": 4617.32,
+        "total_turn_ms": 45359.93,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.69
+        },
+        "marks": {
+          "ttft": 4105.67,
+          "ttfa": 4617.32,
+          "total_turn": 45359.93
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

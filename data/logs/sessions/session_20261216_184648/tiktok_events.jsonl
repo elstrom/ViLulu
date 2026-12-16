@@ -1,0 +1,5 @@
+{"timestamp": "2026-12-16T18:48:23.079302+07:00", "seq": 1, "event_type": "chat", "user_id": "operator_test", "username": "Tester", "text": "hai", "gift_name": "", "gift_count": 1, "like_count": 1}
+{"timestamp": "2026-12-16T18:48:51.474029+07:00", "seq": 2, "event_type": "chat", "user_id": "operator_test", "username": "Tester", "text": "jualan apa", "gift_name": "", "gift_count": 1, "like_count": 1}
+{"timestamp": "2026-12-16T18:51:04.555840+07:00", "seq": 3, "event_type": "chat", "user_id": "operator_test", "username": "Tester", "text": "naruto ada?", "gift_name": "", "gift_count": 1, "like_count": 1}
+{"timestamp": "2026-12-16T18:51:16.105700+07:00", "seq": 4, "event_type": "chat", "user_id": "operator_test", "username": "Tester", "text": "goku jual terpisah?", "gift_name": "", "gift_count": 1, "like_count": 1}
+{"timestamp": "2026-12-16T18:51:20.375740+07:00", "seq": 5, "event_type": "chat", "user_id": "operator_test", "username": "Tester", "text": "harga berapa?", "gift_name": "", "gift_count": 1, "like_count": 1}

@@ -162,6 +162,7 @@ class AudioRouter:
         loop = asyncio.get_running_loop() if wait_finished else None
         fut = loop.create_future() if loop is not None else None
         self._pcm_queue.put((pcm_bytes, loop, fut))
+        _log.info("[AUDIO-ENQ] pcm_bytes=%d est_sec=%.2f antrean=%d text=%s", len(pcm_bytes), duration_s, self._pcm_queue.qsize(), (getattr(self, "next_text", None) or "")[:40])
         if self._pcm_listener is not None:
             text = getattr(self, 'next_text', None)
             self.next_text = None

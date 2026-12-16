@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   const btnMute = document.getElementById("btn-mute");
   const btnMuteLabel = document.getElementById("btn-mute-label");
   const btnPause = document.getElementById("btn-pause");
@@ -32,6 +32,7 @@
     { btn: document.getElementById("workbench-tab-faq"), pane: document.getElementById("workbench-faq") },
     { btn: document.getElementById("workbench-tab-persona"), pane: document.getElementById("workbench-persona") },
     { btn: document.getElementById("workbench-tab-tts"), pane: document.getElementById("workbench-tts") },
+    { btn: document.getElementById('workbench-tab-admin'), pane: document.getElementById('workbench-admin') },
   ];
 
   const ttsSpeedInput = document.getElementById("tts-speed-input");
@@ -138,17 +139,19 @@
   }
 
   function setActiveChatTab(tab) {
-    const isChat = tab === "chat";
-    chatList.classList.toggle("is-hidden", !isChat);
-    replyList.classList.toggle("is-hidden", isChat);
-    tabChat.classList.toggle("is-active", isChat);
-    tabReply.classList.toggle("is-active", !isChat);
-    tabChat.setAttribute("aria-selected", String(isChat));
-    tabReply.setAttribute("aria-selected", String(!isChat));
+    const panels = { chat: [chatList, document.getElementById("penonton-input")], reply: [replyList], admin: [document.getElementById("admin-list")] };
+    const buttons = { chat: tabChat, reply: tabReply, admin: document.getElementById("tab-admin") };
+    Object.keys(panels).forEach((key) => {
+      const on = key === tab;
+      panels[key].forEach((el) => el.classList.toggle("is-hidden", !on));
+      buttons[key].classList.toggle("is-active", on);
+      buttons[key].setAttribute("aria-selected", String(on));
+    });
   }
 
   tabChat.onclick = () => setActiveChatTab("chat");
   tabReply.onclick = () => setActiveChatTab("reply");
+  document.getElementById("tab-admin").onclick = () => setActiveChatTab("admin");
 
   workbenchTabs.forEach((entry, idx) => {
     entry.btn.onclick = () => {
@@ -222,58 +225,7 @@
         titleBtn.onclick = () => {
           if (expandedSeries.has(series)) expandedSeries.delete(series);
           else expandedSeries.add(series);
-          const sysComponentsList = document.getElementById("sys-components-list");
-  const sysStatusNote = document.getElementById("sys-status-note");
-  const btnSysStart = document.getElementById("btn-sys-start");
-  const btnSysCheck = document.getElementById("btn-sys-check");
 
-  function renderSystemComponents(components) {
-    if (!sysComponentsList || !Array.isArray(components)) return;
-    sysComponentsList.innerHTML = "";
-    components.forEach((comp) => {
-      const chip = document.createElement("span");
-      chip.className = "sys-chip";
-      chip.title = comp.detail || "";
-      const dot = document.createElement("span");
-      dot.className = "sys-dot " + (comp.running ? "is-on" : "is-off");
-      const label = document.createElement("span");
-      label.textContent = comp.name || comp.id || "Komponen";
-      chip.appendChild(dot);
-      chip.appendChild(label);
-      sysComponentsList.appendChild(chip);
-    });
-  }
-
-  function setSysButtonsDisabled(disabled) {
-    if (btnSysStart) btnSysStart.disabled = disabled;
-    if (btnSysCheck) btnSysCheck.disabled = disabled;
-  }
-
-  async function runSystemAction(endpoint, busyText, donePrefix) {
-    setSysButtonsDisabled(true);
-    if (sysStatusNote) sysStatusNote.textContent = busyText;
-    try {
-      const isGet = endpoint === "/api/system/status";
-      const res = isGet ? await (await fetch(endpoint)).json() : await apiPost(endpoint, {});
-      if (res && Array.isArray(res.components)) {
-        renderSystemComponents(res.components);
-        const activeCount = res.components.filter((c) => c.running).length;
-        if (sysStatusNote) {
-          sysStatusNote.textContent = donePrefix + " (" + activeCount + "/" + res.components.length + " aktif)";
-        }
-      }
-    } catch (err) {
-      if (sysStatusNote) sysStatusNote.textContent = "Gagal: " + err.message;
-    } finally {
-      setSysButtonsDisabled(false);
-    }
-  }
-
-  if (btnSysStart) btnSysStart.onclick = () => runSystemAction("/api/system/start", "Menyalakan semua komponen...", "Start selesai");
-  if (btnSysCheck) btnSysCheck.onclick = () => runSystemAction("/api/system/status", "Memeriksa komponen...", "Status terbarui");
-
-  runSystemAction("/api/system/status", "Memeriksa komponen...", "Status terbarui");
-  loadCatalog();
         };
 
         const delSeriesBtn = document.createElement("button");
@@ -846,13 +798,102 @@
     };
   }
 
+  const adminStatusEl = document.getElementById('admin-instruction-status');
+  const adminInstructionForm = document.getElementById('admin-instruction-form');
+  const adminInstructionInput = document.getElementById('admin-instruction-input');
+  const btnSendAdminInstruction = document.getElementById('btn-send-admin-instruction');
+  if (adminInstructionForm) {
+    adminInstructionForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const text = adminInstructionInput.value.trim();
+      if (!text) return;
+      btnSendAdminInstruction.disabled = true;
+      try {
+        const res = await apiPost('/api/control/whisper', { instruction: '[INSTRUKSI ADMIN] ' + text });
+        adminInstructionInput.value = '';
+        if (composerFeedback) {
+          adminStatusEl.textContent = 'Instruksi admin terkirim ke Lulu (' + (res.pending_whispers || []).length + ' antrean).';
+        }
+      } catch (err) {
+        if (composerFeedback) adminStatusEl.textContent = 'Gagal mengirim instruksi admin: ' + err.message;
+      } finally {
+        btnSendAdminInstruction.disabled = false;
+      }
+    };
+  }
+
+  const sysComponentsList = document.getElementById("sys-components-list");
+  const sysStatusNote = document.getElementById("sys-status-note");
+  const btnSysStart = document.getElementById("btn-sys-start");
+  const btnSysCheck = document.getElementById("btn-sys-check");
+
+  function renderSystemComponents(components) {
+    if (!sysComponentsList || !Array.isArray(components)) return;
+    sysComponentsList.innerHTML = "";
+    components.forEach((comp) => {
+      const chip = document.createElement("span");
+      chip.className = "sys-chip";
+      chip.title = comp.detail || "";
+      const dot = document.createElement("span");
+      dot.className = "sys-dot " + (comp.running ? "is-on" : "is-off");
+      const label = document.createElement("span");
+      label.textContent = comp.name || comp.id || "Komponen";
+      chip.appendChild(dot);
+      chip.appendChild(label);
+      sysComponentsList.appendChild(chip);
+    });
+  }
+
+  function setSysButtonsDisabled(disabled) {
+    if (btnSysStart) btnSysStart.disabled = disabled;
+    if (btnSysCheck) btnSysCheck.disabled = disabled;
+  }
+
+  async function runSystemAction(endpoint, busyText, donePrefix) {
+    setSysButtonsDisabled(true);
+    if (sysStatusNote) sysStatusNote.textContent = busyText;
+    try {
+      const isGet = endpoint === "/api/system/status";
+      const res = isGet ? await (await fetch(endpoint)).json() : await apiPost(endpoint, {});
+      console.log('[sys-status]', endpoint, res);
+      if (res && Array.isArray(res.components)) {
+        renderSystemComponents(res.components);
+        const activeCount = res.components.filter((c) => c.running).length;
+        if (sysStatusNote) {
+          sysStatusNote.textContent = donePrefix + " (" + activeCount + "/" + res.components.length + " aktif)";
+        }
+      }
+    } catch (err) {
+      if (sysStatusNote) sysStatusNote.textContent = "Gagal: " + err.message;
+    } finally {
+      setSysButtonsDisabled(false);
+    }
+  }
+
+  if (btnSysStart) btnSysStart.onclick = () => runSystemAction("/api/system/start", "Menyalakan semua komponen...", "Start selesai");
+  if (btnSysCheck) btnSysCheck.onclick = () => runSystemAction("/api/system/status", "Memeriksa komponen...", "Status terbarui");
+
+  runSystemAction("/api/system/status", "Memeriksa komponen...", "Status terbarui");
+  loadCatalog();
+
+  setInterval(() => runSystemAction('/api/system/status', 'Memeriksa komponen...', 'Status terbarui'), 15000);
+
   let audioCtx = null;
   let nextAudioTime = 0;
+  const DASHBOARD_LOCAL_AUDIO = true;
 
+    var _dbgRecv = 0, _dbgSched = 0;
+  window.addEventListener('error', function (e) { clientLog(`JS-ERROR ${e.message} @${e.filename}:${e.lineno}`); });
+  window.addEventListener('unhandledrejection', function (e) { clientLog(`PROMISE-REJECT ${String(e.reason)}`); });
+  document.addEventListener('visibilitychange', function () { clientLog(`visibility=${document.visibilityState}`); });
+  clientLog(`PAGE-LOAD href=${location.href} ua=${navigator.userAgent.slice(0, 90)}`);
+  setInterval(function () { clientLog(`HB ctx=${audioCtx ? audioCtx.state : 'x'} vis=${document.visibilityState} pending=${_pcmPending.length} unlockBtn=${!!document.getElementById('audioUnlockBtn')} recv=${_dbgRecv} sched=${_dbgSched} ctxTime=${audioCtx ? audioCtx.currentTime.toFixed(2) : '-'} nextAt=${(Number(nextAudioTime) || 0).toFixed(2)} host=${location.host}`); }, 15000);
+  function clientLog(msg) { const line = "[AUDIO-WEB] " + msg; console.log(line); try { fetch("/api/debug/client_log", { method: "POST", headers: { "Content-Type": "text/plain" }, body: line, keepalive: true }).catch(function () {}); } catch (e) {} }
   function ensureAudioContext() {
     if (!audioCtx) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (Ctx) audioCtx = new Ctx();
+      clientLog(`AUDIOCTX-NEW state=${audioCtx && audioCtx.state}`);
     }
     if (audioCtx && audioCtx.state === "suspended") {
       audioCtx.resume().catch(() => {});
@@ -861,6 +902,7 @@
   }
 
   document.addEventListener("pointerdown", ensureAudioContext, { passive: true });
+  ["click","keydown","touchstart"].forEach(function (ev) { document.addEventListener(ev, ensureAudioContext, { passive: true }); });
 
   function _schedulePcm(ctx, b64, sampleRate) {
     const bin = atob(b64);
@@ -879,26 +921,52 @@
     src.buffer = buf;
     src.connect(ctx.destination);
     const now = ctx.currentTime;
-    if (nextAudioTime < now || nextAudioTime - now > 1.0) {
+    if (nextAudioTime < now) {
       nextAudioTime = now;
     }
     src.start(nextAudioTime);
+    _dbgSched++; clientLog(`SCHED dur=${buf.duration.toFixed(2)} start=${nextAudioTime.toFixed(2)} now=${now.toFixed(2)} len=${len} sr=${sampleRate || 24000}`);
     nextAudioTime += buf.duration;
   }
 
+  var _pcmPending = [];
+  function _flushPcmPending(ctx) {
+    nextAudioTime = ctx.currentTime;
+    while (_pcmPending.length) {
+      const p = _pcmPending.shift();
+      _schedulePcm(ctx, p.b64, p.sr);
+    }
+  }
+  function _showAudioUnlock() {
+    if (document.getElementById('audioUnlockBtn')) return;
+    const b = document.createElement('button');
+    b.id = 'audioUnlockBtn';
+    b.textContent = 'Klik untuk aktifkan suara';
+    b.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:9999;padding:12px 18px;border:none;border-radius:10px;background:#6d28d9;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)';
+    b.onclick = function () {
+      clientLog(`UNLOCK-CLICK`);
+      const c = ensureAudioContext();
+      if (!c) return;
+      c.resume().then(function () {
+        _flushPcmPending(c);
+        b.remove();
+      }).catch(function () {});
+    };
+    document.body.appendChild(b);
+  }
   function playPcmBase64(b64, sampleRate) {
+    _dbgRecv++; clientLog('pcm diterima, ctx.state=' + (audioCtx ? audioCtx.state : 'null') + ' bytes_b64=' + (b64 ? b64.length : 0));
     const ctx = ensureAudioContext();
     if (!ctx || !b64) return;
-    if (ctx.state === "suspended") {
-      ctx.resume().then(() => {
-        nextAudioTime = ctx.currentTime;
-        _schedulePcm(ctx, b64, sampleRate);
-      }).catch(() => {});
+    if (ctx.state !== 'running') {
+      _pcmPending.push({ b64: b64, sr: sampleRate });
+      if (_pcmPending.length > 8) _pcmPending.shift();
+      _showAudioUnlock();
       return;
     }
+    if (_pcmPending.length) _flushPcmPending(ctx);
     _schedulePcm(ctx, b64, sampleRate);
   }
-
   function connectWS() {
     const proto = location.protocol === "https:" ? "wss:" : "ws:";
     const ws = new WebSocket(`${proto}//${location.host}/ws/dashboard`);
@@ -914,7 +982,7 @@
         if (msg.type === "dashboard_state") {
           renderDashboard(msg);
         } else if (msg.type === "audio_pcm") {
-          playPcmBase64(msg.pcm_b64, msg.sample_rate);
+          if (DASHBOARD_LOCAL_AUDIO) playPcmBase64(msg.pcm_b64, msg.sample_rate);
         }
       } catch (err) {
         console.error("Dashboard WS parse error:", err);

@@ -1,0 +1,245 @@
+{
+  "session_id": "session_20261216_160002",
+  "updated_at": "2026-12-16T16:08:51.447258+07:00",
+  "total_turns": 7,
+  "turns": [
+    {
+      "timestamp": "2026-12-16T16:01:14.786069+07:00",
+      "task_id": "task-000047",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Kalau ngomongin Goku MASTERLISE dari seri Dragon Ball EX Fierce Battle Tenkaichi Budokai yang ada di etalase satu ini, auranya bener-bener klasik banget sih! Buat kamu yang tumbuh besar nonton turnamen Tenkaichi Budokai di Dragon Ball Z, pasti langsung kerasa nostalgianya waktu lihat pose sama ekspresi seriusnya Goku di figure ini. Karena masuk ke dalam lini MASTERLISE dari Ichiban Kuji, detail pahatan otot, lipatan baju bela dirinya, sampai proporsi tubuhnya digarap super presisi dan kelihatan gagah banget pas dipajang. Kebetulan stoknya juga cuma ada satu aja nih di etalase satu, jadi buat para kolektor setia Dragon Ball Z, pas banget kalau mau langsung mengamankan sebelum kehabisan! Sambil santai nemenin aku live, yuk ramaikan kolom chat, kalau kamu paling suka momen pertarungan Goku di Tenkaichi Budokai yang mana nih?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000047",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3724.21,
+        "ttfa_ms": 6333.22,
+        "total_turn_ms": 56760.65,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.04
+        },
+        "marks": {
+          "ttft": 3724.21,
+          "ttfa": 6333.22,
+          "total_turn": 56760.65
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:02:35.435693+07:00",
+      "task_id": "task-000048",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal seri Ichiban Kuji Dragon Ball EX Fierce Battle Tenkaichi Budokai yang tadi kita bahas, rasanya seru banget ya ngelihat gimana nuansa turnamen bela diri klasik itu bisa dirangkum jadi koleksi figure sekeren ini! Bayangin aja di rak pajangan kamu ada Goku MASTERLISE di etalase satu, Chi-Chi MASTERLISE di etalase dua, dan Piccolo MASTERLISE di etalase tiga yang tampil dengan pose pertarungan legendaris mereka. Ditambah lagi ada DRAGON ARCHIVES di etalase lima buat melengkapi detail ikonik dari arc turnamennya, serta Goku Last One Ver. MASTERLISE di etalase sepuluh yang pastinya jadi sorotan utama di antara semua koleksi. Karena masing-masing stoknya cuma ada satu aja di etalase, buat para penggemar Dragon Ball Z yang kebetulan mampir hari ini, momen kayak gini pas banget buat ngelengkapin pajangan favorit kamu! Buat yang masih santai mantau live kali ini, boleh banget ramaikan kolom chat, kira-kira siapa nih karakter Tenkaichi Budokai yang paling bikin kalian nostalgia?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000048",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3540.16,
+        "ttfa_ms": 4599.42,
+        "total_turn_ms": 65614.1,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.87
+        },
+        "marks": {
+          "ttft": 3540.16,
+          "ttfa": 4599.42,
+          "total_turn": 65614.1
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:03:53.780043+07:00",
+      "task_id": "task-000049",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau dipikir-pikir lagi soal seri Ichiban Kuji Dragon Ball EX Fierce Battle Tenkaichi Budokai yang tadi kita bahas, rasanya selalu asyik ya ngebayangin serunya suasana arena turnamen klasik itu. Mulai dari Goku MASTERLISE di etalase satu, Chi-Chi MASTERLISE di etalase dua, sampai Piccolo MASTERLISE di etalase tiga, semuanya punya pose ikonik yang langsung ngingetin kita sama duel legendaris di atas panggung bela diri! Ditambah lagi ada DRAGON ARCHIVES di etalase lima dan edisi pamungkas Goku Last One Ver. MASTERLISE di etalase sepuluh yang bikin satu jajaran koleksinya terasa makin berkelas kalau dipajang bareng. Karena tiap karakternya masing-masing cuma tersisa satu stok aja di etalase, momen kayak gini pas banget buat yang lagi berburu pelengkap lemari pajangan Dragon Ball Z. Buat kalian yang masih santai nemenin aku live hari ini, yuk absen dulu di kolom komentar, jurusan jurus atau pertarungan mana sih dari Tenkaichi Budokai yang paling membekas di ingatan kalian?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000049",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3625.0,
+        "ttfa_ms": 4164.31,
+        "total_turn_ms": 63044.33,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.1
+        },
+        "marks": {
+          "ttft": 3625.0,
+          "ttfa": 4164.31,
+          "total_turn": 63044.33
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:05:05.669356+07:00",
+      "task_id": "task-000050",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Bicara soal turnamen legendaris di dunia Dragon Ball, atmosfer Tenkaichi Budokai itu memang nggak pernah gagal bikin merinding ya! Di seri Ichiban Kuji Dragon Ball EX Fierce Battle Tenkaichi Budokai yang ada di etalase kita, nuansa pertarungan klasiknya kerasa kental banget lewat deretan karakter utamanya. Ada Goku MASTERLISE di etalase satu, Chi-Chi MASTERLISE di etalase dua, dan Piccolo MASTERLISE di etalase tiga yang masing-masing punya ekspresi serta kuda-kuda bela diri super ikonik. Nggak ketinggalan ada DRAGON ARCHIVES di etalase lima buat melengkapi detail cerita turnamennya, ditambah Goku Last One Ver. MASTERLISE di etalase sepuluh yang auranya paling mencuri perhatian. Sambil kita santai-santai bareng di live kali ini, boleh banget nih ramaikan kolom chat, cerita dong adegan lucu atau epik apa dari turnamen Tenkaichi Budokai yang paling kalian inget!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000050",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3635.64,
+        "ttfa_ms": 4041.01,
+        "total_turn_ms": 56468.14,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.98
+        },
+        "marks": {
+          "ttft": 3635.64,
+          "ttfa": 4041.01,
+          "total_turn": 56468.14
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:06:21.310440+07:00",
+      "task_id": "task-000051",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal koleksi Tenkaichi Budokai yang tadi kita bahas, ada satu detail seru yang bikin seri Ichiban Kuji Dragon Ball EX Fierce Battle ini terasa spesial banget di hati para kolektor. Di arc turnamen itu kan karakter-karakternya tampil dengan desain klasik yang ikonik banget, mulai dari Goku MASTERLISE di etalase satu, Chi-Chi MASTERLISE di etalase dua, sampai Piccolo MASTERLISE di etalase tiga. Tiap figure-nya tuh punya ekspresi dan kuda-kuda bela diri yang seolah-olah baru aja turun dari arena pertandingan Tenkaichi Budokai! Belum lagi ada DRAGON ARCHIVES di etalase lima dan edisi spesial Goku Last One Ver. MASTERLISE di etalase sepuluh yang bikin satu jajaran koleksinya kelihatan makin hidup pas dipajang bareng. Buat yang lagi santai nemenin aku di stream kali ini, yuk ramaikan kolom chat, boleh banget lho cerita karakter atau jurus klasik Dragon Ball apa yang paling bikin kalian nostalgia!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000051",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4003.93,
+        "ttfa_ms": 4737.26,
+        "total_turn_ms": 60413.8,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.3
+        },
+        "marks": {
+          "ttft": 4003.93,
+          "ttfa": 4737.26,
+          "total_turn": 60413.8
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:07:35.982629+07:00",
+      "task_id": "task-000052",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Sambil kita nunggu chat yang masuk, aku jadi keinget betapa serunya kalau koleksi Tenkaichi Budokai dari seri Ichiban Kuji Dragon Ball EX Fierce Battle ini dipajang sejajar di satu rak! Bayangin aja Goku MASTERLISE di etalase satu, Chi-Chi MASTERLISE di etalase dua, dan Piccolo MASTERLISE di etalase tiga saling berhadapan seolah lagi siap-siap tanding di atas arena turnamen klasik! Ditambah lagi ada DRAGON ARCHIVES di etalase lima buat melengkapi detail-detail unik dari arc tersebut, serta Goku Last One Ver. MASTERLISE di etalase sepuluh yang auranya paling beda sendiri. Karena tiap itemnya masing-masing cuma tersisa satu stok aja, rasanya sayang banget kalau sampai kelewatan buat para kolektor sejati Dragon Ball Z. Kalau kamu sendiri, lebih suka ngoleksi figure karakter Dragon Ball pas lagi pose bertarung garang atau pas lagi pose ikonik sebelum tanding nih, tulis aja di chat ya!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000052",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4353.71,
+        "ttfa_ms": 5025.16,
+        "total_turn_ms": 59589.43,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.18
+        },
+        "marks": {
+          "ttft": 4353.71,
+          "ttfa": 5025.16,
+          "total_turn": 59589.43
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:08:51.447240+07:00",
+      "task_id": "task-000053",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal koleksi Tenkaichi Budokai yang tadi kita bahas, ada satu detail seru yang bikin seri Ichiban Kuji Dragon Ball EX Fierce Battle ini terasa spesial banget di hati para kolektor. Di arc turnamen itu kan karakter-karakternya tampil dengan desain klasik yang ikonik banget, mulai dari Goku MASTERLISE di etalase satu, Chi-Chi MASTERLISE di etalase dua, sampai Piccolo MASTERLISE di etalase tiga. Tiap figure-nya tuh punya ekspresi dan kuda-kuda bela diri yang seolah-olah baru aja turun dari arena pertandingan Tenkaichi Budokai! Belum lagi ada DRAGON ARCHIVES di etalase lima dan edisi spesial Goku Last One Ver. MASTERLISE di etalase sepuluh yang bikin satu jajaran koleksinya kelihatan makin hidup pas dipajang bareng. Buat yang lagi santai nemenin aku di stream kali ini, yuk ramaikan kolom chat, boleh banget lho cerita karakter atau jurus klasik Dragon Ball apa yang paling bikin kalian nostalgia!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000053",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3605.72,
+        "ttfa_ms": 4393.28,
+        "total_turn_ms": 60337.54,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.28
+        },
+        "marks": {
+          "ttft": 3605.72,
+          "ttfa": 4393.28,
+          "total_turn": 60337.54
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

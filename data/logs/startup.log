@@ -116,3 +116,13 @@
 [2026-12-13 15:01:54] ============================================================
 [2026-12-13 15:01:54] Menyalakan ViLulu: bridge -> relay -> aplikasi -> dashboard
 [2026-12-13 15:01:54] Bridge ViLulu: memeriksa port kontrol 8199…
+[2026-12-16 16:56:28] ============================================================
+[2026-12-16 16:56:28] Start All ViLulu (independen tanpa Slint)
+[2026-12-16 16:56:28] Bridge ViLulu: memeriksa port kontrol 2199...
+[2026-12-16 16:56:28]   extension belum polling, menunggu sampai 8 detik...
+[2026-12-16 16:56:35] [OK]    Bridge ViLulu: sudah jalan (pid 21188)
+[2026-12-16 16:56:35] [OK]    Relay Gemini: extension tersambung (tab: 1)
+[2026-12-16 16:56:35] [OK]    VTube Studio: tersambung di port 8001
+[2026-12-16 16:56:35] [PERINGATAN] OBS WebSocket: port 4455 tertutup dan obs64.exe tidak ditemukan
+[2026-12-16 16:56:35] [OK]    Cloudflare Tunnel: sudah aktif (vilulu.lulabid.com)
+[2026-12-16 16:56:35] [OK]    ViLulu Server: aktif di port 2090

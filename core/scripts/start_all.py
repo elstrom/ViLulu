@@ -1,4 +1,4 @@
-﻿"""Manajer independen untuk menyalakan, memeriksa, dan menghentikan komponen ViLulu.
+"""Manajer independen untuk menyalakan, memeriksa, dan menghentikan komponen ViLulu.
 
 Tidak tergantung pada aplikasi desktop Slint (frontend/dashboard/dashboard.py).
 Penggunaan CLI:
@@ -41,8 +41,8 @@ TUNNEL_LOG = config.CLOUDFLARED_LOG_FILE_PATH
 STARTUP_LOG = config.LOGS_DIR / "startup.log"
 
 WEB_PORT = int(config.WEB_SERVER_PORT)
-CONTROL_PORT = 8199
-LAUNCHER_PORT = 8198
+CONTROL_PORT = 2199
+LAUNCHER_PORT = 2198
 VTS_PORT = 8001
 OBS_PORT = 4455
 PUBLIC_TUNNEL_HOST = config.CLOUDFLARE_TUNNEL_HOST
@@ -208,7 +208,7 @@ def vilulu_at(port: int, timeout: float = 1.5) -> bool:
 def tunnel_running() -> bool:
     if sys.platform != "win32":
         return False
-    ps_cmd = f'if (Get-CimInstance Win32_Process -Filter "Name=\'cloudflared.exe\' AND CommandLine LIKE \'%{PUBLIC_TUNNEL_HOST}%\'") {{ exit 0 }} else {{ exit 1 }}'
+    ps_cmd = f'if (Get-CimInstance Win32_Process -Filter "Name=\'cloudflared.exe\' AND CommandLine LIKE \'%tunnel%run%\'") {{ exit 0 }} else {{ exit 1 }}'
     try:
         res = subprocess.run(
             ["powershell", "-NoProfile", "-Command", ps_cmd],
@@ -248,7 +248,7 @@ def check_components() -> list[dict[str, Any]]:
         detail_bridge = f"aktif (pid {health.get('pid')}, v{health.get('version')})" if ok_bridge else "tidak merespons"
     except Exception:
         ok_bridge = False
-        detail_bridge = "mati (port 8199 tertutup)"
+        detail_bridge = "mati (port 2199 tertutup)"
     items.append({
         "id": "bridge",
         "name": "Bridge ViLulu",
@@ -322,7 +322,7 @@ def check_components() -> list[dict[str, Any]]:
 
 
 def ensure_bridge(quiet: bool = False) -> dict[str, Any]:
-    log("Bridge ViLulu: memeriksa port kontrol 8199...", quiet=quiet)
+    log("Bridge ViLulu: memeriksa port kontrol 2199...", quiet=quiet)
     try:
         health = http_json(CONTROL_PORT, "/health", timeout=1.5)
         if health and health.get("ok"):
@@ -351,7 +351,7 @@ def ensure_bridge(quiet: bool = False) -> dict[str, Any]:
 
     log("  potongan bridge.log:" + NL + tail(BRIDGE_LOG), quiet=quiet)
     log("  potongan loop.log:" + NL + tail(LOOP_LOG), quiet=quiet)
-    return {"id": "bridge", "name": "Bridge ViLulu", "running": False, "detail": "port 8199 tidak terbuka dalam 25 detik", "fatal": True}
+    return {"id": "bridge", "name": "Bridge ViLulu", "running": False, "detail": "port 2199 tidak terbuka dalam 25 detik", "fatal": True}
 
 
 def ensure_relay(quiet: bool = False) -> dict[str, Any]:

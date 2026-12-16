@@ -1,0 +1,141 @@
+{
+  "session_id": "session_20261216_172911",
+  "updated_at": "2026-12-16T17:32:55.534928+07:00",
+  "total_turns": 4,
+  "turns": [
+    {
+      "timestamp": "2026-12-16T17:30:12.121890+07:00",
+      "task_id": "task-000153",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball tadi, Lulu jadi kepikiran betapa legendarisnya suasana turnamen bela diri Tenkaichi Budokai yang selalu bikin suasana langsung meriah dan penuh semangat! Mulai dari deretan peserta unik yang datang dari berbagai penjuru dunia sampai momen-momen lucu pas Goku masih polos dan semangat banget menguji hasil latihannya di atas arena! Rasanya tuh setiap kali ingat episode-episode turnamen klasik itu, nuansa nostalgia masa kecilnya langsung berasa hangat banget dan susah dilupain. Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira karakter petarung di turnamen Tenkaichi Budokai mana sih yang gayanya paling berkesan buat kalian?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000153",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4515.31,
+        "ttfa_ms": 5690.16,
+        "total_turn_ms": 45282.79,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.63
+        },
+        "marks": {
+          "ttft": 4515.31,
+          "ttfa": 5690.16,
+          "total_turn": 45282.79
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:31:14.625882+07:00",
+      "task_id": "task-000154",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau ngomongin soal turnamen Tenkaichi Budokai di dunia Dragon Ball tadi, Lulu jadi kepikiran betapa lucunya perubahan penampilan para petarungnya seiring berjalannya waktu! Mulai dari Goku yang awalnya masih kecil, pendek, dan polos banget pas pertama kali ikut turnamen, sampai tiba-tiba muncul lagi beberapa tahun kemudian dengan postur tinggi dan sorot mata dewasa yang bikin teman-temannya pangling di atas arena! Rasanya tuh ngeliat mereka tumbuh bareng dari anak-anak sampai jadi petarung tangguh bikin kita ikut merasa dekat banget sama perjalanan hidup mereka! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira perubahan penampilan karakter di anime mana sih yang paling bikin kalian pangling pas pertama kali lihat?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000154",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4090.82,
+        "ttfa_ms": 4560.62,
+        "total_turn_ms": 47393.58,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.18
+        },
+        "marks": {
+          "ttft": 4090.82,
+          "ttfa": 4560.62,
+          "total_turn": 47393.58
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:31:30.618325+07:00",
+      "task_id": "task-000155",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000155",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 11.52,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.5
+        },
+        "marks": {
+          "total_turn": 11.52
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:32:55.534920+07:00",
+      "task_id": "task-000156",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball dan Naruto tadi, Lulu jadi kepikiran betapa ikoniknya momen-momen saat para pahlawan kita dapat kekuatan atau transformasi baru di tengah pertarungan genting! Mulai dari rambut Goku yang tiba-tiba berubah jadi emas menyala saat pertama kali bangkit sebagai Super Saiyan di Planet Namek, sampai aura chakra rubah ekor sembilan yang menyelimuti tubuh Naruto pas dia akhirnya berdamai sama Kurama! Rasanya tuh tiap kali adegan perubahan wujud itu muncul di layar, merinding dan semangatnya langsung kerasa sampai ke hati penonton. Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira adegan transformasi atau kekuatan baru di dunia anime mana sih yang menurut kalian paling epik sepanjang masa?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000156",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4103.54,
+        "ttfa_ms": 4626.58,
+        "total_turn_ms": 49719.53,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.01
+        },
+        "marks": {
+          "ttft": 4103.54,
+          "ttfa": 4626.58,
+          "total_turn": 49719.53
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

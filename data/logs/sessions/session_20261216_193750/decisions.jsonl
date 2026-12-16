@@ -1,0 +1,5 @@
+{"timestamp": "2026-12-16T19:38:05.671809+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "hai"}
+{"timestamp": "2026-12-16T19:38:08.262336+07:00", "decision": "IGNORED", "reason": "cooldown_dropped", "platform": "tiktok", "username": "Tester", "priority": null, "text": "kamu jual apa"}
+{"timestamp": "2026-12-16T19:38:11.326672+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 2, "text": "siapa nama kamu"}
+{"timestamp": "2026-12-16T19:38:14.213193+07:00", "decision": "IGNORED", "reason": "cooldown_dropped", "platform": "tiktok", "username": "Tester", "priority": null, "text": "usia berapa"}
+{"timestamp": "2026-12-16T19:39:12.707766+07:00", "decision": "ANSWERED", "reason": "queued", "platform": "tiktok", "username": "Tester", "priority": 1, "text": "usia mu berapa"}

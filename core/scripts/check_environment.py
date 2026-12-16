@@ -14,7 +14,7 @@ import websockets
 
 from core.scripts import config
 from core.audio import AudioPhraseCache, find_preferred_output_device
-from core.llm import GeminiWebRelayClient, OllamaStreamingClient
+from core.llm import GeminiWebRelayClient
 from core.rag import HybridCatalogRetriever
 
 
@@ -27,8 +27,7 @@ async def check_tcp_ws(label: str, url: str, timeout: float) -> tuple[str, bool,
 
 
 async def main() -> int:
-    print(f"=== {config.APP_TITLE} - Pre-Flight Environment Check ===
-")
+    print(f"=== {config.APP_TITLE} - Pre-Flight Environment Check ===\n")
     all_core_ok = True
 
     print(f"[1] Python: {sys.version.split()[0]} (Target: 3.11+)")
@@ -42,15 +41,6 @@ async def main() -> int:
         print(f"[2] LLM Provider (gemini_web @ {config.WMB_RELAY_BASE_URL}): ok={ok} | ping={latency_ms} ms | status={status_str}")
         if not ok:
             all_core_ok = False
-    else:
-        ollama = OllamaStreamingClient()
-        ok, latency_ms, models = await ollama.check_health()
-        await ollama.aclose()
-        has_model = config.OLLAMA_MODEL_NAME in models
-        print(f"[2] Ollama Endpoint ({config.OLLAMA_BASE_URL}): ok={ok} | ping={latency_ms} ms | model '{config.OLLAMA_MODEL_NAME}' present={has_model}")
-        if not ok or not has_model:
-            all_core_ok = False
-
     retriever = HybridCatalogRetriever.from_disk()
     print(f"[3] Catalog RAM Mirror: {len(retriever.get_all_products())} products loaded from {config.CATALOG_FILE_PATH}")
 
@@ -69,8 +59,7 @@ async def main() -> int:
     live2d_files = list(config.LIVE2D_ASSETS_DIR.glob("*.moc3")) if config.LIVE2D_ASSETS_DIR.exists() else []
     print(f"[8] Live2D Rig (.moc3): {len(live2d_files)} model file(s) in {config.LIVE2D_ASSETS_DIR}")
 
-    print("
-Summary:", "CORE READY FOR PIPELINE" if all_core_ok else "CORE CHECK FAILED (see above)")
+    print("\nSummary:", "CORE READY FOR PIPELINE" if all_core_ok else "CORE CHECK FAILED (see above)")
     return 0 if all_core_ok else 1
 
 

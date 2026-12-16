@@ -29,3 +29,19 @@
 [2026-12-15 09:43:32] bridge down -> starting
 [2026-12-15 09:45:27] launcher already running for this folder (pid 10736, port 2198): exiting
 [2026-12-15 11:33:04] bridge down -> starting
+[2026-12-16 14:57:27] bridge exited, retrying in 1s
+[2026-12-16 14:57:30] bridge down -> starting
+[2026-12-16 15:02:29] bridge exited, retrying in 1s
+[2026-12-16 15:02:32] bridge down -> starting
+[2026-12-16 15:02:47] bridge exited, retrying in 1s
+[2026-12-16 15:03:07] bridge down -> starting
+[2026-12-16 15:44:30] bridge exited, retrying in 1s
+[2026-12-16 15:44:33] bridge down -> starting
+[2026-12-16 16:00:07] bridge exited, retrying in 1s
+[2026-12-16 16:00:10] bridge down -> starting
+[2026-12-16 16:11:10] launcher START v1.8.1 dir=C:\AI\ViLulu\core\tools\vilulu-bridge\server
+[2026-12-16 16:11:28] bridge down -> starting
+[2026-12-16 16:13:16] launcher already running for this folder (pid 11692, port 2198): exiting
+[2026-12-16 17:39:46] launcher START v1.8.1 dir=C:\AI\ViLulu\core\tools\vilulu-bridge\server
+[2026-12-16 17:40:02] bridge down -> starting
+[2026-12-16 17:41:00] launcher already running for this folder (pid 11524, port 2198): exiting

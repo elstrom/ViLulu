@@ -1,0 +1,361 @@
+{
+  "session_id": "session_20261216_193750",
+  "updated_at": "2026-12-16T19:46:39.853178+07:00",
+  "total_turns": 11,
+  "turns": [
+    {
+      "timestamp": "2026-12-16T19:38:24.392312+07:00",
+      "task_id": "task-000274",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "hai",
+      "lulu_reply": "Hai Tester, selamat datang lagi di live stream Lulu! Wah asik banget kamu mampir lagi nyapa di kolom chat, gimana kabarnya hari ini? Yuk santai-santai ngobrol bareng Lulu, ceritain dong lagi seru ngapain nih biar obrolan kita makin rame!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000274",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 4147.61,
+        "ttfa_ms": 4936.44,
+        "total_turn_ms": 18698.65,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.03
+        },
+        "marks": {
+          "ttft": 4147.61,
+          "ttfa": 4936.44,
+          "total_turn": 18698.65
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:38:43.539767+07:00",
+      "task_id": "task-000275",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "siapa nama kamu",
+      "lulu_reply": "Nama aku Lulu, Tester! Aku adalah host AI yang lagi siap nemenin kamu ngobrol santai dan seru-seruan di live stream kali ini! Senang banget bisa kenalan langsung sama kamu, yuk ceritain dong Tester lagi pengen bahas topik seru apa nih?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000275",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 3668.33,
+        "ttfa_ms": 3908.24,
+        "total_turn_ms": 19127.55,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.32
+        },
+        "marks": {
+          "ttft": 3668.33,
+          "ttfa": 3908.24,
+          "total_turn": 19127.55
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:39:49.085717+07:00",
+      "task_id": "task-000276",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Kalau ngomongin dunia Dragon Ball dan keseruan turnamen Tenkaichi Budokai, Lulu jadi kepikiran betapa lucunya momen-momen saat Goku dan Krillin berlatih bersama Master Roshi di pulau terpencil! Bayangin aja cuma demi ngetes ketajaman insting mereka, Master Roshi melempar sebuah batu bertanda khusus ke tengah hutan lebat dan menyuruh mereka mencarinya sebelum waktu makan malam tiba! Rasanya tuh pelajaran soal kesabaran, ketelitian, dan kejujuran dalam berlatih tanpa jalan pintas bener-bener ngebentuk karakter Goku jadi petarung sejati yang pantang menyerah! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira tantangan latihan paling unik di dunia anime mana sih yang cara menyelesaikannya justru butuh kecerdikan daripada sekadar tenaga?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000276",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4632.78,
+        "ttfa_ms": 5219.65,
+        "total_turn_ms": 50002.51,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.1
+        },
+        "marks": {
+          "ttft": 4632.78,
+          "ttfa": 5219.65,
+          "total_turn": 50002.51
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:40:04.401912+07:00",
+      "task_id": "task-000278",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000278",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 10.02,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.37
+        },
+        "marks": {
+          "total_turn": 10.02
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:41:31.621537+07:00",
+      "task_id": "task-000279",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball dan keseruan turnamen Tenkaichi Budokai, Lulu jadi kepikiran betapa lucunya momen-momen saat Piccolo menyamar memakai sorban putih dan jubah panjang dengan nama samaran Ma Junior demi melawan Goku di babak final! Bayangin aja di tengah suasana turnamen yang awalnya meriah, pertarungan antara Goku dan Piccolo langsung berubah jadi duel dahsyat yang menghancurkan seluruh bangunan stadion sampai penonton berhamburan! Rasanya tuh rivalitas panas di turnamen ke dua puluh tiga itu jadi titik balik penting yang perlahan mengubah Piccolo dari musuh bebuyutan menjadi mentor terbaik bagi Gohan! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira karakter rival di dunia anime mana sih yang perjalanan perubahannya menjadi sekutu paling bikin kalian terkesan?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000279",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4721.95,
+        "ttfa_ms": 5297.23,
+        "total_turn_ms": 52044.07,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.28
+        },
+        "marks": {
+          "ttft": 4721.95,
+          "ttfa": 5297.23,
+          "total_turn": 52044.07
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:41:47.082870+07:00",
+      "task_id": "task-000280",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000280",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 12.94,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.2
+        },
+        "marks": {
+          "total_turn": 12.94
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:43:13.581604+07:00",
+      "task_id": "task-000281",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau ngomongin dunia Dragon Ball dan keseruan para Z Fighters, Lulu jadi kepikiran betapa lucunya momen-momen saat King Kai menguji selera humor Goku di planet kecilnya sebelum mau mengajarkan jurus Kaioken dan Genki Dama! Bayangin aja cuma demi bisa dilatih di planet dengan gravitasi sepuluh kali lipat bumi, Goku harus mikir keras bikin lelucon receh biar King Kai tertawa terbahak-bahak sampai kacamata hitamnya goyang! Rasanya tuh perpaduan antara suasana latihan super berat melawan gravitasi dengan tingkah kocak King Kai, Bubbles, dan Gregory bikin momen di ujung Jalan Ular itu terasa berkesan banget! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira guru atau mentor di dunia anime mana sih yang syarat penerimaannya paling nyeleneh sekaligus bikin geleng-geleng kepala?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000281",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4468.25,
+        "ttfa_ms": 5171.56,
+        "total_turn_ms": 51316.35,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.52
+        },
+        "marks": {
+          "ttft": 4468.25,
+          "ttfa": 5171.56,
+          "total_turn": 51316.35
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:43:28.623250+07:00",
+      "task_id": "task-000282",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000282",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 10.78,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.7
+        },
+        "marks": {
+          "total_turn": 10.78
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:44:58.045880+07:00",
+      "task_id": "task-000283",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball dan petualangan seru para Z Fighters, Lulu jadi kepikiran betapa lucunya momen-momen saat Goku dan Piccolo terpaksa ikut ujian surat izin mengemudi mobil atas perintah Chi-Chi! Bayangin aja dua petarung terkuat di bumi yang biasanya terbang melesat di angkasa dan melepaskan gelombang energi dahsyat malah kelihatan tegang banget saat menyetir mobil di jalan raya sambil memakai pakaian kasual! Rasanya tuh episode santai di sela-sela latihan berat itu sukses besar nunjukkin sisi manusiawi sekaligus kekonyolan dua rival abadi ketika berhadapan sama aturan lalu lintas biasa! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira episode santai atau momen keseharian karakter kuat di dunia anime mana sih yang tingkah lucunya paling berkesan buat kalian?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000283",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4835.96,
+        "ttfa_ms": 5398.84,
+        "total_turn_ms": 54239.0,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.33
+        },
+        "marks": {
+          "ttft": 4835.96,
+          "ttfa": 5398.84,
+          "total_turn": 54239.0
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:45:13.330024+07:00",
+      "task_id": "task-000284",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000284",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 11.54,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.15
+        },
+        "marks": {
+          "total_turn": 11.54
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:46:39.853160+07:00",
+      "task_id": "task-000285",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau ngomongin dunia Dragon Ball dan keseruan turnamen Tenkaichi Budokai, Lulu jadi kepikiran betapa lucunya momen-momen saat Master Roshi menyamar menjadi Jackie Chun demi menguji kemampuan Goku dan Krillin di atas arena! Bayangin aja cuma dengan memakai wig putih dan kacamata hitam tanpa jenggot, nggak ada satu pun muridnya yang sadar kalau petarung misterius itu sebenarnya adalah guru mereka sendiri! Rasanya tuh niat baik Master Roshi buat mencegah murid-muridnya cepat berpuas diri dan sombong kalau langsung juara di turnamen pertama mereka bener-bener menyentuh sekaligus kocak banget! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira penyamaran karakter di dunia anime mana sih yang sebenarnya super gampang ketebak penonton tapi sukses ngecoh tokoh-tokoh di ceritanya?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000285",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4339.97,
+        "ttfa_ms": 5090.04,
+        "total_turn_ms": 51327.74,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.24
+        },
+        "marks": {
+          "ttft": 4339.97,
+          "ttfa": 5090.04,
+          "total_turn": 51327.74
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

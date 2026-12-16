@@ -78,7 +78,7 @@ async def run_benchmark(turns: int, live: bool) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Benchmark ViLulu end-to-end TTFT and TTFA latency.")
     parser.add_argument("--turns", type=int, default=4, help="Number of turns to run")
-    parser.add_argument("--live", action="store_true", default=True, help="Benchmark live Ollama + Edge-TTS")
+    parser.add_argument("--live", action="store_true", default=True, help="Benchmark live LLM + Edge-TTS")
     args = parser.parse_args()
     return asyncio.run(run_benchmark(args.turns, args.live))
 

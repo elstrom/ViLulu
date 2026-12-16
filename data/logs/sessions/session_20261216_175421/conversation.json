@@ -1,0 +1,41 @@
+{
+  "session_id": "session_20261216_175421",
+  "updated_at": "2026-12-16T17:55:23.535143+07:00",
+  "total_turns": 1,
+  "turns": [
+    {
+      "timestamp": "2026-12-16T17:55:23.535125+07:00",
+      "task_id": "task-000175",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball dan suasana turnamen Tenkaichi Budokai tadi, Lulu jadi kepikiran betapa ikoniknya sosok pembawa acara turnamen yang selalu pakai kacamata hitam dan jas rapi di tengah arena! Bayangin aja dia berdiri tenang dengan mikrofon di tangan meskipun di depannya jurus-jurus dahsyat berterbangan ke segala arah dan batu-batu arena beterbangan! Rasanya tuh dedikasi dan komentar-komentar hebohnya di pinggir ring justru bikin suasana setiap pertandingan terasa makin meriah dan penuh semangat. Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira komentator atau karakter pendukung di dunia anime mana sih yang kehadirannya selalu berhasil bikin suasana makin seru?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000175",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4516.08,
+        "ttfa_ms": 5485.59,
+        "total_turn_ms": 47120.25,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.56
+        },
+        "marks": {
+          "ttft": 4516.08,
+          "ttfa": 5485.59,
+          "total_turn": 47120.25
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

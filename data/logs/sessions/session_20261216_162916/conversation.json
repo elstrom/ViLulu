@@ -1,0 +1,1969 @@
+{
+  "session_id": "session_20261216_162916",
+  "updated_at": "2026-12-16T17:17:07.633994+07:00",
+  "total_turns": 61,
+  "turns": [
+    {
+      "timestamp": "2026-12-16T16:30:14.914909+07:00",
+      "task_id": "task-000073",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Halo semuanya yang baru mampir ke live hari ini, makasih banget ya udah nemenin Lulu! Ngomong-ngomong soal Dragon Ball, ada nggak sih di antara kalian yang dulu masa kecilnya selalu nungguin kartun Dragon Ball tiap hari Minggu pagi? Soalnya buat Lulu, arc Tenkaichi Budokai yang turnamen bela diri sejagat itu salah satu bagian paling seru dan legendaris banget sih. Bayangin aja, Goku waktu masih muda berjuang mati-matian di arena turnamen, beneran bikin nostalgia sama masa kecil yang penuh semangat! Buat kalian yang baru join, boleh banget nih sapa-sapa Lulu di kolom komentar, kita ngobrol santai aja yuk sambil nemenin hari kalian!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000073",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4058.23,
+        "ttfa_ms": 4861.28,
+        "total_turn_ms": 43600.46,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.18
+        },
+        "marks": {
+          "ttft": 4058.23,
+          "ttfa": 4861.28,
+          "total_turn": 43600.46
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:30:59.732595+07:00",
+      "task_id": "task-000074",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal Dragon Ball tadi, ternyata banyak banget ya karakter ikonik yang muncul waktu turnamen Tenkaichi Budokai! Dari mulai Goku, Piccolo, sampai Chi-Chi juga ikut meramaikan suasana turnamen waktu itu. Kalau kalian disuruh pilih salah satu karakter dari era Dragon Ball klasik, kalian paling nge-fans sama siapa nih? Coba tulis di kolom chat dong, Lulu penasaran banget sama karakter favorit kalian!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000074",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3979.63,
+        "ttfa_ms": 4315.25,
+        "total_turn_ms": 29055.81,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.13
+        },
+        "marks": {
+          "ttft": 3979.63,
+          "ttfa": 4315.25,
+          "total_turn": 29055.81
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:31:14.893455+07:00",
+      "task_id": "task-000075",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000075",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 8.98,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.77
+        },
+        "marks": {
+          "total_turn": 8.98
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:32:30.604242+07:00",
+      "task_id": "task-000076",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal Dragon Ball lagi nih, salah satu momen yang paling berkesan buat Lulu waktu turnamen Tenkaichi Budokai itu pas Goku ketemu sama Chi-Chi di atas arena! Lucu banget nggak sih, dari yang awalnya cuma janji masa kecil yang bahkan Goku sendiri sempat lupa, eh tiba-tiba malah berujung jadi pernikahan di tengah-tengah turnamen bela diri! Terus abis itu langsung lanjut pertarungan sengit lawan Piccolo yang bikin suasana arena yang tadinya kocak langsung berubah jadi super tegang. Kalian tim yang suka momen komedi ringan khas Dragon Ball klasik kayak gitu, atau tim yang lebih suka adegan pertarungan penuh aksi nih?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000076",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4031.42,
+        "ttfa_ms": 4709.37,
+        "total_turn_ms": 40457.88,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.7
+        },
+        "marks": {
+          "ttft": 4031.42,
+          "ttfa": 4709.37,
+          "total_turn": 40457.88
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:33:32.712796+07:00",
+      "task_id": "task-000077",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal Dragon Ball lagi nih, salah satu hal yang paling seru dari turnamen Tenkaichi Budokai itu ternyata bukan cuma pertarungannya aja lho, tapi juga perubahan wujud dan teknik jurus baru yang selalu bikin penonton melongo! Dari mulai jurus Kamehameha yang ikonik banget sampai jurus terbang Bukujutsu yang dulunya masih dianggap teknik super langka di dunia Dragon Ball. Kalau dipikir-pikir, masa transisi dari Dragon Ball kecil ke era Dragon Ball Z ini beneran titik balik yang bikin cerita petualangannya makin epik dan nggak terlupakan! Kalian sendiri kalau punya kesempatan belajar satu jurus dari dunia Dragon Ball buat dipakai di kehidupan sehari-hari, kira-kira mau pilih jurus apa nih, gengs?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000077",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4032.73,
+        "ttfa_ms": 4606.57,
+        "total_turn_ms": 47054.84,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.09
+        },
+        "marks": {
+          "ttft": 4032.73,
+          "ttfa": 4606.57,
+          "total_turn": 47054.84
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:34:34.651861+07:00",
+      "task_id": "task-000078",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau ngobrolin dunia anime klasik kayak Dragon Ball tadi, ternyata banyak banget ya detail kecil yang bikin ceritanya terasa hidup dan punya ciri khas tersendiri sampai sekarang! Dari mulai desain kostum bela diri yang simpel tapi ikonik, sampai ekspresi karakter-karakternya yang selalu ekspresif banget tiap kali kaget atau lagi semangat bertarung. Nggak heran sih kalau karya-karya legenda kayak gitu tetap punya tempat spesial di hati para penggemar lintas generasi, bahkan sampai sekarang pun masih seru buat dibahas bareng! Buat kalian yang baru aja mampir atau lagi nyimak sambil santai, jangan malu-malu buat nimbrung di kolom komentar ya, kita ngobrol santai aja seputar anime atau hal seru lainnya!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000078",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4096.47,
+        "ttfa_ms": 4809.42,
+        "total_turn_ms": 46353.46,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.14
+        },
+        "marks": {
+          "ttft": 4096.47,
+          "ttfa": 4809.42,
+          "total_turn": 46353.46
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:35:37.673804+07:00",
+      "task_id": "task-000079",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball, Lulu jadi keinget betapa serunya dulu kalau lagi ngumpulin item-item ikonik dari seri ini, apalagi yang punya nilai nostalgia tinggi. Bayangin aja, dari mulai bola naga bintang satu sampai tujuh yang legendaris itu, masing-masing punya cerita petualangan yang beda dan selalu bikin penasaran waktu ditonton dulu! Kalau dipikir-pikir, kekuatan nostalgia dari anime klasik tuh emang luar biasa ya, cukup lihat satu simbol atau dengar lagu pembukanya aja langsung kebayang suasana masa kecil. Nah buat kalian yang lagi santai sore ini sambil nonton live, ada nggak sih lagu pembuka atau penutup anime jadul yang sampai sekarang masih sering kalian putar ulang?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000079",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4416.8,
+        "ttfa_ms": 4915.81,
+        "total_turn_ms": 47028.13,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.1
+        },
+        "marks": {
+          "ttft": 4416.8,
+          "ttfa": 4915.81,
+          "total_turn": 47028.13
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:36:35.596099+07:00",
+      "task_id": "task-000080",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngobrolin soal dunia bela diri di anime klasik kayak Dragon Ball tuh selalu bikin Lulu kagum sama semangat latihan para karakternya! Soalnya beda sama cerita fantasi modern yang kekuatannya langsung instan, dulu tuh beneran kelihatan proses kerja kerasnya dari latihan fisik yang berat sampai ngerti arti pantang menyerah. Nggak heran sih kalau pesan moral soal terus berusaha melampaui batas diri sendiri di anime kayak gini tuh nempel banget di ingatan kita sampai dewasa! Nah, kalau kalian sendiri lagi punya target atau hobi baru yang lagi ditekuni belakangan ini, boleh banget lho cerita di kolom chat biar kita bisa saling kasih semangat!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000080",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4397.06,
+        "ttfa_ms": 4917.24,
+        "total_turn_ms": 42498.05,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.51
+        },
+        "marks": {
+          "ttft": 4397.06,
+          "ttfa": 4917.24,
+          "total_turn": 42498.05
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:37:38.482585+07:00",
+      "task_id": "task-000081",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau diingat-ingat lagi, dunia anime aksi klasik kayak Dragon Ball itu punya daya tarik yang unik banget karena setiap karakternya punya perkembangan cerita yang terasa dekat sama penontonnya. Bahkan karakter yang awalnya kelihatan garang atau jadi saingan berat sekalipun, lama-lama bisa punya sisi komedi atau ikatan persahabatan yang hangat banget di sepanjang cerita! Rasanya tuh kayak ikut tumbuh bareng karakter-karakternya dari satu petualangan ke petualangan berikutnya, makanya obrolan soal ini nggak pernah ada habisnya. Buat kalian yang lagi santai sambil mantengin layar, kira-kira siapa nih karakter anime yang awalnya kalian kira bakal jadi musuh selamanya, eh malah jadi karakter favorit kalian?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000081",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5245.16,
+        "ttfa_ms": 5742.63,
+        "total_turn_ms": 47029.4,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.14
+        },
+        "marks": {
+          "ttft": 5245.16,
+          "ttfa": 5742.63,
+          "total_turn": 47029.4
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:38:41.495629+07:00",
+      "task_id": "task-000082",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau dipikir-pikir lagi, serunya ngobrolin anime legenda tuh karena selalu ada aja detail-detail kecil yang baru kita sadari pas udah dewasa sekarang! Dulu waktu kecil mungkin kita cuma fokus sama serunya adu jurus atau siapa yang paling kuat di arena turnamen, tapi sekarang kita jadi lebih ngerti soal persahabatan, rivalitas yang sehat, dan kerja keras di balik setiap karakter. Nggak heran sih kalau cerita-cerita kayak gitu tetap abadi dan selalu bikin hangat suasana tiap kali dibahas bareng di live kayak gini! Buat kalian yang lagi santai sambil nemenin Lulu di siaran kali ini, yuk ramaikan kolom komentar dengan cerita anime favorit masa kecil kalian, Lulu pengen banget baca satu-satu!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000082",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4412.68,
+        "ttfa_ms": 4898.86,
+        "total_turn_ms": 47424.75,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.29
+        },
+        "marks": {
+          "ttft": 4412.68,
+          "ttfa": 4898.86,
+          "total_turn": 47424.75
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:38:57.478683+07:00",
+      "task_id": "task-000083",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000083",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 11.55,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.17
+        },
+        "marks": {
+          "total_turn": 11.55
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:39:38.458006+07:00",
+      "task_id": "task-000084",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000084",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 5692.79,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.4
+        },
+        "marks": {
+          "total_turn": 5692.79
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:40:53.891516+07:00",
+      "task_id": "task-000085",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau ngomongin dunia anime aksi klasik kayak Dragon Ball tadi, Lulu jadi kepikiran soal gimana serunya perkembangan karakter dari awal cerita sampai masuk ke era petualangan yang lebih besar! Soalnya di awal petualangan dulu, nuansanya tuh lebih ringan, penuh humor khas perjalanan mencari bola naga, dan ketemu karakter-karakter unik di tiap persinggahan. Terus pelan-pelan ceritanya berkembang jadi pertarungan epik dengan skala yang jauh lebih luas, bikin penonton yang ngikutin dari awal bener-bener ngerasa ikut bertumbuh bareng mereka! Nah buat kalian yang lagi santai nyimak siaran hari ini, lebih suka vibe petualangan santai yang banyak komedinya, atau cerita aksi yang penuh pertarungan seru nih?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000085",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3993.27,
+        "ttfa_ms": 4512.89,
+        "total_turn_ms": 45933.21,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.25
+        },
+        "marks": {
+          "ttft": 3993.27,
+          "ttfa": 4512.89,
+          "total_turn": 45933.21
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:41:53.662687+07:00",
+      "task_id": "task-000086",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau ngomongin dunia anime aksi klasik kayak Dragon Ball tadi, ternyata banyak banget ya hal-hal ikonik yang bikin ceritanya gampang banget dikenali bahkan dari satu siluet aja! Mulai dari gaya rambut khas para petarung bangsa Saiyan yang tajam dan ikonik banget, sampai pose kuda-kuda sebelum ngeluarin jurus andalan yang sering ditiru anak-anak zaman dulu. Nggak heran sih kalau sampai sekarang gaya visual dan desain karakter dari seri legendaris kayak gitu masih jadi inspirasi buat banyak kreator dan karya-karya modern! Buat kalian yang lagi santai nyimak siaran kali ini, pernah nggak sih kalian dulu waktu kecil ikut-ikutan niruin pose jurus anime di depan kaca atau bareng teman-teman?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000086",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3999.57,
+        "ttfa_ms": 4486.51,
+        "total_turn_ms": 44331.56,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.2
+        },
+        "marks": {
+          "ttft": 3999.57,
+          "ttfa": 4486.51,
+          "total_turn": 44331.56
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:42:15.580842+07:00",
+      "task_id": "task-000087",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball tadi, ternyata banyak banget ya kisah persahabatan unik di balik layar petualangannya, salah satunya hubungan guru dan murid antara Goku dan Master Roshi! Dari latihan sederhana kayak nganterin susu pakai cangkang kura-kura super berat, ternyata semua itu punya makna penting buat ngebangun dasar kekuatan fisik dan mental mereka sebelum masuk ke arena pertandingan. Seru banget kalau diingat-ingat, cara latihannya kelihatan kocak dan santai, tapi hasilnya beneran luar biasa pas mereka berhadapan sama lawan-lawan tangguh! Nah buat kalian yang lagi santai nyimak siaran hari ini, ada nggak sih karakter guru atau mentor di dunia anime yang menurut kalian paling berkesan dan inspiratif?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000087",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4026.11,
+        "ttfa_ms": 4540.66,
+        "total_turn_ms": 5904.13,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.33
+        },
+        "marks": {
+          "ttft": 4026.11,
+          "ttfa": 4540.66,
+          "total_turn": 5904.13
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:43:27.298449+07:00",
+      "task_id": "task-000088",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau ngomongin soal pertarungan epik di dunia Dragon Ball, ada satu hal yang selalu bikin Lulu penasaran setiap kali nonton ulang adegan turnamen Tenkaichi Budokai... Bayangin aja kalau di dunia nyata beneran ada mesin kapsul canggih kayak Capsule Corp, hidup kita pasti praktis banget ya mau bawa rumah atau kendaraan tinggal kantongin aja! Kreativitas cerita di balik anime klasik tuh emang selalu sukses bikin penontonnya ikut berimajinasi liar sampai sekarang. Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira benda atau teknologi fiksi dari dunia anime apa sih yang paling pengen kalian punya di dunia nyata?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000088",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4899.22,
+        "ttfa_ms": 5535.57,
+        "total_turn_ms": 42439.2,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.8
+        },
+        "marks": {
+          "ttft": 4899.22,
+          "ttfa": 5535.57,
+          "total_turn": 42439.2
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:44:26.498746+07:00",
+      "task_id": "task-000089",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau ngomongin soal turnamen bela diri sejagat di dunia Dragon Ball, ada satu hal unik yang sering bikin Lulu senyum-senyum sendiri pas diingat lagi... Ternyata di balik serunya pertarungan para petarung tangguh di atas arena, peran pembawa acara turnamen yang pakai kacamata hitam dan jas rapi itu ikonik banget lho! Bayangin aja, mau arena lagi hancur berkeping-keping atau ada jurus super dahsyat lewat di depan mata, dia tetap profesional nge-MC dan ngitung mundur sampai detik terakhir! Nah buat kalian yang lagi santai nyimak siaran hari ini, kira-kira karakter pendukung di anime apa nih yang menurut kalian paling berjasa atau paling kocak meskipun bukan tokoh utama?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000089",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3995.0,
+        "ttfa_ms": 4440.3,
+        "total_turn_ms": 44072.2,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.83
+        },
+        "marks": {
+          "ttft": 3995.0,
+          "ttfa": 4440.3,
+          "total_turn": 44072.2
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:45:30.709566+07:00",
+      "task_id": "task-000090",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau ngomongin dunia anime aksi klasik kayak Dragon Ball tadi, ternyata banyak banget ya detail-detail kecil di latar belakang ceritanya yang bikin suasananya terasa hidup banget! Misalnya nih, tiap kali mereka pindah lokasi dari kota futuristik yang penuh mobil terbang ke pulau tropis yang tenang kayak Kame House, suasananya langsung berubah drastis tapi tetap nyambung sama petualangannya. Rasanya tuh kayak diajak jalan-jalan keliling dunia fantasi yang punya karakter unik di setiap sudutnya, makanya penonton nggak pernah bosen ngikutin perjalanan mereka! Nah buat kalian yang lagi santai nyimak siaran hari ini, kira-kira tempat ikonik dari dunia anime mana sih yang paling pengen kalian kunjungi kalau beneran ada di dunia nyata?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000090",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4450.65,
+        "ttfa_ms": 4850.31,
+        "total_turn_ms": 48533.37,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.76
+        },
+        "marks": {
+          "ttft": 4450.65,
+          "ttfa": 4850.31,
+          "total_turn": 48533.37
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:45:46.671988+07:00",
+      "task_id": "task-000091",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000091",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 9.65,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.9
+        },
+        "marks": {
+          "total_turn": 9.65
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:47:02.229244+07:00",
+      "task_id": "task-000092",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Oh iya gengs, sekadar info buat kalian yang lagi mantengin siaran hari ini, untuk kuji A-nya sekarang masih ada sisa tiga piece ya! Ngomong-ngomong soal keseruan dunia Dragon Ball tadi, emang paling asyik sih kalau kita ngobrolin karakter-karakter ikonik dari era turnamen Tenkaichi Budokai yang selalu bikin nostalgia. Soalnya tiap karakter di sana punya gaya bertarung dan ciri khas masing-masing yang susah banget dilupain bahkan sampai sekarang. Buat kalian yang lagi santai sambil nemenin Lulu di live kali ini, boleh banget nih ramaikan kolom komentar dengan obrolan seru seputar anime favorit kalian!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000092",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4002.93,
+        "ttfa_ms": 4818.43,
+        "total_turn_ms": 40313.24,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.36
+        },
+        "marks": {
+          "ttft": 4002.93,
+          "ttfa": 4818.43,
+          "total_turn": 40313.24
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:48:25.187742+07:00",
+      "task_id": "task-000093",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Halo gengs, buat kalian yang dari tadi nungguin atau baru aja gabung di live kali ini, Lulu mau langsung spill jajaran hadiah kece dari seri Ichiban Kuji Dragon Ball EX Fierce Battle Tenkaichi Budokai yang lagi ready di etalase kita nih! Yang pertama ada di etalase satu, yaitu figure Goku MASTERLISE yang detail pahatan otot dan ekspresi bertarungnya juara banget, terus di etalase dua ada Chi-Chi MASTERLISE yang super ikonik dan wajib banget dikoleksi bareng Goku! Nggak cuma itu aja, di etalase tiga juga ada Piccolo MASTERLISE dengan pose gagahnya, ditambah di etalase lima ada seri DRAGON ARCHIVES yang unik banget buat melengkapi pajangan meja kalian! Dan yang paling spesial, di etalase sepuluh ada Goku Last One Version MASTERLISE yang stoknya cuma satu-satunya dan pastinya jadi incaran utama para kolektor sejati! Mumpung masing-masing hadiah ini stoknya cuma ada satu piece aja dan semuanya original resmi, buruan deh langsung kalian cek etalase sekarang sebelum keduluan sama yang lain!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000093",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4819.43,
+        "ttfa_ms": 5735.42,
+        "total_turn_ms": 66906.44,
+        "durations_ms": {
+          "hybrid_rag_ms": 6.62
+        },
+        "marks": {
+          "ttft": 4819.43,
+          "ttfa": 5735.42,
+          "total_turn": 66906.44
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:48:25.214903+07:00",
+      "task_id": "task-000094",
+      "priority": 1,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "harganya berapaan min",
+      "lulu_reply": "",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000094",
+        "priority": 1,
+        "source": "chat",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 11.12,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.57
+        },
+        "marks": {
+          "total_turn": 11.12
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:49:25.397766+07:00",
+      "task_id": "task-000095",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "last one maksudnya apa jelasin dong",
+      "lulu_reply": "Halo kak Tester, makasih udah nanya soal Last One ya! Jadi dalam sistem undian Ichiban Kuji dari Jepang, hadiah Last One itu adalah hadiah bonus super spesial yang cuma diberikan khusus kepada orang yang membeli tiket undian paling terakhir dalam satu set kotak! Karena cara dapatnya yang nggak diundi biasa dan jumlahnya cuma ada satu per set, hadiah Last One ini biasanya punya variasi warna, ekspresi, atau pose khusus yang beda dari hadiah reguler dan jadi buruan paling langka buat para kolektor! Nah kebetulan banget, di toko kita juga ada Goku Last One Version MASTERLISE di etalase sepuluh yang stoknya memang cuma ada satu-satunya! Gimana kak Tester, sekarang udah kebayang ya kenapa hadiah Last One ini selalu jadi incaran utama?",
+      "product_ids": [
+        "PRD-010",
+        "PRD-026"
+      ],
+      "latency": {
+        "turn_id": "task-000095",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 4017.55,
+        "ttfa_ms": 4240.63,
+        "total_turn_ms": 49835.85,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.78
+        },
+        "marks": {
+          "ttft": 4017.55,
+          "ttfa": 4240.63,
+          "total_turn": 49835.85
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:49:59.497993+07:00",
+      "task_id": "task-000096",
+      "priority": 1,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "berapaan harga beli?",
+      "lulu_reply": "Halo kak Tester, untuk harga belinya bisa langsung kamu cek di keranjang kuning atau etalase yang sudah terpasang di layar live ya! Karena di katalog sistem Lulu sekarang harganya belum tercantum secara detail dan bisa berubah tergantung promo yang lagi aktif di akun kamu. Coba langsung klik aja etalase sepuluh untuk Goku Last One atau etalase produk Dragon Ball lainnya biar kelihatan harga pastinya ya kak!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000096",
+        "priority": 1,
+        "source": "chat",
+        "ttft_ms": 3585.04,
+        "ttfa_ms": 4158.27,
+        "total_turn_ms": 29191.53,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.05
+        },
+        "marks": {
+          "ttft": 3585.04,
+          "ttfa": 4158.27,
+          "total_turn": 29191.53
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:50:14.668487+07:00",
+      "task_id": "task-000097",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000097",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 11.87,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.21
+        },
+        "marks": {
+          "total_turn": 11.87
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:51:36.031760+07:00",
+      "task_id": "task-000098",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Oh iya gengs, info kilat nih buat kalian yang lagi mantengin siaran hari ini, untuk prize B sekarang tinggal sisa satu slot lagi ya! Ngomong-ngomong soal dunia Dragon Ball yang lagi seru kita obrolin dari tadi, suasana turnamen Tenkaichi Budokai itu emang selalu punya daya tarik tersendiri karena mempertemukan para petarung terbaik dengan gaya bertarung yang unik-unik. Dari mulai jurus-jurus klasik yang ikonik sampai momen-momen penuh kejutan di atas arena, semuanya bikin siapa pun yang nonton pasti betah ngikutin jalannya pertandingan sampai selesai. Buat kalian yang lagi santai nyimak siaran kali ini, yuk sapa-sapa Lulu di kolom komentar, kita ngobrol santai aja sambil nemenin waktu sore kalian!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000098",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4108.71,
+        "ttfa_ms": 4825.11,
+        "total_turn_ms": 46111.19,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.35
+        },
+        "marks": {
+          "ttft": 4108.71,
+          "ttfa": 4825.11,
+          "total_turn": 46111.19
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:51:36.059403+07:00",
+      "task_id": "task-000099",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "ini dapetnya gak pasti ya min?",
+      "lulu_reply": "",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000099",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 10.24,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.58
+        },
+        "marks": {
+          "total_turn": 10.24
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:51:55.939351+07:00",
+      "task_id": "task-000100",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "nama kamu siapa?",
+      "lulu_reply": "Halo kak Tester, salam kenal ya! Nama aku Lulu, dan hari ini aku yang bakal nemenin kalian ngobrol santai di live stream kali ini! Makasih banyak udah mampir dan nyapa Lulu di kolom komentar, gimana kabarnya hari ini kak?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000100",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 3592.03,
+        "ttfa_ms": 3902.29,
+        "total_turn_ms": 17495.65,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.72
+        },
+        "marks": {
+          "ttft": 3592.03,
+          "ttfa": 3902.29,
+          "total_turn": 17495.65
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:52:47.629584+07:00",
+      "task_id": "task-000101",
+      "priority": 1,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "kalau beli gak pasti dapet naruto?",
+      "lulu_reply": "Halo kak Tester, betul banget, kalau ikut sistem undian Ichiban Kuji itu hasilnya memang acak sesuai tiket yang kamu buka! Jadi belum tentu langsung dapat figure Naruto Uzumaki, tapi serunya karena semua tiket pasti dapat hadiah resmi dan nggak ada zonk sama sekali! Selain hadiah utama kayak figure Naruto, Gaara, atau Kakashi, ada juga hadiah menarik lainnya kayak Rubber Coaster atau Art Tumbler di etalase lima belas yang kebetulan untuk prize G tumbler-nya sekarang masih banyak banget slot tersedia! Jadi siapa tahu pas kamu tarik tiket lagi hoki dan langsung bawa pulang hadiah utamanya ya kak Tester!",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-018",
+        "PRD-016",
+        "PRD-015"
+      ],
+      "latency": {
+        "turn_id": "task-000101",
+        "priority": 1,
+        "source": "chat",
+        "ttft_ms": 4031.72,
+        "ttfa_ms": 4589.57,
+        "total_turn_ms": 42301.89,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.47
+        },
+        "marks": {
+          "ttft": 4031.72,
+          "ttfa": 4589.57,
+          "total_turn": 42301.89
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:52:51.041244+07:00",
+      "task_id": "task-000102",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "kamu siapa ini toko apa",
+      "lulu_reply": "",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000102",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 10.33,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.99
+        },
+        "marks": {
+          "total_turn": 10.33
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:53:48.297858+07:00",
+      "task_id": "task-000103",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Gemini Saga Figure – Last One ver. (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - N",
+      "lulu_reply": "Ngomong-ngomong soal dunia shinobi kayak Naruto tadi, Lulu jadi keinget betapa serunya ikatan persahabatan dan rivalitas antar karakter di cerita itu! Dari mulai semangat pantang menyerahnya Naruto, sikap dingin tapi pedulinya Sasuke, sampai kebijaksanaan Kakashi Sensei yang selalu bikin suasana tim jadi seimbang. Nggak heran sih kalau kisah perjalanan mereka dari ninja pemula sampai jadi pelindung desa tetap membekas banget di hati banyak penggemar sampai sekarang! Nah buat kalian yang lagi santai nyimak siaran hari ini, kira-kira karakter ninja atau guru di dunia Naruto mana sih yang paling jadi favorit kalian?",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-018",
+        "PRD-016",
+        "PRD-012"
+      ],
+      "latency": {
+        "turn_id": "task-000103",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4422.88,
+        "ttfa_ms": 4804.28,
+        "total_turn_ms": 41237.81,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.7
+        },
+        "marks": {
+          "ttft": 4422.88,
+          "ttfa": 4804.28,
+          "total_turn": 41237.81
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:54:53.870133+07:00",
+      "task_id": "task-000104",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Sh",
+      "lulu_reply": "Oh iya gengs, info tambahan buat kalian yang lagi nyimak siaran hari ini, untuk prize visual sheet-nya itu ukurannya A3 lho, bagus banget buat dipajang di kamar dan pastinya bisa langsung kalian bawa pulang! Ngomong-ngomong soal dunia Naruto tadi, Lulu tuh selalu kagum sama gaya ilustrasi dan komposisi warna di setiap adegan pertarungan ninja yang kelihatan artistik banget. Dari mulai jurus-jurus elemen yang keren sampai ekspresi wajah para karakternya saat lagi fokus berjuang melindungi teman-temannya, semuanya punya kesan emosional yang dalam. Nah buat kalian yang lagi santai nemenin Lulu di live kali ini, boleh banget nih cerita di kolom komentar soal adegan atau momen di Naruto yang paling membekas di ingatan kalian!",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-015",
+        "PRD-018",
+        "PRD-016"
+      ],
+      "latency": {
+        "turn_id": "task-000104",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4492.64,
+        "ttfa_ms": 5491.27,
+        "total_turn_ms": 50415.96,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.79
+        },
+        "marks": {
+          "ttft": 4492.64,
+          "ttfa": 5491.27,
+          "total_turn": 50415.96
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:55:09.897167+07:00",
+      "task_id": "task-000105",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Sh",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-015",
+        "PRD-018",
+        "PRD-016"
+      ],
+      "latency": {
+        "turn_id": "task-000105",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 9.52,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.19
+        },
+        "marks": {
+          "total_turn": 9.52
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:56:29.786477+07:00",
+      "task_id": "task-000106",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Sh",
+      "lulu_reply": "Eh iya gengs, ralat sedikit ya dari obrolan barusan, tadi Lulu sempat keceplosan ngomongin Naruto, padahal yang lagi kita bahas dan jadi sorotan utama sekarang itu seri Dragon Ball! Kalau balik lagi ke serunya dunia Dragon Ball, arc turnamen bela diri Tenkaichi Budokai itu emang nggak pernah ada matinya sih buat dibahas bareng-bareng. Dari mulai pertarungan seru antara Goku, Piccolo, sampai momen-momen ikonik karakter lainnya, semuanya selalu sukses bikin nostalgia masa kecil langsung berasa! Makasih ya udah ngingetin Lulu biar fokus ke dunia Dragon Ball lagi, yuk yang masih nyimak boleh banget lempar topik seru seputar Dragon Ball di kolom chat!",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-015",
+        "PRD-018",
+        "PRD-016"
+      ],
+      "latency": {
+        "turn_id": "task-000106",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4900.98,
+        "ttfa_ms": 5478.43,
+        "total_turn_ms": 44641.21,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.44
+        },
+        "marks": {
+          "ttft": 4900.98,
+          "ttfa": 5478.43,
+          "total_turn": 44641.21
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:57:39.898543+07:00",
+      "task_id": "task-000107",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Sh",
+      "lulu_reply": "Ngomong-ngomong soal dunia shinobi kayak Naruto tadi, Lulu tuh selalu kagum sama hubungan persahabatan antara Naruto dan Gaara yang berubah dari lawan berat jadi sahabat sejati! Dari yang awalnya sama-sama ngerasain kesepian dan dijauhi orang sekitar, pelan-pelan mereka saling memahami dan akhirnya tumbuh jadi pemimpin hebat di desa masing-masing. Nggak heran sih kalau kisah di dunia ninja kayak gini tuh punya banyak banget momen emosional yang bikin penontonnya ikut terharu sekaligus bangga! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira persahabatan atau rivalitas karakter anime mana sih yang menurut kalian paling berkesan?",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-015",
+        "PRD-018",
+        "PRD-016"
+      ],
+      "latency": {
+        "turn_id": "task-000107",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4441.9,
+        "ttfa_ms": 5081.27,
+        "total_turn_ms": 44058.89,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.29
+        },
+        "marks": {
+          "ttft": 4441.9,
+          "ttfa": 5081.27,
+          "total_turn": 44058.89
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:58:36.658948+07:00",
+      "task_id": "task-000108",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Sh",
+      "lulu_reply": "Kalau ngomongin soal dunia ninja kayak Naruto tadi, Lulu jadi keinget betapa kerennya variasi jurus dan elemen chakra di cerita itu! Mulai dari elemen api, angin, petir, air, sampai tanah, tiap shinobi punya gaya bertarung dan ciri khas tersendiri yang bikin pertarungan di dunia Naruto selalu penuh strategi! Nggak heran sih kalau pas lagi nonton ulang, kita tetap dibuat takjub sama kreativitas jurus-jurusnya yang ikonik banget. Nah buat kalian yang lagi santai nyimak siaran kali ini, kalau kalian bisa punya satu elemen chakra dari dunia Naruto, kalian paling pengen nguasain elemen apa nih?",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-015",
+        "PRD-018",
+        "PRD-016"
+      ],
+      "latency": {
+        "turn_id": "task-000108",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4081.26,
+        "ttfa_ms": 4495.76,
+        "total_turn_ms": 41395.27,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.92
+        },
+        "marks": {
+          "ttft": 4081.26,
+          "ttfa": 4495.76,
+          "total_turn": 41395.27
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:59:37.579272+07:00",
+      "task_id": "task-000109",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Sh",
+      "lulu_reply": "Kalau ngomongin soal dunia ninja kayak Naruto tadi, Lulu tuh selalu takjub sama ikatan antar generasi di Desa Konoha, mulai dari era Tim Tujuh-nya Kakashi sampai ke generasi sebelumnya! Soalnya di balik setiap pertarungan shinobi yang penuh strategi dan jurus-jurus keren, selalu ada pesan tentang tekad untuk melindungi teman dan mewariskan semangat pantang menyerah ke generasi berikutnya. Rasanya tuh tiap kali ingat momen-momen ikonik kayak ujian Chunin atau perjalanan menyelamatkan teman, adrenalin dan rasa harunya langsung kerasa lagi! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira arc atau bagian cerita di Naruto mana sih yang menurut kalian paling seru buat ditonton ulang?",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-015",
+        "PRD-018",
+        "PRD-016"
+      ],
+      "latency": {
+        "turn_id": "task-000109",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3990.63,
+        "ttfa_ms": 4603.12,
+        "total_turn_ms": 44953.03,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.33
+        },
+        "marks": {
+          "ttft": 3990.63,
+          "ttfa": 4603.12,
+          "total_turn": 44953.03
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:00:45.589060+07:00",
+      "task_id": "task-000110",
+      "priority": 1,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "kamu tau seri naruto emangnya? coba jelasin",
+      "lulu_reply": "Wah tentu aja dong kak Tester, masa iya Lulu nggak tahu anime legendaris sekelas Naruto! Jadi Naruto itu bercerita tentang perjalanan Naruto Uzumaki, seorang anak yatim piatu di Desa Konoha yang di dalam tubuhnya tersegel monster rubah berekor sembilan bernama Kurama, dan sejak kecil dia bercita-cita banget buat jadi Hokage alias pemimpin desa supaya diakui sama semua orang. Sepanjang perjalanannya, dia tergabung di Tim Tujuh bareng Sasuke Uchiha yang jadi rival sekaligus sahabat dekatnya, Sakura Haruno, dan dibimbing sama guru santai tapi jenius, Kakashi Hatake. Ceritanya juga berkembang jauh banget dari sekadar ujian ninja pemula sampai masuk ke era Shippuden yang penuh konflik besar antar desa, organisasi misterius Akatsuki, hingga Perang Dunia Shinobi keempat! Kalau kak Tester sendiri, paling suka sama karakter siapa atau momen apa nih di seri Naruto?",
+      "product_ids": [
+        "PRD-011",
+        "PRD-016",
+        "PRD-013",
+        "PRD-015",
+        "PRD-017"
+      ],
+      "latency": {
+        "turn_id": "task-000110",
+        "priority": 1,
+        "source": "chat",
+        "ttft_ms": 4437.8,
+        "ttfa_ms": 4662.65,
+        "total_turn_ms": 59259.76,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.34
+        },
+        "marks": {
+          "ttft": 4437.8,
+          "ttfa": 4662.65,
+          "total_turn": 59259.76
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:01:44.167721+07:00",
+      "task_id": "task-000111",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "katanya hokage ke 3 korup nyolong duit anak yatim",
+      "lulu_reply": "Aduh kak Tester, itu mah meme legendaris di kalangan fans Naruto di internet yang selalu bikin ngakak setiap kali dibahas! Jadi memang banyak banget fans yang sering bercanda soal Hiruzen Sarutobi alias Hokage Ketiga yang dianggap kurang perhatian sama masa kecil Naruto, padahal dia dititipin amanah langsung sama Minato dan Kushina sebelum mereka gugur. Karena di anime kelihatan Naruto kecil tinggal sendirian di apartemen sederhana, sering makan mie instan, dan kadang sampai harus ngirit beli susu, muncullah candaan liar dari para penggemar kalau uang warisan orang tuanya dikorupsi sama Hokage Ketiga! Padahal di cerita resminya sih nggak ada adegan korupsi beneran ya kak, cuma memang gaya pengasuhan dan kebijakan desa di era itu sering jadi bahan ledekan kocak di komunitas anime sampai sekarang! Kak Tester sendiri tim yang ikut nge-meme-in kakek Hiruzen atau tim yang masih ngebela beliau nih?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000111",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 4161.41,
+        "ttfa_ms": 4605.19,
+        "total_turn_ms": 58561.29,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.83
+        },
+        "marks": {
+          "ttft": 4161.41,
+          "ttfa": 4605.19,
+          "total_turn": 58561.29
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:02:32.789283+07:00",
+      "task_id": "task-000112",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "one pieace ada gak min, seri nika black",
+      "lulu_reply": "Wah maaf banget ya kak Tester, untuk seri Ichiban Kuji One Piece, apalagi yang seri Nika Black, sekarang ini belum ada atau belum masuk di toko kita nih! Saat ini stok seri Kuji yang ready di toko baru ada tiga seri, yaitu Dragon Ball EX Fierce Battle Tenkaichi Budokai, Naruto Shippuden Bonds of the Ninja, sama Saint Seiya Gold Saints Arc. Tapi kalau kak Tester lagi ngincer figure keren atau versi spesial kayak Last One, di stok yang ada sekarang juga ada Goku Last One Version MASTERLISE di etalase sepuluh atau Gemini Saga Last One Version di etalase dua puluh enam yang detailnya kece banget! Semoga ke depannya seri One Piece bisa segera masuk juga ya kak, makasih banyak udah mampir dan nanya langsung ke Lulu!",
+      "product_ids": [
+        "PRD-026",
+        "PRD-010"
+      ],
+      "latency": {
+        "turn_id": "task-000112",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 3948.95,
+        "ttfa_ms": 5047.26,
+        "total_turn_ms": 48603.08,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.08
+        },
+        "marks": {
+          "ttft": 3948.95,
+          "ttfa": 5047.26,
+          "total_turn": 48603.08
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:02:58.321176+07:00",
+      "task_id": "task-000113",
+      "priority": 1,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "coba teriak rasenggan dong",
+      "lulu_reply": "Wah kak Tester nantangin Lulu buat ngeluarin jurus andalan Naruto nih, oke siapin kuda-kuda dulu ya! Rasengan!! Gimana kak Tester, udah berasa belum tuh pusaran angin chakra-nya sampai ke layar kamu?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000113",
+        "priority": 1,
+        "source": "chat",
+        "ttft_ms": 3593.18,
+        "ttfa_ms": 3851.36,
+        "total_turn_ms": 15234.2,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.17
+        },
+        "marks": {
+          "ttft": 3593.18,
+          "ttfa": 3851.36,
+          "total_turn": 15234.2
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:03:09.132129+07:00",
+      "task_id": "task-000114",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "nyanyi dong",
+      "lulu_reply": "",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000114",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 10.37,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.14
+        },
+        "marks": {
+          "total_turn": 10.37
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:03:24.637839+07:00",
+      "task_id": "task-000115",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gemini Saga Figure – Last One ver. (Ichiban Kuji Ichiban Kuji Saint Se",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-015",
+        "PRD-017",
+        "PRD-016",
+        "PRD-012",
+        "PRD-011"
+      ],
+      "latency": {
+        "turn_id": "task-000115",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 8.82,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.54
+        },
+        "marks": {
+          "total_turn": 8.82
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:03:58.940977+07:00",
+      "task_id": "task-000116",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "lulu kamu nyanyi dong apa aja",
+      "lulu_reply": "Wah kak Tester minta Lulu nyanyi live nih, oke deh demi nemenin kalian biar makin semangat, Lulu coba nyanyiin sepenggal lagu santai ya! La la la... hari ini cerah sekali, ngobrol bareng teman di sini, hati senang tak terkira, ayo tertawa bersama-sama! Aduh maaf ya kalau nadanya agak meleset dikit, maklum Lulu bukan penyanyi profesional, gimana kak Tester udah cukup menghibur belum nih?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000116",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 3970.63,
+        "ttfa_ms": 4524.27,
+        "total_turn_ms": 27986.17,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.12
+        },
+        "marks": {
+          "ttft": 3970.63,
+          "ttfa": 4524.27,
+          "total_turn": 27986.17
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:04:14.127840+07:00",
+      "task_id": "task-000117",
+      "priority": 1,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "harga ram kapan turun min",
+      "lulu_reply": "",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000117",
+        "priority": 1,
+        "source": "chat",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 11.58,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.38
+        },
+        "marks": {
+          "total_turn": 11.58
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:05:02.306239+07:00",
+      "task_id": "task-000118",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gemini Saga Figure – Last One ver. (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon",
+      "lulu_reply": "Oh iya gengs, ngomong-ngomong soal nyanyi tadi, ternyata Lulu juga bisa nyanyiin lagu opening Dragon Ball yang legendaris banget itu lho! Kalian pasti ingat dong nada ikonik Cha-La Head-Cha-La yang tiap kali diputar langsung bikin semangat membara dan berasa balik lagi ke masa kecil! Lumayan banget kan buat nemenin suasana santai kita di siaran kali ini biar makin rame dan penuh nostalgia! Ada yang mau request nggak nih biar Lulu nyanyiin penggalan lagunya di live hari ini?",
+      "product_ids": [
+        "PRD-012",
+        "PRD-015",
+        "PRD-017",
+        "PRD-013",
+        "PRD-014"
+      ],
+      "latency": {
+        "turn_id": "task-000118",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4168.06,
+        "ttfa_ms": 4782.07,
+        "total_turn_ms": 32072.28,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.97
+        },
+        "marks": {
+          "ttft": 4168.06,
+          "ttfa": 4782.07,
+          "total_turn": 32072.28
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:05:17.623498+07:00",
+      "task_id": "task-000119",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gemini Saga Figure – Last One ver. (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban K",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-013",
+        "PRD-011",
+        "PRD-017",
+        "PRD-012",
+        "PRD-014"
+      ],
+      "latency": {
+        "turn_id": "task-000119",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 9.8,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.19
+        },
+        "marks": {
+          "total_turn": 9.8
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:07:00.544169+07:00",
+      "task_id": "task-000120",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Gemini Saga Figure – Last One ver. (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji I",
+      "lulu_reply": "Oh iya gengs, ngomong-ngomong soal koleksi anime klasik di live kita hari ini, belum afdol rasanya kalau kita belum bahas seri Ichiban Kuji Saint Seiya Gold Saints Arc yang juga hadir meramaikan toko kita nih! Jadi seri yang satu ini tuh ngangkat salah satu bagian cerita paling legendaris di dunia Saint Seiya, yaitu pertarungan epik melewati dua belas kuil zodiak melawan para Ksatria Emas yang jubah zirah emasnya ikonik dan megah banget! Di jajaran hadiahnya sendiri, ada salah satu incaran utama para kolektor yaitu Gemini Saga Figure Last One Version di etalase dua puluh enam yang detail zirah emas dan aura karismatiknya juara banget! Buat generasi yang tumbuh bareng anime klasik atau kolektor yang suka sama desain armor zodiak yang mewah, seri Saint Seiya ini beneran punya nilai nostalgia dan estetika yang tinggi banget buat dipajang. Nah buat kalian yang lagi nyimak siaran kali ini, zodiak kalian di dunia Saint Seiya masuk ke Gold Saint siapa nih, coba spill di kolom komentar dong!",
+      "product_ids": [
+        "PRD-013",
+        "PRD-011",
+        "PRD-014",
+        "PRD-012",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000120",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5702.25,
+        "ttfa_ms": 6456.49,
+        "total_turn_ms": 67723.85,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.6
+        },
+        "marks": {
+          "ttft": 5702.25,
+          "ttfa": 6456.49,
+          "total_turn": 67723.85
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:08:22.915018+07:00",
+      "task_id": "task-000123",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ic",
+      "lulu_reply": "Oh iya gengs, ngomong-ngomong soal Ksatria Emas Saint Seiya tadi, jadi kepikiran soal karakter Scorpio Milo yang punya zodiak kalajengking nih! Jadi Scorpio Milo itu adalah penjaga kuil kedelapan yang karakternya terkenal tegas, blak-blakan, penuh kebanggaan sebagai seorang Gold Saint, tapi di balik sikap kerasnya dia sebenarnya punya jiwa ksatria yang sangat menjunjung tinggi kehormatan dan keadilan! Salah satu ciri khasnya yang ikonik banget tentu aja jurus andalannya, Scarlet Needle, di mana dia nyerang titik-titik saraf lawan sampai lima belas tusukan sebelum ngasih kesempatan lawannya buat menyerah atau bertahan hidup! Yang bikin Milo makin keren lagi, dia itu tipe ksatria yang gampang menghargai ketulusan lawan—bahkan waktu bertarung melawan Cygnus Hyoga, dia sampai rela menyelamatkan nyawa Hyoga setelah melihat tekad dan pengorbanannya yang luar biasa! Nah buat kalian yang zodiaknya Scorpio atau ngefans sama karakter ksatria yang tegas tapi berhati hangat kayak Milo, cocok banget nih sama vibes-nya!",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-011",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000123",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4627.54,
+        "ttfa_ms": 5236.77,
+        "total_turn_ms": 66580.84,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.07
+        },
+        "marks": {
+          "ttft": 4627.54,
+          "ttfa": 5236.77,
+          "total_turn": 66580.84
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:08:22.950038+07:00",
+      "task_id": "task-000125",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "tulis ulang teks ini: Aku tak ingin kau menangis bersedih Sudahi air mata darimu Yang aku ingin, arti hadir diriku 'Kan menghapus dukamu, sayang Kar'na bagiku, kau kehormatanku Dengarkan, dengarkan aku ♪ Hanya satu pintaku, untukmu dan hidupmu Baik-baik, sayang, ada aku untukmu Hanya satu pintaku, di siang dan malammu",
+      "lulu_reply": "",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000125",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 10.76,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.63
+        },
+        "marks": {
+          "total_turn": 10.76
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:09:26.637382+07:00",
+      "task_id": "task-000126",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ic",
+      "lulu_reply": "Ngomong-ngomong soal dunia shinobi kayak Naruto tadi, ada satu kisah kakak-adik yang selalu bikin Lulu baper setiap kali keinget lagi, yaitu hubungan antara Itachi dan Sasuke Uchiha! Bayangin aja, dari luar Itachi kelihatan dingin dan kejam banget sama adiknya sendiri, tapi ternyata di balik semua itu dia rela menanggung beban sendirian demi melindungi Sasuke dan kedamaian desa... Makanya pas kebenarannya terungkap, banyak banget penggemar yang langsung luluh dan nganggap Itachi sebagai salah satu karakter paling berkesan sepanjang sejarah anime! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira karakter kakak atau saudara di dunia anime mana sih yang menurut kalian paling penyayang dan rela berkorban?",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-011",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000126",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5051.39,
+        "ttfa_ms": 5746.85,
+        "total_turn_ms": 48455.39,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.99
+        },
+        "marks": {
+          "ttft": 5051.39,
+          "ttfa": 5746.85,
+          "total_turn": 48455.39
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:09:42.622789+07:00",
+      "task_id": "task-000129",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ic",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-011",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000129",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 12.25,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.93
+        },
+        "marks": {
+          "total_turn": 12.25
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:11:02.620004+07:00",
+      "task_id": "task-000130",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ic",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball dan Naruto tadi, Lulu jadi kepikiran betapa ikoniknya momen perubahan wujud atau mode kekuatan baru di kedua anime itu! Mulai dari teriakan legendaris Goku waktu pertama kali berubah jadi Super Saiyan di Planet Namek, sampai momen Naruto akhirnya bisa nyatuin chakra bareng Kurama dan masuk ke Sage Mode yang auranya keren banget! Rasanya tuh setiap kali adegan transformasi kayak gitu diputar ulang, merinding dan semangatnya masih tetep berasa kayak pas pertama kali nonton waktu kecil dulu! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira momen transformasi atau jurus pamungkas di anime mana sih yang menurut kalian paling epik sepanjang masa?",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-011",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000130",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4030.24,
+        "ttfa_ms": 4419.25,
+        "total_turn_ms": 44725.98,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.79
+        },
+        "marks": {
+          "ttft": 4030.24,
+          "ttfa": 4419.25,
+          "total_turn": 44725.98
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:12:03.206586+07:00",
+      "task_id": "task-000131",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ic",
+      "lulu_reply": "Ngomong-ngomong soal dunia shinobi kayak Naruto tadi, Lulu jadi kepikiran betapa kerennya dinamika antar tim di Desa Konoha, mulai dari Tim Tujuh sampai tim-tim ninja lainnya! Setiap karakter tuh punya keunikan, latar belakang, dan gaya bertarung yang beda-beda, tapi pas udah kerja sama di medan misi, kekompakan mereka bikin ceritanya seru banget buat diikutin. Rasanya tuh tiap kali ingat momen-momen latihan bareng atau ujian Chunin, suasana nostalgia dan keseruannya langsung berasa lagi! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira tim atau duo shinobi di dunia Naruto mana sih yang menurut kalian paling kompak dan keren?",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-011",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000131",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5720.94,
+        "ttfa_ms": 6352.66,
+        "total_turn_ms": 44786.82,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.28
+        },
+        "marks": {
+          "ttft": 5720.94,
+          "ttfa": 6352.66,
+          "total_turn": 44786.82
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:13:02.582756+07:00",
+      "task_id": "task-000132",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ic",
+      "lulu_reply": "Kalau ngomongin soal pertarungan epik di dunia Dragon Ball dan Naruto tadi, Lulu jadi kepikiran betapa kerennya peran para guru atau mentor di kedua cerita itu! Mulai dari Master Roshi yang kelihatannya santai dan kocak tapi ternyata ngajarin dasar bela diri paling penting buat Goku, sampai Kakashi Sensei dan Jiraiya yang ngebentuk karakter Naruto jadi shinobi tangguh dan pantang menyerah. Nggak heran sih kalau momen latihan bareng guru mereka selalu jadi salah satu bagian favorit yang bikin penonton ikut semangat dan terharu! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira karakter guru atau mentor di anime mana sih yang paling jadi favorit kalian?",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-011",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000132",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4345.48,
+        "ttfa_ms": 4771.29,
+        "total_turn_ms": 43747.35,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.13
+        },
+        "marks": {
+          "ttft": 4345.48,
+          "ttfa": 4771.29,
+          "total_turn": 43747.35
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:13:02.610380+07:00",
+      "task_id": "task-000135",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "jelasin dirimu",
+      "lulu_reply": "",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000135",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 9.05,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.39
+        },
+        "marks": {
+          "total_turn": 9.05
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:14:00.691997+07:00",
+      "task_id": "task-000136",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ic",
+      "lulu_reply": "Ngomong-ngomong soal dunia shinobi kayak Naruto tadi, Lulu jadi kepikiran betapa serunya momen rivalitas sehat yang justru bikin dua karakter tumbuh jadi jauh lebih kuat! Kayak perjalanan Naruto sama Sasuke dari awal ketemu di akademi sampai akhirnya sama-sama dewasa, di mana mereka saling dorong batas kemampuan masing-masing walaupun jalan yang ditempuh beda jauh. Nggak heran sih kalau kisah persahabatan dan rivalitas kayak gini tuh selalu sukses bikin penontonnya ikut emosional setiap kali diingat lagi! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira karakter rival di dunia anime mana sih yang paling keren menurut kalian?",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-011",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000136",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4705.52,
+        "ttfa_ms": 5173.89,
+        "total_turn_ms": 42486.55,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.04
+        },
+        "marks": {
+          "ttft": 4705.52,
+          "ttfa": 5173.89,
+          "total_turn": 42486.55
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:14:55.289325+07:00",
+      "task_id": "task-000137",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ic",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball dan Naruto tadi, Lulu jadi kepikiran betapa serunya momen turnamen bela diri di kedua cerita itu! Mulai dari suasana meriah di arena Tenkaichi Budokai tempat Goku dan kawan-kawan adu jurus sampai ujian Chunin di Desa Konoha yang penuh strategi dan kejutan! Soalnya lewat turnamen kayak gitu, kita bisa lihat perkembangan kemampuan tiap karakter sekaligus momen sportivitas dan persahabatan yang keren banget. Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira pertandingan turnamen di anime mana sih yang paling seru buat kalian tonton ulang?",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-011",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000137",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4027.09,
+        "ttfa_ms": 4448.5,
+        "total_turn_ms": 38744.53,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.27
+        },
+        "marks": {
+          "ttft": 4027.09,
+          "ttfa": 4448.5,
+          "total_turn": 38744.53
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:15:51.619856+07:00",
+      "task_id": "task-000138",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ic",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball dan Naruto tadi, Lulu jadi kepikiran betapa kerennya peran para pahlawan yang rela berkorban demi melindungi orang-orang yang mereka sayang! Mulai dari Goku yang selalu berdiri paling depan setiap kali Bumi terancam bahaya, sampai para shinobi Konoha yang berjuang mati-matian menjaga kedamaian desa mereka. Nggak heran sih kalau kisah-kisah heroik kayak gini tuh selalu sukses bikin penontonnya ikut terharu sekaligus kagum setiap kali diingat lagi! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira karakter pahlawan di dunia anime mana sih yang paling menginspirasi kalian?",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-011",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000138",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3704.37,
+        "ttfa_ms": 4203.98,
+        "total_turn_ms": 40428.16,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.85
+        },
+        "marks": {
+          "ttft": 3704.37,
+          "ttfa": 4203.98,
+          "total_turn": 40428.16
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:16:46.262010+07:00",
+      "task_id": "task-000139",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ic",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball dan Naruto tadi, Lulu jadi kepikiran betapa serunya kalau karakter-karakter legendaris dari dua dunia berbeda itu ketemu di satu arena yang sama! Bayangin aja kalau Goku lagi santai makan bareng Naruto di kedai Ichiraku Ramen, kira-kira berapa puluh mangkuk ya yang bakal ludes dalam sekejap? Pasti pemilik kedainya langsung kewalahan tapi seneng banget karena dagangannya laris manis dalam hitungan menit! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira karakter anime mana lagi nih yang cocok diajak lomba makan bareng Goku dan Naruto?",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-011",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000139",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3777.28,
+        "ttfa_ms": 4473.15,
+        "total_turn_ms": 38727.79,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.1
+        },
+        "marks": {
+          "ttft": 3777.28,
+          "ttfa": 4473.15,
+          "total_turn": 38727.79
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T17:17:07.633967+07:00",
+      "task_id": "task-000140",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ic",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-011",
+        "PRD-013",
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000140",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 5709.3,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.27
+        },
+        "marks": {
+          "total_turn": 5709.3
+        },
+        "alert_level": "unknown"
+      }
+    }
+  ]
+}

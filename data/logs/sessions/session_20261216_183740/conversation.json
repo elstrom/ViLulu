@@ -1,0 +1,143 @@
+{
+  "session_id": "session_20261216_183740",
+  "updated_at": "2026-12-16T18:42:13.455183+07:00",
+  "total_turns": 4,
+  "turns": [
+    {
+      "timestamp": "2026-12-16T18:38:42.677612+07:00",
+      "task_id": "task-000217",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Ngomong-ngomong soal Goku dan pertandingan seru di turnamen Tenkaichi Budokai, Lulu jadi keinget momen pas Goku bertarung melawan Tien Shinhan di final turnamen ke-22! Bayangin aja di udara mereka berdua saling beradu kecepatan, bahkan Tien sampai mengeluarkan jurus empat tangan dan jurus Kikoho yang menghancurkan seluruh lantai arena sampai rata dengan tanah! Tapi bagian paling mendebarkannya tuh pas mereka sama-sama melayang jatuh dari langit, di mana pemenangnya ditentukan cuma dari siapa yang menyentuh tanah lebih dulu! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira aturan unik di turnamen bela diri anime mana sih yang menurut kalian paling seru dan bikin deg-degan sampai detik terakhir?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000217",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4207.83,
+        "ttfa_ms": 5264.16,
+        "total_turn_ms": 47156.8,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.76
+        },
+        "marks": {
+          "ttft": 4207.83,
+          "ttfa": 5264.16,
+          "total_turn": 47156.8
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T18:39:53.133712+07:00",
+      "task_id": "task-000218",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau ngomongin dunia Dragon Ball dan petualangan seru para Z Fighters, Lulu jadi kepikiran betapa lucunya momen-momen saat Goku dan teman-temannya harus berhadapan sama Babidi dan para prajurit sihirnya sebelum kebangkitan Majin Buu! Bayangin aja dari yang awalnya mereka masuk ke pesawat luar angkasa Babidi dengan penuh kewaspadaan, malah berujung jadi ajang unjuk kekuatan santai di tiap lantai sampai Dabura sendiri dibuat melongo kebingungan! Rasanya tuh perpaduan antara suasana tegang menghadapi ancaman penyihir jahat dengan sikap santai para petarung Saiyan selalu berhasil bikin jalan ceritanya terasa seru sekaligus menghibur. Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira pertarungan melawan musuh berkekuatan sihir di dunia anime mana sih yang paling bikin kalian penasaran sama trik dan strateginya?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000218",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4236.31,
+        "ttfa_ms": 5055.17,
+        "total_turn_ms": 55227.45,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.09
+        },
+        "marks": {
+          "ttft": 4236.31,
+          "ttfa": 5055.17,
+          "total_turn": 55227.45
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T18:41:01.850536+07:00",
+      "task_id": "task-000219",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball dan petualangan seru para Z Fighters, Lulu jadi kepikiran betapa lucunya momen-momen saat Goku dan Krillin pertama kali berkenalan dengan Launch yang bisa berubah kepribadian secara drastis setiap kali bersin! Bayangin aja dari yang awalnya berambut biru dengan sifat super lembut, sopan, dan rajin bersih-bersih di Rumah Kame, begitu bersin langsung berubah jadi berambut pirang dengan gaya garang dan temperamen meledak-ledak! Rasanya tuh keunikan karakter pendukung kayak Launch bikin suasana di Pulau Kame jadi selalu ramai, penuh kejutan, dan nggak pernah terasa membosankan. Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira karakter dengan kepribadian ganda atau perubahan sifat paling unik di dunia anime mana sih yang tingkahnya paling sering bikin kalian terhibur?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000219",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4038.28,
+        "ttfa_ms": 4646.96,
+        "total_turn_ms": 53498.97,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.39
+        },
+        "marks": {
+          "ttft": 4038.28,
+          "ttfa": 4646.96,
+          "total_turn": 53498.97
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T18:42:13.455166+07:00",
+      "task_id": "task-000220",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball dan petualangan seru para Z Fighters, Lulu jadi kepikiran betapa lucunya momen-momen saat Yamcha yang awalnya muncul sebagai bandit gurun penuh percaya diri, tapi mendadak langsung kaku dan salah tingkah tiap kali berhadapan sama perempuan! Bayangin aja dari yang awalnya berniat menghadang perjalanan Goku dan Bulma di tengah padang pasir dengan gaya gagah, malah berujung jadi salah satu sahabat setia yang selalu ikut meramaikan suasana di Rumah Kame! Rasanya tuh perjalanan karakter Yamcha dari musuh awal yang kocak sampai jadi rekan seperjuangan bikin kisah awal petualangan mencari Bola Naga terasa makin hidup dan penuh warna. Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira karakter rival awal di dunia anime mana sih yang perubahannya menjadi sahabat justru bikin kalian makin suka sama karakternya?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000220",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3772.38,
+        "ttfa_ms": 4468.74,
+        "total_turn_ms": 55711.81,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.18
+        },
+        "marks": {
+          "ttft": 3772.38,
+          "ttfa": 4468.74,
+          "total_turn": 55711.81
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

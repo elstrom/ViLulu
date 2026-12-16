@@ -13,6 +13,7 @@ import json
 import yaml
 from fastapi import FastAPI, UploadFile, File, Form, WebSocket, WebSocketDisconnect, Header, HTTPException
 from fastapi.responses import FileResponse
+from fastapi import Request
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -434,7 +435,15 @@ def create_web_app(
 
     @app.post("/api/control/whisper")
     async def post_whisper(req: WhisperRequest) -> dict[str, Any]:
-        orchestrator.state.add_whisper(req.instruction)
+        try:
+            orchestrator.queue.enqueue_system_task(priority=0, text=req.instruction, source="admin_whisper", whisper=req.instruction)
+            orchestrator.audio_router.flush_pending()
+            _active = getattr(orchestrator, "_active_turn_task", None)
+            if _active is not None and not _active.done():
+                _active.cancel()
+                _log.info("[WHISPER] bisikan admin memotong giliran aktif")
+        except Exception as _exc:
+            _log.warning("gagal masuk antrean bisikan: %s", _exc)
         return {"ok": True, "pending_whispers": list(orchestrator.state.pending_whispers)}
 
     @app.post("/api/admin/chat")
@@ -448,12 +457,66 @@ def create_web_app(
         if not x_admin_token or not hmac.compare_digest(x_admin_token.encode("utf-8"), expected.encode("utf-8")):
             raise HTTPException(status_code=401, detail="token admin tidak valid")
         ADMIN_INBOX.append({"ts": time.time(), "source": "admin_dashboard", "message": req.message})
+        try:
+            import sqlite3 as _sq
+            with _sq.connect(str(config.ADMIN_DB_PATH)) as _c:
+                _c.execute('CREATE TABLE IF NOT EXISTS admin_chat_log (id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, source TEXT, message TEXT)')
+                _c.execute('INSERT INTO admin_chat_log (ts, source, message) VALUES (?, ?, ?)', (time.time(), 'admin_dashboard', req.message))
+            _c.close()
+        except Exception as _exc:
+            _log.warning('gagal simpan chat admin: %s', _exc)
         _log.info("admin chat masuk (%d karakter)", len(req.message))
         return {"ok": True, "queued": len(ADMIN_INBOX)}
+    @app.get("/api/admin/history")
+    async def get_admin_history(limit: int = 100) -> dict[str, Any]:
+        import sqlite3 as _sq
+        rows: list[dict[str, Any]] = []
+        try:
+            with _sq.connect(str(config.ADMIN_DB_PATH)) as _c:
+                _c.row_factory = _sq.Row
+                for r in _c.execute("SELECT id, ts, source, message FROM admin_chat_log ORDER BY id DESC LIMIT ?", (max(1, min(limit, 500)),)):
+                    rows.append(dict(r))
+        except Exception as _exc:
+            _log.warning("gagal baca riwayat admin: %s", _exc)
+        return {"ok": True, "items": rows}
+
+    @app.get("/api/vts_frame.jpg")
+    async def get_vts_frame():
+        from fastapi.responses import FileResponse, Response
+        f=config.ASSETS_DIR/"vts_live"/"frame.jpg"
+        if not f.exists():
+            return Response(status_code=404)
+        return FileResponse(str(f), media_type="image/jpeg", headers={"Cache-Control":"no-store"})
+
+    @app.get("/api/vts_stream.mjpg")
+    async def get_vts_stream():
+        import subprocess
+        from fastapi.responses import StreamingResponse
+        ff = "C:/Users/danra/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.0.1-full_build/bin/ffmpeg.exe"
+        cmd = [ff, "-hide_banner", "-loglevel", "error", "-f", "dshow", "-rtbufsize", "64M", "-i", "video=VTubeStudioCam", "-vf", "fps=15,scale=640:-1", "-q:v", "6", "-f", "mpjpeg", "-boundary_tag", "frame", "pipe:1"]
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        def gen():
+            try:
+                while True:
+                    chunk = proc.stdout.read(4096)
+                    if not chunk:
+                        break
+                    yield chunk
+            finally:
+                proc.kill()
+        return StreamingResponse(gen(), media_type="multipart/x-mixed-replace; boundary=frame", headers={"Cache-Control": "no-store"})
+
+    @app.post("/api/debug/client_log")
+    async def post_client_log(request: Request) -> dict[str, Any]:
+        body = await request.body()
+        _log.info("[CLIENT] %s", body.decode("utf-8", "replace")[:500])
+        return {"ok": True}
+
     @app.websocket("/ws/dashboard")
     async def ws_dashboard(ws: WebSocket) -> None:
         await ws.accept()
         orchestrator.overlay_hub.register_dashboard(ws)
+        import logging as _lgd; _lgd.getLogger('ViLulu.web.server').info('[WS-DASH] connect clients=%d', len(orchestrator.overlay_hub._dashboard_clients))
         try:
             await ws.send_json({"type": "dashboard_state", **orchestrator.build_dashboard_snapshot()})
             while True:
@@ -464,5 +527,28 @@ def create_web_app(
             _log.debug("Dashboard WebSocket closed (%s)", exc)
         finally:
             orchestrator.overlay_hub.unregister_dashboard(ws)
+            import logging as _lgd; _lgd.getLogger('ViLulu.web.server').info('[WS-DASH] disconnect clients=%d', len(orchestrator.overlay_hub._dashboard_clients))
+
+    @app.websocket("/ws/live2d")
+    async def ws_live2d(ws: WebSocket) -> None:
+        await ws.accept()
+        import asyncio
+        import websockets
+        try:
+            async with websockets.connect("ws://127.0.0.1:8765", ping_interval=20, max_size=None) as up:
+                async def _up_to_browser():
+                    async for msg in up:
+                        await ws.send_text(msg if isinstance(msg, str) else msg.decode("utf-8"))
+                async def _browser_to_up():
+                    while True:
+                        await ws.receive_text()
+                tasks = [asyncio.ensure_future(_up_to_browser()), asyncio.ensure_future(_browser_to_up())]
+                await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+                for t in tasks:
+                    t.cancel()
+        except WebSocketDisconnect:
+            pass
+        except Exception as exc:
+            _log.debug("Live2D proxy closed (%s)", exc)
 
     return app

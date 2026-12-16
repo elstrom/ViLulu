@@ -497,7 +497,7 @@ F5_TTS_MAX_WORDS_PER_SEGMENT: int = int(_TTS_DATA.get("max_words_per_segment") o
 F5_TTS_SEGMENT_PAUSE_MS: int = int(_TTS_DATA.get("segment_pause_ms") or 100)
 F5_TTS_SEGMENT_FADE_MS: int = int(_TTS_DATA.get("segment_fade_ms") or 15)
 
-FISH_SPEECH_DIR: Path = Path(os.environ.get("VILULU_FISH_SPEECH_DIR", r"C:\AI\fish-speech"))
+FISH_SPEECH_DIR: Path = Path(os.environ.get("VILULU_FISH_SPEECH_DIR", str(Path(__file__).resolve().parents[3] / "fish-speech")))
 FISH_SPEECH_PYTHON_EXE: Path = FISH_SPEECH_DIR / ".venv" / "Scripts" / "python.exe"
 FISH_SPEECH_CHECKPOINT_DIR: Path = FISH_SPEECH_DIR / "checkpoints" / "fish-speech-1.5"
 FISH_SPEECH_DECODER_CKPT_PATH: Path = FISH_SPEECH_CHECKPOINT_DIR / "firefly-gan-vq-fsq-8x1024-21hz-generator.pth"

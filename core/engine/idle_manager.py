@@ -55,10 +55,11 @@ class IdleAutoPitchManager:
         self._product_cursor += 1
         self._last_pitch_at = now
 
+        product_names = ", ".join(p["name"] for p in products)
         instruction = (
             f"[IDLE] {recent_topic.strip()}"
             if recent_topic.strip()
-            else f"[IDLE] {product['name']}"
+            else f"[IDLE] Ngobrol santai dan dinamis tentang produk-produk berikut, pilih sudut bahasan yang bebas dan berbeda dari sebelumnya: {product_names}"
         )
         self._queue.enqueue_system_task(
             priority=config.PRIORITY_IDLE_PITCH,

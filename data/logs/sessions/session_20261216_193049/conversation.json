@@ -1,0 +1,165 @@
+{
+  "session_id": "session_20261216_193049",
+  "updated_at": "2026-12-16T19:33:38.012439+07:00",
+  "total_turns": 5,
+  "turns": [
+    {
+      "timestamp": "2026-12-16T19:31:04.936820+07:00",
+      "task_id": "task-000269",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000269",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 11.36,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.05
+        },
+        "marks": {
+          "total_turn": 11.36
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:31:43.034751+07:00",
+      "task_id": "task-000270",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "hai",
+      "lulu_reply": "Hai Tester, selamat datang lagi di live stream Lulu! Wah asik banget kamu balik lagi nyapa di kolom chat, lagi santai sambil ngemil atau baru selesai beraktivitas nih? Yuk ngobrol bareng lagi sama Lulu, ceritain dong apa aja yang seru hari ini biar obrolan kita makin rame!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000270",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 4705.24,
+        "ttfa_ms": 5494.51,
+        "total_turn_ms": 21990.53,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.91
+        },
+        "marks": {
+          "ttft": 4705.24,
+          "ttfa": 5494.51,
+          "total_turn": 21990.53
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:32:04.012906+07:00",
+      "task_id": "task-000271",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000271",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 5719.29,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.93
+        },
+        "marks": {
+          "total_turn": 5719.29
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:33:22.795921+07:00",
+      "task_id": "task-000272",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau ngomongin dunia Dragon Ball dan keseruan para Z Fighters, Lulu jadi kepikiran betapa lucunya momen-momen saat Oolong dan Puar mengikuti sekolah perubahan wujud sebelum berpetualang bareng Goku dan Bulma! Bayangin aja cuma gara-gara Oolong buru-buru berubah wujud jadi berbagai benda atau monster menakutkan demi menggertak lawan, dia sering lupa kalau batas waktu perubahannya cuma lima menit saja! Rasanya tuh kombinasi kepanikan Oolong pas waktu perubahannya habis tepat di tengah situasi genting selalu berhasil bikin suasana cerita jadi kocak dan ringan banget! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira kemampuan berubah wujud atau menyamar di dunia anime mana sih yang punya kelemahan paling lucu waktu dipakai?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000272",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4626.14,
+        "ttfa_ms": 5331.67,
+        "total_turn_ms": 49301.86,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.18
+        },
+        "marks": {
+          "ttft": 4626.14,
+          "ttfa": 5331.67,
+          "total_turn": 49301.86
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T19:33:38.012417+07:00",
+      "task_id": "task-000273",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000273",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 13.51,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.53
+        },
+        "marks": {
+          "total_turn": 13.51
+        },
+        "alert_level": "unknown"
+      }
+    }
+  ]
+}

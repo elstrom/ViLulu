@@ -1,0 +1,258 @@
+{
+  "session_id": "session_20261216_184648",
+  "updated_at": "2026-12-16T18:51:59.540890+07:00",
+  "total_turns": 8,
+  "turns": [
+    {
+      "timestamp": "2026-12-16T18:47:57.013956+07:00",
+      "task_id": "task-000226",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball dan petualangan seru para Z Fighters, Lulu jadi kepikiran betapa lucunya momen-momen saat Goku dan Bulma pertama kali bertemu di pegunungan Paozu waktu berburu Bola Naga! Bayangin aja dari yang awalnya Goku ngira mobil sport keren milik Bulma itu monster besi raksasa sampai langsung dia angkat dan banting dengan santainya, padahal waktu itu dia masih polos banget dan belum pernah lihat kota! Rasanya tuh awal pertemuan mereka berdua jadi titik mula dari semua petualangan legendaris yang bikin cerita Dragon Ball selalu terasa hangat dan penuh nostalgia. Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira pertemuan pertama antar karakter di dunia anime mana sih yang adegannya paling lucu dan susah kalian lupain?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000226",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4732.23,
+        "ttfa_ms": 5980.25,
+        "total_turn_ms": 52004.67,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.54
+        },
+        "marks": {
+          "ttft": 4732.23,
+          "ttfa": 5980.25,
+          "total_turn": 52004.67
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T18:48:12.354356+07:00",
+      "task_id": "task-000227",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000227",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 14.48,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.52
+        },
+        "marks": {
+          "total_turn": 14.48
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T18:48:42.513346+07:00",
+      "task_id": "task-000228",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "hai",
+      "lulu_reply": "Hai Tester, makasih udah mampir lagi ke live stream Lulu! Lagi santai ngobrolin nostalgia dan serunya dunia Dragon Ball nih, gimana kabar kamu hari ini? Kalau ada momen anime atau cerita seru yang lagi kepikiran, langsung aja tulis di chat ya!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000228",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 3381.86,
+        "ttfa_ms": 3860.3,
+        "total_turn_ms": 19376.33,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.51
+        },
+        "marks": {
+          "ttft": 3381.86,
+          "ttfa": 3860.3,
+          "total_turn": 19376.33
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T18:49:33.929450+07:00",
+      "task_id": "task-000229",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "jualan apa",
+      "lulu_reply": "Di live stream kali ini Lulu lagi nunjukin berbagai hadiah figure dan koleksi resmi dari Ichiban Kuji! Sekarang di toko lagi tersedia tiga seri utama, yaitu seri Dragon Ball EX Fierce Battle Tenkaichi Budokai, seri Naruto Shippuden Bonds of the Ninja, sama seri Saint Seiya Gold Saints Arc! Untuk seri Dragon Ball sendiri ada figure Goku Masterlise, Piccolo Masterlise, Chi-Chi Masterlise, Goku versi Last One, sampai koleksi mini Dragon Archives yang detailnya keren-keren banget! Nah Tester sendiri lagi nyari seri anime apa atau penasaran sama karakter tertentu nih, tulis aja di chat biar Lulu kasih lihat detailnya!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000229",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 4118.34,
+        "ttfa_ms": 4311.72,
+        "total_turn_ms": 42428.33,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.42
+        },
+        "marks": {
+          "ttft": 4118.34,
+          "ttfa": 4311.72,
+          "total_turn": 42428.33
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T18:50:41.271648+07:00",
+      "task_id": "task-000230",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "Kalau ngomongin dunia Dragon Ball dan petualangan seru para Z Fighters, Lulu jadi kepikiran betapa lucunya momen-momen saat Vegeta akhirnya ikut berbaur dengan kehidupan damai di bumi bersama keluarga Bulma! Bayangin aja dari seorang pangeran bangsa Saiyan yang super angkuh, dingin, dan selalu tampil serius di setiap pertempuran, eh lama-lama malah ikut nemenin Trunks jalan-jalan ke taman hiburan! Rasanya tuh perkembangan karakter Vegeta dari musuh bebuyutan yang menakutkan sampai jadi sosok ayah yang diam-diam peduli sama keluarganya bikin ceritanya terasa punya kedalaman emosi yang keren banget. Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira perubahan sikap karakter yang dulunya galak jadi lembut di dunia anime mana sih yang menurut kalian paling menyentuh hati?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000230",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4123.46,
+        "ttfa_ms": 4692.6,
+        "total_turn_ms": 52184.54,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.01
+        },
+        "marks": {
+          "ttft": 4123.46,
+          "ttfa": 4692.6,
+          "total_turn": 52184.54
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T18:50:56.434331+07:00",
+      "task_id": "task-000231",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-002",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000231",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 11.25,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.75
+        },
+        "marks": {
+          "total_turn": 11.25
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T18:51:10.263459+07:00",
+      "task_id": "task-000232",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "naruto ada?",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-015",
+        "PRD-017",
+        "PRD-016"
+      ],
+      "latency": {
+        "turn_id": "task-000232",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 5665.63,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.31
+        },
+        "marks": {
+          "total_turn": 5665.63
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T18:51:59.540874+07:00",
+      "task_id": "task-000233",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "goku jual terpisah?",
+      "lulu_reply": "Untuk seri Ichiban Kuji Dragon Ball EX Fierce Battle Tenkaichi Budokai di toko ini, sistemnya mengikuti undian kuji resmi jadi figure Goku nggak dijual eceran secara terpisah ya Tester! Tapi serunya kalau kamu ikut undian kuji di sini, setiap tiket yang kamu buka berkesempatan langsung dapat hadiah utama kayak Goku Masterlise di etalase satu atau bahkan hadiah spesial Goku Last One Ver Masterlise di etalase sepuluh! Jadi sensasi deg-degan pas buka tiket undiannya itu justru bagian paling seru buat berburu hadiah figure incaran kamu! Gimana Tester, tertarik ikutan gacha tiket kujinya buat nyoba keberuntungan bawa pulang Goku?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010"
+      ],
+      "latency": {
+        "turn_id": "task-000233",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 4502.43,
+        "ttfa_ms": 5065.58,
+        "total_turn_ms": 43378.96,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.3
+        },
+        "marks": {
+          "ttft": 4502.43,
+          "ttfa": 5065.58,
+          "total_turn": 43378.96
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

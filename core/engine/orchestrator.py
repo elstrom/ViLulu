@@ -10,6 +10,7 @@ from typing import Any
 from core.scripts import config
 from core.audio import AudioPhraseCache, AudioRouter, AdaptiveTextChunker, TTSEngineBase, create_tts_engine
 from core.avatar.expression_player import ExpressionPlayer
+from core.avatar.expression_timeline import ExpressionTimeline
 from core.avatar.expression_tags import ExprCue, ExpressionTagStream, ParamCue, SessionChatCue, split_stream
 from core.avatar import VTSClient
 from core.obs import OBSClient
@@ -27,7 +28,7 @@ from core.engine.events import ChatEvent, QueuedTask, ToolCallRequest
 from core.engine.idle_manager import IdleAutoPitchManager
 from core.engine.state_manager import StateManager
 from core.db.admin_db import get_gemini_tab_target, set_gemini_tab_target
-from core.llm import AsyncToolRouter, GeminiWebRelayClient, KVCachePromptBuilder, OllamaStreamingClient, SessionMemory
+from core.llm import AsyncToolRouter, GeminiWebRelayClient, KVCachePromptBuilder, SessionMemory
 from core.moderation import InputModerationFilter, OutputModerationGuard
 from core.obs import OverlayBroadcastHub
 from core.rag import CatalogSyncService, HybridCatalogRetriever, SemanticFAQCache
@@ -55,7 +56,6 @@ class ViLuluOrchestrator:
         persist_logs: bool = True,
         enable_bridges: bool = True,
         enable_external_ws: bool = True,
-        ollama_client: OllamaStreamingClient | None = None,
         tts_engine: TTSEngineBase | None = None,
         audio_router: AudioRouter | None = None,
     ) -> None:
@@ -79,12 +79,7 @@ class ViLuluOrchestrator:
 
         self.memory = SessionMemory()
         self.prompt_builder = KVCachePromptBuilder()
-        if ollama_client is not None:
-            self.llm = ollama_client
-        elif config.LLM_PROVIDER == 'gemini_web':
-            self.llm = GeminiWebRelayClient(tab_target=get_gemini_tab_target())
-        else:
-            self.llm = OllamaStreamingClient()
+        self.llm = GeminiWebRelayClient(tab_target=get_gemini_tab_target())
         self.tool_router = AsyncToolRouter(self.analytics)
 
         self.tts_engine = tts_engine or create_tts_engine(config.TTS_ACTIVE_ENGINE)
@@ -99,6 +94,9 @@ class ViLuluOrchestrator:
         self.web_sink = WebBridgeSink()
         self.motion_director = MotionDirector(CompositeSink(self.vts_client, self.web_sink))
         self.expression_player = ExpressionPlayer(self.motion_director)
+        self.expression_timeline = ExpressionTimeline(self.motion_director)
+        self._expr_pending = []
+        self._expr_last_text = None
         self.obs_client = OBSClient(self.state)
 
         self.overlay_hub = OverlayBroadcastHub()
@@ -110,10 +108,23 @@ class ViLuluOrchestrator:
             # Analyze the chunk once, then schedule the frame timeline so the mouth
             # follows each syllable instead of holding one level for the whole clause.
             frames = vokal_otomatis(text, pcm_bytes, sample_rate) if text else analyze_pcm_frames(pcm_bytes, sample_rate)
-            self.motion_director.feed_frames(frames, start_ts=time.monotonic() + 0.40)
+            start_ts = time.monotonic() + 0.40
+            self.motion_director.feed_frames(frames, start_ts=start_ts)
+            if text and text != self._expr_last_text:
+                self._expr_last_text = text
+                idx = next((i for i, (_t, _c) in enumerate(self._expr_pending) if _t == text), -1)
+                if idx < 0:
+                    if self._expr_pending:
+                        _log.warning('[EXP] teks klausa tidak ada di antrean: %r', text[:40])
+                else:
+                    cues = self._expr_pending[idx][1]
+                    del self._expr_pending[: idx + 1]
+                    _log.info('[EXP] klausa cocok: %d tag dijadwalkan', len(cues))
+                    for name in cues:
+                        self.expression_timeline.push(start_ts, name)
 
         self.audio_router.set_pcm_listener(_audio_listener)
-        self.audio_router.set_on_flush(self.motion_director.clear_timeline)
+        self.audio_router.set_on_flush(lambda: (self.motion_director.clear_timeline(), self._expr_pending.clear(), self.expression_timeline.clear()))
 
         self.external_tools = ExternalToolbox()
 
@@ -303,6 +314,8 @@ class ViLuluOrchestrator:
                 continue
 
             whisper = self.state.pop_whisper()
+            if whisper:
+                _log.info("[WHISPER-POP] bisikan diambil worker untuk task %s", task.task_id)
             if whisper and not task.whisper_instruction:
                 task.whisper_instruction = whisper
 
@@ -401,6 +414,11 @@ class ViLuluOrchestrator:
         """Synthesize clauses concurrently as they arrive, while queuing PCM in strict order."""
         allow_ungrounded = False
         pending_tasks: list[tuple[str, asyncio.Task[bytes]]] = []
+        expr_cues: list = []
+
+        def _mark_audio(pcm: bytes, clause_text: str) -> None:
+            self._expr_pending.append((clause_text, list(expr_cues)))
+            expr_cues.clear()
 
         async def _synth_task(clause_text: str) -> bytes:
             if self.fallback_tts is not None:
@@ -425,7 +443,11 @@ class ViLuluOrchestrator:
         try:
             while True:
                 clause = await clause_queue.get()
-                if isinstance(clause, (ExprCue, ParamCue)):
+                if isinstance(clause, ExprCue):
+                    expr_cues.append(clause.name)
+                    _log.info('[EXP] tag terbaca: %s (sebelum klausa ke-%d)', clause.name, len(spoken_clauses) + 1)
+                    continue
+                if isinstance(clause, ParamCue):
                     self._apply_cue(clause)
                     continue
                 if clause is None:
@@ -452,7 +474,20 @@ class ViLuluOrchestrator:
                         self._stream_clause_audio(final_text, span, first_audio_event)
                     )
                 else:
-                    pending_tasks.append((final_text, asyncio.create_task(_synth_task(final_text))))
+                    self.audio_router.next_text = final_text
+                    try:
+                        pcm = await _synth_task(final_text)
+                        _log.info("[TTS-PRINT] klausa=%d chars=%d pcm_bytes=%d est_sec=%.2f unix=%.3f", len(spoken_clauses), len(final_text), len(pcm), len(pcm) / 48000.0, __import__("time").time())
+                    except Exception as exc:
+                        _log.warning("TTS clause synthesis failed (%r) for: %s", exc, final_text[:60])
+                        pcm = b''
+                    if pcm:
+                        if not first_audio_event.is_set():
+                            first_audio_event.set()
+                            if span.ttfa_ms is None:
+                                span.mark_ttfa()
+                        _mark_audio(pcm, final_text)
+                        await self.audio_router.enqueue_pcm(pcm, wait_finished=False)
 
             if first_stream_task is not None:
                 await first_stream_task
@@ -471,6 +506,8 @@ class ViLuluOrchestrator:
                     await self.audio_router.enqueue_pcm(pcm, wait_finished=False)
             await self.audio_router.wait_until_idle()
         finally:
+            self._expr_pending.clear()
+            self.expression_timeline.push(time.monotonic(), None)
             if first_stream_task is not None and not first_stream_task.done():
                 first_stream_task.cancel()
             for _, task in pending_tasks:
@@ -483,7 +520,7 @@ class ViLuluOrchestrator:
         elif isinstance(cue, ParamCue) and config.LLM_RAW_PARAM_ENABLED:
             self.expression_player.stop()
             self.motion_director.set_expression_override(cue.values)
-            asyncio.get_running_loop().call_later(3.0, self.motion_director.clear_expression_override)
+            tok = object(); self._expr_token = tok; asyncio.get_running_loop().call_later(3.0, lambda t=tok: self.motion_director.clear_expression_override() if getattr(self, '_expr_token', None) is t else None)
 
     async def _soft_bridge_watcher(
         self,
@@ -495,7 +532,7 @@ class ViLuluOrchestrator:
         try:
             await asyncio.wait_for(
                 first_token_event.wait(),
-                timeout=config.OLLAMA_FIRST_TOKEN_SOFT_TIMEOUT_SECONDS,
+                timeout=config.LLM_FIRST_TOKEN_SOFT_TIMEOUT_SECONDS,
             )
         except asyncio.TimeoutError:
             pcm = self.phrase_cache.get_bridge_hum_pcm()
@@ -536,7 +573,7 @@ class ViLuluOrchestrator:
 
         try:
             async with self._playback_lock:
-                for _ in range(config.OLLAMA_MAX_TOOL_ROUNDS):
+                for _ in range(config.LLM_MAX_TOOL_ROUNDS):
                     chunker.reset()
                     tag_stream = ExpressionTagStream(allow_param=config.LLM_RAW_PARAM_ENABLED)
                     round_text_parts: list[str] = []

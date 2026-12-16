@@ -1,0 +1,563 @@
+{
+  "session_id": "session_20261216_161224",
+  "updated_at": "2026-12-16T16:26:08.510199+07:00",
+  "total_turns": 17,
+  "turns": [
+    {
+      "timestamp": "2026-12-16T16:13:26.894951+07:00",
+      "task_id": "task-000054",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Halo semuanya, yang baru mampir jangan lupa sambil santai-santai kita ngobrol bareng di sini ya! Ngomong-ngomong soal Dragon Ball, ada satu figure yang detailnya juara banget dari seri Tenkaichi Budokai, yaitu Goku MASTERLISE. Pose kuda-kuda bertarungnya tuh ikonik banget, ekspresi wajahnya juga serius kayak lagi di tengah-tengah arena turnamen beneran. Kalau dibandingin sama ukuran figure standar, seri MASTERLISE ini emang terkenal lebih besar dan berotot, jadi kalau dipajang di rak pasti langsung mencuri perhatian. Ada yang punya kenangan seru gak pas nonton arc Tenkaichi Budokai zaman dulu, atau justru lagi ngincer figure Goku versi ini?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000054",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4229.21,
+        "ttfa_ms": 6812.27,
+        "total_turn_ms": 45199.98,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.98
+        },
+        "marks": {
+          "ttft": 4229.21,
+          "ttfa": 6812.27,
+          "total_turn": 45199.98
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:14:04.161894+07:00",
+      "task_id": "task-000056",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "jualan apa",
+      "lulu_reply": "Halo kak Tester, selamat datang di live kita hari ini! Di sini kita lagi sedia berbagai hadiah resmi dari seri Ichiban Kuji, kayak seri Dragon Ball EX Tenkaichi Budokai, Naruto Shippuden Bonds of the Ninja, sama Saint Seiya Gold Saints Arc. Buat yang Dragon Ball sendiri ada figure kece kayak Goku MASTERLISE, Piccolo, Chi-Chi, sampai versi Last One yang detailnya mantap banget buat dikoleksi. Kak Tester sendiri lagi ngincer seri atau karakter favorit tertentu nih?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000056",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 3614.03,
+        "ttfa_ms": 3847.14,
+        "total_turn_ms": 33032.05,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.45
+        },
+        "marks": {
+          "ttft": 3614.03,
+          "ttfa": 3847.14,
+          "total_turn": 33032.05
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:14:17.669724+07:00",
+      "task_id": "task-000057",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "kuji itu apa",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-014",
+        "PRD-007",
+        "PRD-001",
+        "PRD-015",
+        "PRD-023"
+      ],
+      "latency": {
+        "turn_id": "task-000057",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 10.23,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.48
+        },
+        "marks": {
+          "total_turn": 10.23
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:15:17.838416+07:00",
+      "task_id": "task-000058",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Art Tumbler (Ichiban Kuji Ichiban Kuji NARU",
+      "lulu_reply": "Ngomong-ngomong soal obrolan kita dari tadi, seru juga ya bahas pernak-pernik Ichiban Kuji mulai dari figure sampai tumbler uniknya! Yang paling bikin gemes dari seri Ichiban Kuji tuh hadiah-hadiah kecil kayak DRAGON ARCHIVES atau tumbler eksklusifnya tetap dibikin niat dan estetik banget, jadi bukan cuma hadiah utamanya aja yang kerasa spesial. Kalau aku sendiri sih suka banget koleksi barang-barang bertema anime yang masih fungsional dipakai sehari-hari di meja kerja atau meja belajar, biar suasananya makin hidup. Kalian tim yang suka pajang figure gede di lemari kaca, atau justru tim yang demen ngumpulin merchandise kecil kayak tumbler sama gantungan kunci nih?",
+      "product_ids": [
+        "PRD-007",
+        "PRD-005",
+        "PRD-002",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000058",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4422.76,
+        "ttfa_ms": 4769.77,
+        "total_turn_ms": 45077.17,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.17
+        },
+        "marks": {
+          "ttft": 4422.76,
+          "ttfa": 4769.77,
+          "total_turn": 45077.17
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:16:17.718620+07:00",
+      "task_id": "task-000059",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Acrylic Stand (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaic",
+      "lulu_reply": "Tadi kita sempet nyinggung soal Itachi Uchiha sama seri Naruto Shippuden Bonds of the Ninja, dan jujur aja karakter Itachi tuh selalu punya aura yang beda banget tiap muncul! Entah kenapa, dari tatapan matanya yang tenang sampai pose jubah Akatsuki-nya, karakter satu ini emang gampang banget bikin orang terpukau tiap lihat detail pahatan figure-nya. Apalagi kalau disandingin bareng Sasuke atau Naruto di satu rak yang sama, kesan cerita persaudaraan sama rivalitas di Konoha-nya langsung kerasa hidup banget. Kalian di sini lebih tim karakter protagonis kayak Naruto yang penuh semangat, atau justru lebih suka karakter misterius dan kalem kayak Itachi nih?",
+      "product_ids": [
+        "PRD-015",
+        "PRD-014",
+        "PRD-012",
+        "PRD-013",
+        "PRD-011"
+      ],
+      "latency": {
+        "turn_id": "task-000059",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5160.84,
+        "ttfa_ms": 5651.75,
+        "total_turn_ms": 44603.48,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.09
+        },
+        "marks": {
+          "ttft": 5160.84,
+          "ttfa": 5651.75,
+          "total_turn": 44603.48
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:16:17.742694+07:00",
+      "task_id": "task-000060",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "kamu lagi apa",
+      "lulu_reply": "",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000060",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 9.13,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.13
+        },
+        "marks": {
+          "total_turn": 9.13
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:17:16.236582+07:00",
+      "task_id": "task-000061",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Acrylic Stand (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto -",
+      "lulu_reply": "Ngomong-ngomong soal Saint Seiya yang tadi sempat ke-mention, seri Gold Saints Arc tuh selalu sukses bikin nostalgia zaman kecil langsung balik lagi! Tiap ngelihat detail zirah emasnya para Gold Saints, rasanya langsung kebayang adegan pertarungan ikonik mereka waktu ngelewatin dua belas kuil di Sanctuary. Bahkan di bentuk merchandise simpel kayak Acrylic Stand pun, kilau desain armor dan pose jurus andalan masing-masing ksatria emasnya tetap kelihatan gagah banget pas ditaruh di meja. Kalian di sini paling ngefans sama Gold Saint zodiak apa nih, apakah sesuai sama zodiak asli kalian atau justru karena jurus andalannya?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-007",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000061",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4018.45,
+        "ttfa_ms": 4441.23,
+        "total_turn_ms": 42661.27,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.4
+        },
+        "marks": {
+          "ttft": 4018.45,
+          "ttfa": 4441.23,
+          "total_turn": 42661.27
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:18:19.396357+07:00",
+      "task_id": "task-000062",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX F",
+      "lulu_reply": "Ngomong-ngomong soal karakter dari seri Naruto Shippuden Bonds of the Ninja yang tadi sempet ke-mention, ada satu trio yang ikatan ceritanya selalu bikin terharu kalau diingat-ingat lagi, yaitu Naruto, Sasuke, sama Gaara! Ketiganya punya perjalanan hidup yang mirip banget dari yang awalnya kesepian, tapi akhirnya sama-sama tumbuh jadi pemimpin dan pelindung buat orang-orang di sekitar mereka. Kalau dibayangin ketiga figure mereka dipajang berdampingan di satu rak, auranya pasti berasa kayak lagi ngelihat reuni para pahlawan dunia shinobi dari masa ke masa. Dari bertiga itu, perjalanan karakter siapa yang paling ngena di hati kalian pas ngikutin cerita Naruto dari awal sampai tamat?",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-012",
+        "PRD-014",
+        "PRD-015"
+      ],
+      "latency": {
+        "turn_id": "task-000062",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5824.71,
+        "ttfa_ms": 6919.22,
+        "total_turn_ms": 47542.65,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.99
+        },
+        "marks": {
+          "ttft": 5824.71,
+          "ttfa": 6919.22,
+          "total_turn": 47542.65
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:18:40.970566+07:00",
+      "task_id": "task-000063",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Itachi Uchiha Figure (Ichiban Kuji Ichiban",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-005",
+        "PRD-007",
+        "PRD-002",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000063",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 5659.49,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.03
+        },
+        "marks": {
+          "total_turn": 5659.49
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:20:01.078724+07:00",
+      "task_id": "task-000064",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Drag",
+      "lulu_reply": "Ngomong-ngomong soal DRAGON ARCHIVES dari seri Tenkaichi Budokai yang tadi sempat kita bahas, lini hadiah kecil satu ini emang selalu punya daya tarik tersendiri buat para kolektor! Soalnya seri DRAGON ARCHIVES tuh sering banget ngambil momen-momen ikonik atau karakter pendukung yang jarang dibikinin figure gede, jadi berasa kayak ngumpulin potongan adegan legendaris langsung dari komik atau anime-nya. Ukurannya memang mungil, tapi justru karena mini dan penuh detail ekspresi unik, barang-barang kayak gini cocok banget ditaruh di depan monitor atau diselipin di antara koleksi buku biar meja kelihatan makin hidup. Kalian lebih suka ngoleksi figure yang ukurannya besar dan megah sebagai pusat perhatian, atau justru gemes ngumpulin mini figure unik kayak gini buat ngeramein meja?",
+      "product_ids": [
+        "PRD-002",
+        "PRD-001",
+        "PRD-005",
+        "PRD-014",
+        "PRD-007"
+      ],
+      "latency": {
+        "turn_id": "task-000064",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4415.9,
+        "ttfa_ms": 4867.84,
+        "total_turn_ms": 50519.52,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.76
+        },
+        "marks": {
+          "ttft": 4415.9,
+          "ttfa": 4867.84,
+          "total_turn": 50519.52
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:20:45.538287+07:00",
+      "task_id": "task-000065",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "Naruto dong",
+      "lulu_reply": "Wah, kak Tester minta dibahas soal Naruto nih! Di seri Ichiban Kuji Naruto Shippuden Bonds of the Ninja yang ada di sini, pilihannya lengkap dan keren-keren banget buat dikoleksi. Buat hadiah figure utamanya kita punya Naruto Uzumaki Figure, Sasuke Uchiha Figure, Gaara Figure, sampai Itachi Uchiha Figure yang pose sama detailnya mantap banget. Selain figure, ada juga pernak-pernik harian kayak Art Tumbler, Clear Poster, sama Rubber Coaster bertema shinobi yang estetik buat dipajang atau dipakai. Kak Tester sendiri paling nge-fans sama karakter siapa di seri Naruto ini, atau lagi ngincer etalase nomor berapa nih?",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-015",
+        "PRD-017",
+        "PRD-016"
+      ],
+      "latency": {
+        "turn_id": "task-000065",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 4049.39,
+        "ttfa_ms": 4296.49,
+        "total_turn_ms": 43966.6,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.47
+        },
+        "marks": {
+          "ttft": 4049.39,
+          "ttfa": 4296.49,
+          "total_turn": 43966.6
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:21:40.031999+07:00",
+      "task_id": "task-000066",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naru",
+      "lulu_reply": "Ngomong-ngomong soal obrolan kita tentang Piccolo MASTERLISE tadi, karakter satu ini tuh emang punya perkembangan cerita yang keren banget di semesta Dragon Ball! Dari yang dulunya musuh bebuyutan Goku di turnamen Tenkaichi Budokai, pelan-pelan justru berubah jadi guru sekaligus figur pelindung yang paling peduli sama Gohan. Apalagi kalau lihat detail jubah putih dan sorban khasnya di versi figure MASTERLISE, postur tubuhnya kelihatan gagah dan berwibawa banget pas dipajang. Kalian lebih suka tampilan Piccolo pas lagi pakai jubah lengkap sama sorbannya, atau pas udah dilepas siap tempur nih?",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-017",
+        "PRD-015",
+        "PRD-014"
+      ],
+      "latency": {
+        "turn_id": "task-000066",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4007.89,
+        "ttfa_ms": 4493.8,
+        "total_turn_ms": 39411.74,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.46
+        },
+        "marks": {
+          "ttft": 4007.89,
+          "ttfa": 4493.8,
+          "total_turn": 39411.74
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:22:49.909699+07:00",
+      "task_id": "task-000067",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden:",
+      "lulu_reply": "Ngomong-ngomong soal Clear Poster sama Rubber Coaster dari seri Naruto Shippuden Bonds of the Ninja yang tadi sempat lewat di obrolan, jujur aja pernak-pernik ilustrasi kayak gini tuh seru banget buat dekorasi kamar! Kalau Clear Poster-nya dipasang di dinding atau ditempel dekat meja belajar, ilustrasi para shinobi-nya tuh punya efek bening mengilap yang bikin warna gambarnya kelihatan lebih hidup dan modern dibanding poster kertas biasa. Terus ditambah lagi pakai Rubber Coaster bertema simbol desa atau karakter Naruto buat tatakan gelas pas lagi nemenin kerja atau nonton anime, meja langsung berasa punya tema Konoha yang niat banget. Kalian sendiri kalau dekorasi meja komputer atau kamar, lebih suka tempel banyak poster ilustrasi di dinding atau cukup pajang barang-barang kecil di atas meja aja nih?",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-015",
+        "PRD-017",
+        "PRD-016"
+      ],
+      "latency": {
+        "turn_id": "task-000067",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5298.54,
+        "ttfa_ms": 6034.13,
+        "total_turn_ms": 53945.91,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.24
+        },
+        "marks": {
+          "ttft": 5298.54,
+          "ttfa": 6034.13,
+          "total_turn": 53945.91
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:23:05.378219+07:00",
+      "task_id": "task-000068",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden:",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-015",
+        "PRD-017",
+        "PRD-016"
+      ],
+      "latency": {
+        "turn_id": "task-000068",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 8.76,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.9
+        },
+        "marks": {
+          "total_turn": 8.76
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:24:31.827197+07:00",
+      "task_id": "task-000069",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden:",
+      "lulu_reply": "Buat kalian yang dari tadi mantengin seri Ichiban Kuji Naruto Shippuden Bonds of the Ninja, serius deh jangan sampai kelewatan kesempatan buat dapetin hadiah-hadiah utamanya! Soalnya stok kita udah makin tipis banget dan sekarang tinggal ngejar sisa hadiah terakhir sampai Last One-nya keluar! Bayangin aja di etalase sebelas ada Naruto Uzumaki Figure, terus di etalase tiga belas ada Gaara Figure, dan belum lagi hadiah Last One yang pastinya eksklusif banget buat yang berhasil ngabisin sisa tiket kuji-nya. Kalau udah masuk fase sisa-sisa terakhir kayak gini, peluang buat langsung nyabet hadiah utama sama bonus Last One-nya tuh jauh lebih gede dibanding pas awal-awal buka lot. Yuk buruan dicek etalase Naruto-nya sebelum keduluan sama penonton lain yang juga lagi ngincer!",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-015",
+        "PRD-017",
+        "PRD-016"
+      ],
+      "latency": {
+        "turn_id": "task-000069",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4426.68,
+        "ttfa_ms": 4813.11,
+        "total_turn_ms": 51172.33,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.01
+        },
+        "marks": {
+          "ttft": 4426.68,
+          "ttfa": 4813.11,
+          "total_turn": 51172.33
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:24:47.237832+07:00",
+      "task_id": "task-000070",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden:",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-015",
+        "PRD-017",
+        "PRD-016"
+      ],
+      "latency": {
+        "turn_id": "task-000070",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 9.65,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.97
+        },
+        "marks": {
+          "total_turn": 9.65
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T16:26:08.510176+07:00",
+      "task_id": "task-000071",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden:",
+      "lulu_reply": "Ngomong-ngomong soal Art Tumbler dari seri Naruto Shippuden Bonds of the Ninja yang tadi sempat kita bahas, barang satu ini tuh definisi koleksi yang beneran kepake banget tiap hari! Bayangin aja pas lagi kerja, belajar, atau maraton nonton anime, minumnya pakai tumbler dengan ilustrasi karakter Naruto yang tajam dan eksklusif, pasti vibes-nya langsung beda banget dibanding gelas biasa. Apalagi hadiah-hadiah fungsional dari Ichiban Kuji kayak gini tuh biasanya desain gambarnya dicetak rapi banget, jadi tetap kelihatan kece kalau ditaruh di meja komputer. Kalian tim yang beneran pakai tumbler koleksi buat minum sehari-hari, atau justru sayang kalau dipakai dan cuma dipajang di rak doang nih?",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-015",
+        "PRD-017",
+        "PRD-016"
+      ],
+      "latency": {
+        "turn_id": "task-000071",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4441.83,
+        "ttfa_ms": 4956.14,
+        "total_turn_ms": 46032.71,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.76
+        },
+        "marks": {
+          "ttft": 4441.83,
+          "ttfa": 4956.14,
+          "total_turn": 46032.71
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

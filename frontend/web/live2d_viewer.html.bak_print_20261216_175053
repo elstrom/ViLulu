@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>ViLulu · Live2D Avatar</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  #stage { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; }
+  canvas { display: block; }
+  #hud {
+    position: absolute; left: 12px; top: 12px; font: 12px/1.4 ui-monospace, Consolas, monospace;
+    color: #d7e3f4; background: rgba(8, 14, 24, 0.55); border: 1px solid rgba(120, 170, 255, 0.25);
+    border-radius: 8px; padding: 8px 10px; pointer-events: none; backdrop-filter: blur(4px);
+  }
+  #hud .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f05d5d; margin-right: 6px; }
+  #hud .dot.on { background: #46d38a; }
+  #meter { width: 120px; height: 6px; margin-top: 6px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; }
+  #meterFill { height: 100%; width: 0%; background: linear-gradient(90deg,#4ea1ff,#7ef0c1); }
+  #err { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    color: #ffb4b4; font: 14px/1.6 ui-monospace, monospace; text-align: center; padding: 24px; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="hud">
+  <div><span class="dot" id="dot"></span><span id="status">menghubungkan…</span></div>
+  <div id="fps">-- fps</div>
+  <div id="meter"><div id="meterFill"></div></div>
+</div>
+<div id="err"></div>
+
+<script src="/assets/vendor/live2d/pixi.min.js"></script>
+<script src="/assets/vendor/live2d/live2dcubismcore.min.js"></script>
+<script src="/assets/vendor/live2d/cubism4.min.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const qs = new URLSearchParams(location.search);
+  const MODEL_PATH = qs.get("model") || "/assets/live2d/vtuber/v1.0/lulu.model3.json";
+  const WS_HOST = qs.get("host") || location.hostname || "127.0.0.1";
+  const WS_PORT = qs.get("port") || "8765";
+  const WS_URL = qs.get("ws") || ((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws/live2d");
+
+  const statusEl = document.getElementById("status");
+  const dotEl = document.getElementById("dot");
+  const fpsEl = document.getElementById("fps");
+  const meterFill = document.getElementById("meterFill");
+  const errEl = document.getElementById("err");
+
+  // Parameters driven by the Python motion director.
+  const PARAMS = [
+    "ParamMouthOpenY", "ParamMouthForm",
+    "ParamAngleX", "ParamAngleY", "ParamAngleZ",
+    "ParamEyeBallX", "ParamEyeBallY",
+    "ParamEyeLSmile", "ParamEyeRSmile",
+    "ParamBrowLY", "ParamBrowRY", "ParamCheek",
+    "ParamBodyAngleX", "ParamBodyAngleY", "ParamBodyAngleZ",
+    "ParamBreath"
+  ];
+  // Time constant (seconds) for smoothing each parameter toward its target.
+  const TAU = {
+    ParamMouthOpenY: 0.022, ParamMouthForm: 0.045,
+    ParamAngleX: 0.10, ParamAngleY: 0.10, ParamAngleZ: 0.12,
+    ParamEyeBallX: 0.12, ParamEyeBallY: 0.12,
+    ParamEyeLSmile: 0.12, ParamEyeRSmile: 0.12,
+    ParamBrowLY: 0.10, ParamBrowRY: 0.10, ParamCheek: 0.15,
+    ParamBodyAngleX: 0.18, ParamBodyAngleY: 0.22, ParamBodyAngleZ: 0.20,
+    ParamBreath: 0.30
+  };
+
+  const target = {};
+  const current = {};
+  PARAMS.forEach((name) => { target[name] = 0; current[name] = 0; });
+
+  let lastPacketAt = 0;
+  let packets = 0;
+  let activeEmotion = "";
+  let emotionTimer = 0;    // seconds remaining for active expression
+  let connected = false;
+  let core = null;
+  let loadedModel = null;
+
+  // ---------------------------------------------------------------- websocket
+  function setStatus(text, ok) {
+    statusEl.textContent = text;
+    dotEl.classList.toggle("on", !!ok);
+  }
+
+  function connectWS() {
+    let ws;
+    try {
+      ws = new WebSocket(WS_URL);
+    } catch (err) {
+      setStatus("URL WS tidak valid", false);
+      setTimeout(connectWS, 2000);
+      return;
+    }
+    ws.onopen = () => { connected = true; setStatus("terhubung · menunggu audio", true); };
+    ws.onclose = () => { connected = false; setStatus("terputus · mencoba ulang", false); setTimeout(connectWS, 1500); };
+    ws.onerror = () => { setStatus("gagal konek " + WS_URL, false); };
+    ws.onmessage = (evt) => {
+      let msg;
+      try { msg = JSON.parse(evt.data); } catch (_e) { return; }
+      const payload = msg.payload || msg;
+      if (msg.type === "avatar_params") {
+        packets += 1;
+        lastPacketAt = performance.now();
+        for (const name of PARAMS) {
+          if (typeof payload[name] === "number") target[name] = payload[name];
+        }
+        setStatus("terhubung · lip sync aktif", true);
+      } else if (msg.type === "lip_sync") {  // legacy event
+        if (typeof payload.mouth_open === "number") target.ParamMouthOpenY = payload.mouth_open;
+        if (typeof payload.mouth_form === "number") target.ParamMouthForm = payload.mouth_form;
+        lastPacketAt = performance.now();
+      } else if (msg.type === "expression" || msg.type === "emote") {
+        const emo = String(payload.emotion || payload.emote || "happy").toLowerCase().trim();
+        if (emo === "neutral" || emo === "reset") {
+          activeEmotion = "";
+          emotionTimer = 0;
+        } else {
+          activeEmotion = emo;
+          emotionTimer = 3.5;
+        }
+      }
+    };
+  }
+
+  // ------------------------------------------------------------------- pixi
+  PIXI.utils.skipHello();
+  const app = new PIXI.Application({
+    width: window.innerWidth,
+    height: window.innerHeight,
+    backgroundAlpha: 0,
+    antialias: true,
+    autoDensity: true,
+    resolution: Math.min(window.devicePixelRatio || 1, 2),
+    view: document.createElement("canvas"),
+  });
+  document.getElementById("stage").appendChild(app.view);
+
+  window.addEventListener("resize", () => {
+    app.renderer.resize(window.innerWidth, window.innerHeight);
+    if (loadedModel) fitModel(loadedModel);
+  });
+
+  function fitModel(m) {
+    m.scale.set(1);
+    const scale = Math.min(window.innerWidth / m.width, window.innerHeight / m.height) * 1.02;
+    m.scale.set(scale);
+    m.x = window.innerWidth / 2;
+    m.y = window.innerHeight;
+    m.anchor.set(0.5, 1);
+  }
+
+  PIXI.live2d.Live2DModel.from(MODEL_PATH, { autoInteract: false })
+    .then((m) => {
+      loadedModel = m;
+      app.stage.addChild(m);
+      fitModel(m);
+      core = m.internalModel.coreModel;
+
+      // Apply our values right before the model is drawn: after motions, physics
+      // and the built-in idle breath have already written their own parameters.
+      m.internalModel.on("beforeModelUpdate", applyParameters);
+
+      // Disable built-in random motion/breath/blink so the bridge is the only driver.
+      if (m.internalModel.motionManager) {
+        m.internalModel.motionManager.stopAllMotions();
+      }
+      if (m.internalModel.breath) m.internalModel.breath = null;
+      if (m.internalModel.eyeBlink) m.internalModel.eyeBlink = null;
+
+      setStatus("model dimuat · menunggu bridge", false);
+    })
+    .catch((err) => {
+      console.error(err);
+      errEl.style.display = "flex";
+      errEl.innerHTML = "Gagal memuat model Live2D:<br>" + MODEL_PATH +
+        "<br><br>Pastikan file model ada dan halaman dibuka lewat server " +
+        "(http://127.0.0.1:8088/live2d), bukan file://.";
+    });
+
+  // ------------------------------------------------------------- blink state
+  let nextBlinkAt = performance.now() + 1500;
+  let blinkStart = 0;
+  let blinkPhase = 0; // 0 = idle, 1 = closing, 2 = opening
+
+  function blinkValue(now) {
+    if (blinkPhase === 0 && now >= nextBlinkAt) {
+      blinkPhase = 1;
+      blinkStart = now;
+    }
+    if (blinkPhase === 1) {
+      const t = (now - blinkStart) / 70;
+      if (t >= 1) { blinkPhase = 2; blinkStart = now; return 0.0; }
+      return 1 - t;
+    }
+    if (blinkPhase === 2) {
+      const t = (now - blinkStart) / 110;
+      if (t >= 1) {
+        blinkPhase = 0;
+        nextBlinkAt = now + 1800 + Math.random() * 4200;
+        return 1.0;
+      }
+      return t;
+    }
+    return 1.0;
+  }
+
+  // ---------------------------------------------------------- param pipeline
+  let lastFrameAt = performance.now();
+
+  function idleTargets(now) {
+    const t = now / 1000;
+    target.ParamAngleX = Math.sin(t * 0.35) * 4.0;
+    target.ParamAngleY = Math.sin(t * 0.27 + 1.1) * 2.5;
+    target.ParamAngleZ = Math.sin(t * 0.23) * 2.0;
+    target.ParamBodyAngleX = Math.sin(t * 0.31 + 0.4) * 2.0;
+    target.ParamBodyAngleY = Math.sin(t * 0.19 + 2.0) * 1.0;
+    target.ParamBodyAngleZ = Math.cos(t * 0.21) * 1.5;
+    target.ParamEyeBallX = Math.sin(t * 0.42) * 0.25;
+    target.ParamEyeBallY = Math.cos(t * 0.33) * 0.18;
+    target.ParamBreath = 0.5 + 0.5 * Math.sin(t * 0.42 * Math.PI);
+    target.ParamMouthOpenY = 0;
+    target.ParamMouthForm = 0;
+    target.ParamEyeLSmile = 0.12;
+    target.ParamEyeRSmile = 0.12;
+    target.ParamCheek = 0;
+    target.ParamBrowLY = 0;
+    target.ParamBrowRY = 0;
+  }
+
+  function applyParameters() {
+    if (!core) return;
+    const now = performance.now();
+    const dt = Math.min(0.1, (now - lastFrameAt) / 1000);
+    lastFrameAt = now;
+
+    if (now - lastPacketAt > 1500) idleTargets(now);
+    let eyeWideBoost = 0;
+    if (emotionTimer > 0) {
+      const w = Math.min(1.0, emotionTimer / 0.8);
+      if (activeEmotion === "happy" || activeEmotion === "excited") {
+        target.ParamEyeLSmile = Math.max(target.ParamEyeLSmile, 0.9 * w);
+        target.ParamEyeRSmile = Math.max(target.ParamEyeRSmile, 0.9 * w);
+        target.ParamMouthForm = Math.max(target.ParamMouthForm, 0.65 * w);
+        target.ParamCheek = Math.max(target.ParamCheek, 0.75 * w);
+        target.ParamBrowLY += 0.2 * w;
+        target.ParamBrowRY += 0.2 * w;
+      } else if (activeEmotion === "surprised") {
+        target.ParamBrowLY = Math.max(target.ParamBrowLY, 0.85 * w);
+        target.ParamBrowRY = Math.max(target.ParamBrowRY, 0.85 * w);
+        target.ParamMouthOpenY = Math.max(target.ParamMouthOpenY, 0.45 * w);
+        target.ParamMouthForm = Math.min(target.ParamMouthForm, -0.35 * w);
+        target.ParamEyeLSmile = 0;
+        target.ParamEyeRSmile = 0;
+        eyeWideBoost = 0.15 * w;
+      } else if (activeEmotion === "thinking") {
+        target.ParamBrowLY += 0.35 * w;
+        target.ParamBrowRY -= 0.25 * w;
+        target.ParamEyeBallX += 0.45 * w;
+        target.ParamEyeBallY += 0.35 * w;
+        target.ParamAngleZ += 5.0 * w;
+        target.ParamAngleX += 4.0 * w;
+        target.ParamMouthForm = -0.25 * w;
+      } else if (activeEmotion === "explaining") {
+        target.ParamBrowLY += 0.3 * w;
+        target.ParamBrowRY += 0.3 * w;
+        target.ParamEyeLSmile = Math.max(target.ParamEyeLSmile, 0.35 * w);
+        target.ParamEyeRSmile = Math.max(target.ParamEyeRSmile, 0.35 * w);
+        target.ParamMouthForm = Math.max(target.ParamMouthForm, 0.3 * w);
+        target.ParamAngleY -= 2.0 * w;
+      } else if (activeEmotion === "sad") {
+        target.ParamBrowLY = Math.min(target.ParamBrowLY, -0.65 * w);
+        target.ParamBrowRY = Math.min(target.ParamBrowRY, -0.65 * w);
+        target.ParamMouthForm = Math.min(target.ParamMouthForm, -0.6 * w);
+        target.ParamAngleY += 4.0 * w;
+        target.ParamEyeLSmile = 0;
+        target.ParamEyeRSmile = 0;
+      } else if (activeEmotion === "angry") {
+        target.ParamBrowLY = Math.min(target.ParamBrowLY, -0.85 * w);
+        target.ParamBrowRY = Math.min(target.ParamBrowRY, -0.85 * w);
+        target.ParamMouthForm = Math.min(target.ParamMouthForm, -0.55 * w);
+        target.ParamCheek = Math.max(target.ParamCheek, 0.4 * w);
+        target.ParamEyeLSmile = 0;
+        target.ParamEyeRSmile = 0;
+      } else {
+        target.ParamEyeLSmile = Math.max(target.ParamEyeLSmile, 0.6 * w);
+        target.ParamEyeRSmile = Math.max(target.ParamEyeRSmile, 0.6 * w);
+        target.ParamMouthForm = Math.max(target.ParamMouthForm, 0.4 * w);
+      }
+      emotionTimer = Math.max(0, emotionTimer - dt);
+      if (emotionTimer === 0) activeEmotion = "";
+    }
+
+    for (const name of PARAMS) {
+      const tau = TAU[name] || 0.1;
+      const k = 1 - Math.exp(-dt / tau);
+      current[name] += (target[name] - current[name]) * k;
+      const forced = window.__forceParams && window.__forceParams[name];
+      const value = typeof forced === "number" ? forced : current[name];
+      try { core.setParameterValueById(name, value); } catch (_e) { /* param absent */ }
+    }
+
+    const baseEye = blinkValue(now);
+    const eye = baseEye > 0.5 ? Math.min(1.2, baseEye + eyeWideBoost) : baseEye;
+    try {
+      core.setParameterValueById("ParamEyeLOpen", eye);
+      core.setParameterValueById("ParamEyeROpen", eye);
+    } catch (_e) { /* ignore */ }
+
+    meterFill.style.width = (current.ParamMouthOpenY * 100).toFixed(0) + "%";
+    window.__luluDebug = {
+      mouth: current.ParamMouthOpenY,
+      form: current.ParamMouthForm,
+      angleZ: current.ParamAngleZ,
+      bodyX: current.ParamBodyAngleX,
+      targetMouth: target.ParamMouthOpenY,
+    };
+  }
+
+  // ------------------------------------------------------------------- loop
+  let frames = 0;
+  let fpsMark = performance.now();
+  app.ticker.add(() => {
+    frames += 1;
+    const now = performance.now();
+    if (now - fpsMark >= 1000) {
+      fpsEl.textContent = `${frames} fps · ${packets} pkt`;
+      frames = 0;
+      fpsMark = now;
+    }
+  });
+
+  connectWS();
+})();
+</script>
+</body>
+</html>

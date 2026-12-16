@@ -29,9 +29,9 @@
 </div>
 <div id="err"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/6.5.9/browser/pixi.min.js"></script>
-<script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
+<script src="/assets/vendor/live2d/pixi.min.js"></script>
+<script src="/assets/vendor/live2d/live2dcubismcore.min.js"></script>
+<script src="/assets/vendor/live2d/cubism4.min.js"></script>
 <script>
 (() => {
   "use strict";
@@ -40,7 +40,7 @@
   const MODEL_PATH = qs.get("model") || "/assets/live2d/vtuber/v1.0/lulu.model3.json";
   const WS_HOST = qs.get("host") || location.hostname || "127.0.0.1";
   const WS_PORT = qs.get("port") || "8765";
-  const WS_URL = qs.get("ws") || `ws://${WS_HOST}:${WS_PORT}`;
+  const WS_URL = qs.get("ws") || ((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws/live2d");
 
   const statusEl = document.getElementById("status");
   const dotEl = document.getElementById("dot");
@@ -96,7 +96,7 @@
       setTimeout(connectWS, 2000);
       return;
     }
-    ws.onopen = () => { connected = true; setStatus("terhubung · menunggu audio", true); };
+    ws.onopen = () => { connected = true; setStatus("terhubung · sumber: web /ws/live2d (bukan VTS)", true); };
     ws.onclose = () => { connected = false; setStatus("terputus · mencoba ulang", false); setTimeout(connectWS, 1500); };
     ws.onerror = () => { setStatus("gagal konek " + WS_URL, false); };
     ws.onmessage = (evt) => {

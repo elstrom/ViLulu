@@ -1,0 +1,41 @@
+{
+  "session_id": "session_20261216_173306",
+  "updated_at": "2026-12-16T17:34:05.088370+07:00",
+  "total_turns": 1,
+  "turns": [
+    {
+      "timestamp": "2026-12-16T17:34:05.088355+07:00",
+      "task_id": "task-000157",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z)",
+      "lulu_reply": "Ngomong-ngomong soal dunia Dragon Ball tadi, Lulu jadi kepikiran betapa serunya momen-momen latihan berat Goku sebelum turun ke arena turnamen Tenkaichi Budokai! Bayangin aja dari mulai disuruh nganter susu lari keliling gunung sama Master Roshi sambil pakai tempurung kura-kura super berat sampai latihan meditasi di atas menara Karin yang tingginya nembus awan! Nggak heran sih kalau fisik dan refleks Goku jadi luar biasa banget pas udah berdiri di atas ring turnamen dan bikin lawan-lawannya kewalahan! Nah buat kalian yang lagi santai nyimak siaran kali ini, kira-kira metode latihan unik di dunia Dragon Ball mana sih yang paling pengen kalian cobain kalau beneran ada?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000157",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4106.89,
+        "ttfa_ms": 5208.46,
+        "total_turn_ms": 43820.18,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.01
+        },
+        "marks": {
+          "ttft": 4106.89,
+          "ttfa": 5208.46,
+          "total_turn": 43820.18
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

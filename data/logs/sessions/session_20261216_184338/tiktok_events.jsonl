@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-16T18:44:28.490909+07:00", "seq": 1, "event_type": "chat", "user_id": "operator_test", "username": "Tester", "text": "HAI", "gift_name": "", "gift_count": 1, "like_count": 1}
+{"timestamp": "2026-12-16T18:45:03.304466+07:00", "seq": 2, "event_type": "chat", "user_id": "operator_test", "username": "Tester", "text": "jualan?", "gift_name": "", "gift_count": 1, "like_count": 1}

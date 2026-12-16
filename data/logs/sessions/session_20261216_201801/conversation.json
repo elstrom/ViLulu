@@ -1,0 +1,75 @@
+{
+  "session_id": "session_20261216_201801",
+  "updated_at": "2026-12-16T20:21:40.926633+07:00",
+  "total_turns": 2,
+  "turns": [
+    {
+      "timestamp": "2026-12-16T20:20:08.379548+07:00",
+      "task_id": "task-000288",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai dan dinamis tentang produk-produk berikut, pilih sudut bahasan yang bebas dan berbeda dari sebelumnya: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gemini Saga Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Pegasus Seiya Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Phoenix Ikki Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Big Metallic Art Sheet (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Acrylic Stand (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Visual Board (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Metallic Shikishi Art Board (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Gemini Saga Figure – Last One ver. (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya)",
+      "lulu_reply": "Halo semuanya, yang baru mampir atau lagi santai mantengin layar, merapat dulu yuk! Kalian sadar nggak sih kalau di etalase kita kali ini isinya bener-bener jajaran anime legendaris semua, dari Dragon Ball Z, Naruto Shippuden, sampai Saint Seiya! Tapi coba deh kita bahas dari sudut pandang kolektor sejati, kira-kira kalau kalian cuma bisa bawa pulang satu pajangan utama buat meja kerja atau rak kamar, kalian bakal pilih yang mana? Kalau ngomongin lini Dragon Ball EX Tenkaichi Budokai, seri MASTERLISE-nya itu terkenal banget sama detail pahatan otot dan ekspresi wajahnya yang super tajam, mulai dari Goku, Piccolo, Chi-Chi, sampai sang MC legendaris Turnamen Bela Diri Dunia yang ikonik banget dengan kacamata hitam dan mikrofonnya! Belum lagi ada DRAGON ARCHIVES dan Goku versi Last One yang bikin aura nostalgia masa kecil langsung berasa hidup lagi di depan mata. Nah, buat kalian yang tim shinobi dari Konoha, seri Naruto Shippuden Bonds of the Ninja juga nggak kalah bikin galau karena ada figur Naruto, Sasuke, Gaara, Itachi, sampai Kakashi Hatake yang pose dan detail jubahnya keren abis buat dipajang berdampingan! Kalau meja kalian udah penuh sama figur dan butuh pernak-pernik fungsional biar tetap berasa vibe anime-nya tiap hari, ada Tumbler dan Round Plate dari Dragon Ball, atau Art Tumbler dan Rubber Coaster dari Naruto yang estetik banget buat nemenin ngopi atau ngeteh pas lagi kerja atau mabar. Terus buat pecinta visual klasik yang megah, lini Saint Seiya Gold Saints Arc bawa Gemini Saga, Pegasus Seiya, sama Phoenix Ikki dengan armor emas dan perunggu yang berkilau, ditambah Big Metallic Art Sheet dan Metallic Shikishi Art Board yang efek kilap metal",
+      "product_ids": [
+        "PRD-001",
+        "PRD-007",
+        "PRD-005",
+        "PRD-003",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000288",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5581.7,
+        "ttfa_ms": 6447.31,
+        "total_turn_ms": 111321.3,
+        "durations_ms": {
+          "hybrid_rag_ms": 11.39
+        },
+        "marks": {
+          "ttft": 5581.7,
+          "ttfa": 6447.31,
+          "total_turn": 111321.3
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-16T20:21:40.926624+07:00",
+      "task_id": "task-000289",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "Kembali lagi ngobrolin deretan hadiah dari seri Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budokai yang tadi sempat kita bahas! Kalau kalian lihat di etalase satu dan etalase tiga, ada duet rival klasik masa kecil Goku MASTERLISE sama Piccolo MASTERLISE yang detailnya bener-bener niat banget, apalagi kalau dipajang berdampingan dalam pose siap bertarung di arena turnamen! Yang bikin makin seru, di etalase lima juga ada DRAGON ARCHIVES yang bentuknya miniatur karakter-karakter unik dan ikonik dari babak Tenkaichi Budokai, cocok banget buat melengkapi diorama di rak koleksi kalian. Terus buat yang suka pernak-pernik harian biar meja kerja atau sudut gaming makin kental nuansa Dragon Ball-nya, etalase tujuh punya Tumbler resmi yang praktis banget dipakai, sementara etalase sembilan ada Visual Sheet dengan ilustrasi tajam yang cakep kalau dibingkai dan dipajang di dinding kamar! Semua item di seri Tenkaichi Budokai ini stoknya cuma satu per etalase lho, jadi sensasi nge-kuji-nya bener-bener berasa eksklusif banget. Kalau disuruh milih satu dari kelima item di etalase ini, kalian lebih pengen bawa pulang figur utamanya kayak Goku dan Piccolo, atau malah ngincer koleksi unik kayak DRAGON ARCHIVES dan Visual Sheet?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000289",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4809.89,
+        "ttfa_ms": 5160.8,
+        "total_turn_ms": 77002.35,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.15
+        },
+        "marks": {
+          "ttft": 4809.89,
+          "ttfa": 5160.8,
+          "total_turn": 77002.35
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

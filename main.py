@@ -31,6 +31,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-ws", action="store_true", help="Disable VTS and OBS WebSocket background loops")
     parser.add_argument("--web-only", action="store_true", help="Hanya jalankan web dashboard, tanpa pipeline")
     parser.add_argument("--burst-test", type=int, default=0, help="Run N mock messages on startup for smoke testing")
+    parser.add_argument("--mode", choices=["live_streaming", "content_recording"], default="live_streaming", help="live: stream dengan penonton. content_recording: rekam terarah tanpa penonton")
     return parser.parse_args()
 
 
@@ -57,6 +58,7 @@ async def run_application(args: argparse.Namespace, restart_flag: list[bool]) ->
         persist_logs=True,
         enable_bridges=not args.no_bridges,
         enable_external_ws=not args.no_ws,
+        mode="content_recording" if args.mode == "content_recording" else "live",
     )
     app = create_web_app(orchestrator, manage_lifecycle=not args.web_only)
     server_cfg = uvicorn.Config(

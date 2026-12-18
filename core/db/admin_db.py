@@ -84,6 +84,48 @@ def init_admin_db() -> None:
     )
     """)
 
+    # Tabel mode Rekam Konten (F2-01). Ditambahkan agar mode live tidak terpengaruh.
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS content_sessions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        mode TEXT NOT NULL DEFAULT 'content_recording',
+        status TEXT NOT NULL DEFAULT 'aktif',
+        started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        ended_at TIMESTAMP
+    )
+    """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS content_plan_items (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        session_id INTEGER NOT NULL,
+        urutan INTEGER NOT NULL DEFAULT 0,
+        judul TEXT NOT NULL,
+        catatan TEXT,
+        status TEXT NOT NULL DEFAULT 'belum',
+        version INTEGER NOT NULL DEFAULT 1,
+        rec_start_ms INTEGER,
+        rec_end_ms INTEGER
+    )
+    """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS content_events (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        session_id INTEGER NOT NULL,
+        tipe TEXT NOT NULL,
+        payload_json TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS content_frames (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        session_id INTEGER NOT NULL,
+        path_file TEXT NOT NULL,
+        phash TEXT,
+        dikirim_ke_llm INTEGER NOT NULL DEFAULT 0,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
     conn.commit()
     conn.close()
 

@@ -1,0 +1,231 @@
+{
+  "session_id": "session_20261217_121349",
+  "updated_at": "2026-12-17T12:20:54.482840+07:00",
+  "total_turns": 7,
+  "turns": [
+    {
+      "timestamp": "2026-12-17T12:15:24.388676+07:00",
+      "task_id": "task-000302",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai dan dinamis tentang produk-produk berikut, pilih sudut bahasan yang bebas dan berbeda dari sebelumnya: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gemini Saga Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Pegasus Seiya Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Phoenix Ikki Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Big Metallic Art Sheet (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Acrylic Stand (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Visual Board (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Metallic Shikishi Art Board (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Gemini Saga Figure – Last One ver. (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya)",
+      "lulu_reply": "Kalau kita lihat-lihat lagi daftar hadiah yang ada di sini, ada satu hal unik yang jarang banget dibahas orang nih... Kalian sadar nggak, ternyata banyak banget pernak-pernik harian dari ketiga seri ini yang justru bikin suasana meja makan atau meja kerja kamu jadi naik level banget! Bayangin aja, kamu lagi nyantai minum dari Art Tumbler Naruto, terus alas gelasnya pakai Rubber Coaster dari seri Bonds of the Ninja, dan di sebelahnya ada Round Plate dari Dragon Ball EX Tenkaichi Budokai buat naruh camilan. Rasanya kayak lagi nongkrong di kafe bertema anime resmi di Jepang nggak sih? Terus buat karakter yang nggak kalah bikin senyum sendiri, ada Chi-Chi MASTERLISE sama Bapak Announcer Turnamen yang sering banget jadi pencuri perhatian di antara figure petarung kayak Goku dan Piccolo. Belum lagi kalau kamu pajang Metallic Shikishi Art Board atau Visual Board dari Saint Seiya Gold Saints Arc di dinding... kilauan emasnya itu lho, beneran bikin sudut kamar kelihatan mewah! Jadi koleksi Ichiban Kuji itu nggak melulu soal ngejar figure utamanya aja, karena hadiah pendukungnya juga punya fungsi dan gaya tersendiri. Kalau kamu sendiri, barang fungsional kayak apa nih yang paling sering kamu pakai sehari-hari?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-007",
+        "PRD-005",
+        "PRD-003",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000302",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5334.83,
+        "ttfa_ms": 6777.91,
+        "total_turn_ms": 79991.78,
+        "durations_ms": {
+          "hybrid_rag_ms": 9.16
+        },
+        "marks": {
+          "ttft": 5334.83,
+          "ttfa": 6777.91,
+          "total_turn": 79991.78
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:15:50.271036+07:00",
+      "task_id": "task-000305",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "kamu canti banget",
+      "lulu_reply": "Wah, makasih banyak lho Tester! Jadi malu nih dibilang cantik di tengah live streaming begini... Tapi yaudah, nggak apa-apa deh, Lulu terima banget pujiannya dengan senang hati! Kamu juga pasti baik banget deh orangnya, makasih ya udah nemenin ngobrol santai di sini. Ngomong-ngomong, ada karakter atau seri anime yang lagi bikin kamu penasaran nggak hari ini?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000305",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 3244.77,
+        "ttfa_ms": 3597.05,
+        "total_turn_ms": 25853.38,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.26
+        },
+        "marks": {
+          "ttft": 3244.77,
+          "ttfa": 3597.05,
+          "total_turn": 25853.38
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:16:16.278588+07:00",
+      "task_id": "task-000306",
+      "priority": 2,
+      "usernames": [
+        "Tester"
+      ],
+      "chat_text": "imut aku suka",
+      "lulu_reply": "Aduh, makasih banget lho Tester! Seneng banget deh kalau kamu suka dan merasa Lulu imut... Bikin makin semangat aja nih buat nemenin kalian ngobrol santai di live streaming hari ini! Tapi hati-hati ya, nanti malah betah banget nongkrong di sini terus nggak mau pindah ke mana-mana. Yuk, kita lanjut ngobrol seru lagi, kamu lagi pengin bahas apa nih sekarang?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000306",
+        "priority": 2,
+        "source": "chat",
+        "ttft_ms": 3650.14,
+        "ttfa_ms": 4021.22,
+        "total_turn_ms": 25978.56,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.83
+        },
+        "marks": {
+          "ttft": 3650.14,
+          "ttfa": 4021.22,
+          "total_turn": 25978.56
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:16:32.245528+07:00",
+      "task_id": "task-000307",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000307",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 11.94,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.96
+        },
+        "marks": {
+          "total_turn": 11.94
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:18:09.596847+07:00",
+      "task_id": "task-000308",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "Ngomong-ngomong soal Dragon Ball EX Tenkaichi Budokai yang masih hangat di meja kita, ada satu hal seru yang sering banget bikin kolektor gagal fokus! Kalian perhatikan nggak, dari semua hadiah yang ada, kombinasi Goku MASTERLISE di etalase satu dan Piccolo MASTERLISE di etalase tiga itu beneran punya pose dan ekspresi yang saling berbalas? Kalau ditaruh berhadapan di satu rak, rasanya kayak lagi nonton ulang duel final turnamen bela diri dunia secara langsung di kamar kamu! Terus, biar nggak kelihatan kosong, DRAGON ARCHIVES di etalase lima pas banget buat diselipin di bagian tengah, sementara Visual Sheet di etalase sembilan jadi latar belakang yang bikin warnanya makin hidup. Sambil mandangin koleksi yang rapi kayak gitu, enaknya ditemenin minuman segar pakai Tumbler di etalase tujuh. Kalau kamu lagi santai di kamar, lebih suka pajang figure dengan gaya duel berhadapan kayak gini, atau berjejer rapi menghadap ke depan semua?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000308",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4070.93,
+        "ttfa_ms": 4522.3,
+        "total_turn_ms": 62153.85,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.02
+        },
+        "marks": {
+          "ttft": 4070.93,
+          "ttfa": 4522.3,
+          "total_turn": 62153.85
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:19:28.216009+07:00",
+      "task_id": "task-000309",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "Kalian pernah nggak sih ngalamin momen dilema pas lagi beresin rak koleksi di kamar? Misal nih, udah punya Goku MASTERLISE di etalase satu sama Piccolo MASTERLISE di etalase tiga dari seri Dragon Ball EX Tenkaichi Budokai, tapi bingung mau ditaruh paling atas atau sejajar mata biar detailnya maksimal! Kalau kata Lulu sih, paling pas itu ditaruh sejajar mata biar lekukan dan ekspresi serius mereka pas lagi tanding langsung kerasa banget pas kita masuk kamar. Terus di rak sebelahnya baru deh taruh DRAGON ARCHIVES di etalase lima biar ada variasi ukuran yang lucu dan unik, plus Visual Sheet di etalase sembilan buat ngasih latar belakang biar dindingnya nggak kelihatan polos. Nah, kalau kamu tipe kolektor yang suka ngemil atau ngopi sambil mandangin rak, Tumbler di etalase tujuh juga siap banget nemenin santai di meja! Kalau di rumah kamu sendiri, biasanya koleksi figure itu ditaruh di rak paling atas atau di meja kerja yang paling deket nih?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000309",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4097.2,
+        "ttfa_ms": 4462.0,
+        "total_turn_ms": 63378.95,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.93
+        },
+        "marks": {
+          "ttft": 4097.2,
+          "ttfa": 4462.0,
+          "total_turn": 63378.95
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:20:54.482817+07:00",
+      "task_id": "task-000310",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "Ngomong-ngomong soal Dragon Ball EX Tenkaichi Budokai yang tadi masih hangat di meja kita, aku tuh jadi kepikiran satu ide seru deh! Kalian pernah nggak sih bingung mau kasih kado apa buat temen, saudara, atau pasangan yang demen banget sama anime klasik? Nah, seri Tenkaichi Budokai ini tuh aman banget buat dijadiin pilihan, soalnya siapa sih yang nggak kenal sama rivalitas Goku dan Piccolo di turnamen legendaris itu? Kalau mau kado yang langsung bikin mereka melongo kegirangan, tentu aja ada Goku MASTERLISE di etalase satu atau Piccolo MASTERLISE di etalase tiga yang detailnya beneran niat banget! Tapi kalau mau yang lebih santai buat hadiah kecil atau tukar kado, DRAGON ARCHIVES di etalase lima, Tumbler di etalase tujuh, sama Visual Sheet di etalase sembilan juga nggak kalah berkesan karena beneran kepakai dan gampang dipajang. Dijamin sih, begitu bungkus kadonya dibuka, langsung keluar senyum nostalgia paling lebar deh! Kalau kamu sendiri, barang koleksi kayak gini lebih sering dibeli buat diri sendiri atau pernah juga nih buat kadoin orang terdekat?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000310",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5350.71,
+        "ttfa_ms": 5908.09,
+        "total_turn_ms": 71132.13,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.7
+        },
+        "marks": {
+          "ttft": 5350.71,
+          "ttfa": 5908.09,
+          "total_turn": 71132.13
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

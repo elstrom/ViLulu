@@ -77,6 +77,60 @@
   let packets = 0;
   let activeEmotion = "";
   let emotionTimer = 0;    // seconds remaining for active expression
+
+  // ---- preset loader (data dari /api/presets) ----
+  const PRESET_MAP = {
+    head_x: ["ParamAngleX"], head_y: ["ParamAngleY"], head_z: ["ParamAngleZ"],
+    body_x: ["ParamBodyAngleX"], body_y: ["ParamBodyAngleY"], body_z: ["ParamBodyAngleZ"],
+    gaze_x: ["ParamEyeBallX"], gaze_y: ["ParamEyeBallY"],
+    smile: ["ParamEyeLSmile", "ParamEyeRSmile"],
+    eyesmile: ["ParamEyeLSmile", "ParamEyeRSmile"],
+    cheek: ["ParamCheek"],
+    brows: ["ParamBrowLY", "ParamBrowRY"],
+    mouth: ["ParamMouthOpenY"],
+    winr: ["winr"], winl: ["winl"]
+  };
+  let presetData = null;
+  fetch("/api/presets").then((r) => r.json()).then((j) => { presetData = j; }).catch(() => {});
+  let presetActive = false, presetName = "", presetSeg = 0, presetT = 0, presetFrom = {}, presetLoop = false;
+
+  function startPreset(name, hold) {
+    const segs = presetData && presetData.presets && presetData.presets[name];
+    if (!segs || segs.length === 0) return false;
+    presetActive = true; presetName = name; presetSeg = 0; presetT = 0;
+    presetLoop = !!hold || !!(presetData.loop && presetData.loop[name]);
+    presetFrom = Object.assign({}, target);
+    return true;
+  }
+
+  function stopPreset() { presetActive = false; presetName = ""; target.winr = 0; target.winl = 0; }
+
+  function updatePreset(dt) {
+    const segs = presetData.presets[presetName];
+    if (!segs || segs.length === 0) { stopPreset(); return; }
+    const seg = segs[presetSeg];
+    const dur = Math.max(0.01, seg[0]);
+    const to = seg[1];
+    presetT += dt;
+    const u = Math.min(1, presetT / dur);
+    const s = u * u * (3 - 2 * u);
+    for (const k of Object.keys(to)) {
+      const names = PRESET_MAP[k];
+      if (!names) continue;
+      for (const n of names) {
+        const from = presetFrom[n] || 0;
+        target[n] = from + (to[k] - from) * s;
+      }
+    }
+    if (u >= 1) {
+      presetFrom = Object.assign({}, target);
+      presetT = 0;
+      presetSeg++;
+      if (presetSeg >= segs.length) {
+        if (presetLoop) presetSeg = 0; else stopPreset();
+      }
+    }
+  }
   let connected = false;
   let core = null;
   let loadedModel = null;
@@ -117,11 +171,15 @@
       } else if (msg.type === "expression" || msg.type === "emote") {
         const emo = String(payload.emotion || payload.emote || "happy").toLowerCase().trim();
         if (emo === "neutral" || emo === "reset") {
+          stopPreset();
+          activeEmotion = "";
+          emotionTimer = 0;
+        } else if (startPreset(emo, payload.hold === true)) {
           activeEmotion = "";
           emotionTimer = 0;
         } else {
           activeEmotion = emo;
-          emotionTimer = 3.5;
+          emotionTimer = payload.hold ? Infinity : 3.5;
         }
       }
     };
@@ -238,7 +296,8 @@
     const dt = Math.min(0.1, (now - lastFrameAt) / 1000);
     lastFrameAt = now;
 
-    if (now - lastPacketAt > 1500) idleTargets(now);
+    if (presetActive) updatePreset(dt);
+    if (now - lastPacketAt > 1500 && !presetActive) idleTargets(now);
     let eyeWideBoost = 0;
     if (emotionTimer > 0) {
       const w = Math.min(1.0, emotionTimer / 0.8);
@@ -307,8 +366,8 @@
     const baseEye = blinkValue(now);
     const eye = baseEye > 0.5 ? Math.min(1.2, baseEye + eyeWideBoost) : baseEye;
     try {
-      core.setParameterValueById("ParamEyeLOpen", eye);
-      core.setParameterValueById("ParamEyeROpen", eye);
+      core.setParameterValueById("ParamEyeLOpen", eye * (1 - Math.max(0, Math.min(1, target.winl || 0))));
+            core.setParameterValueById("ParamEyeROpen", eye * (1 - Math.max(0, Math.min(1, target.winr || 0))));
     } catch (_e) { /* ignore */ }
 
     meterFill.style.width = (current.ParamMouthOpenY * 100).toFixed(0) + "%";

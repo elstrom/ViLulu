@@ -340,11 +340,16 @@
   })();
 
 
-  async function relayPrompt({ prompt, timeout = 90000 } = {}) {
+  async function relayPrompt({ prompt, timeout = 90000, files = [] } = {}) {
     const text = String(prompt ?? '').trim();
     if (!text) return { ok: false, error: 'prompt is empty' };
     const before = adapter.getAssistantMessages().length;
-    const sent = await adapter.sendToolResult(text, { autoSend: true });
+    const list = Array.isArray(files) ? files.filter((f) => f && f.b64) : [];
+    if (list.length) {
+      const attached = await adapter.attachFiles(list);
+      if (!attached) return { ok: false, error: 'could not attach the image' };
+    }
+    const sent = await adapter.sendToolResult(text, { autoSend: true, settleMs: list.length ? 1500 : 0 });
     if (!sent?.ok) return { ok: false, error: sent?.error ?? 'could not send the prompt' };
     const deadline = Date.now() + Math.min(240_000, Math.max(5_000, Number(timeout) || 90_000));
     let last = '';

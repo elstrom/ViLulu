@@ -5,3 +5,4 @@ assets/rekaman_lulu/output/work
 assets/rekaman_lulu/output
 backups
 assets/live2d/video
+*.bak*

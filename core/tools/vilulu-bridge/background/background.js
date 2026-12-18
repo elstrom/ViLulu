@@ -102,11 +102,11 @@ async function relayFindTab(job) {
   return chrome.tabs.create({ url: RELAY_OPEN_URL, active: false });
 }
 
-async function relaySendToTab(tabId, prompt, timeout) {
+async function relaySendToTab(tabId, prompt, timeout, files) {
   const deadline = Date.now() + 25_000;
   while (Date.now() < deadline) {
     try {
-      const res = await chrome.tabs.sendMessage(tabId, { type: 'RELAY_PROMPT', prompt, timeout });
+      const res = await chrome.tabs.sendMessage(tabId, { type: 'RELAY_PROMPT', prompt, timeout, files });
       if (res) return res;
     } catch {  }
     await new Promise((resolve) => setTimeout(resolve, 700));
@@ -119,7 +119,7 @@ async function relayRunJob(job) {
   try {
     const tab = await relayFindTab(job);
     if (!tab?.id) throw new Error('no Gemini tab');
-    const res = await relaySendToTab(tab.id, job.prompt, job.timeout);
+    const res = await relaySendToTab(tab.id, job.prompt, job.timeout, job.files);
     payload = { id: job.id, ok: Boolean(res?.ok), text: res?.text ?? '', error: res?.error ?? null };
   } catch (err) {
     payload = { id: job.id, ok: false, error: err?.message ?? String(err) };

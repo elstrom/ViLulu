@@ -32,7 +32,8 @@
     { btn: document.getElementById("workbench-tab-faq"), pane: document.getElementById("workbench-faq") },
     { btn: document.getElementById("workbench-tab-persona"), pane: document.getElementById("workbench-persona") },
     { btn: document.getElementById("workbench-tab-tts"), pane: document.getElementById("workbench-tts") },
-    { btn: document.getElementById('workbench-tab-admin'), pane: document.getElementById('workbench-admin') },
+    { btn: document.getElementById("workbench-tab-record"), pane: document.getElementById("workbench-record") },
+
   ];
 
   const ttsSpeedInput = document.getElementById("tts-speed-input");
@@ -164,6 +165,191 @@
     };
   });
 
+
+
+
+
+
+  // Rekam Konten: dropdown memilih sesi plan (lama atau baru). Sesi yang dipilih jadi sesi aktif.
+  const recordSessionSelect = document.getElementById("record-session-select");
+  const recordSessionName = document.getElementById("record-session-name");
+  const recordPlanList = document.getElementById("record-plan-list");
+  const recordPanelStatus = document.getElementById("record-panel-status");
+
+  function setRecordStatus(text) {
+    if (recordPanelStatus) recordPanelStatus.textContent = text;
+  }
+
+  function selectedRecordSession() {
+    const value = recordSessionSelect ? Number(recordSessionSelect.value) : NaN;
+    return Number.isInteger(value) && value > 0 ? value : null;
+  }
+
+  let lastPlanKey = "";
+
+  async function loadRecordPlan() {
+    if (!recordPlanList) return;
+    recordPlanList.replaceChildren();
+    try {
+      const res = await fetch("/api/content/plan", { cache: "no-store" });
+      const data = await res.json();
+      const items = data.items || [];
+      const planKey = data.id + ":" + items.length;
+      if (planKey !== lastPlanKey) {
+        lastPlanKey = planKey;
+        console.log("[PLAN-WEB] plan aktif", data.id, "HTTP", res.status, "item", items.length);
+      }
+      if (data.id === null || data.id === undefined) {
+        setRecordStatus("Belum ada plan.");
+        return;
+      }
+      if (items.length === 0) {
+        setRecordStatus("Plan #" + data.id + " masih kosong.");
+        return;
+      }
+      setRecordStatus("Plan #" + data.id + ": " + items.length + " item plan.");
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "record-plan-row";
+        const head = document.createElement("strong");
+        head.textContent = (item.urutan ?? "") + ". " + (item.judul ?? "(tanpa judul)");
+        card.appendChild(head);
+        const meta = document.createElement("div");
+        meta.className = "micro-note";
+        meta.textContent = "id " + item.id + " · status " + (item.status ?? "-") + " · v" + (item.version ?? "-");
+        card.appendChild(meta);
+        if (item.catatan) {
+          const note = document.createElement("div");
+          note.textContent = item.catatan;
+          card.appendChild(note);
+        }
+        Object.keys(item).forEach((k) => {
+          if (["id", "urutan", "judul", "catatan", "status", "version"].includes(k)) return;
+          if (item[k] === null || item[k] === "") return;
+          const extra = document.createElement("div");
+          extra.className = "micro-note";
+          extra.textContent = k + ": " + item[k];
+          card.appendChild(extra);
+        });
+        recordPlanList.appendChild(card);
+      });
+    } catch (err) {
+      console.error("[PLAN-WEB] gagal memuat plan", err);
+      setRecordStatus("Gagal memuat plan. Periksa server.");
+    }
+  }
+
+  async function loadRecordSessions() {
+    if (!recordSessionSelect) return;
+    try {
+      const res = await fetch("/api/content/sessions", { cache: "no-store" });
+      const data = await res.json();
+      recordSessionSelect.replaceChildren();
+      (data.sessions || []).forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = String(s.id);
+        opt.textContent = (s.name ? s.name + " - " : "") + "#" + s.id + " (" + s.status + ") " + (s.started_at || "");
+        recordSessionSelect.appendChild(opt);
+      });
+      const cur = await (await fetch("/api/content/plan", { cache: "no-store" })).json();
+      if (cur.id) recordSessionSelect.value = String(cur.id);
+      loadRecordPlan();
+    } catch (err) {
+      setRecordStatus("Gagal memuat daftar plan. Periksa server.");
+    }
+  }
+
+  async function activateRecordSession(id) {
+    await fetch("/api/content/session/" + id + "/activate", { method: "POST" });
+    loadRecordPlan();
+    if (window.loadAdminHistory) window.loadAdminHistory();
+  }
+
+  document.getElementById("workbench-tab-record")?.addEventListener("click", loadRecordSessions);
+  window.loadRecordPlan = loadRecordPlan;
+  document.getElementById("btn-record-refresh")?.addEventListener("click", loadRecordSessions);
+  recordSessionSelect?.addEventListener("change", () => {
+    const id = selectedRecordSession();
+    if (id !== null) activateRecordSession(id);
+  });
+
+  document.getElementById("btn-session-new")?.addEventListener("click", async () => {
+    const res = await fetch("/api/content/sessions?name=" + encodeURIComponent("Plan baru"), { method: "POST" });
+    const d = await res.json();
+    if (!d.ok) return setRecordStatus("Gagal membuat plan baru.");
+    await loadRecordSessions();
+    if (window.loadAdminHistory) window.loadAdminHistory();
+  });
+
+  let isRenamingSession = false;
+  let originalSessionName = "";
+  let renameSaving = false;
+
+  function exitRenameMode() {
+    isRenamingSession = false;
+    recordSessionName?.classList.add("is-hidden");
+    recordSessionSelect?.classList.remove("is-hidden");
+  }
+
+  function enterRenameMode() {
+    const id = selectedRecordSession();
+    if (id === null) return setRecordStatus("Pilih plan terlebih dahulu.");
+    const opt = recordSessionSelect?.options[recordSessionSelect.selectedIndex];
+    const currentLabel = opt ? opt.textContent : "";
+    originalSessionName = currentLabel.includes(" - #") ? currentLabel.split(" - #")[0] : "";
+    isRenamingSession = true;
+    if (recordSessionName) {
+      recordSessionName.value = originalSessionName;
+      recordSessionName.classList.remove("is-hidden");
+    }
+    recordSessionSelect?.classList.add("is-hidden");
+    recordSessionName?.focus();
+    recordSessionName?.select();
+  }
+
+  async function submitSessionRename() {
+    if (!isRenamingSession || renameSaving) return;
+    const id = selectedRecordSession();
+    const name = ((recordSessionName || {}).value || "").trim();
+    if (id === null || !name || name === originalSessionName) {
+      exitRenameMode();
+      return;
+    }
+    renameSaving = true;
+    try {
+      await fetch("/api/content/session/" + id + "/rename?name=" + encodeURIComponent(name), { method: "POST" });
+      setRecordStatus("Nama plan disimpan.");
+      await loadRecordSessions();
+    } finally {
+      renameSaving = false;
+      exitRenameMode();
+    }
+  }
+
+  recordSessionSelect?.addEventListener("dblclick", enterRenameMode);
+
+  recordSessionName?.addEventListener("blur", () => {
+    submitSessionRename();
+  });
+
+  recordSessionName?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      submitSessionRename();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      exitRenameMode();
+    }
+  });
+
+  document.getElementById("btn-plan-clear")?.addEventListener("click", async () => {
+    if (!confirm("Hapus semua item plan ini?")) return;
+    const res = await fetch("/api/content/plan/clear", { method: "POST" });
+    const d = await res.json();
+    setRecordStatus(d.ok ? "Plan dihapus (" + d.deleted + " item)." : "Gagal menghapus plan.");
+    loadRecordPlan();
+  });
+
   function updateStatusBadge() {
     if (!broadcastStatePill || !liveIndicatorDot) return;
     broadcastStatePill.classList.remove("is-live", "is-paused", "is-muted");
@@ -225,7 +411,7 @@
         titleBtn.onclick = () => {
           if (expandedSeries.has(series)) expandedSeries.delete(series);
           else expandedSeries.add(series);
-
+          loadCatalog();
         };
 
         const delSeriesBtn = document.createElement("button");
@@ -419,18 +605,13 @@
     chatList.innerHTML = "";
     replyList.innerHTML = "";
 
-    if (chats.length === 0 && interactions.length === 0) {
+    if (chats.length === 0) {
       const emptyChat = document.createElement("div");
       emptyChat.className = "empty-placeholder";
       emptyChat.textContent = "Belum ada chat penonton yang masuk.";
       chatList.appendChild(emptyChat);
     } else {
-      const chatSource = chats.length > 0 ? chats : interactions.map((it) => ({
-        timestamp: it.timestamp,
-        username: (it.usernames || []).join(", ") || "Penonton",
-        text: it.user_text || "",
-      }));
-      chatSource.forEach((c) => {
+      chats.forEach((c) => {
         const chatDiv = document.createElement("div");
         chatDiv.className = "feed-row";
         const chatHead = document.createElement("div");
@@ -784,8 +965,9 @@
       if (!instruction) return;
       btnSendWhisper.disabled = true;
       try {
-        const res = await apiPost("/api/control/whisper", { instruction });
+        const res = await apiPost("/api/control/whisper", { instruction, session_id: 0 });
         whisperInput.value = "";
+        if (window.loadAdminHistory) window.loadAdminHistory();
         if (composerFeedback) {
           const count = (res.pending_whispers || []).length;
           composerFeedback.textContent = `Arahan dibisikkan ke Lulu (${count} antrean arahan).`;
@@ -809,7 +991,7 @@
       if (!text) return;
       btnSendAdminInstruction.disabled = true;
       try {
-        const res = await apiPost('/api/control/whisper', { instruction: '[INSTRUKSI ADMIN] ' + text });
+        const res = await apiPost('/api/control/whisper', { instruction: '[INSTRUKSI ADMIN] ' + text, session_id: 0 });
         adminInstructionInput.value = '';
         if (composerFeedback) {
           adminStatusEl.textContent = 'Instruksi admin terkirim ke Lulu (' + (res.pending_whispers || []).length + ' antrean).';
@@ -826,6 +1008,42 @@
   const sysStatusNote = document.getElementById("sys-status-note");
   const btnSysStart = document.getElementById("btn-sys-start");
   const btnSysCheck = document.getElementById("btn-sys-check");
+  const btnWebLog = document.getElementById("btn-web-log");
+  const webLogBuffer = [];
+  const WEB_LOG_MAX = 2000;
+  ["log", "info", "warn", "error"].forEach(function (level) {
+    const orig = console[level].bind(console);
+    console[level] = function () {
+      try {
+        const text = Array.prototype.map.call(arguments, function (a) {
+          if (typeof a === "string") return a;
+          try { return JSON.stringify(a); } catch (e) { return String(a); }
+        }).join(" ");
+        webLogBuffer.push(new Date().toISOString() + " [" + level.toUpperCase() + "] " + text);
+        if (webLogBuffer.length > WEB_LOG_MAX) webLogBuffer.shift();
+      } catch (e) {}
+      orig.apply(console, arguments);
+    };
+  });
+  async function sendWebLog() {
+    if (!btnWebLog) return;
+    btnWebLog.disabled = true;
+    try {
+      const res = await fetch("/api/web-log", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lines: webLogBuffer.slice() }) });
+      const data = await res.json();
+      console.log("[WEB-LOG] web.log ditulis ulang:", data.file, "baris:", data.lines);
+      const txt = await (await fetch("/api/web-log", { cache: "no-store" })).text();
+      console.log("=== ISI web.log ===\n" + txt);
+      btnWebLog.textContent = "LOG OK";
+    } catch (err) {
+      console.error("[WEB-LOG] gagal kirim log", err);
+      btnWebLog.textContent = "LOG gagal";
+    } finally {
+      btnWebLog.disabled = false;
+      setTimeout(function () { btnWebLog.textContent = "LOG"; }, 3000);
+    }
+  }
+  if (btnWebLog) btnWebLog.addEventListener("click", sendWebLog);
 
   function renderSystemComponents(components) {
     if (!sysComponentsList || !Array.isArray(components)) return;
@@ -967,6 +1185,21 @@
     if (_pcmPending.length) _flushPcmPending(ctx);
     _schedulePcm(ctx, b64, sampleRate);
   }
+  let _planRev = null;
+  let _planActive = null;
+  function onPlanSignal(msg) {
+    if (msg.plan_rev === undefined) return;
+    if (_planRev === null) {
+      _planRev = msg.plan_rev;
+      _planActive = msg.plan_active;
+      return;
+    }
+    if (msg.plan_rev !== _planRev || msg.plan_active !== _planActive) {
+      _planRev = msg.plan_rev;
+      _planActive = msg.plan_active;
+      if (window.loadRecordPlan) window.loadRecordPlan();
+    }
+  }
   function connectWS() {
     const proto = location.protocol === "https:" ? "wss:" : "ws:";
     const ws = new WebSocket(`${proto}//${location.host}/ws/dashboard`);
@@ -981,6 +1214,7 @@
         const msg = JSON.parse(evt.data);
         if (msg.type === "dashboard_state") {
           renderDashboard(msg);
+          onPlanSignal(msg);
         } else if (msg.type === "audio_pcm") {
           if (DASHBOARD_LOCAL_AUDIO) playPcmBase64(msg.pcm_b64, msg.sample_rate);
         }

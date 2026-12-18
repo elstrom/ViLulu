@@ -1,0 +1,41 @@
+{
+  "session_id": "session_20261218_125743",
+  "updated_at": "2026-12-18T13:11:20.301229+07:00",
+  "total_turns": 1,
+  "turns": [
+    {
+      "timestamp": "2026-12-18T13:11:20.301213+07:00",
+      "task_id": "task-000498",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "nanti kamu lulu lihat yang ada, trus jualin yang kamu lihat, kamu boleh cari info dulu di internet mengenai kuji  Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja untuk seri d dan last one kakashi trus nanti jelasin seperti ukuran poin sale, atau mengenai aapa seri ini atau apapun, buat dengan gemas pembawaan ceria",
+      "lulu_reply": "Siap banget! Aku udah nggak sabar buat ngeliat dan langsung ngejualin koleksi dari seri Ichiban Kuji Naruto Shippuden Bonds of the Ninja... apalagi kalau yang muncul nanti hadiah D sama edisi Last One Kakashi Hatake yang super keren itu! Nanti begitu barangnya kelihatan di depan kamera, aku bakal langsung bahas dengan pembawaan yang ceria dan gemas, mulai dari ukuran figure-nya, detail poin jualan yang bikin nagih, sampai cerita seru di balik seri ini biar makin kelihatan istimewanya! Kebetulan di katalog kita juga ada Naruto Uzumaki Figure di etalase sebelas, Gaara Figure di etalase tiga belas, Art Tumbler di etalase lima belas, Clear Poster di etalase tujuh belas, dan Kakashi Hatake Figure di etalase delapan belas yang semuanya cuma tinggal satu stok aja... jadi pas banget buat langsung kita angkat dan jualin! Ditunggu ya barangnya ditunjukin, aku udah siap banget nih buat ngejelasin semuanya dengan penuh semangat!",
+      "product_ids": [
+        "PRD-018",
+        "PRD-013",
+        "PRD-015",
+        "PRD-011",
+        "PRD-017"
+      ],
+      "latency": {
+        "turn_id": "task-000498",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 4542.58,
+        "ttfa_ms": 7189.4,
+        "total_turn_ms": 63987.77,
+        "durations_ms": {
+          "hybrid_rag_ms": 9.21
+        },
+        "marks": {
+          "ttft": 4542.58,
+          "ttfa": 7189.4,
+          "total_turn": 63987.77
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

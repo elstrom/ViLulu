@@ -114,6 +114,36 @@ def load_faqs_from_sqlite(db_path: Path | None = None) -> list[FAQItemSchema]:
     return items
 
 
+def save_products_to_sqlite(products: list[dict[str, Any]], db_path: Path | None = None) -> int:
+    """Replace the products table in vilulu.db with the given product dicts."""
+    target = db_path or config.CATALOG_DB_PATH
+    target.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(target))
+    try:
+        cols = [r[1] for r in conn.execute("PRAGMA table_info(products)").fetchall()]
+        conn.execute("DELETE FROM products")
+        saved = 0
+        for item in products:
+            data = {c: item[c] for c in cols if c in item}
+            for key in ("variants", "specs"):
+                if key in data and not isinstance(data[key], str):
+                    data[key] = json.dumps(data[key], ensure_ascii=False)
+            if not data.get("id"):
+                continue
+            keys = list(data.keys())
+            sql = "INSERT INTO products (" + ",".join(keys) + ") VALUES (" + ",".join("?" for _ in keys) + ")"
+            conn.execute(sql, [data[k] for k in keys])
+            saved += 1
+        try:
+            conn.execute("INSERT INTO products_fts(products_fts) VALUES('rebuild')")
+        except sqlite3.Error:
+            pass
+        conn.commit()
+        return saved
+    finally:
+        conn.close()
+
+
 def load_catalog_products(path: Path) -> list[ProductSchema]:
     """Read and validate product catalog from JSON or fallback to SQLite vilulu.db."""
     if path.exists():

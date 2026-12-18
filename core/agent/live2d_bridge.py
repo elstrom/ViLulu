@@ -34,7 +34,13 @@ async def register(websocket: Any) -> None:
     _log.info("Live2D Web Client connected. Total clients: %d", len(CONNECTED_CLIENTS))
     try:
         async for _message in websocket:
-            pass  # viewer is receive-only; drain to keep the socket healthy
+            try:
+                data = json.loads(_message)
+            except Exception:
+                continue
+            if isinstance(data, dict) and data.get("type") in ("expression", "emote"):
+                _log.info("[EXPR-RELAY] %s %s", data.get("type"), data.get("payload"))
+                await broadcast_event(data["type"], data.get("payload") or {})
     except Exception as exc:
         _log.debug("Live2D client socket closed: %s", exc)
     finally:

@@ -503,7 +503,7 @@ async def _control_handler(reader, writer, sup: Supervisor, config_path: Path | 
                 log.info("relay: job %s picked up by the extension", job.get("id"))
             await _http_reply(writer, 200, {"ok": True, "job": job}, origin)
         elif path == "/relay/chat" and method == "POST":
-            body = await _read_json_body(reader, headers)
+            body = await _read_json_body(reader, headers, limit=8 * 1024 * 1024)
             prompt = str((body or {}).get("prompt") or "").strip()
             if not prompt:
                 await _http_reply(writer, 400, {"ok": False, "error": "prompt is empty"}, origin)
@@ -515,6 +515,9 @@ async def _control_handler(reader, writer, sup: Supervisor, config_path: Path | 
                 sup.relay.pending[job_id] = fut
                 sup.relay.jobs += 1
                 job = {"id": job_id, "prompt": prompt[:20000], "timeout": float((body or {}).get("timeout") or 90.0)}
+                files = (body or {}).get("files")
+                if isinstance(files, list) and files:
+                    job["files"] = [f for f in files[:4] if isinstance(f, dict) and f.get("b64")]
                 for key in ("tab_id", "tab_url"):
                     if (body or {}).get(key):
                         job[key] = (body or {})[key]

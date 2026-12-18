@@ -1,0 +1,167 @@
+{
+  "session_id": "session_20261218_134535",
+  "updated_at": "2026-12-18T13:50:12.631465+07:00",
+  "total_turns": 5,
+  "turns": [
+    {
+      "timestamp": "2026-12-18T13:45:50.948461+07:00",
+      "task_id": "task-000504",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai dan dinamis tentang produk-produk berikut, pilih sudut bahasan yang bebas dan berbeda dari sebelumnya: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gemini Saga Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Pegasus Seiya Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Phoenix Ikki Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Big Metallic Art Sheet (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Acrylic Stand (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Visual Board (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Metallic Shikishi Art Board (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Gemini Saga Figure – Last One ver. (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya)",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-007",
+        "PRD-005",
+        "PRD-003",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000504",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 27.03,
+        "durations_ms": {
+          "hybrid_rag_ms": 11.0
+        },
+        "marks": {
+          "total_turn": 27.03
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T13:47:29.435633+07:00",
+      "task_id": "task-000506",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "nanti jualin yang ada ditunjukan, hanya dua itu saja jangan ngomongin etalase atau tempat, hanya bicarakan pin sale saja",
+      "lulu_reply": "Oke semuanya, fokus ke dua bintang utama yang lagi nongkrong keren di depan kita sekarang, yaitu Itachi Uchiha hadiah D dan Kakashi Hatake versi Last One dari seri Ichiban Kuji Naruto Shippuden Bonds of the Ninja! Dua figur ini beneran juara banget buat dikoleksi, soalnya Itachi hadir dengan aura misterius dan jubah Akatsuki-nya yang ikonik, sementara Kakashi versi Last One punya pose dan detail super cakep yang cuma bisa didapat dari undian terakhir. Nah, khusus buat kalian yang mau langsung bawa pulang salah satu atau bahkan dua-duanya sekaligus, langsung aja pantengin dan sikat lewat pin sale kita ya! Mumpung dua koleksi mantap ini lagi di-pin sale dan peminatnya banyak banget, buruan diamankan sekarang sebelum keburu kehabisan dan direbut sama kolektor lain!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000506",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 12633.21,
+        "ttfa_ms": 14461.31,
+        "total_turn_ms": 61213.64,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.67
+        },
+        "marks": {
+          "ttft": 12633.21,
+          "ttfa": 14461.31,
+          "total_turn": 61213.64
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T13:47:45.453322+07:00",
+      "task_id": "task-000507",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000507",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 10.87,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.85
+        },
+        "marks": {
+          "total_turn": 10.87
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T13:49:07.790807+07:00",
+      "task_id": "task-000508",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "Nah, masih nyambung sama dua jagoan keren yang lagi kita fokusin sekarang, yaitu Itachi Uchiha hadiah D dan Kakashi Hatake versi Last One! Jujur deh, dua karakter dari seri Ichiban Kuji Naruto Shippuden Bonds of the Ninja ini tuh paket komplit banget buat kalian yang ngincer figur dengan aura kuat dan detail yang bikin betah dipandang. Itachi tampil super karismatik dengan jubah Akatsuki-nya yang khas, sedangkan Kakashi versi Last One bener-bener spesial karena cuma hadir di undian terakhir, jadi nilainya buat koleksi pasti tinggi banget. Jadi buat kalian yang sudah ngincer dari tadi, mending langsung aja amankan lewat pin sale kita sekarang sebelum keburu disabet sama penonton lain!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000508",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4865.13,
+        "ttfa_ms": 5602.27,
+        "total_turn_ms": 47114.35,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.32
+        },
+        "marks": {
+          "ttft": 4865.13,
+          "ttfa": 5602.27,
+          "total_turn": 47114.35
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T13:50:12.631442+07:00",
+      "task_id": "task-000509",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "Balik lagi kita ngobrolin dua bintang utama yang masih setia nemenin kita sekarang, yaitu Itachi Uchiha hadiah D dan Kakashi Hatake versi Last One dari seri Ichiban Kuji Naruto Shippuden Bonds of the Ninja! Serius deh, kalau kalian punya dua-duanya di rumah, kontras auranya tuh dapet banget... Itachi dengan kesan tenang tapi misterius di balik jubah Akatsuki-nya, dan Kakashi versi Last One yang punya nilai koleksi ekstra karena statusnya yang super langka. Nggak perlu bingung atau mikir kelamaan, karena khusus buat kalian yang mau langsung bawa pulang keduanya, tinggal cek dan sikat aja lewat pin sale kita sekarang ya. Jangan sampai nyesel cuma gara-gara kelamaan mikir terus tahu-tahu udah diamankan sama kolektor lain di pin sale!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000509",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5761.15,
+        "ttfa_ms": 6446.87,
+        "total_turn_ms": 49748.9,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.25
+        },
+        "marks": {
+          "ttft": 5761.15,
+          "ttfa": 6446.87,
+          "total_turn": 49748.9
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

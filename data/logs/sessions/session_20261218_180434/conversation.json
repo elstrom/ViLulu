@@ -1,0 +1,115 @@
+{
+  "session_id": "session_20261218_180434",
+  "updated_at": "2026-12-18T18:14:48.327562+07:00",
+  "total_turns": 4,
+  "turns": [
+    {
+      "timestamp": "2026-12-18T18:06:46.414474+07:00",
+      "task_id": "task-000524",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "kamu bisa baca plan yang aktif saat ini?",
+      "lulu_reply": "",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000524",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 5757.92,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.66
+        },
+        "marks": {
+          "total_turn": 5757.92
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:08:37.941119+07:00",
+      "task_id": "task-000525",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "itu salah, coba bikin ulang reset yang ada sekarang",
+      "lulu_reply": "Siap, aku sudah reset total dan hapus semua item plan lama di sesi ini biar bersih dari awal! Sekarang yang tersisa cuma tiga urutan yang rapi tanpa dobel dan tanpa nyebut etalase: Naruto Uzumaki dulu, lanjut Itachi Uchiha, terus ditutup Kakashi Hatake Last One, lengkap sama ukuran dan draf skrip obrolannya masing-masing. Coba kamu cek lagi, apakah alur dan skripnya sudah sesuai atau masih ada yang perlu aku revisi?",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000525",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 5310.99,
+        "ttfa_ms": 6335.26,
+        "total_turn_ms": 32666.25,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.91
+        },
+        "marks": {
+          "ttft": 5310.99,
+          "ttfa": 6335.26,
+          "total_turn": 32666.25
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:58.721730+07:00",
+      "task_id": "task-000526",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "oke mulai",
+      "lulu_reply": "",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000526",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 18.83,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.45
+        },
+        "marks": {
+          "total_turn": 18.83
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:14:48.327543+07:00",
+      "task_id": "task-000527",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "tes",
+      "lulu_reply": "Tes masuk! Kita mulai dari Naruto Uzumaki dari seri Bonds of the Ninja. Tingginya sekitar 24 senti, lini MASTERLISE dari Bandai. Figur ini nunjukin Naruto di momen perjuangan beratnya saat arc Perang Dunia Shinobi Keempat, kelihatan dari ekspresi penuh tekad dan detail pakaiannya. Buat yang nyari figur ikonik dengan aura perjuangan yang kuat, ini pas banget buat dipajang!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000527",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 4487.2,
+        "ttfa_ms": 4707.89,
+        "total_turn_ms": 27951.98,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.96
+        },
+        "marks": {
+          "ttft": 4487.2,
+          "ttfa": 4707.89,
+          "total_turn": 27951.98
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

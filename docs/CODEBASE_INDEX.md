@@ -61,15 +61,19 @@ C:/AI/ViLulu/
   * **Tags**: `#windows #launcher #bat #startup`
   * **Kata Kunci**: `pythonw.exe`, `dashboard.py`, `start_all`
 
-* **`install.bat`**
+* **`core/tools/install.bat`**
   * **Isi**: Skrip instalasi satu-klik di Windows untuk menyiapkan environment Python, VB-Audio Virtual Cable, dan ekstensi/service Web MCP Bridge.
   * **Tags**: `#installer #setup #windows #vbcable #bridge`
   * **Kata Kunci**: `Setup ViLulu`, `VBCABLE`, `install.cmd`
 
-* **`cek_status.bat` & `cek_status.ps1`**
+* **`core/tools/cek_status.ps1`**
   * **Isi**: Utilitas diagnostik cepat untuk mengecek status proses Python, VTube Studio, OBS, tunnel Cloudflare, serta port aktif ViLulu.
   * **Tags**: `#diagnostic #healthcheck #status #powershell`
   * **Kata Kunci**: `cek_status`, `port_open`, `process check`
+
+* **`core/tools/restart_vilulu_satu.ps1`**
+  * **Isi**: Skrip restart aman untuk ViLulu Server dengan verifikasi pelepasan port sebelum memulai ulang.
+  * **Tags**: `#restart #maintenance #server #powershell`
 
 * **`requirements.txt`**
   * **Isi**: Daftar paket Python yang dibutuhkan oleh backend ViLulu (FastAPI, websockets, duckduckgo-search, beautifulsoup4, dll.).

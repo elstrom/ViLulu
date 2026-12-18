@@ -29,6 +29,11 @@ from core.tools.kuji_importer import build_kuji_catalog_entries, fetch_kuji_priz
 _log = get_logger("web.server")
 
 
+def _web_log_path():
+    from pathlib import Path
+    return Path(config.MAIN_LOG_FILE_PATH).parent / "web.log"
+
+
 class MuteRequest(BaseModel):
     muted: bool
 
@@ -38,6 +43,7 @@ class PauseRequest(BaseModel):
 
 
 class WhisperRequest(BaseModel):
+    session_id: int = 0
     instruction: str
 
 
@@ -61,6 +67,7 @@ class StockUpdateRequest(BaseModel):
 
 
 class AdminChatRequest(BaseModel):
+    session_id: int = 0
     message: str
 
 
@@ -142,6 +149,10 @@ def create_web_app(
     async def get_live2d_page() -> FileResponse:
         return FileResponse(config.WEB_DIR / "live2d_viewer.html")
 
+    @app.get("/api/presets")
+    async def get_presets() -> FileResponse:
+        return FileResponse(config.PROJECT_ROOT / "data" / "avatar" / "presets.json", media_type="application/json")
+
     @app.get("/api/health")
     async def get_health() -> dict[str, Any]:
         return {
@@ -157,6 +168,21 @@ def create_web_app(
         components = await asyncio.to_thread(system_manager.check_components)
         return {"ok": True, "components": components}
 
+    @app.post("/api/web-log")
+    async def post_web_log(req: dict[str, Any]) -> dict[str, Any]:
+        lines = [str(x) for x in (req or {}).get("lines", [])][-2000:]
+        path = _web_log_path()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return {"ok": True, "file": path.as_posix(), "lines": len(lines)}
+
+    @app.get("/api/web-log")
+    async def get_web_log():
+        from fastapi.responses import PlainTextResponse
+        path = _web_log_path()
+        text = path.read_text(encoding="utf-8") if path.exists() else ""
+        return PlainTextResponse(text, headers={"Cache-Control": "no-store"})
+
     @app.post("/api/system/start")
     async def post_system_start() -> dict[str, Any]:
         await asyncio.to_thread(system_manager.install_if_needed, True)
@@ -165,10 +191,82 @@ def create_web_app(
         return {"ok": not problems, "components": components, "problems": problems}
 
     @app.post("/api/pipeline/start")
-    async def post_pipeline_start() -> dict[str, Any]:
+    async def post_pipeline_start(mode: str = "live_streaming") -> dict[str, Any]:
+        # F1-01: mode dipilih dari Slint atau web. Default live_streaming agar perilaku lama tidak berubah.
+        # Mode disimpan di admin.db (system_state) sebagai pengaturan terakhir.
+        from core.db.admin_db import set_system_state
+        if mode not in ("live_streaming", "content_recording"):
+            return {"ok": False, "error": "mode tidak dikenal", "running": orchestrator.state.is_running}
+        set_system_state("pipeline_mode", mode)
         if not orchestrator.state.is_running:
             await orchestrator.start()
-        return {"ok": True, "running": orchestrator.state.is_running}
+        return {"ok": True, "mode": mode, "running": orchestrator.state.is_running}
+
+
+
+
+
+
+
+
+    # F6-01 (dipulihkan): penanda timestamp rekaman dan beat.
+
+
+
+
+    # F7-01 (dipulihkan): baca-saja untuk tab Rekam di web.
+    @app.get("/api/content/sessions")
+    async def get_content_sessions(limit: int = 50) -> dict[str, Any]:
+        from core.content.views import list_sessions
+        return {"ok": True, "sessions": await asyncio.to_thread(list_sessions, limit)}
+
+    @app.get("/api/content/session/{session_id}/plan")
+    async def get_content_plan(session_id: int) -> dict[str, Any]:
+        from core.content.views import get_plan
+        return {"ok": True, "items": await asyncio.to_thread(get_plan, session_id)}
+
+    @app.get("/api/content/plan")
+    async def get_active_plan() -> dict[str, Any]:
+        from core.content.views import get_plan
+        sid = getattr(orchestrator, "content_session_id", None)
+        items = await asyncio.to_thread(get_plan, sid) if sid else []
+        return {"ok": True, "id": sid, "items": items}
+
+    @app.post("/api/content/session/{session_id}/activate")
+    async def post_content_session_activate(session_id: int) -> dict[str, Any]:
+        orchestrator.content_session_id = session_id
+        if getattr(orchestrator, "llm", None) is not None:
+            orchestrator.llm.content_session_id = session_id
+        _log.info("[CONTENT] sesi aktif diganti ke id=%s", session_id)
+        return {"ok": True, "id": session_id}
+
+    @app.post("/api/content/plan/clear")
+    async def post_active_plan_clear() -> dict[str, Any]:
+        import sqlite3 as _sq
+        sid = getattr(orchestrator, "content_session_id", None)
+        if not sid:
+            return {"ok": False, "deleted": 0}
+        def _clear() -> int:
+            with _sq.connect(str(config.ADMIN_DB_PATH)) as _c:
+                return _c.execute("DELETE FROM content_plan_items WHERE session_id = ?", (sid,)).rowcount
+        n = await asyncio.to_thread(_clear)
+        _log.info("[PLAN] plan sesi %s dihapus (%d item)", sid, n)
+        from core.content.plan_parser import bump_plan_rev
+        bump_plan_rev()
+        return {"ok": True, "deleted": n}
+
+
+    @app.post("/api/content/session/{session_id}/plan/clear")
+    async def post_content_plan_clear(session_id: int) -> dict[str, Any]:
+        import sqlite3 as _sq
+        def _clear() -> int:
+            with _sq.connect(str(config.ADMIN_DB_PATH)) as _c:
+                return _c.execute("DELETE FROM content_plan_items WHERE session_id = ?", (session_id,)).rowcount
+        n = await asyncio.to_thread(_clear)
+        _log.info("[PLAN] plan sesi %s dihapus (%d item)", session_id, n)
+        return {"ok": True, "deleted": n}
+
+
 
     @app.post("/api/system/stop")
     async def post_system_stop() -> dict[str, Any]:
@@ -435,8 +533,22 @@ def create_web_app(
 
     @app.post("/api/control/whisper")
     async def post_whisper(req: WhisperRequest) -> dict[str, Any]:
+        if req.session_id and getattr(orchestrator, "llm", None) is not None:
+            orchestrator.llm.content_session_id = req.session_id  # plan instruksi ini ditulis ke sesi yang dipilih admin
         try:
-            orchestrator.queue.enqueue_system_task(priority=0, text=req.instruction, source="admin_whisper", whisper=req.instruction)
+            import sqlite3 as _sq
+            with _sq.connect(str(config.ADMIN_DB_PATH)) as _c:
+                _c.execute('CREATE TABLE IF NOT EXISTS admin_chat_log (id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, source TEXT, message TEXT)')
+                from core.content.sessions import ensure_schema as _ens
+                _ens(_c)
+                _c.execute('INSERT INTO admin_chat_log (ts, source, message, session_id) VALUES (?, ?, ?, ?)', (time.time(), 'admin_whisper', req.instruction, req.session_id or getattr(orchestrator, "content_session_id", None) or 0))
+            _c.close()
+        except Exception as _exc:
+            _log.warning("gagal simpan bisikan admin: %s", _exc)
+        try:
+            from core.content.views import format_plan_block
+            _text = format_plan_block(req.session_id) + req.instruction
+            orchestrator.queue.enqueue_system_task(priority=0, text=_text, source="admin_whisper", whisper=_text)
             orchestrator.audio_router.flush_pending()
             _active = getattr(orchestrator, "_active_turn_task", None)
             if _active is not None and not _active.done():
@@ -461,24 +573,87 @@ def create_web_app(
             import sqlite3 as _sq
             with _sq.connect(str(config.ADMIN_DB_PATH)) as _c:
                 _c.execute('CREATE TABLE IF NOT EXISTS admin_chat_log (id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, source TEXT, message TEXT)')
-                _c.execute('INSERT INTO admin_chat_log (ts, source, message) VALUES (?, ?, ?)', (time.time(), 'admin_dashboard', req.message))
+                from core.content.sessions import ensure_schema as _ens
+                _ens(_c)
+                _c.execute('INSERT INTO admin_chat_log (ts, source, message, session_id) VALUES (?, ?, ?, ?)', (time.time(), 'admin_dashboard', req.message, req.session_id or getattr(orchestrator, "content_session_id", None) or 0))
             _c.close()
         except Exception as _exc:
             _log.warning('gagal simpan chat admin: %s', _exc)
         _log.info("admin chat masuk (%d karakter)", len(req.message))
         return {"ok": True, "queued": len(ADMIN_INBOX)}
     @app.get("/api/admin/history")
-    async def get_admin_history(limit: int = 100) -> dict[str, Any]:
+    async def get_admin_history(limit: int = 100, session_id: int = 0) -> dict[str, Any]:
+        session_id = session_id or getattr(orchestrator, "content_session_id", None) or 0
         import sqlite3 as _sq
         rows: list[dict[str, Any]] = []
         try:
             with _sq.connect(str(config.ADMIN_DB_PATH)) as _c:
                 _c.row_factory = _sq.Row
-                for r in _c.execute("SELECT id, ts, source, message FROM admin_chat_log ORDER BY id DESC LIMIT ?", (max(1, min(limit, 500)),)):
+                for r in _c.execute("SELECT id, ts, source, message FROM admin_chat_log WHERE session_id = ? ORDER BY id DESC LIMIT ?", (session_id, max(1, min(limit, 500)))):
                     rows.append(dict(r))
         except Exception as _exc:
             _log.warning("gagal baca riwayat admin: %s", _exc)
         return {"ok": True, "items": rows}
+
+    @app.post("/api/content/sessions")
+    async def post_content_session_create(name: str = "Sesi baru") -> dict[str, Any]:
+        from core.content.sessions import create_session
+        sid = await asyncio.to_thread(create_session, name)
+        if sid is not None:
+            orchestrator.content_session_id = sid
+            if getattr(orchestrator, "llm", None) is not None:
+                orchestrator.llm.content_session_id = sid
+        return {"ok": sid is not None, "id": sid}
+
+    @app.post("/api/content/session/{session_id}/rename")
+    async def post_content_session_rename(session_id: int, name: str) -> dict[str, Any]:
+        from core.content.sessions import rename_session
+        return {"ok": await asyncio.to_thread(rename_session, session_id, name)}
+
+    @app.get("/api/cameras")
+    async def get_cameras() -> dict[str, Any]:
+        import subprocess
+        ff = "C:/Users/danra/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.0.1-full_build/bin/ffmpeg.exe"
+        try:
+            proc = subprocess.run([ff, "-hide_banner", "-list_devices", "true", "-f", "dshow", "-i", "dummy"], capture_output=True, text=True, timeout=15)
+            out = (proc.stderr or "") + (proc.stdout or "")
+        except Exception as _exc:
+            _log.warning("gagal baca daftar kamera: %s", _exc)
+            return {"ok": False, "cameras": []}
+        cams: list[str] = []
+        for line in out.splitlines():
+            if "(video)" in line and line.count('"') >= 2:
+                name = line.split('"')[1]
+                if name and name not in cams:
+                    cams.append(name)
+        return {"ok": True, "cameras": cams}
+
+    @app.post("/api/camera/snapshot")
+    async def post_camera_snapshot() -> dict[str, Any]:
+        from datetime import datetime
+        from core.obs.snapshot import save_source_screenshot
+        out_dir = config.DATA_DIR / "snapshots"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        target = (out_dir / datetime.now().strftime("cam_%Y%m%d_%H%M%S.jpg")).resolve()
+        try:
+            await save_source_screenshot("Lulu_Cam_Meja", target.as_posix())
+        except Exception as _exc:
+            _log.warning("gagal ambil foto kamera: %s", _exc)
+            raise HTTPException(status_code=502, detail=f"gagal ambil foto: {_exc}")
+        return {"ok": True, "file": target.as_posix()}
+
+    @app.post("/api/vision/state")
+    async def post_vision_state(req: dict[str, Any]) -> dict[str, Any]:
+        app.state.vision_on = bool((req or {}).get("on"))
+        from core.db.admin_db import set_system_state
+        set_system_state("vision_on", "1" if app.state.vision_on else "0")
+        _log.info("vision %s", "ON" if app.state.vision_on else "OFF")
+        return {"ok": True, "vision_on": app.state.vision_on}
+
+    @app.get("/api/vision/state")
+    async def get_vision_state() -> dict[str, Any]:
+        from core.db.admin_db import get_system_state
+        return {"ok": True, "vision_on": get_system_state("vision_on", "0").strip() in ("1", "true", "on")}
 
     @app.get("/api/vts_frame.jpg")
     async def get_vts_frame():
@@ -540,8 +715,10 @@ def create_web_app(
                     async for msg in up:
                         await ws.send_text(msg if isinstance(msg, str) else msg.decode("utf-8"))
                 async def _browser_to_up():
-                    while True:
-                        await ws.receive_text()
+                                    while True:
+                                        txt = await ws.receive_text()
+                                        _log.info("[EXPR-PROXY] browser->bridge %s", txt[:300])
+                                        await up.send(txt)
                 tasks = [asyncio.ensure_future(_up_to_browser()), asyncio.ensure_future(_browser_to_up())]
                 await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
                 for t in tasks:

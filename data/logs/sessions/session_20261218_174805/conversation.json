@@ -1,0 +1,41 @@
+{
+  "session_id": "session_20261218_174805",
+  "updated_at": "2026-12-18T17:48:55.870745+07:00",
+  "total_turns": 1,
+  "turns": [
+    {
+      "timestamp": "2026-12-18T17:48:55.870722+07:00",
+      "task_id": "task-000518",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "jual hanya yang di tunjukan dikamera, mulai dari naruto ke itachi lalu ke kakashi. satu persatu jangan digabung",
+      "lulu_reply": "Siap, dimengerti! Jadi kita cuma fokus jualin yang ditunjukkan di kamera saja, dan urutannya satu per satu tanpa digabung: mulai dari Naruto Uzumaki dulu, lanjut ke Itachi Uchiha, terus ditutup dengan Kakashi Hatake. Aku sudah perbarui plan sesinya sesuai arahan baru dari kamu. Kalau sudah siap mulai atau ada info tambahan soal harga dan stoknya, langsung kabari aja ya!",
+      "product_ids": [
+        "PRD-018",
+        "PRD-014",
+        "PRD-011",
+        "PRD-012",
+        "PRD-015"
+      ],
+      "latency": {
+        "turn_id": "task-000518",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 4550.69,
+        "ttfa_ms": 5406.99,
+        "total_turn_ms": 29541.21,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.43
+        },
+        "marks": {
+          "ttft": 4550.69,
+          "ttfa": 5406.99,
+          "total_turn": 29541.21
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

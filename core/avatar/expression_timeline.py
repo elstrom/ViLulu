@@ -27,9 +27,9 @@ class ExpressionTimeline:
         self._task = None
         self._active = False
 
-    def push(self, due: float, name) -> None:
+    def push(self, due: float, name, end: float | None = None) -> None:
         '''name None berarti kembali ke netral.'''
-        self._queue.append((due, name))
+        self._queue.append((due, name, end))
         if self._task is None or self._task.done():
             self._task = asyncio.get_running_loop().create_task(self._run())
 
@@ -48,7 +48,7 @@ class ExpressionTimeline:
 
     async def _run(self) -> None:
         while self._queue:
-            due, name = self._queue[0]
+            due, name, end = self._queue[0]
             if time.monotonic() < due:
                 await asyncio.sleep(1.0 / FPS)
                 continue
@@ -61,13 +61,27 @@ class ExpressionTimeline:
                 _log.info('[EXP] override aktif: idle dibobot %.2f, tidak dibekukan penuh', IDLE_BLEND)
                 self._active = True
             _log.info('[EXP] tag %s mulai (terlambat %.0f ms, sisa antrean %d)', name, late_ms, len(self._queue))
-            done = await self._play_preset(name)
+            if end is not None:
+                done = await self._hold_until(name, end)
+            else:
+                done = await self._play_preset(name)
             if done:
                 _log.info('[EXP] tag %s selesai, pose ditahan sampai tag berikutnya', name)
             else:
                 _log.info('[EXP] tag %s dipotong oleh tag berikutnya', name)
 
-    async def _play_preset(self, name: str) -> bool:
+    async def _hold_until(self, name: str, end: float) -> bool:
+        while time.monotonic() < end:
+            if self._next_due():
+                return False
+            if not await self._play_preset(name, end):
+                return False
+            await asyncio.sleep(1.0 / FPS)
+        if not self._queue:
+            await self._settle()
+        return True
+
+    async def _play_preset(self, name: str, end: float | None = None) -> bool:
         if name not in PRESETS:
             _log.warning('[EXP] preset %s tidak ada', name)
             return True
@@ -80,6 +94,8 @@ class ExpressionTimeline:
             for i in range(1, steps + 1):
                 if self._next_due():
                     return False
+                if end is not None and time.monotonic() >= end:
+                    return True
                 t = i / steps
                 e = t * t * (3 - 2 * t)
                 self._state = {k: start[k] + (target[k] - start[k]) * e for k in target}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang='id'>
+<head>
+<meta charset='UTF-8'>
+<title>ViLulu - Kontrol Ekspresi</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#1b1d24;color:#e8e8ee;margin:0;padding:16px}
+h1{font-size:18px;margin:0 0 12px}
+.card{background:#252832;border-radius:10px;padding:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.exp{display:flex;justify-content:space-between;align-items:center;background:#3a4050;border-radius:8px;padding:8px 10px}
+.exp span{font-size:14px}
+.toggle{width:56px;padding:6px 0;border:0;border-radius:6px;background:#555c70;color:#fff;cursor:pointer;font-weight:600}
+.toggle.on{background:#4a7}
+.toggle:disabled{opacity:.35;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input{flex:1;min-width:260px;padding:6px 8px;border-radius:6px;border:1px solid #444;background:#15171c;color:#eee}
+button.ctl{padding:6px 12px;border:0;border-radius:6px;background:#3a6fb0;color:#fff;cursor:pointer}
+#status{font-size:13px;color:#9ad;margin-top:8px;min-height:18px}
+.log{font-family:monospace;font-size:12px;max-height:160px;overflow:auto;background:#15171c;padding:8px;border-radius:6px}
+</style>
+</head>
+<body>
+<h1>ViLulu - Kontrol Ekspresi</h1>
+<div class='card'><div class='row'><input id='wsUrl' value='ws://127.0.0.1:8090/ws/live2d'><button class='ctl' id='btnConnect'>Hubungkan</button><span id='conn' style='font-size:13px'>belum terhubung</span></div></div>
+<div class='card'><div class='grid' id='grid'></div><div id='status'>Pilih satu ekspresi untuk menyalakan. Tekan lagi untuk mematikan.</div></div>
+<div class='card'><b>Log</b><div class='log' id='log'></div></div>
+<script>
+const EXPRESSIONS=['happy','excited','explaining','surprised','thinking','sad','cute','agree','disagree','narsis'];
+let ws=null;
+let activeExp=null;
+function log(m){const el=document.getElementById('log');const t=new Date().toLocaleTimeString('id-ID');el.innerHTML='<div>['+t+'] '+m+'</div>'+el.innerHTML;}
+function setStatus(m){document.getElementById('status').textContent=m;}
+function sendExpression(e){if(!ws||ws.readyState!==WebSocket.OPEN){log('Belum terhubung. Tekan Hubungkan dulu.');return false;}ws.send(JSON.stringify({type:'expression',payload:{emotion:e}}));return true;}
+function buildGrid(){const g=document.getElementById('grid');EXPRESSIONS.forEach(n=>{const r=document.createElement('div');r.className='exp';r.innerHTML=`<span>${n}</span><button class='toggle' data-exp='${n}'>OFF</button>`;g.appendChild(r);});g.addEventListener('click',e=>{const b=e.target.closest('button.toggle');if(!b||b.disabled)return;toggle(b.dataset.exp);});}
+function refreshButtons(){document.querySelectorAll('button.toggle').forEach(b=>{const n=b.dataset.exp;const on=n===activeExp;b.textContent=on?'ON':'OFF';b.classList.toggle('on',on);b.disabled=activeExp!==null&&!on;});}
+function toggle(n){if(activeExp===n){if(sendExpression('neutral')){log('OFF '+n+' (kirim neutral)');activeExp=null;setStatus('Semua ekspresi mati.');}}else{if(sendExpression(n)){log('ON '+n);activeExp=n;setStatus('Aktif: '+n+'. Tekan ON lagi untuk mematikan.');}}refreshButtons();}
+function connect(){if(ws){try{ws.close();}catch(_){}}const url=document.getElementById('wsUrl').value.trim();ws=new WebSocket(url);document.getElementById('conn').textContent='menghubungkan...';ws.onopen=()=>{document.getElementById('conn').textContent='terhubung';log('Terhubung ke '+url);};ws.onclose=()=>{document.getElementById('conn').textContent='terputus';log('Terputus.');activeExp=null;refreshButtons();};ws.onerror=()=>{document.getElementById('conn').textContent='gagal konek';log('Gagal konek. Cek server dan URL.');};}
+document.getElementById('btnConnect').onclick=connect;
+buildGrid();
+refreshButtons();
+</script>
+</body>
+</html>

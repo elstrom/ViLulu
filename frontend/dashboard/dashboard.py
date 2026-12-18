@@ -86,6 +86,10 @@ class DashboardController:
         self.ui.reload_app = self.reload_app
         self.ui.open_web_dashboard = self.open_web_dashboard
         self.ui.gemini_target_changed = self._on_gemini_target_changed
+        self.ui.pipeline_mode_changed = self._on_pipeline_mode_changed
+        self.pipeline_mode: str = "live_streaming"  # F1-01: default agar perilaku lama tidak berubah
+        self.ui.pipeline_mode = self.pipeline_mode
+        self._mode_warned: bool = False
 
         self.log_timer = slint.Timer()
         self.log_timer.start(slint.TimerMode.Repeated, timedelta(milliseconds=200), self.refresh_state)
@@ -301,9 +305,21 @@ class DashboardController:
         else:
             self.stop_server()
 
+    def _on_pipeline_mode_changed(self, value: str) -> None:
+        if value not in ("live_streaming", "content_recording"):
+            _log.warning("[PIPELINE_MODE] nilai tidak dikenal: %s", value)
+            return
+        if value == self.pipeline_mode:
+            return
+        self.pipeline_mode = value
+        _log.info("[PIPELINE_MODE] Mode dipilih: %s", value)
+        if self.is_running and not self._mode_warned:
+            self._mode_warned = True
+            _log.warning("[PIPELINE_MODE] Server sedang berjalan; mode %s berlaku setelah di-start ulang.", value)
+
     def _attach_start(self, port: int) -> None:
         import urllib.request
-        for path in ("/api/system/start", "/api/pipeline/start"):
+        for path in ("/api/system/start", f"/api/pipeline/start?mode={self.pipeline_mode}"):
             try:
                 req = urllib.request.Request(f"http://127.0.0.1:{port}{path}", method="POST", data=b"")
                 urllib.request.urlopen(req, timeout=120).read()
@@ -323,6 +339,7 @@ class DashboardController:
 
         self.stopping_until = 0.0
         self._stderr_tail.clear()
+        self._mode_warned = False
         self._clear_log_file()
 
         _log.info("[SERVER_START] Menyiapkan ViLulu pipeline pada 127.0.0.1:%d...", port)
@@ -334,7 +351,7 @@ class DashboardController:
             if os.path.exists(cand):
                 python_exe = cand
 
-        cmd = [python_exe, str(ROOT_DIR / "main.py"), "--port", str(port)]
+        cmd = [python_exe, str(ROOT_DIR / "main.py"), "--port", str(port), "--mode", self.pipeline_mode]
 
         env_vars = os.environ.copy()
         env_vars["PYTHONUNBUFFERED"] = "1"

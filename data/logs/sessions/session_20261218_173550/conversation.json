@@ -1,0 +1,39 @@
+{
+  "session_id": "session_20261218_173550",
+  "updated_at": "2026-12-18T17:47:40.778120+07:00",
+  "total_turns": 1,
+  "turns": [
+    {
+      "timestamp": "2026-12-18T17:47:40.778097+07:00",
+      "task_id": "task-000517",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "jual hanya yang di tunjukan dikamera, mulai dari naruto ke itachi lalu ke kakashi. satu persatu jangan digabung",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-018",
+        "PRD-014",
+        "PRD-011",
+        "PRD-012",
+        "PRD-015"
+      ],
+      "latency": {
+        "turn_id": "task-000517",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 20.93,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.49
+        },
+        "marks": {
+          "total_turn": 20.93
+        },
+        "alert_level": "unknown"
+      }
+    }
+  ]
+}

@@ -373,7 +373,7 @@ class VTSClient:
             if resp.get('messageType') == 'APIError':
                 _log.warning('[VTS] probe DITOLAK: %s', resp.get('data', {}).get('message'))
             else:
-                _log.info('[VTS] probe OK: VTS menerima %d sumbu', len(data.get('parameterValues', [])))
+                _log.debug('[VTS] probe OK: VTS menerima %d sumbu', len(data.get('parameterValues', [])))
         except _RECOVERABLE as exc:
             _log.warning('[VTS] probe gagal: %s', exc)
         finally:
@@ -400,7 +400,7 @@ class VTSClient:
             dropped = [k for k in values if k.startswith('Param') and k not in _DBG_KNOWN]
             if dropped:
                 _log.warning('[VTS] parameter tidak dikenali, dibuang: %s', dropped)
-            _log.info('[VTS] kirim %d sumbu (dari %d input): %s', len(vts_values), len(values), sorted(vts_values)[:8])
+            _log.debug('[VTS] kirim %d sumbu (dari %d input): %s', len(vts_values), len(values), sorted(vts_values)[:8])
             if not self._dbg_busy:
                 asyncio.get_running_loop().create_task(self._dbg_probe(dict(payload['data'])))
         try:

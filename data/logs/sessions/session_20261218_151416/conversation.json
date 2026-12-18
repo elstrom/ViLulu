@@ -1,0 +1,38 @@
+{
+  "session_id": "session_20261218_151416",
+  "updated_at": "2026-12-18T15:16:02.879700+07:00",
+  "total_turns": 1,
+  "turns": [
+    {
+      "timestamp": "2026-12-18T15:16:02.879669+07:00",
+      "task_id": "task-000515",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[PLAN SESI: tanpa nama]\n(plan masih kosong)\n[/PLAN SESI]\n\nnanti kamu ngomong atau jualnya satu persatu jangan di gabung langsung, jadi itachi duluan, baru ke  kakashi, baru omongin keduanya",
+      "lulu_reply": "Siap, dimengerti! Nanti aku bakal bahas dan jualin satu per satu secara terpisah sesuai urutan yang kamu minta: fokus ke Itachi dulu sampai tuntas, baru pindah ke Kakashi Last One, dan terakhir baru kita bahas keduanya barengan. Aku sudah susun ulang plan sesinya biar urutannya rapi dan jelas. Kalau sudah siap atau ada detail tambahan soal harga promo atau stoknya, kabari aku ya!",
+      "product_ids": [
+        "PRD-018",
+        "PRD-014"
+      ],
+      "latency": {
+        "turn_id": "task-000515",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 4902.87,
+        "ttfa_ms": 6014.86,
+        "total_turn_ms": 30000.42,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.62
+        },
+        "marks": {
+          "ttft": 4902.87,
+          "ttfa": 6014.86,
+          "total_turn": 30000.42
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

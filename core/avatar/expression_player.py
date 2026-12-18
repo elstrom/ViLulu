@@ -1,7 +1,9 @@
-﻿"""Memutar preset ekspresi sebagai keyframe dan mengirimnya ke MotionDirector sebagai override."""
+"""Memutar preset ekspresi sebagai keyframe dan mengirimnya ke MotionDirector sebagai override."""
 from __future__ import annotations
 
 import asyncio
+from core.telemetry.logger import get_logger
+_log = get_logger('avatar.expr')
 
 FPS = 30
 
@@ -98,6 +100,21 @@ PRESETS = {
 }
 
 
+def _load_json_presets() -> tuple:
+    import json, os
+    path = os.path.join(os.path.dirname(__file__), "..", "..", "data", "avatar", "presets.json")
+    try:
+        with open(os.path.normpath(path), encoding="utf-8-sig") as fh:
+            data = json.load(fh)
+        neutral = {k: float(v) for k, v in data["neutral"].items()}
+        presets = {}
+        for name, frames in data["presets"].items():
+            presets[name] = [(float(d), {k: float(v) for k, v in kf.items()}) for d, kf in frames]
+        return neutral, presets, True
+    except Exception:
+        return None, None, False
+
+
 def to_cubism(s: dict) -> dict:
     smile = s["smile"]
     eyes = s["eyes"]
@@ -120,6 +137,17 @@ def to_cubism(s: dict) -> dict:
         "ParamBrowLY": 2.0 * s["brows"] - 1.0,
         "ParamBrowRY": 2.0 * s["brows"] - 1.0,
     }
+
+
+_JSON_NEUTRAL, _JSON_PRESETS, _JSON_OK = _load_json_presets()
+if _JSON_OK:
+    NEUTRAL = _JSON_NEUTRAL
+    PRESETS = _JSON_PRESETS
+    _log_src = "json"
+    _log.info("[PRESET] sumber: json (%d preset)", len(PRESETS))
+else:
+    _log_src = "kode"
+    _log.warning("[PRESET] sumber: kode lama (JSON gagal dimuat)")
 
 
 class ExpressionPlayer:

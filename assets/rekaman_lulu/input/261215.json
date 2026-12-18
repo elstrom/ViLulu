@@ -1,6 +1,6 @@
 {
   "nama": "261215",
-  "durasi_detik": 160.0,
+  "durasi_detik": 2000.0,
   "fps": 30,
   "keyframes": [
     {
@@ -2076,6 +2076,41 @@
       },
       "teks": "",
       "label": ""
+    },
+    {
+      "id": "kf_yead",
+      "waktu": 164.0,
+      "easing": "blink",
+      "params": {
+        "ViLuluBodyX": 1854.1,
+        "ViLuluBodyY": -2119.0,
+        "ViLuluBodyZ": 2516.3,
+        "ViLuluBreath": 0.5,
+        "FaceAngleX": -1986.5,
+        "FaceAngleY": -2384.0,
+        "FaceAngleZ": 794.5,
+        "FacePositionX": -20.0,
+        "FacePositionY": 0.0,
+        "FacePositionZ": 82.0,
+        "EyeOpenLeft": 0.0,
+        "EyeOpenRight": 1.0,
+        "EyeLeftX": -0.5,
+        "EyeLeftY": 0.66,
+        "Brows": 0.5,
+        "BrowLeftY": 0.5,
+        "BrowRightY": 0.5,
+        "MouthSmile": 0.44,
+        "MouthOpen": 0.66,
+        "ViLuluEyeSmile": 1.0,
+        "ViLuluCheek": 0.0,
+        "CheekPuff": 0.0,
+        "FaceAngry": 0.0,
+        "TongueOut": 0.0
+      },
+      "teks": "halo aku lulu",
+      "label": "",
+      "audio_file": "output/work/261215/kf_yead.wav",
+      "audio_durasi": 1.196
     }
   ],
   "segmen": [
@@ -2162,6 +2197,13 @@
       "teks": "nah itu semua adalah kuji koleksien dari seri Ichiban Kuji Dragon Boll EX fierse Batel Tenkaichi Budōkai. keren keren banget, lulu saja suka kamu pasti suka, yuk yang mau dan tertarik bisa terus pantau akun aku yaa! awas ketingalan update seri lain! boleh di follow dan tingalkan komentar mu. sebutin next kita mau lihat apa lagi!",
       "keyframe_id": "kf_8icm",
       "audio_file": "output/work/261215/kf_8icm.wav"
+    },
+    {
+      "mulai": 164.0,
+      "selesai": 165.446,
+      "teks": "halo aku lulu",
+      "keyframe_id": "kf_yead",
+      "audio_file": "output/work/261215/kf_yead.wav"
     }
   ]
 }

@@ -9,7 +9,7 @@ from typing import Any
 import httpx
 
 from core.scripts import config
-from core.rag.ingest import load_products_from_sqlite
+from core.rag.ingest import load_products_from_sqlite, save_products_to_sqlite
 from core.rag.retriever import HybridCatalogRetriever
 from core.telemetry.logger import get_logger
 
@@ -60,12 +60,11 @@ class CatalogSyncService:
     def apply_webhook_payload(self, products_payload: list[dict[str, Any]]) -> int:
         """Synchronously apply an incoming webhook stock/price update to the RAM mirror."""
         count = self._retriever.refresh_from_products(products_payload)
-        if config.CATALOG_DIR.exists():
-            config.CATALOG_FILE_PATH.write_text(
-                json.dumps(products_payload, ensure_ascii=False, indent=2),
-                encoding="utf-8",
-            )
-            self._last_mtime = config.CATALOG_FILE_PATH.stat().st_mtime
+        try:
+            save_products_to_sqlite(products_payload)
+            self._last_mtime = config.CATALOG_DB_PATH.stat().st_mtime
+        except Exception as exc:
+            _log.error("Simpan katalog ke DB gagal: %s", exc)
         return count
 
     async def _loop(self) -> None:

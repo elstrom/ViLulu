@@ -1,4 +1,4 @@
-import { VerticalBox, HorizontalBox, LineEdit, ScrollView } from "std-widgets.slint";
+import { VerticalBox, HorizontalBox, LineEdit, ScrollView, ComboBox } from "std-widgets.slint";
 
 export component MainWindow inherits Window {
     title: "ViLulu Control Hub";
@@ -15,6 +15,9 @@ export component MainWindow inherits Window {
     in-out property <string> tunnel_url: "https://delta.lulabid.com/dashboard";
     in-out property <string> engine_info: "LLM: gemma2:latest | TTS: f5_tts";
     in-out property <string> gemini_tab_target: "";
+    // F1-01: pilihan pipeline. Nilai: live_streaming (default) atau content_recording.
+    in-out property <string> pipeline_mode: "live_streaming";
+    callback pipeline_mode_changed(string);
 
     in-out property <string> log_text: "ViLulu Ready. Klik 'Start Server' untuk mengaktifkan Live Agent & Cloudflare Tunnel...";
 
@@ -197,6 +200,21 @@ export component MainWindow inherits Window {
                         }
                     }
                 }
+            }
+        }
+
+        // F1-01: pemilih pipeline. Live Streaming tetap default.
+        HorizontalBox {
+            spacing: 8px;
+            Text {
+                text: "Pipeline:";
+                color: #cbd5e1;
+                vertical-alignment: center;
+            }
+            ComboBox {
+                model: ["live_streaming", "content_recording"];
+                current-value <=> root.pipeline_mode;
+                selected(value) => { root.pipeline_mode_changed(value); }
             }
         }
 

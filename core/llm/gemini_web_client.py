@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+import base64
+import os
 import re
 import time
 from dataclasses import dataclass
@@ -13,6 +15,7 @@ import httpx
 from core.scripts import config
 from core.llm.db_tools import run_sql
 from core.telemetry.logger import get_logger
+from core.obs.snapshot import save_source_screenshot
 
 
 @dataclass
@@ -60,13 +63,21 @@ FINAL_NO_TAG_NOTE = (
     'tanpa baris perintah lain. Jika belum tahu pasti, sampaikan dengan jujur dan santai.'
 )
 
+VISION_SOURCE = 'Lulu_Cam_Meja'
+VISION_INSTRUCTION = (
+    '[VISION - ATTACHED IMAGE] The attached image is a live camera frame of the admin\'s product table. '
+    'Look at the image first. Identify what the admin is holding or showing. '
+    'Follow any instruction the admin gives, whether spoken or shown. '
+    'If items are being counted, count them and state the number. '
+    'Sell or promote the Kuji product series that is being shown in the image.'
+)
 _SENTINEL_RE = re.compile(r'[[]{2}/?[A-Z_]+[]]{2}')
 _EXP_RE = re.compile(r'[[]EXP:([a-zA-Z_]+)[]]')
 _SPEAK_BLOCK_RE = re.compile(
     re.escape(OPEN_SPEAK) + r'(.*?)(?:' + re.escape(CLOSE_SPEAK) + '|' + re.escape(END_MARK) + r'|$)',
     re.DOTALL,
 )
-_CMD_LINE_RE = re.compile(r'^(?:NOTE:|MEMORY[|]|SQL[|]|TOOLS_GUIDE|SESSION_CHAT:).*$', re.MULTILINE)
+_CMD_LINE_RE = re.compile(r'^(?:NOTE:|MEMORY[|]|SQL[|]|PLAN[|]|TOOLS_GUIDE|SESSION_CHAT:).*$', re.MULTILINE)
 _NOTE_LINE_RE = re.compile(r'^NOTE:[ ]*(.+)$', re.MULTILINE)
 _MEMORY_LINE_RE = re.compile(r'^MEMORY[|]([^|]+)[|]([^|]+)[|](.+)$', re.MULTILINE)
 _SQL_LINE_RE = re.compile(r'^SQL[|](catalog|admin)[|](.+)$', re.MULTILINE)
@@ -114,12 +125,24 @@ def _sql_lit(value: Any) -> str:
     return chr(39) + str(value).replace(chr(39), chr(39) * 2) + chr(39)
 
 
-def _save_notes_and_memory(session_id: str, raw: str) -> None:
+def _save_notes_and_memory(session_id: str, raw: str, content_session_id=None) -> None:
+    from core.content.akting import apply_tags
+    apply_tags(raw)
     notes = [n.strip() for n in _NOTE_LINE_RE.findall(raw) if n.strip()]
     memories = [(v.strip(), k.strip(), val.strip()) for v, k, val in _MEMORY_LINE_RE.findall(raw)]
-    if not notes and not memories:
+    from core.content.plan_parser import parse_plan_commands, plan_command_sql  # F3-01
+    plans = parse_plan_commands(raw)
+    _log.info('[PLAN] %d perintah plan terurai (sesi=%s)', len(plans), content_session_id)
+    if 'PLAN|' in raw and not plans:
+        _log.warning('[PLAN] ada baris PLAN| tapi 0 perintah terurai: %r', raw[:200])
+    if not notes and not memories and not plans:
         return
     jobs: list[str] = []
+    if plans and content_session_id is None:
+        _log.warning("[PLAN] sesi konten belum terbuka, %d perintah plan dibuang", len(plans))
+        plans = []
+    for cmd in plans:
+        jobs.append(plan_command_sql(content_session_id, cmd))
     for note in notes:
         jobs.append('INSERT INTO stream_notes (session_id, viewer_name, note_content) VALUES (' + _sql_lit(session_id) + ', ' + _sql_lit('') + ', ' + _sql_lit(note) + ')')
     for viewer, key, value in memories:
@@ -131,8 +154,28 @@ def _save_notes_and_memory(session_id: str, raw: str) -> None:
             _log.warning('catatan/memory gagal: %s', result)
         else:
             ok += 1
+    if plans:
+        from core.content.plan_parser import bump_plan_rev
+        bump_plan_rev()
     _log.info('catatan/memory tersimpan lewat run_sql: %d dari %d', ok, len(jobs))
 
+
+_EXP_SPLIT_RE = re.compile("[[]EXP:([a-zA-Z_]+)[]]")
+
+def _ordered_events(raw: str, emitted: bool) -> list:
+    events = []
+    blocks = _SPEAK_BLOCK_RE.findall(raw) or [raw]
+    for block in blocks:
+        parts = _EXP_SPLIT_RE.split(block)
+        for idx, seg in enumerate(parts):
+            if idx % 2 == 1:
+                events.append(("expression", seg.lower()))
+                continue
+            clean = _clean_speech(seg)
+            if clean:
+                events.append(("token", (" " + clean) if emitted else clean))
+                emitted = True
+    return events
 
 class GeminiWebRelayClient:
     '''Relay client to Gemini Web via Web MCP Bridge Reverse Relay.'''
@@ -222,7 +265,7 @@ class GeminiWebRelayClient:
             ).strip()
         return last_user
 
-    def _build_relay_payload(self, prompt: str) -> dict[str, Any]:
+    def _build_relay_payload(self, prompt: str, files: list[dict[str, Any]] | None = None) -> dict[str, Any]:
         payload: dict[str, Any] = {
             'prompt': prompt,
             'target': 'gemini',
@@ -234,10 +277,12 @@ class GeminiWebRelayClient:
                 payload['tab_id'] = int(self.tab_target)
             else:
                 payload['tab_url'] = self.tab_target
+        if files:
+            payload['files'] = files
         return payload
 
-    async def _relay_chat(self, prompt: str) -> str:
-        payload = self._build_relay_payload(prompt)
+    async def _relay_chat(self, prompt: str, files: list[dict[str, Any]] | None = None) -> str:
+        payload = self._build_relay_payload(prompt, files)
         _log.info('relay chat: kirim %d karakter ke %s/relay/chat', len(prompt), self.base_url)
         try:
             resp = await self._client.post('/relay/chat', json=payload)
@@ -254,6 +299,7 @@ class GeminiWebRelayClient:
             raise RuntimeError('Gemini Web relay error: ' + str(err))
         raw = str(data.get('text') or '')
         _log.info('relay chat: balasan %d karakter diterima', len(raw))
+        _log.info('[EXP-DIAG] tag_exp=%d ada_speak=%s panjang=%d awal=%r', raw.count('[EXP:'), '[[SPEAK]]' in raw, len(raw), raw[:200])
         return raw
 
     async def stream_chat(
@@ -265,27 +311,28 @@ class GeminiWebRelayClient:
         base_prompt = self._compose_prompt(messages)
         if not base_prompt:
             return
+        vision_files = await self._capture_vision_frame()
+        if vision_files:
+            base_prompt = VISION_INSTRUCTION + NL + NL + base_prompt
 
         emitted = False
         prompt = base_prompt
         pending = ''
         for round_no in range(1, MAX_GUIDE_ROUNDS + 1):
-            raw = (await self._relay_chat(prompt)).replace(END_MARK, '')
+            raw = (await self._relay_chat(prompt, vision_files)).replace(END_MARK, '')
             speak_parts = _speak_parts(raw)
             if not speak_parts:
                 _log.warning('ronde %d: balasan tanpa %s, tidak ada yang dibacakan', round_no, OPEN_SPEAK)
             for part in speak_parts:
                 if part.endswith((',', ';', ':')):
                     _log.warning('Gemini Web relay returned potentially truncated text: %r', part)
-            for name in _expressions(raw):
-                yield RelayStreamEvent(kind='expression', text=name)
-            pieces = _speech_pieces(speak_parts, emitted)
-            if pieces:
+            events = _ordered_events(raw, emitted)
+            if any(k == "token" for k, _v in events):
                 emitted = True
-            for piece in pieces:
-                yield RelayStreamEvent(kind='token', text=piece)
+            for kind_, val_ in events:
+                yield RelayStreamEvent(kind=kind_, text=val_)
 
-            _save_notes_and_memory(self._session_id, raw)
+            _save_notes_and_memory(self._session_id, raw, getattr(self, 'content_session_id', None))
             sql_jobs = [(db.lower(), query.strip()) for db, query in _SQL_LINE_RE.findall(raw)]
             wants_guide = _TOOLS_GUIDE_LINE_RE.search(raw) is not None
             if not sql_jobs and not wants_guide:
@@ -308,11 +355,33 @@ class GeminiWebRelayClient:
 
         _log.warning('batas %d ronde tercapai, minta jawaban final', MAX_GUIDE_ROUNDS)
         head = (pending + NL if pending else '') + FINAL_NO_TAG_NOTE
-        raw = (await self._relay_chat(head + NL + '---' + NL + base_prompt)).replace(END_MARK, '')
-        for name in _expressions(raw):
-            yield RelayStreamEvent(kind='expression', text=name)
-        for piece in _speech_pieces(_speak_parts(raw), emitted):
-            yield RelayStreamEvent(kind='token', text=piece)
+        raw = (await self._relay_chat(head + NL + '---' + NL + base_prompt, vision_files)).replace(END_MARK, '')
+        for kind_, val_ in _ordered_events(raw, emitted):
+            yield RelayStreamEvent(kind=kind_, text=val_)
+
+    async def _capture_vision_frame(self) -> list[dict[str, Any]]:
+        try:
+            from core.db.admin_db import get_system_state
+            if getattr(self, 'recording_mode', False):
+                if get_system_state('vision_once', '0').strip() != '1':
+                    return []
+                from core.db.admin_db import set_system_state
+                set_system_state('vision_once', '0')
+            elif get_system_state('vision_on', '0').strip() not in ('1', 'true', 'on'):
+                return []
+        except Exception as exc:
+            _log.warning('vision state gagal dibaca: %s', exc)
+            return []
+        path = os.path.join(config.DATA_DIR, 'snapshots', 'vision_latest.jpg')
+        try:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            await save_source_screenshot(VISION_SOURCE, path)
+            with open(path, 'rb') as fh:
+                data = fh.read()
+        except Exception as exc:
+            _log.warning('vision: foto gagal dari %s: %s', VISION_SOURCE, exc)
+            return []
+        return [{'name': 'vision_frame.jpg', 'mime': 'image/jpeg', 'b64': base64.b64encode(data).decode('ascii')}]
 
     def _load_tools_guide(self) -> str:
         try:

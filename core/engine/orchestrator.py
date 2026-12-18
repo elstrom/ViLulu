@@ -12,6 +12,21 @@ from core.audio import AudioPhraseCache, AudioRouter, AdaptiveTextChunker, TTSEn
 from core.avatar.expression_player import ExpressionPlayer
 from core.avatar.expression_timeline import ExpressionTimeline
 from core.avatar.expression_tags import ExprCue, ExpressionTagStream, ParamCue, SessionChatCue, split_stream
+
+def _items_from_ordered(parts: list) -> list:
+    items = []
+    buf = []
+    for kind, text in parts:
+        if kind == "text":
+            buf.append(text)
+        elif text:
+            if buf:
+                items.append("".join(buf))
+                buf = []
+            items.append(ExprCue(text.lower()))
+    if buf:
+        items.append("".join(buf))
+    return items
 from core.avatar import VTSClient
 from core.obs import OBSClient
 from core.tools import AvatarToolbox
@@ -58,7 +73,11 @@ class ViLuluOrchestrator:
         enable_external_ws: bool = True,
         tts_engine: TTSEngineBase | None = None,
         audio_router: AudioRouter | None = None,
+        mode: str = "live",
     ) -> None:
+        # mode: "live" (stream dengan penonton) atau "content_recording" (rekam terarah, tanpa idle pitch).
+        self.mode = mode
+        self.content_session_id: int | None = None  # F2-01: id sesi rekam di content_sessions
         self.state = StateManager()
         self.analytics = SessionAnalytics(persist_logs=persist_logs)
         self.session_logger = SessionFileLogger(enabled=persist_logs)
@@ -80,6 +99,7 @@ class ViLuluOrchestrator:
         self.memory = SessionMemory()
         self.prompt_builder = KVCachePromptBuilder()
         self.llm = GeminiWebRelayClient(tab_target=get_gemini_tab_target())
+        self.llm.recording_mode = self.mode == "content_recording"  # F5-01: frame vision hanya saat diminta admin
         self.tool_router = AsyncToolRouter(self.analytics)
 
         self.tts_engine = tts_engine or create_tts_engine(config.TTS_ACTIVE_ENGINE)
@@ -101,15 +121,17 @@ class ViLuluOrchestrator:
 
         self.overlay_hub = OverlayBroadcastHub()
 
-        async def _audio_listener(pcm_bytes: bytes, sample_rate: int, text: str | None = None) -> None:
+        async def _audio_listener(pcm_bytes: bytes, sample_rate: int, text: str | None = None, start_ts: float | None = None) -> None:
             await self.overlay_hub.broadcast_audio_pcm(pcm_bytes, sample_rate)
             if not pcm_bytes:
                 return
             # Analyze the chunk once, then schedule the frame timeline so the mouth
             # follows each syllable instead of holding one level for the whole clause.
             frames = vokal_otomatis(text, pcm_bytes, sample_rate) if text else analyze_pcm_frames(pcm_bytes, sample_rate)
-            start_ts = time.monotonic() + 0.40
+            if start_ts is None:
+                start_ts = time.monotonic() + 0.40
             self.motion_director.feed_frames(frames, start_ts=start_ts)
+            self.motion_director.push_body_segments(start_ts, len(pcm_bytes) / float(sample_rate * 2))
             if text and text != self._expr_last_text:
                 self._expr_last_text = text
                 idx = next((i for i, (_t, _c) in enumerate(self._expr_pending) if _t == text), -1)
@@ -121,10 +143,10 @@ class ViLuluOrchestrator:
                     del self._expr_pending[: idx + 1]
                     _log.info('[EXP] klausa cocok: %d tag dijadwalkan', len(cues))
                     for name in cues:
-                        self.expression_timeline.push(start_ts, name)
+                        self.expression_timeline.push(start_ts, name, start_ts + len(pcm_bytes) / float(sample_rate * 2))
 
         self.audio_router.set_pcm_listener(_audio_listener)
-        self.audio_router.set_on_flush(lambda: (self.motion_director.clear_timeline(), self._expr_pending.clear(), self.expression_timeline.clear()))
+        self.audio_router.set_on_flush(lambda: (self.motion_director.clear_timeline(), self._expr_pending.clear(), self.expression_timeline.clear(), setattr(self.audio_router, '_played_until', 0.0)))
 
         self.external_tools = ExternalToolbox()
 
@@ -141,6 +163,8 @@ class ViLuluOrchestrator:
             self.bridges["tiktok"]._session_logger = self.session_logger
         self._worker_task: asyncio.Task[None] | None = None
         self._idle_task: asyncio.Task[None] | None = None
+        self._plan_task = None
+        self._plan_driver_last_at: float = 0.0
         self._dashboard_push_task: asyncio.Task[None] | None = None
 
     def _register_tools(self) -> None:
@@ -185,6 +209,16 @@ class ViLuluOrchestrator:
         else:
             self.state.set_health("llm", f"{config.LLM_PROVIDER} unreachable")
 
+        # OfV default di setiap start (live maupun rekam). OnV harus dinyalakan admin.
+        from core.db.admin_db import set_system_state
+        set_system_state("vision_on", "0")
+        set_system_state("vision_once", "0")
+        _log.info("[VISION] reset OfV saat start mode=%s", self.mode)
+        if self.mode == "content_recording" and self.content_session_id is None:
+            from core.content.sessions import open_content_session
+            self.content_session_id = open_content_session()
+            _log.info("[CONTENT] sesi rekam dibuka: id=%s", self.content_session_id)
+            self.llm.content_session_id = self.content_session_id
         if start_workers:
             for bridge in self.bridges.values():
                 bridge.start()
@@ -192,10 +226,19 @@ class ViLuluOrchestrator:
                 self.state.set_health("stream_bridge", f"active ({', '.join(self.bridges)})")
 
             self._worker_task = asyncio.create_task(self._worker_loop(), name="orchestrator_worker")
-            if config.IDLE_AUTO_PITCH_ENABLED:
+            if config.IDLE_AUTO_PITCH_ENABLED and self.mode == "live":  # rekam terarah: tanpa pesan idle
                 self._idle_task = asyncio.create_task(self._idle_loop(), name="idle_auto_pitch")
+            if self.mode == "content_recording":
+                self._plan_task = asyncio.create_task(self._plan_driver_loop(), name="plan_driver")
             self._dashboard_push_task = asyncio.create_task(self._dashboard_loop(), name="dashboard_push")
         _log.info("%s orchestrator started", config.APP_TITLE)
+
+    def _plan_text_for_prompt(self) -> str:
+        # F4-01: plan sesi rekam untuk bagian dinamis prompt. Kosong di mode live.
+        if self.mode != "content_recording" or self.content_session_id is None:
+            return ""
+        from core.content.plan_parser import load_plan_text
+        return load_plan_text(self.content_session_id)
 
     async def _prewarm_llm_safe(self) -> None:
         try:
@@ -213,6 +256,11 @@ class ViLuluOrchestrator:
     async def stop(self) -> None:
         """Gracefully stop workers, bridges, WebSocket clients, and audio router."""
         self.state.is_running = False
+        if self.content_session_id is not None:
+            from core.content.sessions import close_content_session
+            close_content_session(self.content_session_id)
+            self.llm.content_session_id = None
+            self.content_session_id = None
         for task in (self._worker_task, self._idle_task, self._dashboard_push_task):
             if task is not None:
                 task.cancel()
@@ -242,6 +290,10 @@ class ViLuluOrchestrator:
 
     async def ingest_event(self, event: ChatEvent) -> dict[str, Any]:
         """Accept incoming pure-text chat event, moderate pre-LLM, and enqueue by priority."""
+        # F1-02: mode rekam tanpa penonton. Chat penonton ditolak; operator tetap diterima.
+        if self.mode == "content_recording" and event.platform != "operator":
+            _log.info("[DECISION: IGNORED] user=%s reason=content_recording_mode", event.username)
+            return {"accepted": False, "reason": "content_recording_mode", "moderation_ms": 0.0}
         t0 = time.perf_counter()
         self.analytics.record_incoming()
         self.analytics.record_incoming_chat(event.username, event.text)
@@ -347,6 +399,31 @@ class ViLuluOrchestrator:
                 recent_topic=self.memory.summary_text,
             )
 
+    async def _plan_driver_loop(self) -> None:
+        while self.state.is_running:
+            await asyncio.sleep(1.0)
+            if not self.state.is_running:
+                break
+            try:
+                self._maybe_drive_plan()
+            except Exception as exc:
+                _log.warning("[PLAN-DRIVER] gagal: %s", exc)
+
+    def _maybe_drive_plan(self) -> None:
+        from core.content.akting import AKTING
+        if not AKTING["on"] or self.mode != "content_recording":
+            return
+        if self.state.is_paused or self.state.is_speaking or self.state.audio_output_busy():
+            return
+        if len(self.queue) > 0 or self.state.is_generating_turn:
+            return
+        self.queue.enqueue_system_task(
+            priority=config.PRIORITY_IDLE_PITCH,
+            text="[AKTING-LANJUT] Lanjutkan akting sesuai instruksi admin di atas. Kalau semua langkah sudah selesai, tulis [AKTING:OFF] di luar [[SPEAK]].",
+            source="akting_driver",
+        )
+        _log.info("[AKTING] lanjut otomatis dijadwalkan")
+
     async def _dashboard_loop(self) -> None:
         while self.state.is_running:
             await asyncio.sleep(config.WEB_DASHBOARD_PUSH_INTERVAL_SECONDS)
@@ -356,6 +433,7 @@ class ViLuluOrchestrator:
 
     def build_dashboard_snapshot(self) -> dict[str, Any]:
         """Aggregate state, queue, latency KPIs, and analytics for the Operator Dashboard."""
+        from core.content.plan_parser import PLAN_REV
         return {
             "state": self.state.to_dashboard_dict(),
             "queue": self.queue.snapshot(),
@@ -365,6 +443,8 @@ class ViLuluOrchestrator:
             "audio_device": self.audio_router.device_name,
             "vb_cable_active": self.audio_router.is_vb_cable_active,
             "catalog_count": len(self.retriever.get_all_products()),
+            "plan_rev": PLAN_REV[0],
+            "plan_active": self.content_session_id,
         }
 
     async def _stream_clause_audio(
@@ -561,7 +641,7 @@ class ViLuluOrchestrator:
         is_product_query = any(kw in task.combined_text.lower() for kw in ("kuji", "produk", "hadiah", "harga", "figur", "stok", "etalase", "beli", "spil", "one piece", "naruto", "dragon ball", "saint seiya", "yu gi oh", "yugioh", "ada apa", "ada gak", "yang lain"))
         rag_context = self.retriever.format_context_block(rag_hits) if is_product_query else ""
         faq_hint = str(faq_hit.faq["answer"]) if faq_hit is not None else ""
-        messages = self.prompt_builder.build_messages(task, self.memory, rag_context, faq_hint)
+        messages = self.prompt_builder.build_messages(task, self.memory, rag_context, faq_hint, mode=self.mode, plan_text=self._plan_text_for_prompt())
 
         clause_queue = asyncio.Queue()
         first_token_event = asyncio.Event()
@@ -577,6 +657,7 @@ class ViLuluOrchestrator:
                     chunker.reset()
                     tag_stream = ExpressionTagStream(allow_param=config.LLM_RAW_PARAM_ENABLED)
                     round_text_parts: list[str] = []
+                    ordered_round: list = []
                     pending_data_calls: list[ToolCallRequest] = []
                     round_all_calls: list[ToolCallRequest] = []
                     session_chat_cues: list[SessionChatCue] = []
@@ -588,6 +669,8 @@ class ViLuluOrchestrator:
                                     span.mark_ttft()
                                 first_token_event.set()
                                 round_text_parts.append(ev.text)
+                                ordered_round.append(("text", ev.text))
+                                self.motion_director.hold_idle()
                                 self.motion_director.feed_text("".join(round_text_parts))
                                 if not config.TTS_WHOLE_RESPONSE_MODE:
                                     for item in tag_stream.feed(ev.text):
@@ -600,6 +683,13 @@ class ViLuluOrchestrator:
                                         else:
                                             if not session_chat_cues:
                                                 await clause_queue.put(item)
+                            elif ev.kind == "expression":
+                                ordered_round.append(("exp", ev.text or ""))
+                                self.motion_director.hold_idle()
+                                if ev.text and not config.TTS_WHOLE_RESPONSE_MODE:
+                                    cue = ExprCue(ev.text)
+                                    if not session_chat_cues:
+                                        await clause_queue.put(cue)
                             elif ev.kind == "tool_call":
                                 if span.ttft_ms is None:
                                     span.mark_ttft()
@@ -617,7 +707,7 @@ class ViLuluOrchestrator:
 
                     raw_round = "".join(round_text_parts)
                     if config.TTS_WHOLE_RESPONSE_MODE:
-                        parsed_items = list(split_stream(raw_round, allow_param=config.LLM_RAW_PARAM_ENABLED))
+                        parsed_items = _items_from_ordered(ordered_round)
                         session_chat_cues.extend(
                             item for item in parsed_items if isinstance(item, SessionChatCue)
                         )

@@ -509,6 +509,12 @@ def build_setup_manifest() -> dict:
             },
             "deactivate_when_not_visible": True,
         },
+        "snapshot": {
+            "source_name": "Lulu_Cam_Meja",
+            "obs_request": "SaveSourceScreenshot",
+            "image_format": "jpg",
+            "note": "Foto diambil lewat OBS WebSocket dari sumber kamera. Scene Product Table Cam harus sedang tampil agar kamera LRCP USB2.0 aktif.",
+        },
         "audio_routing": {
             "tts_capture_source": "Lulu_TTS_VBCable",
             "preferred_keywords": list(config.AUDIO_PREFERRED_DEVICE_KEYWORDS),

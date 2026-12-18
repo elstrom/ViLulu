@@ -1,544 +1,178 @@
-[2026-12-16 20:17:56] [INFO] [ViLulu.control_hub] [SERVER_START] Menyiapkan ViLulu pipeline pada 127.0.0.1:2090...
-[2026-12-16 20:17:56] [INFO] [ViLulu.control_hub] [SPAWN] ViLulu main.py berjalan (PID=29488) pada http://127.0.0.1:2090/dashboard
-[2026-12-16 20:18:01] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261216_201801
-[2026-12-16 20:18:01] [INFO] [ViLulu.core.chat_store] Recovered 1 stale processing chat tasks on startup
-[2026-12-16 20:18:01] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
-[2026-12-16 20:18:01] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
-[2026-12-16 20:18:02] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:2090/dashboard (Tekan Ctrl+R untuk Restart)
-[2026-12-16 20:18:02] [INFO] [ViLulu.audio.phrase_cache] Loaded 0/0 pre-rendered audio phrases into RAM
-[2026-12-16 20:18:02] [INFO] [ViLulu.audio.router] AudioRouter active on device [7] CABLE In 16ch (VB-Audio Virtual
-[2026-12-16 20:18:02] [INFO] [ViLulu.agent.live2d_bridge] Starting Live2D WebSocket Bridge on ws://127.0.0.1:8765
-[2026-12-16 20:18:02] [INFO] [ViLulu.agent.live2d_bridge] Live2D WebSocket Bridge ready
-[2026-12-16 20:18:02] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [7] CABLE In 16ch (VB-Audio Virtual
-[2026-12-16 20:18:02] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
-[2026-12-16 20:18:02] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-16 20:18:02] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:02] [INFO] [ViLulu.avatar.vts] VTS custom tracking inputs ready (6/6 active, 0 newly created)
-[2026-12-16 20:18:02] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:02] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-16 20:18:02] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 1.0s
-[2026-12-16 20:18:03] [INFO] [ViLulu.control_hub] [TUNNEL_OK] Cloudflare Tunnel aktif -> https://vilulu.lulabid.com/dashboard (log: cloudflared.log)
-[2026-12-16 20:18:03] [INFO] [ViLulu.control_hub] ============================================================
-[2026-12-16 20:18:03] [INFO] [ViLulu.control_hub] [READY] ViLulu AI Live Stream Shopping Agent SIAP!
-[2026-12-16 20:18:03] [INFO] [ViLulu.control_hub]    Dashboard  : http://127.0.0.1:2090/dashboard
-[2026-12-16 20:18:03] [INFO] [ViLulu.control_hub]    Public URL : https://vilulu.lulabid.com/dashboard
-[2026-12-16 20:18:03] [INFO] [ViLulu.control_hub]    LLM / TTS  : gemma2:latest | arbotts_nina
-[2026-12-16 20:18:03] [INFO] [ViLulu.control_hub] ============================================================
-[2026-12-16 20:18:03] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-16 20:18:04] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 2.0s
-[2026-12-16 20:18:04] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:04] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:04] [INFO] [ViLulu.web.server] [WS-DASH] connect clients=1
-[2026-12-16 20:18:07] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:07] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-16 20:18:08] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 4.0s
-[2026-12-16 20:18:09] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:09] [WARNING] [ViLulu.avatar.vts] [VTS] probe gagal: 
-[2026-12-16 20:18:11] [INFO] [ViLulu.avatar.vts] VTS custom tracking inputs ready (6/6 active, 0 newly created)
-[2026-12-16 20:18:11] [INFO] [ViLulu.avatar.vts] Authenticated VTube Studio (0 hotkeys cached)
-[2026-12-16 20:18:11] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:11] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:12] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-16 20:18:12] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 8.0s
-[2026-12-16 20:18:13] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:13] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:15] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:16] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:17] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-001 (Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-16 20:18:17] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+11.4ms | total 11.4ms) [task-000288] hits=5 faq=False
-[2026-12-16 20:18:17] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 9045 karakter ke http://127.0.0.1:2199/relay/chat
-[2026-12-16 20:18:17] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=18 sched=18 ctxTime=2413.60 nextAt=2405.37 host=vilulu.lulabid.com
-[2026-12-16 20:18:18] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:18] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:20] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:20] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:20] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-16 20:18:21] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 16.0s
-[2026-12-16 20:18:22] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:22] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:22] [INFO] [ViLulu.core.llm.gemini_web] relay chat: balasan 1792 karakter diterima
-[2026-12-16 20:18:22] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: happy (sebelum klausa ke-1)
-[2026-12-16 20:18:23] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=1 chars=83 pcm_bytes=241752 est_sec=5.04 unix=1797427103.493
-[2026-12-16 20:18:23] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=241752 est_sec=5.04 antrean=1 text=Halo semuanya, yang baru mampir atau lag
-[2026-12-16 20:18:23] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:18:23] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: excited (sebelum klausa ke-2)
-[2026-12-16 20:18:23] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=322336
-[2026-12-16 20:18:23] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=5.04 start=2419.31 now=2419.31 len=120876 sr=24000
-[2026-12-16 20:18:23] [INFO] [ViLulu.avatar.expr] [EXP] override aktif: idle dibobot 0.15, tidak dibekukan penuh
-[2026-12-16 20:18:23] [INFO] [ViLulu.avatar.expr] [EXP] tag happy mulai (terlambat 26 ms, sisa antrean 0)
-[2026-12-16 20:18:24] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:24] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:24] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=2 chars=162 pcm_bytes=498326 est_sec=10.38 unix=1797427104.151
-[2026-12-16 20:18:24] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=498326 est_sec=10.38 antrean=1 text=Kalian sadar nggak sih kalau di etalase 
-[2026-12-16 20:18:24] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:18:24] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: thinking (sebelum klausa ke-3)
-[2026-12-16 20:18:24] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=10.38 start=2424.35 now=2419.95 len=249163 sr=24000
-[2026-12-16 20:18:24] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=664436
-[2026-12-16 20:18:24] [INFO] [ViLulu.avatar.expr] [EXP] tag happy dipotong oleh tag berikutnya
-[2026-12-16 20:18:24] [INFO] [ViLulu.avatar.expr] [EXP] tag excited mulai (terlambat 37 ms, sisa antrean 0)
-[2026-12-16 20:18:24] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=3 chars=187 pcm_bytes=535610 est_sec=11.16 unix=1797427104.830
-[2026-12-16 20:18:24] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=535610 est_sec=11.16 antrean=2 text=Tapi coba deh kita bahas dari sudut pand
-[2026-12-16 20:18:24] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:18:24] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: explaining (sebelum klausa ke-4)
-[2026-12-16 20:18:24] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=714148
-[2026-12-16 20:18:24] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=11.16 start=2434.73 now=2420.63 len=267805 sr=24000
-[2026-12-16 20:18:25] [INFO] [ViLulu.avatar.expr] [EXP] tag excited dipotong oleh tag berikutnya
-[2026-12-16 20:18:25] [INFO] [ViLulu.avatar.expr] [EXP] tag thinking mulai (terlambat 1 ms, sisa antrean 0)
-[2026-12-16 20:18:25] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=4 chars=303 pcm_bytes=914102 est_sec=19.04 unix=1797427105.806
-[2026-12-16 20:18:25] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=914102 est_sec=19.04 antrean=3 text=Kalau ngomongin lini Dragon Ball EX Tenk
-[2026-12-16 20:18:25] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:18:25] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: surprised (sebelum klausa ke-5)
-[2026-12-16 20:18:26] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=1218804
-[2026-12-16 20:18:26] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=19.04 start=2445.89 now=2421.67 len=457051 sr=24000
-[2026-12-16 20:18:26] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:26] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:26] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=5 chars=133 pcm_bytes=410748 est_sec=8.56 unix=1797427106.251
-[2026-12-16 20:18:26] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=410748 est_sec=8.56 antrean=4 text=Belum lagi ada DRAGON ARCHIVES dan Goku 
-[2026-12-16 20:18:26] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:18:26] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: excited (sebelum klausa ke-6)
-[2026-12-16 20:18:26] [INFO] [ViLulu.avatar.expr] [EXP] tag thinking dipotong oleh tag berikutnya
-[2026-12-16 20:18:26] [INFO] [ViLulu.avatar.expr] [EXP] tag explaining mulai (terlambat 12 ms, sisa antrean 1)
-[2026-12-16 20:18:26] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=547664
-[2026-12-16 20:18:26] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=8.56 start=2464.93 now=2422.04 len=205374 sr=24000
-[2026-12-16 20:18:26] [INFO] [ViLulu.avatar.expr] [EXP] tag explaining dipotong oleh tag berikutnya
-[2026-12-16 20:18:26] [INFO] [ViLulu.avatar.expr] [EXP] tag surprised mulai (terlambat 13 ms, sisa antrean 0)
-[2026-12-16 20:18:27] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=6 chars=255 pcm_bytes=799250 est_sec=16.65 unix=1797427107.352
-[2026-12-16 20:18:27] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=799250 est_sec=16.65 antrean=5 text=Nah, buat kalian yang tim shinobi dari K
-[2026-12-16 20:18:27] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:18:27] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: cute (sebelum klausa ke-7)
-[2026-12-16 20:18:27] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=1065668
-[2026-12-16 20:18:27] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=16.65 start=2473.49 now=2423.20 len=399625 sr=24000
-[2026-12-16 20:18:27] [INFO] [ViLulu.avatar.expr] [EXP] tag surprised dipotong oleh tag berikutnya
-[2026-12-16 20:18:27] [INFO] [ViLulu.avatar.expr] [EXP] tag excited mulai (terlambat 36 ms, sisa antrean 0)
-[2026-12-16 20:18:28] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:28] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:28] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=7 chars=290 pcm_bytes=872798 est_sec=18.18 unix=1797427108.125
-[2026-12-16 20:18:28] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=872798 est_sec=18.18 antrean=6 text=Kalau meja kalian udah penuh sama figur 
-[2026-12-16 20:18:28] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:18:28] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: narsis (sebelum klausa ke-8)
-[2026-12-16 20:18:28] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=1163732
-[2026-12-16 20:18:28] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=18.18 start=2490.14 now=2423.98 len=436399 sr=24000
-[2026-12-16 20:18:28] [INFO] [ViLulu.avatar.expr] [EXP] tag excited dipotong oleh tag berikutnya
-[2026-12-16 20:18:28] [INFO] [ViLulu.avatar.expr] [EXP] tag cute mulai (terlambat 4 ms, sisa antrean 0)
-[2026-12-16 20:18:29] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=8 chars=260 pcm_bytes=769734 est_sec=16.04 unix=1797427109.218
-[2026-12-16 20:18:29] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=769734 est_sec=16.04 antrean=6 text=Terus buat pecinta visual klasik yang me
-[2026-12-16 20:18:29] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:18:29] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=16.04 start=2508.32 now=2425.06 len=384867 sr=24000
-[2026-12-16 20:18:29] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=1026312
-[2026-12-16 20:18:29] [INFO] [ViLulu.avatar.expr] [EXP] tag cute dipotong oleh tag berikutnya
-[2026-12-16 20:18:29] [INFO] [ViLulu.avatar.expr] [EXP] tag narsis mulai (terlambat 1 ms, sisa antrean 0)
-[2026-12-16 20:18:30] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:30] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:32] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:32] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:32] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=26 sched=26 ctxTime=2428.61 nextAt=2524.36 host=vilulu.lulabid.com
-[2026-12-16 20:18:34] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:34] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:36] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:36] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:37] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-16 20:18:38] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:38] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:38] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-16 20:18:38] [INFO] [ViLulu.avatar.expr] [EXP] tag narsis selesai, pose ditahan sampai tag berikutnya
-[2026-12-16 20:18:40] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:40] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:42] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:42] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:44] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:44] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:46] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:46] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:47] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=26 sched=26 ctxTime=2443.61 nextAt=2524.36 host=vilulu.lulabid.com
-[2026-12-16 20:18:48] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:48] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:50] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:50] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:52] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:52] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:54] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:54] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:56] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:56] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:18:58] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:18:58] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:00] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:00] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:02] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:02] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:02] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=26 sched=26 ctxTime=2458.60 nextAt=2524.36 host=vilulu.lulabid.com
-[2026-12-16 20:19:04] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:04] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:06] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:06] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:08] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-16 20:19:08] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:08] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:08] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> The requested TikTok LIVE user '@lwskuji' is offline.); reconnecting in 30.0s
-[2026-12-16 20:19:10] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:10] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:12] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:12] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:14] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:14] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:16] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:16] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:17] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=26 sched=26 ctxTime=2473.61 nextAt=2524.36 host=vilulu.lulabid.com
-[2026-12-16 20:19:18] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:18] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:20] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:20] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:22] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:22] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:24] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:24] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:26] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:26] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:28] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:28] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:30] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:30] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:32] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:32] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:32] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=26 sched=26 ctxTime=2488.61 nextAt=2524.36 host=vilulu.lulabid.com
-[2026-12-16 20:19:34] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:34] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:36] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:36] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:38] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:38] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:38] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-16 20:19:39] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-16 20:19:40] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:40] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:42] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:42] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:44] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:44] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:46] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:46] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:47] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=26 sched=26 ctxTime=2503.61 nextAt=2524.36 host=vilulu.lulabid.com
-[2026-12-16 20:19:48] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:48] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:50] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:50] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:52] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:52] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:54] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:54] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:56] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:56] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:19:58] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:19:58] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:00] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:00] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:02] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:02] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:02] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=26 sched=26 ctxTime=2518.60 nextAt=2524.36 host=vilulu.lulabid.com
-[2026-12-16 20:20:04] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:04] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:06] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:06] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:08] [INFO] [ViLulu.avatar.expr] [EXP] kembali ke netral (paragraf selesai)
-[2026-12-16 20:20:08] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000288] RAG=11.4ms | TTFT=5581.7ms | TTS1=0.0ms | TTFA=6447.31ms | Total=111321.3ms | Alert=red
-[2026-12-16 20:20:08] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:08] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:09] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-16 20:20:09] [INFO] [ViLulu.avatar.expr] [EXP] override dilepas, idle kembali penuh
-[2026-12-16 20:20:09] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-16 20:20:10] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:10] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:12] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:12] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:14] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:14] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:16] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:16] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:17] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=26 sched=26 ctxTime=2533.61 nextAt=2524.36 host=vilulu.lulabid.com
-[2026-12-16 20:20:18] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:18] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:20] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:20] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:22] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:22] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:23] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-002 (Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-16 20:20:23] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+3.2ms | total 3.2ms) [task-000289] hits=5 faq=False
-[2026-12-16 20:20:23] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4555 karakter ke http://127.0.0.1:2199/relay/chat
-[2026-12-16 20:20:24] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:24] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:26] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:26] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:28] [INFO] [ViLulu.core.llm.gemini_web] relay chat: balasan 1338 karakter diterima
-[2026-12-16 20:20:28] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: excited (sebelum klausa ke-1)
-[2026-12-16 20:20:28] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:28] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:29] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=1 chars=91 pcm_bytes=248548 est_sec=5.18 unix=1797427229.071
-[2026-12-16 20:20:29] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=248548 est_sec=5.18 antrean=1 text=Kembali lagi ngobrolin deretan hadiah da
-[2026-12-16 20:20:29] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:20:29] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=331400
-[2026-12-16 20:20:29] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=5.18 start=2544.86 now=2544.86 len=124274 sr=24000
-[2026-12-16 20:20:29] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=2 chars=46 pcm_bytes=122046 est_sec=2.54 unix=1797427229.319
-[2026-12-16 20:20:29] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=122046 est_sec=2.54 antrean=1 text=Tenkaichi Budokai yang tadi sempat kita 
-[2026-12-16 20:20:29] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 0 tag dijadwalkan
-[2026-12-16 20:20:29] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: explaining (sebelum klausa ke-3)
-[2026-12-16 20:20:29] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=2.54 start=2550.04 now=2545.07 len=61023 sr=24000
-[2026-12-16 20:20:29] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=162728
-[2026-12-16 20:20:29] [INFO] [ViLulu.avatar.expr] [EXP] override aktif: idle dibobot 0.15, tidak dibekukan penuh
-[2026-12-16 20:20:29] [INFO] [ViLulu.avatar.expr] [EXP] tag excited mulai (terlambat 17 ms, sisa antrean 0)
-[2026-12-16 20:20:29] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=3 chars=246 pcm_bytes=691092 est_sec=14.40 unix=1797427229.999
-[2026-12-16 20:20:29] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=691092 est_sec=14.40 antrean=2 text=Kalau kalian lihat di etalase satu dan e
-[2026-12-16 20:20:30] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:20:30] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: surprised (sebelum klausa ke-4)
-[2026-12-16 20:20:30] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=921456
-[2026-12-16 20:20:30] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=14.40 start=2552.58 now=2545.84 len=345546 sr=24000
-[2026-12-16 20:20:30] [INFO] [ViLulu.avatar.expr] [EXP] tag excited dipotong oleh tag berikutnya
-[2026-12-16 20:20:30] [INFO] [ViLulu.avatar.expr] [EXP] tag explaining mulai (terlambat 19 ms, sisa antrean 0)
-[2026-12-16 20:20:30] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=4 chars=211 pcm_bytes=609730 est_sec=12.70 unix=1797427230.861
-[2026-12-16 20:20:30] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=609730 est_sec=12.70 antrean=3 text=Yang bikin makin seru, di etalase lima j
-[2026-12-16 20:20:30] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:20:30] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: cute (sebelum klausa ke-5)
-[2026-12-16 20:20:30] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:30] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:31] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=12.70 start=2566.98 now=2546.68 len=304865 sr=24000
-[2026-12-16 20:20:31] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=812976
-[2026-12-16 20:20:31] [INFO] [ViLulu.avatar.expr] [EXP] tag explaining dipotong oleh tag berikutnya
-[2026-12-16 20:20:31] [INFO] [ViLulu.avatar.expr] [EXP] tag surprised mulai (terlambat 10 ms, sisa antrean 0)
-[2026-12-16 20:20:31] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=5 chars=300 pcm_bytes=834870 est_sec=17.39 unix=1797427231.430
-[2026-12-16 20:20:31] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=834870 est_sec=17.39 antrean=4 text=Terus buat yang suka pernak-pernik haria
-[2026-12-16 20:20:31] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:20:31] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: thinking (sebelum klausa ke-6)
-[2026-12-16 20:20:31] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=17.39 start=2579.68 now=2547.30 len=417435 sr=24000
-[2026-12-16 20:20:31] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=1113160
-[2026-12-16 20:20:32] [INFO] [ViLulu.avatar.expr] [EXP] tag surprised dipotong oleh tag berikutnya
-[2026-12-16 20:20:32] [INFO] [ViLulu.avatar.expr] [EXP] tag cute mulai (terlambat 37 ms, sisa antrean 0)
-[2026-12-16 20:20:32] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=6 chars=138 pcm_bytes=397930 est_sec=8.29 unix=1797427232.078
-[2026-12-16 20:20:32] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=397930 est_sec=8.29 antrean=5 text=Semua item di seri Tenkaichi Budokai ini
-[2026-12-16 20:20:32] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:20:32] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: happy (sebelum klausa ke-7)
-[2026-12-16 20:20:32] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=530576
-[2026-12-16 20:20:32] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=8.29 start=2597.08 now=2547.88 len=198965 sr=24000
-[2026-12-16 20:20:32] [INFO] [ViLulu.avatar.expr] [EXP] tag cute dipotong oleh tag berikutnya
-[2026-12-16 20:20:32] [INFO] [ViLulu.avatar.expr] [EXP] tag thinking mulai (terlambat 4 ms, sisa antrean 0)
-[2026-12-16 20:20:32] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=7 chars=200 pcm_bytes=552678 est_sec=11.51 unix=1797427232.673
-[2026-12-16 20:20:32] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=552678 est_sec=11.51 antrean=6 text=Kalau disuruh milih satu dari kelima ite
-[2026-12-16 20:20:32] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:20:32] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=736904
-[2026-12-16 20:20:32] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=11.51 start=2605.37 now=2548.49 len=276339 sr=24000
-[2026-12-16 20:20:32] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:32] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:32] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=33 sched=33 ctxTime=2548.60 nextAt=2616.88 host=vilulu.lulabid.com
-[2026-12-16 20:20:33] [INFO] [ViLulu.avatar.expr] [EXP] tag thinking dipotong oleh tag berikutnya
-[2026-12-16 20:20:33] [INFO] [ViLulu.avatar.expr] [EXP] tag happy mulai (terlambat 1 ms, sisa antrean 0)
-[2026-12-16 20:20:34] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:34] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:36] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:36] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:37] [INFO] [ViLulu.avatar.expr] [EXP] tag happy selesai, pose ditahan sampai tag berikutnya
-[2026-12-16 20:20:38] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:38] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:39] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-16 20:20:40] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> The requested TikTok LIVE user '@lwskuji' is offline.); reconnecting in 30.0s
-[2026-12-16 20:20:41] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:41] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:43] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:43] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:45] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:45] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:47] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:47] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:47] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=33 sched=33 ctxTime=2563.60 nextAt=2616.88 host=vilulu.lulabid.com
-[2026-12-16 20:20:49] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:49] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:51] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:51] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:53] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:53] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:55] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:55] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:57] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:57] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:20:59] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:20:59] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:01] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:01] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:02] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=33 sched=33 ctxTime=2578.61 nextAt=2616.88 host=vilulu.lulabid.com
-[2026-12-16 20:21:03] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:03] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:05] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:05] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:07] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:07] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:09] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:09] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:10] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-16 20:21:11] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:11] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:11] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-16 20:21:13] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:13] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:15] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:15] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:17] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:17] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:17] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=33 sched=33 ctxTime=2593.60 nextAt=2616.88 host=vilulu.lulabid.com
-[2026-12-16 20:21:19] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:19] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:21] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:21] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:23] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:23] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:25] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:25] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:27] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:27] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:29] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:29] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:31] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:31] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:32] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=33 sched=33 ctxTime=2608.60 nextAt=2616.88 host=vilulu.lulabid.com
-[2026-12-16 20:21:33] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:33] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:35] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:35] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:37] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:37] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:39] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:39] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:40] [INFO] [ViLulu.avatar.expr] [EXP] kembali ke netral (paragraf selesai)
-[2026-12-16 20:21:40] [INFO] [ViLulu.core.orchestrator] [TURN DONE task-000289] RAG=3.1ms | TTFT=4809.89ms | TTS1=0.0ms | TTFA=5160.8ms | Total=77002.35ms | Alert=red
-[2026-12-16 20:21:41] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:41] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:41] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-16 20:21:41] [INFO] [ViLulu.avatar.expr] [EXP] override dilepas, idle kembali penuh
-[2026-12-16 20:21:42] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-16 20:21:43] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:43] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:45] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:45] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:47] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:47] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:47] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=33 sched=33 ctxTime=2623.60 nextAt=2616.88 host=vilulu.lulabid.com
-[2026-12-16 20:21:49] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:49] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:51] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:51] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:53] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:53] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:55] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:55] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:56] [INFO] [ViLulu.core.idle_manager] Queued deterministic idle pitch for PRD-003 (Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z))
-[2026-12-16 20:21:56] [INFO] [ViLulu.core.orchestrator] [STEP: RAG_LOOKUP] (+4.1ms | total 4.1ms) [task-000290] hits=5 faq=False
-[2026-12-16 20:21:56] [INFO] [ViLulu.core.llm.gemini_web] relay chat: kirim 4555 karakter ke http://127.0.0.1:2199/relay/chat
-[2026-12-16 20:21:57] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:57] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:21:59] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:21:59] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:01] [INFO] [ViLulu.core.llm.gemini_web] relay chat: balasan 1377 karakter diterima
-[2026-12-16 20:22:01] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: thinking (sebelum klausa ke-1)
-[2026-12-16 20:22:01] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:01] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:01] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=1 chars=79 pcm_bytes=211658 est_sec=4.41 unix=1797427321.771
-[2026-12-16 20:22:01] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=211658 est_sec=4.41 antrean=1 text=Ngomong-ngomong soal lima item dari Ichi
-[2026-12-16 20:22:01] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:22:01] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=282212
-[2026-12-16 20:22:01] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=4.41 start=2637.54 now=2637.54 len=105829 sr=24000
-[2026-12-16 20:22:02] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=2 chars=153 pcm_bytes=413534 est_sec=8.62 unix=1797427322.126
-[2026-12-16 20:22:02] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=413534 est_sec=8.62 antrean=1 text=Tenkaichi Budokai yang ada di etalase ki
-[2026-12-16 20:22:02] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 0 tag dijadwalkan
-[2026-12-16 20:22:02] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: excited (sebelum klausa ke-3)
-[2026-12-16 20:22:02] [INFO] [ViLulu.avatar.expr] [EXP] override aktif: idle dibobot 0.15, tidak dibekukan penuh
-[2026-12-16 20:22:02] [INFO] [ViLulu.avatar.expr] [EXP] tag thinking mulai (terlambat 3 ms, sisa antrean 0)
-[2026-12-16 20:22:02] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=551380
-[2026-12-16 20:22:02] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=8.62 start=2641.95 now=2637.93 len=206767 sr=24000
-[2026-12-16 20:22:02] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=3 chars=196 pcm_bytes=535022 est_sec=11.15 unix=1797427322.476
-[2026-12-16 20:22:02] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=535022 est_sec=11.15 antrean=2 text=Bayangin aja di bagian tengah rak ada Go
-[2026-12-16 20:22:02] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:22:02] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: explaining (sebelum klausa ke-4)
-[2026-12-16 20:22:02] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=713364
-[2026-12-16 20:22:02] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=11.15 start=2650.57 now=2638.29 len=267511 sr=24000
-[2026-12-16 20:22:02] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=4 chars=182 pcm_bytes=518860 est_sec=10.81 unix=1797427322.852
-[2026-12-16 20:22:02] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=518860 est_sec=10.81 antrean=3 text=Terus di latar belakangnya kalian pasang
-[2026-12-16 20:22:02] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:22:02] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: cute (sebelum klausa ke-5)
-[2026-12-16 20:22:02] [INFO] [ViLulu.avatar.expr] [EXP] tag thinking dipotong oleh tag berikutnya
-[2026-12-16 20:22:02] [INFO] [ViLulu.avatar.expr] [EXP] tag excited mulai (terlambat 8 ms, sisa antrean 1)
-[2026-12-16 20:22:02] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=36 sched=36 ctxTime=2638.60 nextAt=2661.71 host=vilulu.lulabid.com
-[2026-12-16 20:22:03] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=691816
-[2026-12-16 20:22:03] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=10.81 start=2661.71 now=2638.67 len=259430 sr=24000
-[2026-12-16 20:22:03] [INFO] [ViLulu.avatar.expr] [EXP] tag excited dipotong oleh tag berikutnya
-[2026-12-16 20:22:03] [INFO] [ViLulu.avatar.expr] [EXP] tag explaining mulai (terlambat 3 ms, sisa antrean 0)
-[2026-12-16 20:22:03] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=5 chars=175 pcm_bytes=530596 est_sec=11.05 unix=1797427323.371
-[2026-12-16 20:22:03] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=530596 est_sec=11.05 antrean=4 text=Biar makin rame dan punya cerita, di sek
-[2026-12-16 20:22:03] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:22:03] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: agree (sebelum klausa ke-6)
-[2026-12-16 20:22:03] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=707464
-[2026-12-16 20:22:03] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=11.05 start=2672.52 now=2639.19 len=265298 sr=24000
-[2026-12-16 20:22:03] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:03] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:03] [INFO] [ViLulu.avatar.expr] [EXP] tag explaining dipotong oleh tag berikutnya
-[2026-12-16 20:22:03] [INFO] [ViLulu.avatar.expr] [EXP] tag cute mulai (terlambat 16 ms, sisa antrean 0)
-[2026-12-16 20:22:03] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=6 chars=174 pcm_bytes=535756 est_sec=11.16 unix=1797427323.955
-[2026-12-16 20:22:03] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=535756 est_sec=11.16 antrean=5 text=Nah, sementara kalian asyik mandangin pa
-[2026-12-16 20:22:04] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:22:04] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: surprised (sebelum klausa ke-7)
-[2026-12-16 20:22:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=11.16 start=2683.58 now=2639.79 len=267878 sr=24000
-[2026-12-16 20:22:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=714344
-[2026-12-16 20:22:04] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=7 chars=142 pcm_bytes=410190 est_sec=8.55 unix=1797427324.374
-[2026-12-16 20:22:04] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=410190 est_sec=8.55 antrean=6 text=Apalagi masing-masing item ini stoknya c
-[2026-12-16 20:22:04] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:22:04] [INFO] [ViLulu.core.orchestrator] [EXP] tag terbaca: happy (sebelum klausa ke-8)
-[2026-12-16 20:22:04] [INFO] [ViLulu.avatar.expr] [EXP] tag cute dipotong oleh tag berikutnya
-[2026-12-16 20:22:04] [INFO] [ViLulu.avatar.expr] [EXP] tag agree mulai (terlambat 27 ms, sisa antrean 1)
-[2026-12-16 20:22:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=546920
-[2026-12-16 20:22:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=8.55 start=2694.74 now=2640.19 len=205095 sr=24000
-[2026-12-16 20:22:04] [INFO] [ViLulu.core.orchestrator] [TTS-PRINT] klausa=8 chars=157 pcm_bytes=417436 est_sec=8.70 unix=1797427324.727
-[2026-12-16 20:22:04] [INFO] [ViLulu.audio.router] [AUDIO-ENQ] pcm_bytes=417436 est_sec=8.70 antrean=7 text=Kalian sendiri tipe kolektor yang suka p
-[2026-12-16 20:22:04] [INFO] [ViLulu.core.orchestrator] [EXP] klausa cocok: 1 tag dijadwalkan
-[2026-12-16 20:22:04] [INFO] [ViLulu.avatar.expr] [EXP] tag agree dipotong oleh tag berikutnya
-[2026-12-16 20:22:04] [INFO] [ViLulu.avatar.expr] [EXP] tag surprised mulai (terlambat 2 ms, sisa antrean 1)
-[2026-12-16 20:22:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=556584
-[2026-12-16 20:22:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] SCHED dur=8.70 start=2703.28 now=2640.53 len=208718 sr=24000
-[2026-12-16 20:22:05] [INFO] [ViLulu.avatar.expr] [EXP] tag surprised dipotong oleh tag berikutnya
-[2026-12-16 20:22:05] [INFO] [ViLulu.avatar.expr] [EXP] tag happy mulai (terlambat 43 ms, sisa antrean 0)
-[2026-12-16 20:22:05] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:05] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:07] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:07] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:09] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:09] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:10] [INFO] [ViLulu.avatar.expr] [EXP] tag happy selesai, pose ditahan sampai tag berikutnya
-[2026-12-16 20:22:11] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:11] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:12] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
-[2026-12-16 20:22:12] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
-[2026-12-16 20:22:13] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:13] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:15] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:15] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:17] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:17] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:17] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=41 sched=41 ctxTime=2653.61 nextAt=2711.98 host=vilulu.lulabid.com
-[2026-12-16 20:22:19] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:19] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:21] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:21] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:23] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:23] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:25] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:25] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:27] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:27] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:29] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:29] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:31] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:31] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:32] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=41 sched=41 ctxTime=2668.61 nextAt=2711.98 host=vilulu.lulabid.com
-[2026-12-16 20:22:33] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:33] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:35] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:35] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:37] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:37] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:39] [INFO] [ViLulu.avatar.vts] [VTS] kirim 18 sumbu (dari 18 input): ['Brows', 'EyeLeftX', 'EyeLeftY', 'EyeOpenLeft', 'EyeOpenRight', 'EyeRightX', 'EyeRightY', 'FaceAngleX']
-[2026-12-16 20:22:39] [INFO] [ViLulu.avatar.vts] [VTS] probe OK: VTS menerima 18 sumbu
-[2026-12-16 20:22:40] [INFO] [ViLulu.control_hub] [SERVER_STOP] Menghentikan server ViLulu & Cloudflare Tunnel...
+[2026-12-18 20:10:10] [INFO] [ViLulu.control_hub] [SERVER_START] Menyiapkan ViLulu pipeline pada 127.0.0.1:2090...
+[2026-12-18 20:10:10] [INFO] [ViLulu.control_hub] [SPAWN] ViLulu main.py berjalan (PID=27588) pada http://127.0.0.1:2090/dashboard
+[2026-12-18 20:10:12] [INFO] [ViLulu.avatar.expr] [PRESET] sumber: json (11 preset)
+[2026-12-18 20:10:16] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261218_201016
+[2026-12-18 20:10:16] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-18 20:10:16] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-18 20:10:16] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:2090/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-18 20:10:16] [INFO] [ViLulu.audio.phrase_cache] Loaded 0/0 pre-rendered audio phrases into RAM
+[2026-12-18 20:10:16] [INFO] [ViLulu.audio.router] AudioRouter active on device [7] CABLE In 16ch (VB-Audio Virtual
+[2026-12-18 20:10:16] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [7] CABLE In 16ch (VB-Audio Virtual
+[2026-12-18 20:10:16] [INFO] [ViLulu.agent.live2d_bridge] Starting Live2D WebSocket Bridge on ws://127.0.0.1:8765
+[2026-12-18 20:10:16] [INFO] [ViLulu.agent.live2d_bridge] Live2D WebSocket Bridge ready
+[2026-12-18 20:10:16] [INFO] [ViLulu.core.orchestrator] [VISION] reset OfV saat start mode=content_recording
+[2026-12-18 20:10:16] [INFO] [ViLulu.core.orchestrator] [CONTENT] sesi rekam dibuka: id=15
+[2026-12-18 20:10:16] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-18 20:10:16] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:10:17] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 1.0s
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub] [TUNNEL_OK] Cloudflare Tunnel aktif -> https://vilulu.lulabid.com/dashboard (log: cloudflared.log)
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub] ============================================================
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub] [READY] ViLulu AI Live Stream Shopping Agent SIAP!
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub]    Dashboard  : http://127.0.0.1:2090/dashboard
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub]    Public URL : https://vilulu.lulabid.com/dashboard
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub]    LLM / TTS  : gemini_web | arbotts_nina
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub] ============================================================
+[2026-12-18 20:10:18] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:10:19] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 2.0s
+[2026-12-18 20:10:22] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:10:22] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 4.0s
+[2026-12-18 20:10:26] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:10:27] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 8.0s
+[2026-12-18 20:10:35] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:10:36] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error ('NoneType' object is not subscriptable); reconnecting in 16.0s
+[2026-12-18 20:10:52] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:10:53] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:11:03] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] PAGE-LOAD href=https://vilulu.lulabid.com/ ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/15
+[2026-12-18 20:11:04] [INFO] [ViLulu.web.server] [WS-DASH] connect clients=1
+[2026-12-18 20:11:04] [INFO] [ViLulu.agent.live2d_bridge] Live2D Web Client connected. Total clients: 1
+[2026-12-18 20:11:13] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] AUDIOCTX-NEW state=running
+[2026-12-18 20:11:14] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:11:18] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=visible
+[2026-12-18 20:11:18] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=5.24 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:11:23] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:11:23] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:11:33] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=20.23 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:11:36] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:11:48] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=33.65 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:11:53] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:11:54] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:12:03] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=43.54 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:12:18] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=53.41 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:12:24] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:12:24] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:12:33] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=visible
+[2026-12-18 20:12:33] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=63.07 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:12:34] [INFO] [ViLulu.web.server] [WS-DASH] disconnect clients=0
+[2026-12-18 20:12:34] [INFO] [ViLulu.agent.live2d_bridge] Live2D Web Client disconnected.
+[2026-12-18 20:12:34] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:12:34] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] PAGE-LOAD href=https://vilulu.lulabid.com/ ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/15
+[2026-12-18 20:12:34] [INFO] [ViLulu.web.server] [WS-DASH] connect clients=1
+[2026-12-18 20:12:35] [INFO] [ViLulu.agent.live2d_bridge] Live2D Web Client connected. Total clients: 1
+[2026-12-18 20:12:45] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] AUDIOCTX-NEW state=running
+[2026-12-18 20:12:49] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=3.52 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:12:54] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:12:55] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:13:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=18.53 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:13:15] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:13:19] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=33.96 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:13:25] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:13:25] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:13:34] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=48.96 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:13:49] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=63.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:13:55] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:13:56] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:14:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=78.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:14:26] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:14:27] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:14:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=113.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:14:57] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:14:58] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:15:28] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:15:28] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:15:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=173.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:15:58] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:15:59] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:16:29] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:16:30] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:16:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=233.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:17:00] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:17:01] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:17:31] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:17:31] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:17:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=293.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:18:01] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:18:02] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:18:32] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:18:32] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:18:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=353.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:19:03] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:19:03] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:19:33] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:19:34] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:19:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=413.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:20:04] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:20:04] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:20:34] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:20:35] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:20:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=473.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:21:05] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:21:05] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (Expecting value: line 1 column 1 (char 0)); reconnecting in 30.0s
+[2026-12-18 20:21:35] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:21:36] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> The requested TikTok LIVE user '@lwskuji' is offline.); reconnecting in 30.0s
+[2026-12-18 20:21:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=533.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:22:06] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:22:07] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:22:37] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:22:37] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:22:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=593.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:22:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=visible
+[2026-12-18 20:22:42] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:22:46] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=visible
+[2026-12-18 20:22:49] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=603.06 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:23:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=618.06 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:23:06] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:23:07] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:23:08] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:23:19] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=633.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:23:32] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=visible
+[2026-12-18 20:23:34] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=648.06 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:23:38] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:23:38] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:23:49] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=663.06 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:24:03] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:24:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=678.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:24:08] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:24:09] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:24:19] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=693.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:24:34] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=708.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:24:39] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:24:40] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:24:49] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=723.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:25:10] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:25:10] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:25:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=773.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:25:40] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:25:41] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:26:11] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:26:12] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:26:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=833.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:26:42] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:26:42] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:27:12] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:27:13] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:27:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=893.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:27:43] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:27:43] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:28:13] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:28:14] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:28:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=939.72 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:28:44] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:28:45] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:29:15] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:29:16] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:29:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=979.13 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:29:46] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:29:46] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:30:16] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:30:17] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:30:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=1017.49 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:30:47] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:30:48] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:31:18] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:31:18] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:31:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=1056.72 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:31:48] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:31:49] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:32:19] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:32:20] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:32:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=1096.19 nextAt=0.00 host=vilulu.lulabid.com

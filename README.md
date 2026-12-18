@@ -15,7 +15,7 @@ Asisten suara dengan LLM lokal, TTS, dan avatar VTube Studio. Tampil di OBS lewa
 
 ### Langkah
 
-1. Double-click **`install.bat`** di folder ini.
+1. Double-click **`core/tools/install.bat`** di folder ini.
 2. Skrip akan memasang launcher bridge dan membuka `chrome://extensions`.
 3. Di browser:
    - Nyalakan **Developer mode** (pojok kanan atas).

@@ -1,4 +1,4 @@
-"""Manajer independen untuk menyalakan, memeriksa, dan menghentikan komponen ViLulu.
+﻿"""Manajer independen untuk menyalakan, memeriksa, dan menghentikan komponen ViLulu.
 
 Tidak tergantung pada aplikasi desktop Slint (frontend/dashboard/dashboard.py).
 Penggunaan CLI:
@@ -148,16 +148,6 @@ def obs_password_mismatch() -> bool:
     return bool(env_pwd) and env_pwd != obs_password()
 
 
-def obs_password_mismatch() -> bool:
-    env_pwd = os.environ.get("VILULU_OBS_WS_PASSWORD", "")
-    return bool(env_pwd) and env_pwd != obs_password()
-
-
-def obs_password_mismatch() -> bool:
-    env_pwd = os.environ.get("VILULU_OBS_WS_PASSWORD", "")
-    return bool(env_pwd) and env_pwd != obs_password()
-
-
 def enable_obs_websocket(quiet: bool = False) -> bool:
     try:
         data = json.loads(OBS_WS_CONFIG.read_text(encoding="utf-8"))
@@ -224,10 +214,14 @@ def tunnel_running() -> bool:
 def ps_kill(filter_clause: str) -> None:
     if sys.platform != "win32":
         return
-    cmd = (
-        f"Get-CimInstance Win32_Process | Where-Object {{ {filter_clause} }} | "
-        "ForEach-Object { taskkill /F /T /PID $.ProcessId 2>$null }"
-    )
+    # Perbaikan: Gunakan wildcard yang lebih robust untuk mendeteksi main.py di path manapun
+    if "main.py" in filter_clause:
+        cmd = 'Get-CimInstance Win32_Process | Where-Object { $_.Name -eq "python.exe" -or $_.Name -eq "pythonw.exe" } | Where-Object { $_.CommandLine -like "*main.py*" } | ForEach-Object { taskkill /F /T /PID $_.ProcessId 2>$null }'
+    else:
+        cmd = (
+            f"Get-CimInstance Win32_Process | Where-Object {{ {filter_clause} }} | "
+            "ForEach-Object { taskkill /F /T /PID $_.ProcessId 2>$null }"
+        )
     try:
         subprocess.run(
             ["powershell", "-NoProfile", "-Command", cmd],
@@ -466,7 +460,7 @@ def install_if_needed(quiet: bool = False) -> bool:
     """Jalankan install.bat kalau launcher bridge belum terpasang."""
     if LAUNCHER.exists():
         return True
-    bat = ROOT / "install.bat"
+    bat = ROOT / "core" / "tools" / "install.bat"
     if not bat.exists():
         log(f"  install.bat tidak ditemukan di {bat}", quiet=quiet)
         return False
@@ -521,9 +515,9 @@ def stop_all(quiet: bool = False, stop_main: bool = True) -> list[dict[str, Any]
         http_json(CONTROL_PORT, "/shutdown", timeout=2.0, method="POST")
     except Exception:
         pass
-    ps_kill(".CommandLine−like′∗vilulubridge.py∗′−or_.CommandLine -like '*vilulu_bridge.py*' -or.CommandLine−like′∗vilulubridge.py∗′−or.CommandLine -like 'vilulu_launcher.pyw'")
+    ps_kill(".CommandLine -like '*vilulu_bridge.py*' -or .CommandLine -like 'vilulu_launcher.pyw'")
 
-    ps_kill(f".Name−eq′cloudflared.exe′−and_.Name -eq 'cloudflared.exe' -and.Name−eq′cloudflared.exe′−and.CommandLine -like '{PUBLIC_TUNNEL_HOST}'")
+    ps_kill(f"$_.Name -eq 'cloudflared.exe' -and $_.CommandLine -like '{PUBLIC_TUNNEL_HOST}'")
 
     if sys.platform == "win32":
         for exe_name in ("obs64.exe", "VTube Studio.exe"):
@@ -534,7 +528,7 @@ def stop_all(quiet: bool = False, stop_main: bool = True) -> list[dict[str, Any]
 
     if stop_main:
         me = os.getpid()
-        ps_kill(f"$.ProcessId -ne {me} -and .CommandLine−like′∗ViLulu∗′−and_.CommandLine -like '*ViLulu*' -and.CommandLine−like′∗ViLulu∗′−and_.CommandLine -like 'main.py'")
+        ps_kill(f"$_.ProcessId -ne {me} -and $_.CommandLine -like '*ViLulu*' -and $_.CommandLine -like 'main.py'")
 
     time.sleep(0.8)
     items = check_components()
@@ -594,7 +588,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-
-
-
-

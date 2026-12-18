@@ -11,10 +11,6 @@
     <!-- Top Broadcast Console Bar -->
     <header class="console-topbar">
       <div class="console-identity">
-        <div class="station-badge" aria-hidden="true">
-          <span class="station-dot" id="live-indicator-dot"></span>
-          <span class="station-code">CH-01</span>
-        </div>
         <div class="station-titles">
           <div class="title-line">
             <h1>ViLulu Control Deck</h1>
@@ -81,13 +77,14 @@
         <span id="sys-status-note" class="micro-note" aria-live="polite"></span>
         <button id="btn-sys-start" class="deck-btn btn-sm deck-btn-primary" type="button">Start All</button>
         <button id="btn-sys-check" class="deck-btn btn-sm deck-btn-secondary" type="button">Cek All</button>
+        <button id="btn-web-log" class="deck-btn btn-sm deck-btn-secondary" type="button">LOG</button>
       </div>
     </section>
 
     <!-- Two-Column Broadcast Deck -->
     <main class="deck-grid">
       <!-- Avatar Lulu (Live2D) di atas chat -->
-      <section class="deck-panel avatar-panel" aria-label="Avatar Lulu"><iframe src="/live2d" title="Avatar Lulu" style="width:100%;height:360px;border:0;border-radius:12px;background:transparent" allowtransparency="true"></iframe></section>
+      <section class="deck-panel avatar-panel" aria-label="Avatar Lulu"><iframe src="/live2d" title="Avatar Lulu" style="width:100%;height:360px;border:0;border-radius:12px;background:transparent" allowtransparency="true"></iframe><div id='exBox' class='expr-box'><div class='panel-header'><div><h3>Kontrol Ekspresi Avatar</h3></div></div><style>.expr-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.expr-row{display:flex;justify-content:space-between;align-items:center}</style><div id='exGrid' class='expr-grid'></div><div style='max-height:110px;overflow-y:auto;background:var(--surface-inset);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 10px;font-size:0.75rem'><p id='exStatus' style='margin:0 0 4px'>Nyalakan satu ekspresi. Tekan lagi untuk mematikan.</p><div id='exLog'></div></div></div></section>
       <!-- Left Column: Live Comms & Director Whisper -->
       <section class="deck-panel comms-panel" aria-labelledby="live-feed-heading">
         <div class="panel-header">
@@ -95,13 +92,16 @@
             <h2 id="live-feed-heading">Monitor Interaksi</h2>
             <p class="panel-caption">Aliran komentar penonton dan transkrip suara Lulu secara real-time</p>
           </div>
-          <div class="filter-switch" role="tablist" aria-label="Tampilan Interaksi">
-            <button id="tab-admin" class="switch-item" type="button" role="tab" aria-selected="false" aria-controls="admin-list">Admin</button><button id="tab-chat" class="switch-item is-active" type="button" role="tab" aria-selected="true" aria-controls="chat-list">
-              Penonton <span id="chat-count" class="badge-num tabular">0</span>
-            </button>
-            <button id="tab-reply" class="switch-item" type="button" role="tab" aria-selected="false" aria-controls="reply-list">
-              Lulu <span id="reply-count" class="badge-num tabular">0</span>
-            </button>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;">
+            <div class="filter-switch" role="tablist" aria-label="Tampilan Interaksi">
+              <button id="tab-admin" class="switch-item" type="button" role="tab" aria-selected="false" aria-controls="admin-list">Admin</button><button id="tab-chat" class="switch-item is-active" type="button" role="tab" aria-selected="true" aria-controls="chat-list">
+                Penonton <span id="chat-count" class="badge-num tabular">0</span>
+              </button>
+              <button id="tab-reply" class="switch-item" type="button" role="tab" aria-selected="false" aria-controls="reply-list">
+                Lulu <span id="reply-count" class="badge-num tabular">0</span>
+              </button>
+            </div>
+            <span id="vision-status-dot" title="Vision OFF" aria-label="Vision OFF" style="width:12px;height:12px;border-radius:50%;background:#c0392b;display:inline-block;flex-shrink:0;box-shadow:0 0 6px rgba(192,57,43,0.6);"></span>
           </div>
         </div>
 
@@ -116,7 +116,7 @@
             <label class="sr-only" for="test-chat-input">Ketik pesan uji coba ke Lulu</label>
             <input id="test-chat-input" type="text" placeholder="Simulasi chat penonton (misal: Hadiah A masih ada gak kak?)" autocomplete="off" />
             <button id="btn-send-test-chat" class="deck-btn deck-btn-primary" type="submit">Kirim Chat</button>
-          </form></div><div id="admin-history" class="log-viewport" style="max-height:180px;overflow:auto;margin-bottom:8px"><div class="empty-placeholder">Memuat riwayat admin...</div></div>
+          </form></div>
 <div id="admin-list" class="composer-dock is-hidden" role="tabpanel" aria-labelledby="tab-admin"><div class="composer-mode-row"><span class="composer-label">Bisikan Sutradara ke Lulu</span></div><form id="whisper-form" class="composer-form whisper-row">
             <label class="sr-only" for="whisper-input">Bisikan arahan operator untuk Lulu</label>
             <input id="whisper-input" type="text" placeholder="Bisikan sutradara ke Lulu (misal: Ingatkan penonton kuji tinggal 3 slot lagi)" autocomplete="off" />
@@ -139,7 +139,10 @@
           <button id="workbench-tab-tts" class="rack-tab" type="button" role="tab" aria-selected="false" aria-controls="workbench-tts">
             Suara TTS
           </button>
-                  <button id='workbench-tab-admin' class='rack-tab' type='button' role='tab' aria-selected='false' aria-controls='workbench-admin'>Instruksi Admin</button>
+          <button id="workbench-tab-record" class="rack-tab" type="button" role="tab" aria-selected="false" aria-controls="workbench-record">
+            Rekam Konten
+          </button>
+
 </nav>
 
         <!-- Pane 1: Catalog & Kuji -->
@@ -193,21 +196,6 @@ Last One - Athena"></textarea>
           </div>
         </div>
 
-        <!-- Pane Admin: Instruksi satu arah -->
-        <div id='workbench-admin' class='rack-pane is-hidden' role='tabpanel' aria-labelledby='workbench-tab-admin'>
-          <div class='rack-block'>
-            <div class='block-header'>
-              <h3>Instruksi Admin ke Lulu</h3>
-              <span id='admin-instruction-status' class='micro-note' aria-live='polite'></span>
-            </div>
-            <p class='micro-note'>Satu arah: Lulu menerima instruksi ini dan tidak membalasnya ke admin.</p>
-            <form id='admin-instruction-form' class='composer-form whisper-row'>
-              <label class='sr-only' for='admin-instruction-input'>Instruksi admin satu arah untuk Lulu</label>
-              <input id='admin-instruction-input' type='text' placeholder='Contoh: Fokus promo Kuji NARUTO malam ini' autocomplete='off' />
-              <button id='btn-send-admin-instruction' class='deck-btn deck-btn-amber' type='submit'>Kirim Instruksi</button>
-            </form>
-          </div>
-        </div>
         <!-- Pane 2: FAQ -->
         <div id="workbench-faq" class="rack-pane is-hidden" role="tabpanel" aria-labelledby="workbench-tab-faq">
           <div class="rack-block">
@@ -306,11 +294,49 @@ Last One - Athena"></textarea>
             </div>
           </div>
         </div>
+        <div id="workbench-record" class="rack-pane is-hidden" role="tabpanel" aria-labelledby="workbench-tab-record">
+          <div class="rack-block">
+            <div class="block-header">
+              <h3>Plan Rekam Konten</h3>
+              <button id="btn-record-refresh" class="deck-btn deck-btn-primary" type="button">Muat Ulang</button>
+            </div>
+            <p class="micro-note" id="record-panel-status" aria-live="polite">Pilih plan untuk melihat itemnya.</p>
+            <div id="record-plan-list" class="record-plan-list"></div>
+            <div class="field-stack">
+              <label for="record-session-select">Plan</label>
+              <div class="record-session-row" style="display:flex;align-items:center;gap:6px;">
+                <select id="record-session-select" style="flex:1;min-width:0;"></select>
+                <input id="record-session-name" class="is-hidden" type="text" placeholder="Nama plan baru" style="flex:1;min-width:0;" />
+                <button id="btn-session-new" class="deck-btn deck-btn-amber" type="button" title="Plan baru" aria-label="Plan baru" style="display:inline-flex;align-items:center;justify-content:center;padding:6px 8px;flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                <button id="btn-plan-clear" class="deck-btn deck-btn-secondary" type="button" title="Hapus plan" aria-label="Hapus plan" style="display:inline-flex;align-items:center;justify-content:center;padding:6px 8px;flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg></button>
+              </div>
+            </div>
+            <div class="recorder-controls">
+            </div>
+          </div>
+        </div>
       </aside>
     </main>
   </div>
 
-  <script src="/dashboard-static/dashboard.js?v=9"></script>
-<script src="/dashboard-static/dashboard_history.js"></script>
+  <script src="/dashboard-static/dashboard.js?v=10"></script>
+<script src="/dashboard-static/dashboard_history.js?v=4"></script>
+<script>
+(function(){
+console.log('[EXPR] init');
+const E=['happy','excited','explaining','surprised','thinking','sad','cute','agree','disagree','narsis'];
+const WS=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws/live2d';
+let ws=null, active=null;
+const grid=document.getElementById('exGrid');
+function st(m){document.getElementById('exStatus').textContent=m;}
+function lg(m){console.log('[EXPR] '+m);document.getElementById('exLog').insertAdjacentHTML('afterbegin','<div>'+new Date().toLocaleTimeString()+' '+m+'</div>');}
+function connect(){if(ws&&ws.readyState<=1)return;ws=new WebSocket(WS);ws.onopen=()=>lg('ws open '+WS);ws.onclose=(e)=>{lg('ws close code='+e.code);active=null;refresh();setTimeout(connect,2000);};ws.onerror=()=>lg('ws error');ws.onmessage=(ev)=>{if(String(ev.data).indexOf('"expression"')>-1)console.log('[EXPR] recv',String(ev.data).slice(0,200));};}
+function send(e){const msg={type:'expression',payload:{emotion:e,hold:e!=='neutral'}};if(!ws||ws.readyState!==1){lg('ws belum siap, kirim '+e+' gagal');return false;}ws.send(JSON.stringify(msg));lg('send '+JSON.stringify(msg));return true;}
+function toggle(n){if(active===n){if(send('neutral')){active=null;st('Semua mati.');}}else{if(send(n)){active=n;st('Aktif: '+n);}}refresh();}
+function refresh(){grid.querySelectorAll('button').forEach(b=>{const on=b.dataset.exp===active;b.textContent=on?'ON':'OFF';b.disabled=active!==null&&!on;});}
+E.forEach(n=>{const r=document.createElement('div');r.className='expr-row';const s=document.createElement('span');s.textContent=n;const b=document.createElement('button');b.dataset.exp=n;b.textContent='OFF';b.onclick=()=>toggle(n);r.appendChild(s);r.appendChild(b);grid.appendChild(r);});
+connect();refresh();
+})();
+</script>
 </body>
 </html>

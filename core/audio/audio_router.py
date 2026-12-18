@@ -54,6 +54,16 @@ class AudioRouter:
         self._worker_thread: threading.Thread | None = None
         self._pcm_listener: Any = None
         self._on_flush: Any = None
+        self._played_until: float = 0.0
+        self._last_start_ts: float = 0.0
+
+    def schedule_start(self, duration_s: float) -> float:
+        '''Kembalikan jam mulai pemutaran untuk chunk ini, lalu catat durasinya.'''
+        now = time.monotonic()
+        start = max(now, self._played_until)
+        self._played_until = start + duration_s
+        _log.info("[AUDIO-SCHED] chunk mulai=%.3f selesai=%.3f dur=%.2fs", start, self._played_until, duration_s)
+        return start
 
     def set_pcm_listener(self, listener: Any) -> None:
         """Register an async callback(pcm_bytes, sample_rate) for browser audio streaming."""
@@ -162,11 +172,12 @@ class AudioRouter:
         loop = asyncio.get_running_loop() if wait_finished else None
         fut = loop.create_future() if loop is not None else None
         self._pcm_queue.put((pcm_bytes, loop, fut))
+        self._last_start_ts = self.schedule_start(duration_s)
         _log.info("[AUDIO-ENQ] pcm_bytes=%d est_sec=%.2f antrean=%d text=%s", len(pcm_bytes), duration_s, self._pcm_queue.qsize(), (getattr(self, "next_text", None) or "")[:40])
         if self._pcm_listener is not None:
             text = getattr(self, 'next_text', None)
             self.next_text = None
-            await self._pcm_listener(pcm_bytes, config.AUDIO_SAMPLE_RATE, text)
+            await self._pcm_listener(pcm_bytes, config.AUDIO_SAMPLE_RATE, text, self._last_start_ts)
         if fut is not None:
             await fut
         if wait_finished:

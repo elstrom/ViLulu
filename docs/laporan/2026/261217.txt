@@ -1,0 +1,415 @@
+﻿LAPORAN 17-12-2026 - GERAKAN TUBUH, EKSPRESI, DAN JADWAL AUDIO
+
+1. LATAR MASALAH
+- Gerakan tubuh idle tidak berhenti saat jawaban LLM masuk.
+- Ekspresi dari tag [EXP:nama] tidak terlihat di avatar.
+- Tag XML (speak, sql, note, memory, tools_guide) rawan dirender atau dipotong oleh Gemini Web, sehingga parser gagal membaca balasan.
+- Jadwal ekspresi dan lipsync di klausa kedua dan seterusnya meleset karena start_ts memakai tebakan 0.40 detik.
+
+2. PERUBAHAN YANG DIKERJAKAN
+a) core/llm/gemini_web_client.py - parser ditulis ulang. Penanda: [[SPEAK]] ... [[/SPEAK]], [EXP:nama] per kalimat, baris perintah NOTE:, MEMORY|, SQL|, TOOLS_GUIDE. Ekspresi dikirim sebagai event kind=expression. Lolos py_compile. Acuan backup refactor ada di data/backups/refactor_protokol_20261216_203628.
+b) data/instructions/tools_guide.txt - tag lama diganti penanda baru. Backup: data/backups/refactor_protokol_20261216_203628/tools_guide.txt.
+c) core/engine/orchestrator.py - cabang kind=expression membuat ExprCue dan memanggil hold_idle. hold_idle juga dipanggil di setiap token teks. start_ts sekarang diambil dari audio_router. _played_until di-reset saat flush. push_body_key dipanggil per klausa. Backup: orchestrator.py.bak_freeze, .bak_sched, .bak_body.
+d) core/avatar/motion_director.py - hold_idle dan _idle_gain untuk freeze body. Freeze menahan posisi terakhir spring dan nol-kan kecepatan. push_body_key dan _body_key_value untuk keyframe body per klausa dengan smoothstep. Log [BODY] ditambahkan. Backup: .bak_hold, .bak_body, .bak_log.
+e) core/audio/audio_router.py - _played_until dan schedule_start(duration_s) menghitung jam mulai pemutaran per chunk. Log [AUDIO-SCHED] ditambahkan. Backup: .bak_sched, .bak_sched2, .bak_log.
+Format audio: 24000 Hz, 16-bit, mono, 2 byte per sample. Durasi = panjang PCM / 48000.
+
+3. MASALAH SELAMA PENGERJAAN DAN PENYELESAIANNYA
+- Nama fungsi R bentrok dengan alias PowerShell r. Diganti menjadi Set-Anchor. Tidak ada file yang rusak.
+- Indentasi tidak konsisten di orchestrator.py baris 605 (36 spasi, seharusnya 32). Diperbaiki, py_compile lolos.
+- Argumen keempat ke _pcm_listener berpotensi TypeError. Parameter start_ts ditambahkan ke _audio_listener dengan nilai default None.
+- Edit orchestrator sempat gagal karena indentasi. Dikembalikan dari backup bak_sched lalu diterapkan ulang dengan satu anchor per perubahan.
+- Freeze pertama me-reset gerakan body ke nol. Diubah menjadi menahan posisi terakhir.
+- Keyframe body dan freeze bisa saling mengunci. Freeze dinonaktifkan sementara saat keyframe aktif.
+
+4. HASIL LOG SESI UJI 17-12-2026 (vilulu.log, 12:02 - 12:03)
+- Jadwal audio berurutan. Contoh: chunk ke-2 mulai 66301.320 tepat setelah chunk ke-1 selesai. Sesuai rencana.
+- Keyframe body dijadwalkan sesuai durasi audio. Contoh: durasi 7.63 detik, selesai sekitar 12:02:30 sesuai log.
+- Keyframe 66.86 detik seharusnya selesai sekitar 12:03:33, tetapi log mencatat selesai 12:03:37. Selisih sekitar 4 detik, penyebabnya belum diketahui.
+- Tidak ada satu pun baris [EXP] tag terbaca atau [EXP] override aktif. Semua klausa tercatat 0 tag. Ekspresi tidak terpicu di sesi ini.
+- Baris [EXP] kembali ke netral muncul 12:03:36. Belum jelas apakah dari akhir paragraf atau dari tag neutral.
+- Log hold_idle belum ada, sehingga awal dan akhir freeze tidak terlihat di log.
+- Tidak ada Traceback, TypeError, AttributeError, atau ERROR dari jalur baru.
+- Peringatan TikTok UserOfflineError berulang. Ini karena stream sedang offline, bukan dari perubahan hari ini.
+- Gerakan di layar avatar (VTube Studio atau web viewer) tidak tercatat di log, sehingga belum bisa dipastikan dari log.
+
+5. MASALAH TERBUKA (PRIORITAS)
+1) Tag ekspresi tidak terpicu. Perlu dicek apakah balasan Gemini memuat [EXP:...] dan apakah parser menangkapnya.
+2) Gerakan body di layar belum terverifikasi. Perlu cek sink avatar dan nilai ParamBodyAngle yang dikirim.
+3) Selisih sekitar 4 detik pada keyframe panjang. Perlu cek apakah playback tertinggal dari jadwal.
+4) Freeze hold_idle belum punya log.
+5) Pose acak keyframe mungkin terlalu liar. Perlu dinilai dari tampilan.
+
+6. RENCANA BERIKUTNYA
+- Tambah log di gemini_web_client: jumlah karakter balasan mentah, jumlah tag [EXP] yang ditemukan, dan 200 karakter pertama balasan.
+- Tambah log di hold_idle: mulai dan selesai freeze.
+- Tambah log saat parameter dikirim ke sink avatar untuk ParamBodyAngleX/Y/Z.
+- Ukur selisih antara jadwal keyframe dan waktu selesai sebenarnya.
+- Setelah log tersebut ada, lanjut perbaikan berdasarkan bukti.
+
+==================================================
+LANJUTAN SESI 17-12-2026 (setelah laporan di atas)
+==================================================
+
+A. HASIL LOG UJI (12:37 - 12:50)
+- Tag ekspresi sekarang terbaca di pipeline: [EXP] tag terbaca muncul per klausa, setelah perbaikan urutan event (ordered_round dan _ordered_events).
+- Penyebab tag tidak terbaca sebelumnya: TTS_WHOLE_RESPONSE_MODE default true (config.py baris 355). Relay membuang tag dan orchestrator membuang event expression di mode itu.
+- Freeze tercatat DIBEKUKAN di setiap balasan LLM (12:21, 12:23, 12:24, 12:28, 12:38, 12:39, 12:50).
+- Segmentasi body 2 detik berjalan: 32 keyframe, durasi rata-rata 2.06 detik (min 1.89, maks 2.22).
+- Trace menunjukkan amplitudo body cukup besar: bodyY sampai sekitar 8, bodyZ sampai sekitar 7.8.
+- Pada 12:29 tercatat TURN DONE Total=60 detik dengan Alert=red. Belum dianalisis.
+
+B. PERUBAHAN KODE (backup dalam kurung)
+1. core/llm/gemini_web_client.py: parser penanda [[SPEAK]], [EXP:nama], NOTE, MEMORY, SQL, TOOLS_GUIDE. Event ekspresi dan teks dikirim sesuai urutan asli (_ordered_events). Log [EXP-DIAG] ditambahkan. (.bak_diag, .bak_order)
+2. data/instructions/tools_guide.txt: tag lama diganti penanda baru. (data/backups/refactor_protokol_20261216_203628)
+3. core/engine/orchestrator.py: cabang kind=expression, hold_idle, _items_from_ordered, start_ts dari audio_router, reset _played_until saat flush, push_body_segments, expression_timeline.push dengan waktu selesai klausa. (.bak_freeze, .bak_sched, .bak_body, .bak_order, .bak_seg2, .bak_loop3)
+4. core/avatar/motion_director.py: hold_idle dan freeze body (.bak_hold), push_body_key dan _body_key_value (.bak_body), trace dan log FREEZE/BODY (.bak_trace, .bak_log), push_body_segments untuk segmen 2 detik (.bak_seg2).
+5. core/audio/audio_router.py: schedule_start, _played_until, log AUDIO-SCHED. (.bak_sched, .bak_sched2, .bak_log)
+6. core/avatar/expression_timeline.py: parameter end pada push, _run membaca tiga elemen, _hold_until untuk mengulang preset selama durasi klausa. (.bak_loop3)
+7. data/avatar/presets.json dibuat (5358 byte): neutral dan 10 preset dari expression_player.py (happy, excited, surprised, thinking, explaining, sad, cute, agree, disagree, narsis). Belum dipakai kode. Belum dicocokkan angka per angka dengan output PRESETS Python.
+
+C. KEJADIAN FILE (perlu diperhatikan)
+- expression_timeline.py sempat berisi 0 byte saat skrip perubahan gagal di tengah. Dipulihkan dari expression_timeline.py.bak_loop (3916 byte), py_compile lolos. Penyebab pasti belum diketahui.
+- motion_director.py sempat hilang dari folder core/avatar, lalu muncul lagi dengan ukuran dan waktu ubah yang sama (15576 byte, 12:20:14). Penyebab belum diketahui. Kemungkinan ada editor atau sinkronisasi folder yang menimpa file. Perlu dicek di sisi pengguna.
+- Setelah dipulihkan, segmentasi push_body_segments ditambahkan ulang dan py_compile lolos (motion_director 15966 byte, orchestrator 40975 byte).
+- Ukuran file orchestrator.py dan expression_timeline.py setelah tiap perubahan dicek dengan py_compile sebelum dianggap selesai.
+
+D. MASALAH YANG MASIH TERBUKA
+- Freeze dan keyframe body pertama tumpang tindih: hold_idle diabaikan saat _body_key_active. Freeze belum terbukti menahan gerakan di log.
+- Loop ekspresi (_hold_until) sudah terpasang dan lolos py_compile, tapi belum diuji runtime. Belum ada bukti dari log.
+- Trace hanya tiap 2 detik, belum cukup untuk melihat kurva gerakan.
+- Loader presets.json di expression_player.py belum dipasang.
+- Preview HTML untuk trigger manual belum dibuat.
+- Keberadaan viewer web Live2D di ViLulu belum dipastikan.
+- Sumber tool animasi asli (yang dipakai pengguna sebelumnya) belum ditemukan di folder yang dicari.
+
+E. RENCANA BERIKUTNYA
+1. Tunda keyframe body pertama sampai freeze selesai.
+2. Uji loop ekspresi lewat restart dan satu pesan, cek log [EXP] mulai, selesai, dan kembali ke netral.
+3. Pasang loader presets.json dengan fallback ke PRESETS lama, lalu bandingkan hasilnya.
+4. Buat preview HTML untuk trigger manual per ekspresi dan slider body.
+
+==================================================
+LANJUTAN 2 - timing ekspresi dan freeze (17-12-2026, setelah restart 13:56)
+==================================================
+
+F. HASIL UJI TIMING EKSPRESI (log 13:56 - 13:57)
+- Loop ekspresi berjalan tanpa Traceback.
+- Tag excited 13:56:56 sampai 13:57:03 (~7 dtk) untuk klausa 7.10 dtk.
+- Tag happy 13:57:03 sampai 13:57:15 (~12 dtk) untuk klausa 12.24 dtk.
+- Tag thinking 13:57:15 sampai 13:57:23 (~8 dtk) untuk klausa 7.85 dtk.
+- Tag explaining 13:57:23 sampai 13:57:33 (~10 dtk) untuk klausa 9.65 dtk.
+- Keterlambatan mulai tag 11 sampai 48 ms.
+- Sebelum perbaikan (_play_preset cek end), tag surprised berjalan ~9 dtk untuk klausa 8.41 dtk.
+- Perbaikan: _play_preset menerima end dan berhenti per frame. Backup expression_timeline.py.bak_end.
+- Catatan: label log dipotong oleh tag berikutnya sebenarnya berarti berganti ke tag berikutnya. Belum diubah.
+- Kualitas gerakan di avatar belum dinilai, baru timing dan urutan.
+
+G. PERBAIKAN FREEZE (motion_director.py)
+- hold_idle sekarang menahan body selama freeze aktif, termasuk saat keyframe sudah dijadwalkan. Sebelumnya freeze diabaikan saat _body_key_active.
+- Keyframe baru yang dijadwalkan saat freeze aktif digeser mulai ke akhir freeze (push_body_segments).
+- Backup: motion_director.py.bak_freeze3. py_compile lolos (16020 byte).
+- BELUM DIUJI. Uji: cari DIBEKUKAN dan LEPAS, lalu cek TRACE di antaranya harus tidak berubah.
+
+H. RENCANA BERIKUTNYA
+- Loader presets.json di expression_player.py dengan fallback ke PRESETS lama.
+- Preview HTML untuk trigger manual per ekspresi dan slider body.
+
+==================================================
+LANJUTAN 3 - FITUR VISION DAN PERBAIKAN PARSER (18-12-2026)
+==================================================
+
+I. PERUBAHAN KODE HARI INI (18-12-2026)
+1. core/llm/gemini_web_client.py:
+   - Tambah import base64, os, dan save_source_screenshot dari core.obs.snapshot
+   - Tambah konstanta VISION_SOURCE = 'Lulu_Cam_Meja' dan VISION_INSTRUCTION untuk instruksi analisis gambar produk
+   - Tambah fungsi _ordered_events() untuk memproses tag [EXP:nama] dan teks secara berurutan sesuai urutan asli dalam balasan Gemini
+   - Modifikasi _build_relay_payload() dan _relay_chat() untuk menerima parameter files (list dict dengan name, mime, b64)
+   - Tambah log [EXP-DIAG] untuk debugging: jumlah tag [EXP:], keberadaan [[SPEAK]], panjang balasan, dan 200 karakter pertama
+   - Tambah metode _capture_vision_frame(): cek status vision_on dari admin_db, ambil screenshot dari sumber kamera, encode ke base64, kirim sebagai attachment ke Gemini
+   - Dalam stream_chat(): panggil _capture_vision_frame(), jika ada file vision tambahkan VISION_INSTRUCTION ke prompt awal
+   - Ganti pemrosesan event dari _expressions() dan _speech_pieces() menjadi _ordered_events() agar ekspresi dan teks dikirim berurutan
+   - Backup: .bak_diag, .bak_order
+
+2. core/obs/snapshot.py (file baru/untracked):
+   - Fungsi save_source_screenshot() untuk mengambil screenshot dari sumber OBS tertentu
+   - Digunakan oleh _capture_vision_frame() untuk menangkap frame kamera admin
+
+3. File lain yang dimodifikasi (belum dianalisis detail):
+   - core/agent/live2d_bridge.py
+   - core/audio/audio_router.py
+   - core/avatar/expression_player.py
+   - core/avatar/expression_timeline.py
+   - core/avatar/motion_director.py
+   - core/engine/orchestrator.py
+   - core/rag/catalog_sync.py
+   - core/rag/ingest.py
+   - core/scripts/start_all.py
+   - core/tools/vilulu-bridge/ (background.js, core_bridge.js, vilulu_bridge.py)
+   - frontend/web/dashboard/ (dashboard.css, dashboard.js, dashboard_history.js, index.html)
+   - frontend/web/live2d_viewer.html
+   - frontend/web/server.py
+   - assets/obs/generate_obs_preset.py
+
+4. File dihapus:
+   - catatan_kerja.json
+   - catatan_kerja.md
+
+5. File untracked baru:
+   - .agents/rules/hermes-mcp-guide.md
+   - PLAN_CONTENT_RECORDING.json, PLAN_CONTENT_RECORDING_v2.json
+   - core/obs/snapshot.py
+   - restart_vilulu.ps1, restart_vilulu_satu.ps1
+   - fix_ps_kill.py
+   - frontend/web/expression_toggle.html
+   - data/avatar/ (folder baru)
+   - data/snapshots/ (folder baru)
+   - data/logs/main_stderr.log, main_stdout.log
+   - Banyak session logs di data/logs/sessions/session_20261217_*/
+   - Banyak file backup .bak_* di berbagai modul
+
+J. FITUR BARU: VISION/CAMERA INTEGRATION
+- Sistem sekarang bisa menangkap frame dari kamera admin (sumber: Lulu_Cam_Meja)
+- Frame dikodekan base64 dan dikirim ke Gemini sebagai attachment image
+- Gemini diberi instruksi khusus untuk menganalisis produk yang ditunjukkan admin
+- Fitur dapat diaktifkan/nonaktifkan via system state 'vision_on' di admin_db
+- Screenshot disimpan ke data/snapshots/vision_latest.jpg
+- Instruksi vision meminta Gemini untuk: identifikasi objek, hitung item jika diminta, dan promosi produk Kuji series
+
+K. PERBAIKAN PARSER EKSPRESI
+- Fungsi _ordered_events() menggantikan pemisahan terpisah antara _expressions() dan _speech_pieces()
+- Tag [EXP:nama] sekarang diproses dalam urutan kemunculannya bersama teks, bukan dipisah
+- Ini memastikan ekspresi muncul pada timing yang tepat sesuai konteks kalimat
+- Log [EXP-DIAG] membantu debug apakah tag terbaca dan format balasan Gemini
+
+L. STATUS GIT
+- Branch: main (up to date with origin/main)
+- Banyak file modified, deleted, dan untracked
+- Belum ada commit untuk perubahan hari ini
+- Perlu review dan commit setelah testing
+
+M. DETAIL IMPLEMENTASI FITUR VISION (core/obs/snapshot.py)
+- File baru: core/obs/snapshot.py (67 baris, 2506 byte)
+- Fungsi utama: save_source_screenshot(source_name, file_path, timeout=15.0)
+- Menggunakan OBS WebSocket v5 protocol (op codes: 0=Hello, 1=Identify, 2=Identified, 6=Request, 7=Response)
+- Autentikasi: compute_obs_v5_auth dengan salt dan challenge dari server OBS
+- Request SaveSourceScreenshot dengan parameter:
+  * sourceName: nama sumber kamera (contoh: 'Lulu_Cam_Meja')
+  * imageFormat: 'jpg'
+  * imageFilePath: path tujuan file screenshot
+  * imageCompressionQuality: 90 (kualitas tinggi)
+- Timeout koneksi: config.OBS_CONNECT_TIMEOUT_SECONDS
+- Timeout operasi: 15 detik default
+- Error handling: ConnectionError jika Hello tidak valid, PermissionError jika autentikasi gagal, RuntimeError jika screenshot gagal
+- File disimpan ke data/snapshots/vision_latest.jpg
+
+N. DETAIL IMPLEMENTASI PARSER _ordered_events()
+- Fungsi baru di gemini_web_client.py menggantikan _expressions() dan _speech_pieces()
+- Regex: _EXP_SPLIT_RE = re.compile(r"[[]EXP:([a-zA-Z_]+)[]]")
+- Algoritma:
+  1. Pecah balasan raw menjadi blok-blok [[SPEAK]]...[[/SPEAK]] atau gunakan seluruh teks jika tidak ada tag
+  2. Untuk setiap blok, split menggunakan regex EXP untuk memisahkan tag ekspresi dari teks
+  3. Bagian ganjil (idx % 2 == 1) adalah nama ekspresi → yield event ('expression', nama.lower())
+  4. Bagian genap adalah teks → bersihkan dengan _clean_speech(), yield event ('token', teks)
+  5. Parameter 'emitted' tracking apakah sudah ada token sebelumnya (untuk menambah spasi awal)
+- Keuntungan: menjaga urutan asli Gemini antara ekspresi dan teks, sehingga timing lebih akurat
+- Contoh: "Halo [EXP:happy] apa kabar?" → [('token', 'Halo'), ('expression', 'happy'), ('token', 'apa kabar?')]
+
+O. DETAIL IMPLEMENTASI _capture_vision_frame()
+- Metode async di kelas GeminiWebRelayClient
+- Langkah-langkah:
+  1. Cek system state 'vision_on' dari admin_db (nilai: '1', 'true', atau 'on' untuk aktif)
+  2. Jika error membaca state, log warning dan return [] (tidak crash)
+  3. Buat direktori data/snapshots/ jika belum ada
+  4. Panggil save_source_screenshot(VISION_SOURCE, path) untuk ambil screenshot dari OBS
+  5. Baca file jpg hasil screenshot ke memory
+  6. Encode ke base64 ASCII
+  7. Return list dengan satu dict: [{'name': 'vision_frame.jpg', 'mime': 'image/jpeg', 'b64': '<base64_data>'}]
+- Jika vision_on tidak aktif atau screenshot gagal, return [] (kosong)
+- Vision files diteruskan ke _relay_chat() dan ditambahkan ke payload JSON sebagai field 'files'
+
+P. MODIFIKASI PAYLOAD RELAY UNTUK MENGGUNAKAN FILES
+- _build_relay_payload(prompt, files=None): tambah parameter opsional files
+- Jika files tidak None, tambahkan ke payload: payload['files'] = files
+- Payload dikirim ke endpoint /relay/chat sebagai JSON
+- Bridge menerima files dan meneruskannya ke Gemini API sebagai attachment image
+
+Q. INTEGRASI VISION DI stream_chat()
+- Di awal stream_chat(): panggil await self._capture_vision_frame()
+- Jika vision_files tidak kosong:
+  * Tambah VISION_INSTRUCTION di awal prompt: VISION_INSTRUCTION + NL + NL + base_prompt
+  * Teruskan vision_files ke semua pemanggilan _relay_chat() dalam loop ronde
+- VISION_INSTRUCTION berisi instruksi khusus untuk Gemini:
+  * Mengidentifikasi objek yang ditunjukkan admin
+  * Mengikuti instruksi lisan atau visual
+  * Menghitung item jika diminta
+  * Mempromosikan produk Kuji series yang terlihat
+- Ini memastikan Gemini memahami konteks gambar sebelum menjawab
+
+R. LOGGING DAN DEBUGGING
+- Log [EXP-DIAG] dicatat setiap kali balasan diterima:
+  * tag_exp: jumlah tag [EXP:] yang ditemukan (raw.count('[EXP:'))
+  * ada_speak: boolean apakah ada tag [[SPEAK]]
+  * panjang: total karakter balasan
+  * awal: 200 karakter pertama balasan (repr format)
+- Membantu debug apakah Gemini menghasilkan tag ekspresi dan format yang benar
+- Log relay chat: jumlah karakter kirim dan terima
+- Log warning jika balasan tanpa tag [[SPEAK]]
+- Log warning jika part berakhir dengan koma/titik koma (potensi truncation)
+
+S. FILE-FILE YANG DIMODIFIKASI (DETAIL PERUBAHAN)
+1. core/llm/gemini_web_client.py:
+   - Import baru: base64, os, save_source_screenshot
+   - Konstanta baru: VISION_SOURCE, VISION_INSTRUCTION
+   - Fungsi baru: _ordered_events(), _capture_vision_frame()
+   - Modifikasi: _build_relay_payload(), _relay_chat(), stream_chat()
+   - Backup: .bak_diag, .bak_order
+
+2. core/obs/snapshot.py (file baru):
+   - Fungsi: save_source_screenshot()
+   - Dependencies: websockets, asyncio, json, compute_obs_v5_auth
+   - Protocol: OBS WebSocket v5
+
+3. File lain yang dimodifikasi (perlu dicek diff terpisah untuk detail):
+   - core/agent/live2d_bridge.py
+   - core/audio/audio_router.py
+   - core/avatar/expression_player.py
+   - core/avatar/expression_timeline.py
+   - core/avatar/motion_director.py
+   - core/engine/orchestrator.py
+   - core/rag/catalog_sync.py
+   - core/rag/ingest.py
+   - core/scripts/start_all.py
+   - core/tools/vilulu-bridge/background/background.js
+   - core/tools/vilulu-bridge/content_scripts/core_bridge.js
+   - core/tools/vilulu-bridge/server/vilulu_bridge.py
+   - frontend/web/dashboard/dashboard.css
+   - frontend/web/dashboard/dashboard.js
+   - frontend/web/dashboard/dashboard_history.js
+   - frontend/web/dashboard/index.html
+   - frontend/web/live2d_viewer.html
+   - frontend/web/server.py
+   - assets/obs/generate_obs_preset.py
+
+T. POTENSI MASALAH DAN CATATAN
+- File catatan_kerja.json dan catatan_kerja.md dihapus (mungkin sudah tidak relevan)
+- Banyak file backup .bak_* tersebar di berbagai modul (perlu cleanup setelah stabil)
+- Folder data/avatar/ dan data/snapshots/ baru dibuat
+- Session logs banyak di data/logs/sessions/session_20261217_*/ (20 session dari 17-12-2026)
+- File PLAN_CONTENT_RECORDING.json dan v2 mungkin terkait fitur recording konten
+- restart_vilulu.ps1 dan variannya untuk restart otomatis
+- fix_ps_kill.py mungkin script fix untuk kill process PowerShell
+- expression_toggle.html kemungkinan UI toggle ekspresi manual
+- Perlu verifikasi bahwa semua modifikasi lolos py_compile dan tidak ada runtime error
+
+U. DETAIL PERUBAHAN core/avatar/expression_player.py
+- Menambah import get_logger dan membuat logger 'avatar.expr'
+- Fungsi baru _load_json_presets():
+  * Membaca file data/avatar/presets.json (encoding utf-8-sig untuk handle BOM)
+  * Parse struktur JSON: {"neutral": {...}, "presets": {"nama": [(delay, {param: value}), ...]}}
+  * Konversi semua nilai ke float
+  * Return tuple (neutral_dict, presets_dict, success_bool)
+  * Jika gagal (file tidak ada, format salah), return (None, None, False)
+- Setelah definisi PRESETS hardcoded, panggil _load_json_presets()
+- Jika JSON berhasil dimuat (_JSON_OK=True):
+  * Timpa NEUTRAL dengan _JSON_NEUTRAL
+  * Timpa PRESETS dengan _JSON_PRESETS
+  * Set _log_src = "json"
+  * Log info: [PRESET] sumber: json (N preset)
+- Jika JSON gagal:
+  * Gunakan PRESETS hardcoded sebagai fallback
+  * Set _log_src = "kode"
+  * Log warning: [PRESET] sumber: kode lama (JSON gagal dimuat)
+- Perubahan: +30 baris, -1 baris (total 29 baris tambahan)
+- Backup: .bak_loader, .bak_srclog, .bak_srclog2
+- Menghilangkan BOM (byte order mark) di awal file docstring
+
+V. STRUKTUR FILE data/avatar/presets.json
+- Ukuran: 5358 byte
+- Format JSON dengan encoding utf-8-sig (ada BOM di awal)
+- Struktur:
+  {
+    "neutral": {"ParamAngleX": 0.0, "ParamAngleY": 0.0, ...},
+    "presets": {
+      "happy": [(0.0, {...}), (0.1, {...}), ...],
+      "excited": [...],
+      ...
+    }
+  }
+- Neutral: dict parameter default saat tidak ada ekspresi aktif
+- Presets: dict nama_ekspresi -> list of (delay_seconds, param_dict)
+- Delay: waktu dalam detik sejak mulai ekspresi
+- Param_dict: mapping parameter Live2D ke nilai (float)
+- 10 preset: happy, excited, surprised, thinking, explaining, sad, cute, agree, disagree, narsis
+- Belum diverifikasi apakah nilai-nilai ini cocok dengan output PRESETS Python hardcoded
+
+W. RINGKASAN FITUR BARU HARI INI (18-12-2026)
+1. Vision/Camera Integration:
+   - Ambil screenshot dari OBS source kamera admin
+   - Kirim ke Gemini sebagai attachment image base64
+   - Gemini analisis produk Kuji series yang ditunjukkan
+   - Dapat diaktifkan/nonaktifkan via system state 'vision_on'
+
+2. Parser Ekspresi Berurutan (_ordered_events):
+   - Tag [EXP:nama] diproses dalam urutan kemunculannya bersama teks
+   - Timing ekspresi lebih akurat sesuai konteks kalimat
+   - Debugging log [EXP-DIAG] untuk monitoring
+
+3. Loader Presets JSON:
+   - ExpressionPlayer memuat preset dari data/avatar/presets.json
+   - Fallback ke PRESETS hardcoded jika JSON gagal
+   - Memudahkan edit preset tanpa mengubah kode Python
+
+X. DAFTAR LENGKAP FILE YANG DIMODIFIKASI/HAPUS/TAMBAH
+Modified (31 file):
+- .gdrive/manifest.json
+- assets/obs/generate_obs_preset.py
+- core/agent/live2d_bridge.py
+- core/audio/audio_router.py
+- core/avatar/expression_player.py (+30/-1)
+- core/avatar/expression_timeline.py
+- core/avatar/motion_director.py
+- core/engine/orchestrator.py
+- core/llm/gemini_web_client.py (+~100 baris)
+- core/rag/catalog_sync.py
+- core/rag/ingest.py
+- core/scripts/start_all.py
+- core/tools/vilulu-bridge/background/background.js
+- core/tools/vilulu-bridge/content_scripts/core_bridge.js
+- core/tools/vilulu-bridge/server/bridge.log
+- core/tools/vilulu-bridge/server/vilulu_bridge.py
+- data/admin.db, admin.db-shm, admin.db-wal
+- data/logs/cloudflared.log, latency_telemetry.jsonl, session_interactions.jsonl, vilulu.log
+- frontend/web/dashboard/dashboard.css, dashboard.js, dashboard_history.js, index.html
+- frontend/web/live2d_viewer.html
+- frontend/web/server.py
+
+Deleted (2 file):
+- catatan_kerja.json
+- catatan_kerja.md
+
+Untracked Baru (~50+ item):
+- .agents/rules/hermes-mcp-guide.md
+- .gdrive/history/20261216_230547_push.json
+- PLAN_CONTENT_RECORDING.json, PLAN_CONTENT_RECORDING_v2.json
+- core/obs/snapshot.py (file baru, 67 baris)
+- core/*/*.bak_* (banyak backup file)
+- data/avatar/presets.json (5358 byte)
+- data/snapshots/ (folder baru)
+- data/logs/main_stderr.log, main_stdout.log
+- data/logs/sessions/session_20261217_* (20 folder session)
+- data/tmp/*.py (script temporary)
+- docs/laporan/2026/261217.txt (file changelog ini)
+- fix_ps_kill.py
+- frontend/web/dashboard/*.bak_* (backup)
+- frontend/web/expression_toggle.html
+- frontend/web/*.bak_* (backup)
+- restart_vilulu.ps1, restart_vilulu_satu.ps1, *.bak_satu
+
+Y. REKOMENDASI SELANJUTNYA
+1. Review dan commit perubahan penting (core modules, vision feature)
+2. Testing fitur vision dengan kamera aktif
+3. Verifikasi loader presets JSON bekerja dengan benar
+4. Cleanup file backup .bak_* setelah stabil
+5. Dokumentasikan struktur presets.json untuk referensi masa depan
+6. Cek apakah ada konflik atau bug dari modifikasi frontend/dashboard

@@ -290,6 +290,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-height: 480px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 2px 6px rgba(30, 33, 31, 0.04);
 }
 
@@ -369,13 +372,19 @@ body {
 
 /* Log Viewport */
 .log-viewport {
-  height: 430px;
+  flex: 1 1 auto;
+  min-height: 430px;
   overflow-y: auto;
   background: var(--surface-inset);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   display: flex;
   flex-direction: column;
+}
+
+#admin-list {
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .feed-row {

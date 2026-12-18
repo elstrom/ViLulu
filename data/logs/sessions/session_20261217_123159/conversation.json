@@ -1,0 +1,341 @@
+{
+  "session_id": "session_20261217_123159",
+  "updated_at": "2026-12-17T12:42:09.274838+07:00",
+  "total_turns": 10,
+  "turns": [
+    {
+      "timestamp": "2026-12-17T12:32:14.621143+07:00",
+      "task_id": "task-000320",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai dan dinamis tentang produk-produk berikut, pilih sudut bahasan yang bebas dan berbeda dari sebelumnya: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto), Gemini Saga Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Pegasus Seiya Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Phoenix Ikki Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Big Metallic Art Sheet (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Acrylic Stand (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Visual Board (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Metallic Shikishi Art Board (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya), Gemini Saga Figure – Last One ver. (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya)",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-007",
+        "PRD-005",
+        "PRD-003",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000320",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 17.73,
+        "durations_ms": {
+          "hybrid_rag_ms": 9.61
+        },
+        "marks": {
+          "total_turn": 17.73
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:33:48.934205+07:00",
+      "task_id": "task-000321",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "Oh iya, kalau ngomongin soal seri Dragon Ball EX Tenkaichi Budokai yang tadi masih hangat kita bahas, pernah nggak sih kalian mikirin satu hal yang lucu? Dari semua barang di seri ini, mana nih yang kira-kira paling cepet bikin temen kamu salfok pas main ke kamar? Kalau aku nebak sih, pasti antara Goku MASTERLISE di etalase satu atau Piccolo MASTERLISE di etalase tiga karena ukurannya yang gagah dan detailnya yang tajam banget! Tapi jangan salah, kadang barang kecil kayak DRAGON ARCHIVES di etalase lima atau Visual Sheet di etalase sembilan justru bikin orang betah ngeliatin dari deket karena desainnya unik. Apalagi kalau kamu suguhin minum dingin pakai Tumbler di etalase tujuh, wah itu langsung kelihatan banget kalau kamu kolektor sejati deh! Kalau menurut kalian sendiri, lebih seru punya satu figure besar yang langsung mencuri perhatian, atau banyak pernak-pernik lucu yang nyebar di satu ruangan?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000321",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4901.59,
+        "ttfa_ms": 6013.68,
+        "total_turn_ms": 59036.96,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.95
+        },
+        "marks": {
+          "ttft": 4901.59,
+          "ttfa": 6013.68,
+          "total_turn": 59036.96
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:35:06.879505+07:00",
+      "task_id": "task-000322",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "Ngomong-ngomong soal seri Dragon Ball EX Tenkaichi Budokai yang tadi masih hangat kita bahas, ada satu pertanyaan seru nih buat kalian yang lagi santai nonton di sini! Kalau dikasih kesempatan buat nyimpen satu kenang-kenangan dari masa kecil yang paling sering bikin senyum sendiri, kira-kira kalian bakal pilih yang mana? Buat penggemar berat duel legendarisnya, jelas banget Goku MASTERLISE di etalase satu dan Piccolo MASTERLISE di etalase tiga itu nggak pernah gagal bikin merinding pas dilihat langsung. Tapi kalau kamu lebih suka sentuhan nostalgia yang simpel buat ditaruh di meja kerja, DRAGON ARCHIVES di etalase lima sama Visual Sheet di etalase sembilan juga beneran pas banget buat nyegerin suasana kamar! Nah, biar nongkrong di depan layar makin asyik, Tumbler di etalase tujuh juga siap nemenin kamu minum es teh atau kopi favorit. Yuk, tulis di kolom komentar, kamu paling kangen sama momen apa sih dari turnamen Tenkaichi Budokai ini?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000322",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4896.73,
+        "ttfa_ms": 5421.2,
+        "total_turn_ms": 62503.77,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.12
+        },
+        "marks": {
+          "ttft": 4896.73,
+          "ttfa": 5421.2,
+          "total_turn": 62503.77
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:36:14.976315+07:00",
+      "task_id": "task-000323",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "Kalian pernah ngerasain nggak sih deg-degannya pas tangan udah siap nyobek tiket Ichiban Kuji, terus dalam hati langsung komat-kamit nyebut nama karakter incaran? Kalau aku sendiri sih, dari seri Dragon Ball EX Tenkaichi Budokai ini, beneran bakal teriak seneng kalau dapet Goku MASTERLISE di etalase satu atau Piccolo MASTERLISE di etalase tiga! Tapi jujur aja, kalaupun dapet DRAGON ARCHIVES di etalase lima, Tumbler di etalase tujuh, atau Visual Sheet di etalase sembilan, rasanya tetep puas karena semuanya punya nilai koleksi yang resmi dan keren. Justru seru banget kan, nggak ada hadiah yang zonk karena semuanya bisa langsung masuk ke rak atau meja kerja kamu! Ngomong-ngomong, kalian biasanya punya ritual khusus nggak sebelum milih nomor tiket, atau asal ambil aja sesuai insting?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000323",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5278.17,
+        "ttfa_ms": 5641.26,
+        "total_turn_ms": 52098.04,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.14
+        },
+        "marks": {
+          "ttft": 5278.17,
+          "ttfa": 5641.26,
+          "total_turn": 52098.04
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:36:30.331385+07:00",
+      "task_id": "task-000324",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000324",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 9.55,
+        "durations_ms": {
+          "hybrid_rag_ms": 2.91
+        },
+        "marks": {
+          "total_turn": 9.55
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:38:02.840107+07:00",
+      "task_id": "task-000325",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "Ngomong-ngomong soal Dragon Ball EX Tenkaichi Budokai yang masih hangat di meja kita, ada satu hal seru yang sering banget bikin kolektor mikir dua kali pas mau pajang koleksi! Kalau kalian dapet Goku MASTERLISE di etalase satu dan Piccolo MASTERLISE di etalase tiga, enaknya ditaruh sejajar biar kelihatan kayak mau duel, atau dipisah di sisi rak yang berbeda ya? Kalau menurut Lulu sih, ditaruh berhadapan di tengah rak itu paling juara, terus tinggal tambahin Visual Sheet di etalase sembilan di belakangnya biar aura turnamennya makin berasa! Nah, untuk DRAGON ARCHIVES di etalase lima, cocok banget ditaruh di bagian depan sebagai pemanis, sementara Tumbler di etalase tujuh selalu siap nemenin kita minum santai sambil ngobrol di sini. Kalau kamu sendiri, tim yang suka rak koleksi penuh sesak biar meriah, atau tim minimalis yang cuma pajang beberapa item andalan aja nih?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000325",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4491.01,
+        "ttfa_ms": 4909.49,
+        "total_turn_ms": 57262.98,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.3
+        },
+        "marks": {
+          "ttft": 4491.01,
+          "ttfa": 4909.49,
+          "total_turn": 57262.98
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:39:12.706679+07:00",
+      "task_id": "task-000326",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "Ngomong-ngomong soal Dragon Ball EX Tenkaichi Budokai yang tadi masih hangat kita bahas, ada satu fakta kecil yang sering bikin para kolektor senyum sendiri! Di antara hadiah kayak Goku MASTERLISE di etalase satu dan Piccolo MASTERLISE di etalase tiga, keduanya tuh sebenernya pas banget buat dijadiin pusat perhatian di rak tanpa perlu tambahan dekorasi yang ribet. Tapi kalau kamu ngerasa raknya masih agak sepi, tinggal selipin DRAGON ARCHIVES di etalase lima di bagian depan dan pasang Visual Sheet di etalase sembilan di belakangnya biar kesannya makin ramai dan hidup. Sambil mandangin hasil tata ulang rak yang udah rapi, enaknya emang nyantai minum pakai Tumbler di etalase tujuh. Kalau kamu sendiri, barang koleksi kayak gini lebih sering kamu bersihin rutin tiap minggu, atau tunggu pas kelihatan agak berdebu aja baru dilap nih?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000326",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5307.36,
+        "ttfa_ms": 5744.97,
+        "total_turn_ms": 54592.1,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.0
+        },
+        "marks": {
+          "ttft": 5307.36,
+          "ttfa": 5744.97,
+          "total_turn": 54592.1
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:40:31.301552+07:00",
+      "task_id": "task-000327",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "Oh iya, kalau ngomongin soal Dragon Ball EX Tenkaichi Budokai yang tadi masih hangat kita bahas, ada satu sudut pandang baru yang jarang kepikiran nih! Kalian pernah nggak sih ngerasa kalau seri ini tuh paling cocok banget buat yang baru pertama kali mau mulai hobi koleksi Ichiban Kuji? Soalnya dari hadiah utamanya aja kayak Goku MASTERLISE di etalase satu dan Piccolo MASTERLISE di etalase tiga, keduanya punya karakter yang udah ikonik banget di mata siapa aja, nggak harus fans garis keras baru kenal. Terus buat hadiah lainnya kayak DRAGON ARCHIVES di etalase lima, Tumbler di etalase tujuh, dan Visual Sheet di etalase sembilan, semuanya juga ramah banget buat langsung dipajang atau dipakai di rumah tanpa bikin bingung. Jadi mau ditaruh di rak kamar, meja belajar, atau bahkan ruang tamu, semuanya tetep kelihatan keren dan bikin nostalgia! Kalau kalian sendiri, pertama kali banget terjun ke dunia koleksi anime itu dulu gara-gara seri apa nih?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000327",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5277.32,
+        "ttfa_ms": 5915.66,
+        "total_turn_ms": 62697.21,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.21
+        },
+        "marks": {
+          "ttft": 5277.32,
+          "ttfa": 5915.66,
+          "total_turn": 62697.21
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:41:47.728387+07:00",
+      "task_id": "task-000328",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "Kalian pernah nggak sih lagi iseng beresin kamar, terus tiba-tiba kepikiran pengin bikin satu sudut khusus yang isinya bener-bener mencerminkan anime masa kecil kalian? Kalau aku pribadi, seri Dragon Ball EX Tenkaichi Budokai ini tuh paling gampang banget buat dijadiin tema utama, karena karakternya kuat banget secara visual! Bayangin aja Goku MASTERLISE di etalase satu dan Piccolo MASTERLISE di etalase tiga dipasang berdampingan di tengah, terus Visual Sheet di etalase sembilan nempel rapi di dinding sebagai latar belakangnya. Biar meja nggak kelihatan kaku, tinggal tambahin DRAGON ARCHIVES di etalase lima di pojok depan, dan jangan lupa siapin Tumbler di etalase tujuh buat nemenin kamu santai minum pas lagi istirahat. Jujur deh, punya satu sudut kecil yang rapi dan penuh kenangan kayak gini tuh beneran bikin betah banget di kamar. Kalau di rumah kamu sendiri, sudut mana nih yang paling cocok buat disulap jadi spot pajangan koleksi favoritmu?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000328",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4141.04,
+        "ttfa_ms": 4600.87,
+        "total_turn_ms": 60566.99,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.74
+        },
+        "marks": {
+          "ttft": 4141.04,
+          "ttfa": 4600.87,
+          "total_turn": 60566.99
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-17T12:42:09.274814+07:00",
+      "task_id": "task-000329",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Produk terakhir dibahas: Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z), Visual Sheet (Ichiban Kuji Ichiban Kuji",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-005",
+        "PRD-003",
+        "PRD-007",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000329",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 5665.12,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.16
+        },
+        "marks": {
+          "total_turn": 5665.12
+        },
+        "alert_level": "unknown"
+      }
+    }
+  ]
+}

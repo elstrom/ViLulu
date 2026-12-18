@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import math
+import random
 import time
 from collections import deque
 from typing import Protocol
@@ -23,6 +24,8 @@ TICK_HZ = 40.0
 SYNC_DELAY_S = 0.10
 SILENCE_TIMEOUT_S = 0.35
 TEXT_DECAY_TAU_S = 1.5
+# Gerakan idle body dibekukan selama jawaban LLM masuk, lalu lanjut setelah jeda ini.
+IDLE_FREEZE_HOLD_S = 3.0
 
 
 class ParamSink(Protocol):
@@ -123,6 +126,13 @@ class MotionDirector:
         self._task: asyncio.Task[None] | None = None
         self.last_values: dict[str, float] = {}
         self._expr_override: dict[str, float] = {}
+        self._idle_gain = 1.0
+        self._body_keys: list = []
+        self._body_key_active = False
+        self._body_prev = (0.0, 0.0, 0.0)
+        self._freeze_until = 0.0
+        self._freeze_active = False
+        self._trace_n = 0
 
     @property
     def running(self) -> bool:
@@ -142,6 +152,8 @@ class MotionDirector:
             self._task = None
 
     def clear_timeline(self) -> None:
+        self._body_keys.clear()
+        self._body_key_active = False
         '''Drop any queued lip-sync frames immediately (used on mute/flush).'''
         self._timeline.clear()
         self._timeline_end_ts = 0.0
@@ -224,9 +236,16 @@ class MotionDirector:
         idle_a = 0.5 * math.sin(2 * math.pi * 0.23 * t) + 0.5 * math.sin(2 * math.pi * 0.11 * t + 1.3)
         idle_b = math.sin(2 * math.pi * 0.17 * t + 0.7)
         idle_c = math.sin(2 * math.pi * 0.09 * t + 2.1)
+        target_gain = 0.0 if now < self._freeze_until else 1.0
+        self._idle_gain += (target_gain - self._idle_gain) * min(1.0, 3.0 / TICK_HZ)
+        body_a, body_b, body_c = idle_a * self._idle_gain, idle_b * self._idle_gain, idle_c * self._idle_gain
         tx = self._text
         smile = max(0.0, min(1.0, tx['smile'] + 0.15 * energy))
         breath = 0.5 + 0.5 * math.sin(2 * math.pi * 0.21 * t)
+        bx, by, bz = self._body_key_value(now)
+        if self._freeze_active and now >= self._freeze_until:
+            _log.info('[FREEZE] idle body LEPAS, gerak lagi')
+            self._freeze_active = False
         return {
             'ParamMouthOpenY': mouth,
             'ParamMouthForm': max(-1.0, min(1.0, form_v * (0.4 + 0.6 * mouth))),
@@ -240,9 +259,9 @@ class MotionDirector:
             'ParamBrowLY': 0.7 * tx['brow'] + 0.3 * mouth,
             'ParamBrowRY': 0.7 * tx['brow'] + 0.3 * mouth,
             'ParamCheek': 0.35 * smile,
-            'ParamBodyAngleX': 5.0 * pitch_norm + 3.0 * energy + 2.0 * idle_b,
-            'ParamBodyAngleY': 2.0 * idle_c,
-            'ParamBodyAngleZ': 3.0 * tx['tilt'] + 2.0 * idle_a,
+            'ParamBodyAngleX': 5.0 * pitch_norm + 3.0 * energy + 2.0 * body_b + bx,
+            'ParamBodyAngleY': 2.0 * body_c + by,
+            'ParamBodyAngleZ': 3.0 * tx['tilt'] + 2.0 * body_a + bz,
             'ParamBreath': breath,
             'ParamEyeLOpen': 1.0,
             'ParamEyeROpen': 1.0,
@@ -253,6 +272,50 @@ class MotionDirector:
 
     def clear_expression_override(self) -> None:
         self._expr_override = {}
+
+    def push_body_segments(self, start_ts: float, duration_s: float) -> None:
+        """Pecah durasi klausa jadi segmen sekitar 2 detik, tiap segmen dapat pose baru."""
+        if duration_s <= 0.0:
+            return
+        if start_ts < self._freeze_until:
+            start_ts = self._freeze_until
+        n = max(1, int(round(duration_s / 2.0)))
+        seg = duration_s / n
+        for k in range(n):
+            self.push_body_key(start_ts + k * seg, seg)
+
+    def push_body_key(self, start_ts: float, duration_s: float) -> None:
+        """Keyframe body untuk satu klausa: ayun ke pose acak kecil selama durasi audio klausa itu."""
+        if duration_s <= 0.0:
+            return
+        pose = (random.uniform(-3.0, 3.0), random.uniform(-2.0, 2.0), random.uniform(-2.0, 2.0))
+        self._body_keys.append((start_ts, duration_s, pose))
+        _log.info("[BODY] keyframe dijadwalkan: durasi=%.2fs mulai=%.3f antrean=%d", duration_s, start_ts, len(self._body_keys))
+
+    def _body_key_value(self, now: float) -> tuple:
+        while self._body_keys and now >= self._body_keys[0][0] + self._body_keys[0][1]:
+            self._body_prev = self._body_keys.pop(0)[2]
+            _log.info("[BODY] keyframe selesai, sisa=%d", len(self._body_keys))
+        if not self._body_keys:
+            self._body_key_active = False
+            self._body_prev = (0.0, 0.0, 0.0)
+            return (0.0, 0.0, 0.0)
+        start, dur, pose = self._body_keys[0]
+        if now < start:
+            self._body_key_active = False
+            return self._body_prev
+        self._body_key_active = True
+        t = min(1.0, max(0.0, (now - start) / dur))
+        e = t * t * (3 - 2 * t)
+        p = self._body_prev
+        return tuple(p[i] + (pose[i] - p[i]) * e for i in range(3))
+
+    def hold_idle(self) -> None:
+        '''Bekukan idle body selama jawaban LLM masuk.'''
+        self._freeze_until = time.monotonic() + IDLE_FREEZE_HOLD_S
+        if not self._freeze_active:
+            _log.info('[FREEZE] idle body DIBEKUKAN saat LLM masuk (tahan %.1fs)', IDLE_FREEZE_HOLD_S)
+            self._freeze_active = True
 
     def _decay_text(self, dt: float) -> None:
         k = math.exp(-dt / TEXT_DECAY_TAU_S)
@@ -278,9 +341,16 @@ class MotionDirector:
                     continue
                 lo_, hi_ = _PARAM_SPECS.get(_k, (1.0, -1e9, 1e9))[1:]
                 targets[_k] = min(hi_, max(lo_, float(_v) + 0.15 * targets.get(_k, 0.0)))
+            if now < self._freeze_until:
+                for _k in ("ParamBodyAngleX", "ParamBodyAngleY", "ParamBodyAngleZ"):
+                    targets[_k] = self._springs[_k].x
+                    self._springs[_k].v = 0.0
             values = {name: spring.step(targets[name], dt) for name, spring in self._springs.items()}
             self._decay_text(dt)
             self.last_values = values
+            self._trace_n += 1
+            if self._trace_n % 80 == 0:
+                _log.debug('[TRACE] bodyX=%.2f bodyY=%.2f bodyZ=%.2f freeze=%s keyframe=%s', values.get('ParamBodyAngleX',0.0), values.get('ParamBodyAngleY',0.0), values.get('ParamBodyAngleZ',0.0), self._freeze_active, self._body_key_active)
             try:
                 await self._sink.send_parameters(values)
             except Exception as exc:  # keep the tick loop alive on transient send errors

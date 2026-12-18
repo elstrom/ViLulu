@@ -1,0 +1,97 @@
+{
+  "session_id": "session_20261218_135405",
+  "updated_at": "2026-12-18T13:56:12.016399+07:00",
+  "total_turns": 3,
+  "turns": [
+    {
+      "timestamp": "2026-12-18T13:54:21.462267+07:00",
+      "task_id": "task-000510",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000510",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 88.5,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.61
+        },
+        "marks": {
+          "total_turn": 88.5
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T13:55:13.697553+07:00",
+      "task_id": "task-000511",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "nanti jualin yang ada ditunjukan, hanya dua itu saja jangan ngomongin etalase atau tempat, hanya bicarakan pin sale saja",
+      "lulu_reply": "Wah, siap banget dong! Di sini aku lagi nunjukin dua figur super keren dari seri Ichiban Kuji Naruto Shippuden: Bonds of the Ninja! Yang pertama ini ada Prize D, sosok Itachi Uchiha dengan jubah Akatsuki ikoniknya yang kelihatan gagah dan misterius banget. Terus di sebelahnya, ada yang spesial banget nih, yaitu Last One Prize Kakashi Hatake yang super keren dengan pose siap bertarung! Dua-duanya ini wajib banget buat dikoleksi, apalagi buat kalian yang ngefans berat sama Naruto. Buat yang mau langsung dapetin dua figur keren ini, langsung aja cek pin sale sekarang ya sebelum kehabisan!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000511",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 8538.6,
+        "ttfa_ms": 9464.69,
+        "total_turn_ms": 45847.11,
+        "durations_ms": {
+          "hybrid_rag_ms": 3.26
+        },
+        "marks": {
+          "ttft": 8538.6,
+          "ttfa": 9464.69,
+          "total_turn": 45847.11
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T13:56:12.016363+07:00",
+      "task_id": "task-000512",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "jual hanya yang kakashi saja",
+      "lulu_reply": "Oke, siap! Kali ini kita fokus ke satu figur yang super spesial aja nih, yaitu Last One Prize Kakashi Hatake dari seri Ichiban Kuji Naruto Shippuden: Bonds of the Ninja! Kalian lihat sendiri kan, pose Kakashi yang lagi baca buku Icha Icha sambil siap bertarung ini beneran ikonik banget dan detailnya kelihatan rapi banget. Sebagai hadiah Last One, figur ini jelas punya nilai koleksi yang tinggi dan pastinya bakal bikin rak koleksi kalian makin keren! Buat kalian yang ngincer Kakashi Hatake versi ini, jangan sampai ketinggalan ya... langsung aja amankan di pin sale sekarang!",
+      "product_ids": [
+        "PRD-018"
+      ],
+      "latency": {
+        "turn_id": "task-000512",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 10201.04,
+        "ttfa_ms": 10407.6,
+        "total_turn_ms": 45859.27,
+        "durations_ms": {
+          "hybrid_rag_ms": 4.02
+        },
+        "marks": {
+          "ttft": 10201.04,
+          "ttfa": 10407.6,
+          "total_turn": 45859.27
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

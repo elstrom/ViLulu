@@ -27,6 +27,7 @@ _RIGHTS = {
             'stream_notes': 'rw',
             'pending_queue': 'rw',
             'session_decisions': 'w',
+            'content_plan_items': 'rw',
         },
     },
 }

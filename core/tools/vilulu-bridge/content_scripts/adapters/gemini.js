@@ -16,8 +16,8 @@
     'mat-progress-spinner', 'mat-spinner', 'mat-progress-bar', '[role="progressbar"]',
     '[class*="uploading" i]', '[class*="spinner" i]', '[class*="progress" i]',
   ].join(',');
-  const UPLOAD_MAX_MS = 45_000;
-  const UPLOAD_STABLE_MS = 1200;
+  const UPLOAD_MAX_MS = 15_000;
+  const UPLOAD_STABLE_MS = 800;
 
   class GeminiAdapter extends WMB.BaseAdapter {
     constructor() {
@@ -119,6 +119,15 @@
           composer?.focus();
           const init = { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true };
           for (const type of ['keydown', 'keypress', 'keyup']) composer?.dispatchEvent(new KeyboardEvent(type, init));
+        }],
+        ['Ctrl+Enter', () => {
+          const composer = this.getComposer();
+          composer?.focus();
+          const init = { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, ctrlKey: true, bubbles: true, cancelable: true };
+          for (const type of ['keydown', 'keypress', 'keyup']) composer?.dispatchEvent(new KeyboardEvent(type, init));
+        }],
+        ['MouseEvent click', () => {
+          button.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true, view: window }));
         }],
       ];
       for (const [name, run] of attempts) {

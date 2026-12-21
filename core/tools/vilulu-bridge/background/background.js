@@ -93,13 +93,20 @@ async function relayFindTab(job) {
   if (job.tab_id) {
     try { return await chrome.tabs.get(Number(job.tab_id)); } catch {  }
   }
-  const query = job.tab_url ? { url: job.tab_url } : { url: RELAY_TABS };
+  const targetUrl = String(job.tab_url || '').trim();
   let tabs = [];
-  try { tabs = await chrome.tabs.query(query); } catch { tabs = []; }
+  try { tabs = await chrome.tabs.query({ url: RELAY_TABS }); } catch { tabs = []; }
   tabs = tabs.filter((tab) => tab.id);
+  if (targetUrl) {
+    const targetBase = targetUrl.split('?')[0].split('#')[0];
+    const exact = tabs.find((tab) => String(tab.url || '').split('?')[0].split('#')[0] === targetBase);
+    if (exact) return exact;
+    const partial = tabs.find((tab) => String(tab.url || '').includes(targetBase));
+    if (partial) return partial;
+  }
   const found = tabs.find((tab) => tab.active) ?? tabs[0];
   if (found) return found;
-  return chrome.tabs.create({ url: RELAY_OPEN_URL, active: false });
+  return chrome.tabs.create({ url: targetUrl || RELAY_OPEN_URL, active: false });
 }
 
 async function relaySendToTab(tabId, prompt, timeout, files) {
@@ -120,7 +127,9 @@ async function relayRunJob(job) {
     const tab = await relayFindTab(job);
     if (!tab?.id) throw new Error('no Gemini tab');
     const res = await relaySendToTab(tab.id, job.prompt, job.timeout, job.files);
-    payload = { id: job.id, ok: Boolean(res?.ok), text: res?.text ?? '', error: res?.error ?? null };
+    const text = String(res?.text ?? '').trim();
+    const ok = Boolean(res?.ok) && Boolean(text);
+    payload = { id: job.id, ok, text, error: ok ? null : (res?.error ?? 'empty reply from Gemini tab') };
   } catch (err) {
     payload = { id: job.id, ok: false, error: err?.message ?? String(err) };
   }
@@ -143,7 +152,7 @@ async function relayTick() {
       delay = 4000;
     } else {
       const { status, body } = await bridgeFetch('/relay/next?wait=20', { timeout: 26_000 });
-      if (status === 200 && body?.job) await relayRunJob(body.job);
+      if (status === 200 && body?.job) relayRunJob(body.job).catch(() => {});
     }
   } catch {
     delay = 4000;

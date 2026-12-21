@@ -340,14 +340,80 @@
   })();
 
 
-  async function relayPrompt({ prompt, timeout = 90000, files = [] } = {}) {
+  let relayChain = Promise.resolve();
+  const RELAY_RETRY_MS = 4000;
+  const RELAY_MAX_TRIES = 8;
+
+  function relayPrompt(msg = {}) {
+    const run = relayChain.then(async () => {
+      let res = { ok: false, error: 'no attempt' };
+      for (let attempt = 1; attempt <= RELAY_MAX_TRIES; attempt += 1) {
+        res = await relayOnce(msg);
+        if (res.ok || res.error === 'timeout waiting for the reply' || res.error === 'prompt is empty') return res;
+        widget.log('err', `Percobaan ${attempt}/${RELAY_MAX_TRIES} gagal: ${res.error}. Coba lagi...`);
+        try { const c = adapter.getComposer(); if (c) await WMB.dom.setText(c, '', { append: false }); } catch {  }
+        await WMB.sleep(RELAY_RETRY_MS);
+      }
+      return res;
+    });
+    relayChain = run.catch(() => {});
+    return run;
+  }
+
+  async function relayOnce({ prompt, files = [] } = {}) {
+    const text = String(prompt ?? '').trim();
+    if (!text) return { ok: false, error: 'prompt is empty' };
+    const list = Array.isArray(files) ? files.filter((f) => f && f.b64) : [];
+    const before = adapter.getAssistantMessages().length;
+
+    // 1. ISI: attach dan tulis teks, sekali saja
+    if (list.length) {
+      if (!(await adapter.attachFiles(list))) {
+        const previews = document.querySelectorAll('.attachment-preview-wrapper, uploader-file-preview-container, uploader-file-preview, file-preview, [data-test-id*="file-preview" i]').length;
+        return { ok: false, error: `could not attach ${list.length} file (${list.map((f) => f.name).join(', ')}); preview terdeteksi: ${previews}` };
+      }
+      await WMB.sleep(1500);
+    }
+    const composer = await WMB.waitFor(() => adapter.getComposer(), { timeout: 5000 });
+    if (!composer) return { ok: false, error: 'no composer' };
+    if (!(await WMB.dom.setText(composer, text, { append: false }))) return { ok: false, error: 'could not write text' };
+
+    // 2. KIRIM: hanya tombol kirim yang di-loop sampai teks hilang dari kotak
+    const marker = text.replace(/\s+/g, ' ').slice(0, 60);
+    const isSent = () => {
+      const c = adapter.getComposer();
+      if (!c) return true;
+      const cur = WMB.dom.getText(c).replace(/\s+/g, ' ').trim();
+      return cur.length < 10 || !cur.includes(marker);
+    };
+    while (!isSent()) {
+      try { await adapter.submit(4000); } catch {  }
+      await WMB.sleep(3000);
+    }
+
+    // 3. TUNGGU BALASAN: tanpa batas waktu
+    while (true) {
+      const messages = adapter.getAssistantMessages();
+      if (messages.length > before) {
+        await WMB.dom.ensureCodeView(messages[messages.length - 1]);
+        const value = WMB.dom.replyText(messages[messages.length - 1]).trim();
+        if (value && !adapter.isStreaming()) return { ok: true, text: value };
+      }
+      await WMB.sleep(400);
+    }
+  }
+
+  async function relayOnceLegacy({ prompt, timeout = 90000, files = [] } = {}) {
     const text = String(prompt ?? '').trim();
     if (!text) return { ok: false, error: 'prompt is empty' };
     const before = adapter.getAssistantMessages().length;
     const list = Array.isArray(files) ? files.filter((f) => f && f.b64) : [];
     if (list.length) {
       const attached = await adapter.attachFiles(list);
-      if (!attached) return { ok: false, error: 'could not attach the image' };
+      if (!(await adapter.attachFiles(list))) {
+        const previews = document.querySelectorAll('.attachment-preview-wrapper, uploader-file-preview-container, uploader-file-preview, file-preview, [data-test-id*="file-preview" i]').length;
+        return { ok: false, error: `could not attach ${list.length} file (${list.map((f) => f.name).join(', ')}); preview terdeteksi: ${previews}` };
+      }
     }
     const sent = await adapter.sendToolResult(text, { autoSend: true, settleMs: list.length ? 1500 : 0 });
     if (!sent?.ok) return { ok: false, error: sent?.error ?? 'could not send the prompt' };
@@ -356,7 +422,8 @@
     while (Date.now() < deadline) {
       const messages = adapter.getAssistantMessages();
       if (messages.length > before) {
-        const value = (messages[messages.length - 1]?.textContent ?? '').trim();
+        await WMB.dom.ensureCodeView(messages[messages.length - 1]);
+        const value = WMB.dom.replyText(messages[messages.length - 1]).trim();
         if (value) last = value;
         if (value && !adapter.isStreaming()) return { ok: true, text: value };
       }

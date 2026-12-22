@@ -579,13 +579,26 @@ async function restartBridge() {
 async function stopViaControlPort() {
   const before = await probeBridge(true);
   if (!before.online) return { ok: true, stopped: true, already: true };
-  // Alasan: bridge dijaga launcher. /shutdown langsung ke bridge dianggap crash dan dinyalakan lagi, jadi minta launcher /stop dulu agar file .paused terpasang.
-  if (before.launcherOnline) { try { await launcherFetch('/stop', { method: 'POST', timeout: 4000 }); } catch {  } }
-  try { await bridgeFetch('/shutdown', { method: 'POST', timeout: 4000 }); } catch {  }
+  // Always try launcher /stop first so .paused file gets created
+  let launcherStopped = false;
+  try {
+    const res = await launcherFetch('/stop', { method: 'POST', timeout: 3000 });
+    if (res?.ok) {
+      launcherStopped = true;
+      return { ok: true, stopped: true, via: 'launcher' };
+    }
+  } catch {
+    // launcher /stop failed, will fall through to bridge /shutdown
+  }
+  // Fallback: direct bridge /shutdown with intentional=true so .paused file gets created
+  console.warn('[WMB] launcher /stop failed or unavailable, falling back to bridge /shutdown?intentional=true');
+  try {
+    await bridgeFetch('/shutdown?intentional=true', { method: 'POST', timeout: 4000 });
+  } catch {  }
   const end = Date.now() + 15_000;
   while (Date.now() < end) {
     await delay(600);
-    if (!(await probeBridge(true)).online) { scheduleBroadcast(); return { ok: true, stopped: true }; }
+    if (!(await probeBridge(true)).online) { scheduleBroadcast(); return { ok: true, stopped: true, via: 'bridge' }; }
   }
   return { ok: false, error: T('bg.noStop15') };
 }

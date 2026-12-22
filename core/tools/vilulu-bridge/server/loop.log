@@ -61,3 +61,5 @@
 [2026-12-22 19:33:23] launcher START v1.8.1 dir=C:\1proyek\ViLulu\core\tools\vilulu-bridge\server
 [2026-12-22 19:33:25] bridge down -> starting
 [2026-12-22 19:33:37] launcher already running for this folder (pid 10492, port 2198): exiting
+[2026-12-23 00:34:53] bridge down -> starting
+[2026-12-23 00:42:09] bridge exited, retrying in 1s

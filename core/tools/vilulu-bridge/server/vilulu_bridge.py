@@ -467,9 +467,23 @@ async def _control_handler(reader, writer, sup: Supervisor, config_path: Path | 
                 except Exception as err:
                     sup.config_error = str(err)
                     await _http_reply(writer, 500, {"ok": False, "error": f"invalid servers.json: {err}"}, origin)
-        elif method == "POST" and path == "/shutdown":
+        elif method == "POST" and path.startswith("/shutdown"):
+            # Check for intentional shutdown flag to create .paused file
+            query = parse_qs(urlparse(path).query)
+            intentional = query.get("intentional", ["false"])[0].lower() == "true"
+            
             await _http_reply(writer, 200, {"ok": True, "bye": True}, origin)
-            log.info("Shutdown requested through the control port")
+            log.info("Shutdown requested through the control port (intentional=%s)", intentional)
+            
+            if intentional and config_path:
+                # Create .paused file so launcher won't auto-restart
+                paused_file = Path(config_path).parent / ".paused"
+                try:
+                    paused_file.write_text("stopped intentionally via control port\n", encoding="utf-8")
+                    log.info("Created .paused file at %s", paused_file)
+                except Exception as err:
+                    log.warning("Could not create .paused file: %r", err)
+            
             sup.stop_event.set()
         elif method == "POST" and path == "/restart":
             await _http_reply(writer, 200, {"ok": True, "restarting": True, "supervised": SUPERVISED}, origin)

@@ -1168,3 +1168,5 @@
 18:57:25 INFO    relay: job ce68eecca8ce48b297008259fef8d961 finished (0 chars)
 18:59:11 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
 19:33:27 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+00:34:56 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+00:42:09 INFO    Shutdown requested through the control port

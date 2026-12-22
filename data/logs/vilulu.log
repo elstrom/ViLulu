@@ -1306,3 +1306,89 @@ websockets.exceptions.ConnectionClosedOK: received 1001 (going away); then sent 
 [2026-12-23 00:33:46] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
 [2026-12-23 00:33:57] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
 [2026-12-23 00:33:58] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-23 00:34:16] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:34:18] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:34:28] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:34:29] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-23 00:34:36] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=visible
+[2026-12-23 00:34:36] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=2734.78 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:34:38] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=2737.35 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:34:46] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-23 00:34:48] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:34:50] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:34:54] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=2750.36 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:34:57] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=visible
+[2026-12-23 00:34:59] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:34:59] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-23 00:35:07] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-23 00:35:09] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=2763.61 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:35:20] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:35:22] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:35:24] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=2773.64 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:35:29] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:35:30] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-23 00:35:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=2783.64 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:35:52] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:35:54] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=2793.59 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:35:54] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:36:00] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:36:01] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-23 00:36:24] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:36:26] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:36:31] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:36:32] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-23 00:36:44] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=2826.91 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:36:56] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:36:58] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:37:02] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:37:03] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-23 00:37:28] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:37:30] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:37:33] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:37:33] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-23 00:37:44] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=2866.96 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:38:00] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:38:02] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:38:03] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:38:04] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-23 00:38:32] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:38:34] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:38:34] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:38:35] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-23 00:38:44] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=2906.85 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:39:04] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:39:05] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:39:05] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-23 00:39:06] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:39:35] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:39:36] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> The requested TikTok LIVE user '@lwskuji' is offline.); reconnecting in 30.0s
+[2026-12-23 00:39:36] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:39:38] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:39:44] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=2946.99 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:40:06] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:40:07] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error ('NoneType' object is not subscriptable); reconnecting in 30.0s
+[2026-12-23 00:40:08] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:40:10] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:40:37] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:40:37] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-23 00:40:40] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:40:42] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:40:44] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=2986.72 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:41:07] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:41:08] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-23 00:41:12] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:41:14] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:41:38] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:41:38] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> The requested TikTok LIVE user '@lwskuji' is offline.); reconnecting in 30.0s
+[2026-12-23 00:41:44] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=3026.61 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:41:44] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:41:46] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:42:01] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=visible
+[2026-12-23 00:42:01] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=3037.54 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:42:03] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-23 00:42:08] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-23 00:42:09] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> The requested TikTok LIVE user '@lwskuji' is offline.); reconnecting in 30.0s
+[2026-12-23 00:42:09] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=3046.10 nextAt=0.00 host=127.0.0.1:2090
+[2026-12-23 00:42:16] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
+[2026-12-23 00:42:18] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
+[2026-12-23 00:42:24] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=3058.55 nextAt=0.00 host=127.0.0.1:2090

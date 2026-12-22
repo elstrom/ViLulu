@@ -1,0 +1,39 @@
+{
+  "session_id": "session_20261222_184951",
+  "updated_at": "2026-12-22T18:50:06.933618+07:00",
+  "total_turns": 1,
+  "turns": [
+    {
+      "timestamp": "2026-12-22T18:50:06.933575+07:00",
+      "task_id": "task-000529",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000529",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 56.14,
+        "durations_ms": {
+          "hybrid_rag_ms": 16.18
+        },
+        "marks": {
+          "total_turn": 56.14
+        },
+        "alert_level": "unknown"
+      }
+    }
+  ]
+}

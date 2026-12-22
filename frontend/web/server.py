@@ -613,12 +613,19 @@ def create_web_app(
     @app.get("/api/cameras")
     async def get_cameras() -> dict[str, Any]:
         import subprocess
-        ff = "C:/Users/danra/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.0.1-full_build/bin/ffmpeg.exe"
+        import shutil
+        ff = shutil.which("ffmpeg")
+        if not ff or not os.path.exists(ff):
+            _log.error("[WEBCAM] ffmpeg not found in PATH; camera list will be empty")
+            return {"ok": True, "cameras": []}
         try:
             proc = subprocess.run([ff, "-hide_banner", "-list_devices", "true", "-f", "dshow", "-i", "dummy"], capture_output=True, text=True, timeout=15)
             out = (proc.stderr or "") + (proc.stdout or "")
+        except subprocess.TimeoutExpired:
+            _log.error("[WEBCAM] ffmpeg camera list timed out after 15s")
+            return {"ok": False, "cameras": []}
         except Exception as _exc:
-            _log.warning("gagal baca daftar kamera: %s", _exc)
+            _log.error("[WEBCAM] Failed to enumerate cameras: %s", _exc, exc_info=True)
             return {"ok": False, "cameras": []}
         cams: list[str] = []
         for line in out.splitlines():
@@ -638,7 +645,7 @@ def create_web_app(
         try:
             await save_source_screenshot("Lulu_Cam_Meja", target.as_posix())
         except Exception as _exc:
-            _log.warning("gagal ambil foto kamera: %s", _exc)
+            _log.error("[WEBCAM] Failed to capture camera snapshot: %s", _exc, exc_info=True)
             raise HTTPException(status_code=502, detail=f"gagal ambil foto: {_exc}")
         return {"ok": True, "file": target.as_posix()}
 
@@ -666,10 +673,18 @@ def create_web_app(
     @app.get("/api/vts_stream.mjpg")
     async def get_vts_stream():
         import subprocess
-        from fastapi.responses import StreamingResponse
-        ff = "C:/Users/danra/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.0.1-full_build/bin/ffmpeg.exe"
+        import shutil
+        from fastapi.responses import StreamingResponse, JSONResponse
+        ff = shutil.which("ffmpeg")
+        if not ff or not os.path.exists(ff):
+            _log.error("[VTS-STREAM] ffmpeg not found in PATH; VTS stream will be unavailable")
+            return JSONResponse({"error": "ffmpeg not available"}, status_code=503)
         cmd = [ff, "-hide_banner", "-loglevel", "error", "-f", "dshow", "-rtbufsize", "64M", "-i", "video=VTubeStudioCam", "-vf", "fps=15,scale=640:-1", "-q:v", "6", "-f", "mpjpeg", "-boundary_tag", "frame", "pipe:1"]
-        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        try:
+            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        except Exception as exc:
+            _log.error("[VTS-STREAM] Failed to start ffmpeg process: %s", exc, exc_info=True)
+            return JSONResponse({"error": str(exc)}, status_code=500)
         def gen():
             try:
                 while True:
@@ -677,9 +692,87 @@ def create_web_app(
                     if not chunk:
                         break
                     yield chunk
+            except Exception as exc:
+                _log.error("[VTS-STREAM] Generator error: %s", exc, exc_info=True)
+                raise
             finally:
                 proc.kill()
-        return StreamingResponse(gen(), media_type="multipart/x-mixed-replace; boundary=frame", headers={"Cache-Control": "no-store"})
+                # Log any stderr output from ffmpeg
+                stderr_data = proc.stderr.read()
+                if stderr_data:
+                    stderr_text = stderr_data.decode("utf-8", "replace").strip()
+                    if stderr_text:
+                        _log.error("[VTS-STREAM] ffmpeg stderr: %s", stderr_text)
+        try:
+            return StreamingResponse(gen(), media_type="multipart/x-mixed-replace; boundary=frame", headers={"Cache-Control": "no-store"})
+        except Exception as e:
+            _log.error("[VTS-STREAM] StreamingResponse error: %s", e, exc_info=True)
+            return JSONResponse({"error": str(e)}, status_code=500)
+
+    @app.post("/api/expression")
+    async def post_expression(req: dict[str, Any]) -> dict[str, Any]:
+        """Trigger expression and/or motion via VTS hotkeys and/or ExpressionPlayer presets.
+        Body: {"emotion": "happy", "hold": true} or {"motion": "wave_hand"}
+        """
+        emotion = (req or {}).get("emotion")
+        motion = (req or {}).get("motion")
+        hold = bool((req or {}).get("hold", False))
+        
+        if not emotion and not motion:
+            return {"ok": False, "error": "Provide 'emotion' or 'motion'"}
+        
+        results = {"ok": True, "emotion": None, "motion": None}
+        
+        if emotion:
+            emotion = str(emotion).strip().lower()
+            _log.info("[EXPR-API] Trigger expression: %r (hold=%s)", emotion, hold)
+            # 1. Trigger VTS hotkey if mapped
+            hotkey = config.AVATAR_EXPRESSION_HOTKEYS.get(emotion)
+            if hotkey:
+                _log.info("[EXPR-API] Sending VTS hotkey: %r for emotion=%r", hotkey, emotion)
+                sent = await orchestrator.vts_client.trigger_hotkey(hotkey)
+                _log.info("[EXPR-API] VTS hotkey sent: %s", sent)
+                results["emotion"] = {"name": emotion, "hotkey": hotkey, "sent": sent}
+            else:
+                _log.warning("[EXPR-API] No VTS hotkey for emotion=%r (available: %s)", emotion, list(config.AVATAR_EXPRESSION_HOTKEYS.keys()))
+                results["emotion"] = {"name": emotion, "hotkey": None, "sent": False}
+            
+            # 2. Also trigger ExpressionPlayer preset (works via params even without VTS hotkey)
+            # PRESETS is a module-level variable in expression_player, not an instance attribute
+            from core.avatar.expression_player import PRESETS as EXPRESSION_PRESETS
+            if emotion in EXPRESSION_PRESETS or emotion == "neutral":
+                orchestrator.expression_player.trigger(emotion)
+                _log.info("[EXPR-API] ExpressionPlayer triggered: %r", emotion)
+                if "emotion" in results and isinstance(results["emotion"], dict):
+                    results["emotion"]["preset_triggered"] = True
+                else:
+                    results["emotion"] = {"name": emotion, "preset_triggered": True}
+            else:
+                _log.warning("[EXPR-API] ExpressionPlayer preset not found for: %r", emotion)
+        
+        if motion:
+            motion = str(motion).strip().lower()
+            _log.info("[EXPR-API] Trigger motion: %r", motion)
+            hotkey = config.AVATAR_MOTION_HOTKEYS.get(motion)
+            if hotkey:
+                sent = await orchestrator.vts_client.trigger_hotkey(hotkey)
+                _log.info("[EXPR-API] Motion hotkey sent: %s (hotkey=%r)", sent, hotkey)
+                results["motion"] = {"name": motion, "hotkey": hotkey, "sent": sent}
+            else:
+                _log.warning("[EXPR-API] No VTS hotkey for motion=%r (available: %s)", motion, list(config.AVATAR_MOTION_HOTKEYS.keys()))
+                results["motion"] = {"name": motion, "hotkey": None, "sent": False}
+        
+        # Mirror to browser Live2D viewer
+        try:
+            from core.agent.live2d_bridge import broadcast_event
+            if emotion:
+                await broadcast_event("expression", {"emotion": emotion, "hold": hold})
+            if motion:
+                await broadcast_event("motion", {"motion": motion})
+        except Exception as exc:
+            _log.error("[EXPR-API] Browser broadcast failed: %s", exc, exc_info=True)
+        
+        return results
 
     @app.post("/api/debug/client_log")
     async def post_client_log(request: Request) -> dict[str, Any]:
@@ -718,6 +811,28 @@ def create_web_app(
                                     while True:
                                         txt = await ws.receive_text()
                                         _log.info("[EXPR-PROXY] browser->bridge %s", txt[:300])
+                                        # Also trigger VTS for expression messages from dashboard
+                                        try:
+                                            data = json.loads(txt)
+                                            if isinstance(data, dict) and data.get("type") == "expression":
+                                                emotion = (data.get("payload") or {}).get("emotion")
+                                                hold = bool((data.get("payload") or {}).get("hold", False))
+                                                if emotion:
+                                                    _log.info("[EXPR-WS] Dashboard expression received: %r (hold=%s)", emotion, hold)
+                                                    # Trigger VTS hotkey if mapped
+                                                    hotkey = config.AVATAR_EXPRESSION_HOTKEYS.get(str(emotion).strip().lower())
+                                                    if hotkey:
+                                                        await orchestrator.vts_client.trigger_hotkey(hotkey)
+                                                    # Also trigger ExpressionPlayer preset
+                                                    emotion_str = str(emotion).strip().lower()
+                                                    from core.avatar.expression_player import PRESETS as EXPRESSION_PRESETS
+                                                    if emotion_str in EXPRESSION_PRESETS or emotion_str == "neutral":
+                                                        orchestrator.expression_player.trigger(emotion_str)
+                                                    # Broadcast to browser Live2D viewer (the bridge will also relay)
+                                                    from core.agent.live2d_bridge import broadcast_event
+                                                    await broadcast_event("expression", {"emotion": emotion, "hold": hold})
+                                        except Exception as exc:
+                                            _log.error("[EXPR-WS] Failed to process expression: %s", exc, exc_info=True)
                                         await up.send(txt)
                 tasks = [asyncio.ensure_future(_up_to_browser()), asyncio.ensure_future(_browser_to_up())]
                 await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)

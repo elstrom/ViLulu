@@ -1,0 +1,519 @@
+{
+  "session_id": "session_20261222_192304",
+  "updated_at": "2026-12-22T19:32:11.108638+07:00",
+  "total_turns": 16,
+  "turns": [
+    {
+      "timestamp": "2026-12-22T19:23:21.887280+07:00",
+      "task_id": "task-000539",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000539",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2062.71,
+        "durations_ms": {
+          "hybrid_rag_ms": 10.18
+        },
+        "marks": {
+          "total_turn": 2062.71
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:23:57.165173+07:00",
+      "task_id": "task-000540",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-002",
+        "PRD-001",
+        "PRD-003",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000540",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2047.35,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.85
+        },
+        "marks": {
+          "total_turn": 2047.35
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:24:32.406707+07:00",
+      "task_id": "task-000541",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-003",
+        "PRD-001",
+        "PRD-007",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000541",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2060.83,
+        "durations_ms": {
+          "hybrid_rag_ms": 8.71
+        },
+        "marks": {
+          "total_turn": 2060.83
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:25:07.723392+07:00",
+      "task_id": "task-000542",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-004",
+        "PRD-001",
+        "PRD-003",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000542",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2067.66,
+        "durations_ms": {
+          "hybrid_rag_ms": 14.23
+        },
+        "marks": {
+          "total_turn": 2067.66
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:25:42.990374+07:00",
+      "task_id": "task-000543",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-005",
+        "PRD-007",
+        "PRD-006",
+        "PRD-001",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000543",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2056.42,
+        "durations_ms": {
+          "hybrid_rag_ms": 6.32
+        },
+        "marks": {
+          "total_turn": 2056.42
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:26:18.248491+07:00",
+      "task_id": "task-000544",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-006",
+        "PRD-005",
+        "PRD-007",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000544",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2057.87,
+        "durations_ms": {
+          "hybrid_rag_ms": 12.08
+        },
+        "marks": {
+          "total_turn": 2057.87
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:26:53.586403+07:00",
+      "task_id": "task-000545",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-007",
+        "PRD-005",
+        "PRD-001",
+        "PRD-003",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000545",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2051.76,
+        "durations_ms": {
+          "hybrid_rag_ms": 7.22
+        },
+        "marks": {
+          "total_turn": 2051.76
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:27:28.865199+07:00",
+      "task_id": "task-000546",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-008",
+        "PRD-007",
+        "PRD-005",
+        "PRD-001",
+        "PRD-006"
+      ],
+      "latency": {
+        "turn_id": "task-000546",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2085.65,
+        "durations_ms": {
+          "hybrid_rag_ms": 6.62
+        },
+        "marks": {
+          "total_turn": 2085.65
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:28:04.140948+07:00",
+      "task_id": "task-000547",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-009",
+        "PRD-007",
+        "PRD-005",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000547",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2046.82,
+        "durations_ms": {
+          "hybrid_rag_ms": 11.81
+        },
+        "marks": {
+          "total_turn": 2046.82
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:28:39.372277+07:00",
+      "task_id": "task-000548",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Goku Last One Ver. MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-010",
+        "PRD-001",
+        "PRD-003",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000548",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2063.79,
+        "durations_ms": {
+          "hybrid_rag_ms": 9.84
+        },
+        "marks": {
+          "total_turn": 2063.79
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:29:14.845290+07:00",
+      "task_id": "task-000549",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-012",
+        "PRD-015",
+        "PRD-014"
+      ],
+      "latency": {
+        "turn_id": "task-000549",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2068.63,
+        "durations_ms": {
+          "hybrid_rag_ms": 10.53
+        },
+        "marks": {
+          "total_turn": 2068.63
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:29:50.063574+07:00",
+      "task_id": "task-000550",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-012",
+        "PRD-014",
+        "PRD-013",
+        "PRD-011",
+        "PRD-015"
+      ],
+      "latency": {
+        "turn_id": "task-000550",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2078.48,
+        "durations_ms": {
+          "hybrid_rag_ms": 13.02
+        },
+        "marks": {
+          "total_turn": 2078.48
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:30:25.486513+07:00",
+      "task_id": "task-000551",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-013",
+        "PRD-011",
+        "PRD-012",
+        "PRD-015",
+        "PRD-014"
+      ],
+      "latency": {
+        "turn_id": "task-000551",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2086.45,
+        "durations_ms": {
+          "hybrid_rag_ms": 11.95
+        },
+        "marks": {
+          "total_turn": 2086.45
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:31:00.642443+07:00",
+      "task_id": "task-000552",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-013",
+        "PRD-011",
+        "PRD-015"
+      ],
+      "latency": {
+        "turn_id": "task-000552",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2056.52,
+        "durations_ms": {
+          "hybrid_rag_ms": 8.24
+        },
+        "marks": {
+          "total_turn": 2056.52
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:31:35.910142+07:00",
+      "task_id": "task-000553",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Art Tumbler (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-015",
+        "PRD-011",
+        "PRD-013",
+        "PRD-016",
+        "PRD-012"
+      ],
+      "latency": {
+        "turn_id": "task-000553",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2075.09,
+        "durations_ms": {
+          "hybrid_rag_ms": 19.69
+        },
+        "marks": {
+          "total_turn": 2075.09
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T19:32:11.108568+07:00",
+      "task_id": "task-000554",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Rubber Coaster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-016",
+        "PRD-015",
+        "PRD-011",
+        "PRD-013",
+        "PRD-017"
+      ],
+      "latency": {
+        "turn_id": "task-000554",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2061.51,
+        "durations_ms": {
+          "hybrid_rag_ms": 7.21
+        },
+        "marks": {
+          "total_turn": 2061.51
+        },
+        "alert_level": "unknown"
+      }
+    }
+  ]
+}

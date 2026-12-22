@@ -111,7 +111,14 @@ def _load_json_presets() -> tuple:
         for name, frames in data["presets"].items():
             presets[name] = [(float(d), {k: float(v) for k, v in kf.items()}) for d, kf in frames]
         return neutral, presets, True
-    except Exception:
+    except FileNotFoundError:
+        _log.error("[EXPR-PLAYER] Presets file not found: %s", path)
+        return None, None, False
+    except json.JSONDecodeError as exc:
+        _log.error("[EXPR-PLAYER] Failed to parse presets.json: %s", exc, exc_info=True)
+        return None, None, False
+    except Exception as exc:
+        _log.error("[EXPR-PLAYER] Unexpected error loading presets: %s", exc, exc_info=True)
         return None, None, False
 
 
@@ -157,16 +164,19 @@ class ExpressionPlayer:
         self.current = "neutral"
 
     def trigger(self, name: str) -> None:
+        _log.info("[EXPR-PLAYER] trigger: name=%r current=%r", name, self.current)
         if name == "neutral":
             self.stop()
             return
         if name not in PRESETS:
+            _log.warning("[EXPR-PLAYER] trigger: unknown preset %r", name)
             return
         if self._task is not None and not self._task.done():
             self._task.cancel()
         self._task = asyncio.create_task(self._play(name))
 
     def stop(self) -> None:
+        _log.info("[EXPR-PLAYER] stop: current=%r", self.current)
         if self._task is not None and not self._task.done():
             self._task.cancel()
         self._task = None
@@ -174,6 +184,7 @@ class ExpressionPlayer:
         self._director.clear_expression_override()
 
     async def _play(self, name: str) -> None:
+        _log.info("[EXPR-PLAYER] _play start: name=%r", name)
         self.current = name
         cur = dict(NEUTRAL)
         try:
@@ -187,7 +198,14 @@ class ExpressionPlayer:
                     self._director.set_expression_override(to_cubism(state))
                     await asyncio.sleep(1 / FPS)
                 cur = target
+        except asyncio.CancelledError:
+            _log.info("[EXPR-PLAYER] _play cancelled: name=%r", name)
+            raise
+        except Exception as exc:
+            _log.error("[EXPR-PLAYER] _play error for %r: %s", name, exc, exc_info=True)
+            raise
         finally:
             if self.current == name:
+                _log.info("[EXPR-PLAYER] _play finished: name=%r -> neutral", name)
                 self.current = "neutral"
                 self._director.clear_expression_override()

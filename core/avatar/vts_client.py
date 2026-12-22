@@ -182,7 +182,8 @@ class VTSClient:
             raw = await ws.recv()
             try:
                 msg = json.loads(raw)
-            except ValueError:
+            except ValueError as exc:
+                _log.warning("[VTS-READER] failed to parse JSON message: %s", exc)
                 continue
             fut = self._pending.get(str(msg.get("requestID", "")))
             if fut is not None and not fut.done():
@@ -193,9 +194,10 @@ class VTSClient:
                 if now - self._last_api_error_log_ts >= 5.0:
                     self._last_api_error_log_ts = now
                     err_data = msg.get("data", {})
-                    _log.warning(
-                        "VTS unsolicited APIError (id=%s): %s",
+                    _log.error(
+                        "VTS unsolicited APIError (id=%s, code=%s): %s",
                         err_data.get("errorID"),
+                        err_data.get("errorCode"),
                         err_data.get("message"),
                     )
 
@@ -225,7 +227,7 @@ class VTSClient:
                 if name:
                     existing_names.add(name)
         except _RECOVERABLE as exc:
-            _log.debug("VTS InputParameterListRequest failed: %s", exc)
+            _log.error("[VTS-PARAM] InputParameterListRequest failed: %s", exc, exc_info=True)
 
         created_count = 0
         for spec in CUSTOM_VTS_PARAMETERS:
@@ -240,14 +242,15 @@ class VTSClient:
                     created_count += 1
                 elif resp.get("messageType") == "APIError":
                     err_data = resp.get("data", {})
-                    _log.warning(
-                        "VTS ParameterCreationRequest(%s) error (id=%s): %s",
+                    _log.error(
+                        "VTS ParameterCreationRequest(%s) error (id=%s, code=%s): %s",
                         param_name,
                         err_data.get("errorID"),
+                        err_data.get("errorCode"),
                         err_data.get("message"),
                     )
             except _RECOVERABLE as exc:
-                _log.warning("VTS ParameterCreationRequest(%s) failed: %s", param_name, exc)
+                _log.error("[VTS-PARAM] ParameterCreationRequest(%s) failed: %s", param_name, exc, exc_info=True)
 
         _log.info(
             "VTS custom tracking inputs ready (%d/%d active, %d newly created)",
@@ -259,6 +262,7 @@ class VTSClient:
     async def _authenticate_and_sync_hotkeys(self) -> None:
         """Authenticate using configured token (or request one), register custom inputs, and cache hotkeys."""
         if not self._token:
+            _log.info("[VTS-AUTH] No token cached, requesting new authentication token...")
             tok_resp = await self._request(
                 "AuthenticationTokenRequest",
                 {
@@ -271,10 +275,13 @@ class VTSClient:
                 config.VTS_TOKEN_FILE_PATH.parent.mkdir(parents=True, exist_ok=True)
                 config.VTS_TOKEN_FILE_PATH.write_text(self._token, encoding="utf-8")
                 _log.info("Saved persistent VTube Studio auth token to %s", config.VTS_TOKEN_FILE_PATH)
+            else:
+                _log.error("[VTS-AUTH] AuthenticationTokenRequest returned empty token: %s", tok_resp)
 
         if not self._token:
             raise PermissionError("VTube Studio did not return an authenticationToken")
 
+        _log.info("[VTS-AUTH] Attempting authentication with token...")
         auth_resp = await self._request(
             "AuthenticationRequest",
             {
@@ -284,29 +291,45 @@ class VTSClient:
             },
         )
         if not auth_resp.get("data", {}).get("authenticated", False):
+            err_reason = auth_resp.get("data", {}).get("reason", "unknown")
+            _log.error("[VTS-AUTH] Authentication failed: %s", auth_resp)
+            # If token is invalid/revoked, delete it so a fresh one can be obtained
+            if "invalid" in err_reason.lower() or "revoked" in err_reason.lower():
+                _log.warning("[VTS-AUTH] Token appears invalid/revoked. Deleting token file for fresh auth.")
+                try:
+                    config.VTS_TOKEN_FILE_PATH.unlink(missing_ok=True)
+                except Exception:
+                    pass
+                self._token = ""
             raise PermissionError(f"VTS auth failed: {auth_resp}")
 
+        _log.info("[VTS-AUTH] Authentication successful")
         self._authenticated = True
         await self._register_custom_parameters()
         hk_resp = await self._request("HotkeysInCurrentModelRequest", {})
         self._hotkey_ids.clear()
-        for hk in hk_resp.get("data", {}).get("availableHotkeys", []):
+        available_hotkeys = hk_resp.get("data", {}).get("availableHotkeys", [])
+        for hk in available_hotkeys:
             name = str(hk.get("name", "")).strip()
             hid = str(hk.get("hotkeyID", "")).strip()
             if name and hid:
                 self._hotkey_ids[name] = hid
-        _log.info("Authenticated VTube Studio (%d hotkeys cached)", len(self._hotkey_ids))
+        if not self._hotkey_ids:
+            _log.warning("[VTS-AUTH] Hotkey cache is EMPTY — availableHotkeys list was empty or malformed: %s", available_hotkeys)
+        _log.info("[EXPR-VTS] Authenticated VTube Studio (%d hotkeys cached): %s", len(self._hotkey_ids), list(self._hotkey_ids.keys()))
 
     async def _connection_loop(self) -> None:
         delay = config.VTS_RECONNECT_INITIAL_SECONDS
         while self._running:
             try:
+                _log.info("[VTS-CONN] Connecting to %s...", config.VTS_WS_URL)
                 self._state.set_health("vts", "connecting")
                 async with websockets.connect(
                     config.VTS_WS_URL,
                     open_timeout=config.VTS_CONNECT_TIMEOUT_SECONDS,
                 ) as ws:
                     self._ws = ws
+                    _log.info("[VTS-CONN] WebSocket connected")
                     self._reader_task = asyncio.create_task(self._reader(ws), name="vts_reader")
                     await self._authenticate_and_sync_hotkeys()
                     self._state.set_health("vts", "connected")
@@ -319,7 +342,7 @@ class VTSClient:
             except (OSError, TimeoutError, WebSocketException, PermissionError, ValueError, ConnectionError) as exc:
                 self._teardown_socket()
                 self._state.set_health("vts", "disconnected")
-                _log.debug("VTS connection unavailable (%s); retry in %.1fs", exc, delay)
+                _log.error("[VTS-CONN] Connection failed (%s): %s; retry in %.1fs", type(exc).__name__, exc, delay)
                 await asyncio.sleep(delay)
                 delay = min(config.VTS_RECONNECT_MAX_SECONDS, delay * config.VTS_RECONNECT_MULTIPLIER)
             finally:
@@ -330,6 +353,10 @@ class VTSClient:
         if not self._running:
             self._running = True
             self._runner_task = asyncio.create_task(self._connection_loop(), name="vts_ws")
+            self._runner_task.add_done_callback(
+                lambda t: _log.error("[VTS-CONN] Runner task ended unexpectedly: %s", t.exception(), exc_info=t.exception()) if t.exception() else None
+            )
+            _log.info("[VTS-CONN] Background connection task started")
 
     async def stop(self) -> None:
         """Disconnect cleanly and cancel reconnect loop."""
@@ -352,13 +379,20 @@ class VTSClient:
     async def trigger_hotkey(self, hotkey_name: str) -> bool:
         """Trigger a VTube Studio hotkey by mapped name or cached hotkeyID."""
         if not self._authenticated or self._ws is None:
+            _log.warning("[EXPR-VTS] trigger_hotkey(%s) skipped: authenticated=%s ws=%s", hotkey_name, self._authenticated, self._ws is not None)
             return False
         hotkey_id = self._hotkey_ids.get(hotkey_name, hotkey_name)
+        _log.info("[EXPR-VTS] trigger_hotkey: hotkey_name=%r hotkey_id=%r", hotkey_name, hotkey_id)
         try:
             resp = await self._request("HotkeyTriggerRequest", {"hotkeyID": hotkey_id})
-            return resp.get("messageType") == "HotkeyTriggerResponse"
+            result = resp.get("messageType") == "HotkeyTriggerResponse"
+            if not result:
+                _log.error("[EXPR-VTS] HotkeyTriggerRequest failed: unexpected response messageType=%s, full_response=%s", resp.get("messageType"), resp)
+            else:
+                _log.info("[EXPR-VTS] HotkeyTriggerResponse: %s (hotkey=%r)", result, hotkey_name)
+            return result
         except _RECOVERABLE as exc:
-            _log.warning("VTS trigger_hotkey(%s) failed: %s", hotkey_name, exc)
+            _log.error("[EXPR-VTS] trigger_hotkey(%s) failed: %s", hotkey_name, exc, exc_info=True)
             return False
 
     async def inject_mouth_open(self, value: float) -> bool:
@@ -366,25 +400,33 @@ class VTSClient:
         return await self.send_parameters({"ParamMouthOpenY": _clamp(float(value), 0.0, 1.0)})
 
     async def _dbg_probe(self, data: dict[str, Any]) -> None:
-        '''Kirim satu permintaan berbalasan untuk memastikan VTS menerima semua sumbu.'''
+        """Kirim satu permintaan berbalasan untuk memastikan VTS menerima semua sumbu."""
         self._dbg_busy = True
         try:
-            resp = await self._request('InjectParameterDataRequest', data)
-            if resp.get('messageType') == 'APIError':
-                _log.warning('[VTS] probe DITOLAK: %s', resp.get('data', {}).get('message'))
+            resp = await self._request("InjectParameterDataRequest", data)
+            if resp.get("messageType") == "APIError":
+                err_data = resp.get("data", {})
+                _log.error(
+                    "[VTS-PROBE] Probe REJECTED: errorID=%s, errorCode=%s, message=%s",
+                    err_data.get("errorID"),
+                    err_data.get("errorCode"),
+                    err_data.get("message"),
+                )
             else:
-                _log.debug('[VTS] probe OK: VTS menerima %d sumbu', len(data.get('parameterValues', [])))
+                _log.debug("[VTS-PROBE] Probe OK: VTS menerima %d sumbu", len(data.get("parameterValues", [])))
         except _RECOVERABLE as exc:
-            _log.warning('[VTS] probe gagal: %s', exc)
+            _log.error("[VTS-PROBE] Probe failed: %s", exc, exc_info=True)
         finally:
             self._dbg_busy = False
 
     async def send_parameters(self, values: dict[str, float]) -> bool:
         """Fire-and-forget batched injection translating Cubism Param* outputs to VTS tracking inputs."""
         if not self._authenticated or self._ws is None:
+            _log.debug("[VTS-SEND] Skipped: authenticated=%s ws=%s", self._authenticated, self._ws is not None)
             return False
         vts_values = map_cubism_to_vts(values)
         if not vts_values:
+            _log.debug("[VTS-SEND] No mappable parameters after translation")
             return False
         payload = self._envelope(
             "InjectParameterDataRequest",
@@ -397,16 +439,16 @@ class VTSClient:
         now = time.monotonic()
         if now - self._dbg_last_ts >= 2.0:
             self._dbg_last_ts = now
-            dropped = [k for k in values if k.startswith('Param') and k not in _DBG_KNOWN]
+            dropped = [k for k in values if k.startswith("Param") and k not in _DBG_KNOWN]
             if dropped:
-                _log.warning('[VTS] parameter tidak dikenali, dibuang: %s', dropped)
-            _log.debug('[VTS] kirim %d sumbu (dari %d input): %s', len(vts_values), len(values), sorted(vts_values)[:8])
+                _log.warning("[VTS] parameter tidak dikenali, dibuang: %s", dropped)
+            _log.debug("[VTS] kirim %d sumbu (dari %d input): %s", len(vts_values), len(values), sorted(vts_values)[:8])
             if not self._dbg_busy:
-                asyncio.get_running_loop().create_task(self._dbg_probe(dict(payload['data'])))
+                asyncio.get_running_loop().create_task(self._dbg_probe(dict(payload["data"])))
         try:
             await self._send(payload)
             return True
         except _RECOVERABLE as exc:
-            _log.debug("VTS parameter injection failed: %s", exc)
+            _log.error("[VTS-SEND] Parameter injection failed: %s", exc, exc_info=True)
             return False
 

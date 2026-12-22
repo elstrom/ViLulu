@@ -50,8 +50,8 @@ echo.
 echo  The bridge requirements are missing. Installing them (one time only)...
 %PY% -m pip --version >nul 2>&1
 if errorlevel 1 %PY% -m ensurepip --upgrade >nul 2>&1
-%PY% -m pip install --disable-pip-version-check -r "%~dp0requirements.txt"
-if errorlevel 1 %PY% -m pip install --user --disable-pip-version-check -r "%~dp0requirements.txt"
+%PY% -m pip install --disable-pip-version-check -r "%~dp0requirements.txt" 2>&1
+if errorlevel 1 %PY% -m pip install --user --disable-pip-version-check -r "%~dp0requirements.txt" 2>&1
 %PY% -c "from websockets.asyncio.server import serve" >nul 2>&1
 if not errorlevel 1 goto deps_installed
 echo.

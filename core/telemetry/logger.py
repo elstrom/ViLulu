@@ -24,16 +24,22 @@ class FlushFileHandler(logging.FileHandler):
 
 _SHARED_FILE_HANDLER: FlushFileHandler | None = None
 _SHARED_CONSOLE_HANDLER: logging.StreamHandler | None = None
+_LOG_TRUNCATED_ON_STARTUP: bool = False
 
 
 def _ensure_handlers() -> tuple[FlushFileHandler, logging.StreamHandler]:
-    global _SHARED_FILE_HANDLER, _SHARED_CONSOLE_HANDLER
+    global _SHARED_FILE_HANDLER, _SHARED_CONSOLE_HANDLER, _LOG_TRUNCATED_ON_STARTUP
     formatter = logging.Formatter(
         "[%(asctime)s] [%(levelname)s] [%(name)s] %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
     )
     if _SHARED_FILE_HANDLER is None:
         config.MAIN_LOG_FILE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        # Truncate log file on first initialization (mode="w" = write, replaces existing)
+        if not _LOG_TRUNCATED_ON_STARTUP:
+            _LOG_TRUNCATED_ON_STARTUP = True
+            # Briefly open in write mode to truncate, then reopen in append for logging
+            config.MAIN_LOG_FILE_PATH.write_text("", encoding="utf-8")
         _SHARED_FILE_HANDLER = FlushFileHandler(
             str(config.MAIN_LOG_FILE_PATH), mode="a", encoding="utf-8"
         )

@@ -1135,3 +1135,36 @@
 18:08:05 INFO    relay: job 79ea45fcf40e4b4fb530f79dcf87de16 queued (4417 chars, timeout 90s)
 18:08:05 INFO    relay: job 79ea45fcf40e4b4fb530f79dcf87de16 picked up by the extension
 18:08:10 INFO    relay: job 79ea45fcf40e4b4fb530f79dcf87de16 finished (2060 chars)
+18:10:31 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+18:26:17 INFO    Shutdown requested through the control port
+18:26:25 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+18:35:10 INFO    relay: job 99a32147e19c4ad5a3624fbed90c619c queued (6472 chars, timeout 90s)
+18:35:10 INFO    relay: job 99a32147e19c4ad5a3624fbed90c619c picked up by the extension
+18:35:15 INFO    relay: job 99a32147e19c4ad5a3624fbed90c619c finished (807 chars)
+18:50:54 INFO    relay: job b69d2c848e18432d8e80db9cd9877061 queued (6472 chars, timeout 90s)
+18:50:54 INFO    relay: job b69d2c848e18432d8e80db9cd9877061 picked up by the extension
+18:51:00 WARNING relay: job b69d2c848e18432d8e80db9cd9877061 failed: timeout waiting for the reply
+18:51:00 INFO    relay: job b69d2c848e18432d8e80db9cd9877061 finished (0 chars)
+18:52:39 INFO    relay: job ed0c0db603f74ed3983e290ea46685d0 queued (4353 chars, timeout 90s)
+18:52:39 INFO    relay: job ed0c0db603f74ed3983e290ea46685d0 picked up by the extension
+18:52:44 INFO    relay: job ed0c0db603f74ed3983e290ea46685d0 finished (829 chars)
+18:54:19 INFO    relay: job 6c7f9fa7b903419b8ce5000be4873e6b queued (4449 chars, timeout 90s)
+18:54:19 INFO    relay: job 6c7f9fa7b903419b8ce5000be4873e6b picked up by the extension
+18:54:25 INFO    relay: job 6c7f9fa7b903419b8ce5000be4873e6b finished (640 chars)
+18:55:16 INFO    relay: job e46fbaf80e0d49a39c3f4dbf884a0c4f queued (4348 chars, timeout 90s)
+18:55:16 INFO    relay: job e46fbaf80e0d49a39c3f4dbf884a0c4f picked up by the extension
+18:55:22 WARNING relay: job e46fbaf80e0d49a39c3f4dbf884a0c4f failed: timeout waiting for the reply
+18:55:22 INFO    relay: job e46fbaf80e0d49a39c3f4dbf884a0c4f finished (0 chars)
+18:55:51 INFO    relay: job 4e9a271562a0472f9ebdd0e2fbe79a8a queued (6996 chars, timeout 90s)
+18:55:51 INFO    relay: job 4e9a271562a0472f9ebdd0e2fbe79a8a picked up by the extension
+18:55:57 INFO    relay: job 4e9a271562a0472f9ebdd0e2fbe79a8a finished (9 chars)
+18:56:26 INFO    relay: job ae4e3872eaad4f47b75a1f909c493875 queued (4330 chars, timeout 90s)
+18:56:26 INFO    relay: job ae4e3872eaad4f47b75a1f909c493875 picked up by the extension
+18:56:32 WARNING relay: job ae4e3872eaad4f47b75a1f909c493875 failed: timeout waiting for the reply
+18:56:32 INFO    relay: job ae4e3872eaad4f47b75a1f909c493875 finished (0 chars)
+18:57:19 INFO    relay: job ce68eecca8ce48b297008259fef8d961 queued (6472 chars, timeout 90s)
+18:57:19 INFO    relay: job ce68eecca8ce48b297008259fef8d961 picked up by the extension
+18:57:25 WARNING relay: job ce68eecca8ce48b297008259fef8d961 failed: timeout waiting for the reply
+18:57:25 INFO    relay: job ce68eecca8ce48b297008259fef8d961 finished (0 chars)
+18:59:11 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+19:33:27 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)

@@ -543,63 +543,67 @@
     ],
     "narsis": [
       [
-        1.0,
+        0.4,
         {
-          "body_x": -8.56,
-          "body_y": 3.05,
-          "body_z": 4.66,
-          "head_x": 5.86,
-          "head_y": -12.41,
-          "head_z": 30.0,
+          "body_x": -10.0,
+          "body_y": 5.0,
+          "body_z": 8.0,
+          "head_x": 8.0,
+          "head_y": -15.0,
+          "head_z": 25.0,
           "eyes": 1.0,
+          "wink": 1.0,
+          "wink_l": 0.0,
           "smile": 1.0,
           "eyesmile": 1.0,
-          "cheek": 0.49,
+          "cheek": 0.8,
           "brows": 1.0,
-          "mouth": 0.14,
-          "gaze_x": 0.2,
-          "gaze_y": 0.39,
-          "winr": 1.0,
-          "winl": 0.0
+          "mouth": 0.2,
+          "gaze_x": 0.3,
+          "gaze_y": 0.5
         }
       ],
       [
-        2.0,
-        {}
+        0.3,
+        {
+          "body_x": -8.0,
+          "head_x": 6.0
+        }
       ],
       [
-        0.8,
+        0.2,
         {
           "body_x": 0.0,
           "body_z": 0.0,
           "head_x": 0.0,
           "head_z": 0.0,
           "gaze_x": 0.0,
-          "winr": 0.0,
-          "winl": 0.0
+          "wink": 0.0,
+          "wink_l": 0.0
         }
       ],
       [
-        0.6,
-        {}
-      ],
-      [
-        1.0,
+        0.3,
         {
-          "body_x": 8.56,
-          "body_z": -4.66,
-          "head_x": -5.86,
-          "head_z": -30.0,
-          "gaze_x": -0.2,
-          "gaze_y": 0.39,
-          "smile": 1.0,
-          "mouth": 0.14,
-          "winr": 0.0,
-          "winl": 1.0
+          "body_x": 10.0,
+          "body_z": -6.0,
+          "head_x": -8.0,
+          "head_z": -25.0,
+          "gaze_x": -0.3,
+          "gaze_y": 0.4,
+          "wink": 0.0,
+          "wink_l": 1.0
         }
       ],
       [
-        2.0,
+        0.4,
+        {
+          "smile": 1.0,
+          "mouth": 0.2
+        }
+      ],
+      [
+        0.8,
         {}
       ]
     ],

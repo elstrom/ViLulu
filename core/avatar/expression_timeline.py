@@ -15,8 +15,8 @@ from core.telemetry.logger import get_logger
 _log = get_logger('avatar.expr')
 
 FPS = 30
-SETTLE_S = 0.8
-IDLE_BLEND = 0.15
+SETTLE_S = 0.4
+IDLE_BLEND = 0.0
 
 
 class ExpressionTimeline:
@@ -61,10 +61,14 @@ class ExpressionTimeline:
                 _log.info('[EXP] override aktif: idle dibobot %.2f, tidak dibekukan penuh', IDLE_BLEND)
                 self._active = True
             _log.info('[EXP] tag %s mulai (terlambat %.0f ms, sisa antrean %d)', name, late_ms, len(self._queue))
-            if end is not None:
-                done = await self._hold_until(name, end)
-            else:
-                done = await self._play_preset(name)
+            try:
+                if end is not None:
+                    done = await self._hold_until(name, end)
+                else:
+                    done = await self._play_preset(name)
+            except Exception as exc:
+                _log.error('[EXP] Error processing tag %r: %s', name, exc, exc_info=True)
+                continue
             if done:
                 _log.info('[EXP] tag %s selesai, pose ditahan sampai tag berikutnya', name)
             else:
@@ -99,7 +103,11 @@ class ExpressionTimeline:
                 t = i / steps
                 e = t * t * (3 - 2 * t)
                 self._state = {k: start[k] + (target[k] - start[k]) * e for k in target}
-                self._director.set_expression_override(to_cubism(self._state))
+                try:
+                    self._director.set_expression_override(to_cubism(self._state))
+                except Exception as exc:
+                    _log.error('[EXP] Failed to set expression override for %r: %s', name, exc, exc_info=True)
+                    return False
                 await asyncio.sleep(1.0 / FPS)
         return True
 
@@ -111,7 +119,11 @@ class ExpressionTimeline:
             t = i / steps
             e = t * t * (3 - 2 * t)
             self._state = {k: start[k] + (NEUTRAL[k] - start[k]) * e for k in NEUTRAL}
-            self._director.set_expression_override(to_cubism(self._state))
+            try:
+                self._director.set_expression_override(to_cubism(self._state))
+            except Exception as exc:
+                _log.error('[EXP] Failed to set expression override during settle: %s', exc, exc_info=True)
+                break
             await asyncio.sleep(1.0 / FPS)
         self._director.clear_expression_override()
         self._state = dict(NEUTRAL)

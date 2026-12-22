@@ -1,0 +1,203 @@
+{
+  "session_id": "session_20261222_185148",
+  "updated_at": "2026-12-22T18:55:57.605596+07:00",
+  "total_turns": 6,
+  "turns": [
+    {
+      "timestamp": "2026-12-22T18:52:03.891812+07:00",
+      "task_id": "task-000531",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000531",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 36.25,
+        "durations_ms": {
+          "hybrid_rag_ms": 12.93
+        },
+        "marks": {
+          "total_turn": 36.25
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T18:53:28.813848+07:00",
+      "task_id": "task-000532",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Eh, ngomong-ngomong soal lini Tenkaichi Budokai di etalase dua, ada satu karakter yang sering banget bikin kolektor senyum-senyum sendiri... Chi-Chi MASTERLISE! Di antara deretan figur petarung cowok yang penuh otot dan pose bertarung, kehadiran Chi-Chi dengan kostum turnamen klasiknya justru ngasih kontras warna dan karakter yang segar banget di rak. Buat yang ngikutin alur ceritanya dari awal, dia kan bukan sekadar pelengkap, tapi bagian penting dari nostalgia masa kecil Goku. Coba deh bayangin dijajarin bareng Goku MASTERLISE di etalase satu, langsung kelihatan cerita keluarganya. Kalian sendiri kalau nyusun display, lebih suka tema penuh aksi semua, atau selipin karakter ikonik kayak Chi-Chi biar makin hidup?",
+      "product_ids": [
+        "PRD-002",
+        "PRD-001",
+        "PRD-003",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000532",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5385.45,
+        "ttfa_ms": 7582.78,
+        "total_turn_ms": 49670.85,
+        "durations_ms": {
+          "hybrid_rag_ms": 8.91
+        },
+        "marks": {
+          "ttft": 5385.45,
+          "ttfa": 7582.78,
+          "total_turn": 49670.85
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T18:53:44.572612+07:00",
+      "task_id": "task-000533",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-003",
+        "PRD-001",
+        "PRD-007",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000533",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 47.14,
+        "durations_ms": {
+          "hybrid_rag_ms": 10.76
+        },
+        "marks": {
+          "total_turn": 47.14
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T18:55:00.889631+07:00",
+      "task_id": "task-000534",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Kalian sadar nggak sih, ada satu sosok yang diam-diam justru jadi nyawa dari setiap duel seru di Tenkaichi Budokai... yaitu sang pembawa acara turnamen yang ada di etalase empat! World Martial Arts Tournament Announcer MASTERLISE ini unik banget karena nggak semua lini figur mau repot-repot bikin karakter pendukung seikonik dia dengan kualitas pahatan sekelas ini. Bayangin aja, kalau di rak kamu sudah ada petarung-petarung hebat, terus ada dia di pinggir dengan kacamata hitam dan mikrofon khasnya... suasana arena turnamennya langsung terasa hidup banget! Menurut aku",
+      "product_ids": [
+        "PRD-004",
+        "PRD-001",
+        "PRD-003",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000534",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5765.54,
+        "ttfa_ms": 6715.9,
+        "total_turn_ms": 41124.21,
+        "durations_ms": {
+          "hybrid_rag_ms": 11.58
+        },
+        "marks": {
+          "ttft": 5765.54,
+          "ttfa": 6715.9,
+          "total_turn": 41124.21
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T18:55:22.126092+07:00",
+      "task_id": "task-000535",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-005",
+        "PRD-007",
+        "PRD-006",
+        "PRD-001",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000535",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 5990.48,
+        "durations_ms": {
+          "hybrid_rag_ms": 7.99
+        },
+        "marks": {
+          "total_turn": 5990.48
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-22T18:55:57.605527+07:00",
+      "task_id": "task-000536",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-006",
+        "PRD-005",
+        "PRD-007",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000536",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 6262.56,
+        "durations_ms": {
+          "hybrid_rag_ms": 9.45
+        },
+        "marks": {
+          "total_turn": 6262.56
+        },
+        "alert_level": "unknown"
+      }
+    }
+  ]
+}

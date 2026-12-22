@@ -167,7 +167,7 @@ TOOLS_SCHEMA: list[dict] = [
                 "properties": {
                     "emotion": {
                         "type": "string",
-                        "enum": ["happy", "surprised", "thinking", "explaining"],
+                        "enum": ["happy", "surprised", "thinking", "explaining", "excited", "sad", "cute", "agree", "disagree", "narsis", "neutral"],
                         "description": "Nama emosi wajah Lulu.",
                     }
                 },

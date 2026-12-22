@@ -337,6 +337,20 @@ class DashboardController:
             _log.error("[PORT_CONFLICT] Port %d sedang dipakai aplikasi lain (bukan ViLulu).", port)
             return
 
+        # Kill any existing processes on ViLulu ports before starting
+        if sys.platform == "win32":
+            try:
+                subprocess.run(
+                    ["taskkill", "/F", "/FI", "IMAGENAME eq python.exe", "/FI", "WINDOWTITLE eq *ViLulu*"],
+                    capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
+                )
+                subprocess.run(
+                    ["taskkill", "/F", "/FI", "IMAGENAME eq pythonw.exe", "/FI", "WINDOWTITLE eq *ViLulu*"],
+                    capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
+                )
+            except Exception:
+                pass
+
         self.stopping_until = 0.0
         self._stderr_tail.clear()
         self._mode_warned = False

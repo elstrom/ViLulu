@@ -67,9 +67,9 @@ _PARAM_SPECS = {
     'ParamBrowLY': (6.0, -1.0, 1.0),
     'ParamBrowRY': (6.0, -1.0, 1.0),
     'ParamCheek': (4.0, 0.0, 1.0),
-    'ParamBodyAngleX': (3.0, -10.0, 10.0),
-    'ParamBodyAngleY': (3.0, -10.0, 10.0),
-    'ParamBodyAngleZ': (3.0, -10.0, 10.0),
+    'ParamBodyAngleX': (7.0, -10.0, 10.0),
+    'ParamBodyAngleY': (7.0, -10.0, 10.0),
+    'ParamBodyAngleZ': (7.0, -10.0, 10.0),
     'ParamBreath': (2.0, 0.0, 1.0),
     'ParamEyeLOpen': (8.0, 0.0, 1.0),
     'ParamEyeROpen': (8.0, 0.0, 1.0),
@@ -127,6 +127,7 @@ class MotionDirector:
         self.last_values: dict[str, float] = {}
         self._expr_override: dict[str, float] = {}
         self._idle_gain = 1.0
+        self._target_idle_gain = 1.0  # target for smooth transition
         self._body_keys: list = []
         self._body_key_active = False
         self._body_prev = (0.0, 0.0, 0.0)
@@ -269,9 +270,14 @@ class MotionDirector:
 
     def set_expression_override(self, values: dict) -> None:
         self._expr_override = {k: float(v) for k, v in values.items()}
+        if self._expr_override:
+            self._target_idle_gain = 0.0  # pause idle when expression active
+        else:
+            self._target_idle_gain = 1.0  # resume idle when cleared
 
     def clear_expression_override(self) -> None:
         self._expr_override = {}
+        self._target_idle_gain = 1.0  # resume idle
 
     def push_body_segments(self, start_ts: float, duration_s: float) -> None:
         """Pecah durasi klausa jadi segmen sekitar 2 detik, tiap segmen dapat pose baru."""
@@ -336,11 +342,28 @@ class MotionDirector:
                 next_deadline = now + period
             open_v, form_v, energy_v, f0_v = self._sample_at(now)
             targets = self._targets(open_v, form_v, energy_v, f0_v, now)
+
+            # Smoothly transition idle gain towards target (pause/resume idle smoothly)
+            if self._idle_gain != self._target_idle_gain:
+                gain_dt = min(1.0, 5.0 * dt)  # transition speed: 5.0 = ~200ms to target
+                if self._target_idle_gain > self._idle_gain:
+                    self._idle_gain = min(self._target_idle_gain, self._idle_gain + gain_dt)
+                else:
+                    self._idle_gain = max(self._target_idle_gain, self._idle_gain - gain_dt)
+
+            # Apply idle gain to idle targets (body/breath) when expression override is NOT active
+            # When expression is active, idle gain goes to 0.0, so idle contribution fades out smoothly
+            if self._idle_gain < 1.0:
+                for _k in ("ParamBodyAngleX", "ParamBodyAngleY", "ParamBodyAngleZ", "ParamBreath"):
+                    if _k in targets:
+                        targets[_k] *= self._idle_gain
+
             for _k, _v in self._expr_override.items():
                 if _k == 'ParamMouthOpenY' and self._timeline:
                     continue
                 lo_, hi_ = _PARAM_SPECS.get(_k, (1.0, -1e9, 1e9))[1:]
-                targets[_k] = min(hi_, max(lo_, float(_v) + 0.15 * targets.get(_k, 0.0)))
+                # Expression override takes full precedence (no idle bleed)
+                targets[_k] = min(hi_, max(lo_, float(_v)))
             if now < self._freeze_until:
                 for _k in ("ParamBodyAngleX", "ParamBodyAngleY", "ParamBodyAngleZ"):
                     targets[_k] = self._springs[_k].x
@@ -350,7 +373,7 @@ class MotionDirector:
             self.last_values = values
             self._trace_n += 1
             if self._trace_n % 80 == 0:
-                _log.debug('[TRACE] bodyX=%.2f bodyY=%.2f bodyZ=%.2f freeze=%s keyframe=%s', values.get('ParamBodyAngleX',0.0), values.get('ParamBodyAngleY',0.0), values.get('ParamBodyAngleZ',0.0), self._freeze_active, self._body_key_active)
+                _log.debug('[TRACE] bodyX=%.2f bodyY=%.2f bodyZ=%.2f freeze=%s keyframe=%s idle_gain=%.2f', values.get('ParamBodyAngleX',0.0), values.get('ParamBodyAngleY',0.0), values.get('ParamBodyAngleZ',0.0), self._freeze_active, self._body_key_active, self._idle_gain)
             try:
                 await self._sink.send_parameters(values)
             except Exception as exc:  # keep the tick loop alive on transient send errors

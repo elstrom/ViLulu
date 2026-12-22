@@ -69,9 +69,18 @@ def start_launcher() -> None:
     if sys.platform == "win32":
         flags = 0x00000008 | 0x00000200 | 0x08000000
     ERRF = open(HERE / "launcher_err.log", "a", encoding="utf-8")
-    subprocess.Popen(launcher_command(windowless=True), cwd=str(HERE), creationflags=flags, close_fds=True,
-                     stdin=subprocess.DEVNULL, stdout=ERRF, stderr=ERRF)
+    proc = subprocess.Popen(launcher_command(windowless=True), cwd=str(HERE), creationflags=flags, close_fds=True,
+                            stdin=subprocess.DEVNULL, stdout=ERRF, stderr=ERRF)
     print("-> Launcher started in the background.")
+    # Check if process is still alive after a short delay
+    time.sleep(1.0)
+    if proc.poll() is not None:
+        ERRF.close()
+        with open(HERE / "launcher_err.log", "r", encoding="utf-8") as f:
+            err_content = f.read()
+        print(f"[ERROR] Launcher process exited with code {proc.returncode}. Check {HERE / 'launcher_err.log'}")
+        if err_content:
+            print(f"  Last error log: {err_content[-500:]}")
 
 def stop_launcher() -> None:
     control, launcher = _ports()
@@ -98,6 +107,9 @@ def _canon(path) -> str:
 def _ps(script: str, timeout: int = 45) -> tuple[int, str]:
     res = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
                          capture_output=True, text=True, timeout=timeout, creationflags=0x08000000 if sys.platform == "win32" else 0)
+    if res.returncode != 0 and res.stderr:
+        # Log stderr for failed commands
+        sys.stderr.write(f"[PowerShell] stderr: {res.stderr[:500]}\n")
     return res.returncode, (res.stdout or "").strip()
 
 def _ps_quote(value: str) -> str:
@@ -119,7 +131,8 @@ def register_task(dry: bool) -> None:
     ) % (_ps_quote(cmd[0]), _ps_quote('"%s"' % cmd[1]), _ps_quote(str(HERE)), _ps_quote(TASK_NAME))
     code, out = _ps(script)
     if code != 0:
-        print(f"  (could not register the task: {out[:160]}; the Startup folder entry is still active)")
+        print(f"  [ERROR] Failed to register scheduled task (exit code {code}): {out[:500]}")
+        print(f"  (the Startup folder entry is still active as fallback)")
 
 def unregister_task(dry: bool) -> None:
     if sys.platform == "win32" and not dry:

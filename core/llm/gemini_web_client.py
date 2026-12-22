@@ -138,11 +138,11 @@ def _save_notes_and_memory(session_id: str, raw: str, content_session_id=None) -
     if not notes and not memories and not plans:
         return
     jobs: list[str] = []
+    effective_session_id = content_session_id if content_session_id is not None else session_id
     if plans and content_session_id is None:
-        _log.warning("[PLAN] sesi konten belum terbuka, %d perintah plan dibuang", len(plans))
-        plans = []
+        _log.info("[PLAN] sesi konten tidak aktif, gunakan relay session id, %d perintah", len(plans))
     for cmd in plans:
-        jobs.append(plan_command_sql(content_session_id, cmd))
+        jobs.append(plan_command_sql(effective_session_id, cmd))
     for note in notes:
         jobs.append('INSERT INTO stream_notes (session_id, viewer_name, note_content) VALUES (' + _sql_lit(session_id) + ', ' + _sql_lit('') + ', ' + _sql_lit(note) + ')')
     for viewer, key, value in memories:

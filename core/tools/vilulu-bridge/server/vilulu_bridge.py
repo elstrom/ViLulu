@@ -233,9 +233,11 @@ class RelayHub:
         self.last_poll = 0.0
         self.tabs = 0
         self.jobs = 0
+        self.open_polls = 0
 
     def ready(self) -> bool:
-        return (time.time() - self.last_poll) < 15
+        # Long-poll /relay/next menahan request sampai 20 detik; selama request itu masih terbuka, extension dianggap siap.
+        return self.open_polls > 0 or len(self.pending) > 0 or (time.time() - self.last_poll) < 45
 
 
 class Supervisor:
@@ -509,13 +511,17 @@ async def _control_handler(reader, writer, sup: Supervisor, config_path: Path | 
             except ValueError:
                 wait = 20.0
             wait = max(1.0, min(30.0, wait))
+            sup.relay.open_polls += 1
             try:
-                job = await asyncio.wait_for(sup.relay.queue.get(), wait)
-            except asyncio.TimeoutError:
-                job = None
-            if job:
-                log.info("relay: job %s picked up by the extension", job.get("id"))
-            await _http_reply(writer, 200, {"ok": True, "job": job}, origin)
+                try:
+                    job = await asyncio.wait_for(sup.relay.queue.get(), wait)
+                except asyncio.TimeoutError:
+                    job = None
+                if job:
+                    log.info("relay: job %s picked up by the extension", job.get("id"))
+                await _http_reply(writer, 200, {"ok": True, "job": job}, origin)
+            finally:
+                sup.relay.open_polls -= 1
         elif path == "/relay/chat" and method == "POST":
             body = await _read_json_body(reader, headers, limit=8 * 1024 * 1024)
             prompt = str((body or {}).get("prompt") or "").strip()
@@ -531,17 +537,18 @@ async def _control_handler(reader, writer, sup: Supervisor, config_path: Path | 
                 job = {"id": job_id, "prompt": prompt[:20000], "timeout": float((body or {}).get("timeout") or 90.0)}
                 files = (body or {}).get("files")
                 if isinstance(files, list) and files:
-                    job["files"] = [f for f in files[:4] if isinstance(f, dict) and f.get("b64")]
+                    job["files"] = [f for f in files[:10] if isinstance(f, dict) and f.get("b64")]
                 for key in ("tab_id", "tab_url"):
                     if (body or {}).get(key):
                         job[key] = (body or {})[key]
                 sup.relay.queue.put_nowait(job)
-                log.info("relay: job %s queued (%d chars, timeout %.0fs)", job_id, len(prompt), job["timeout"])
+                log.info("relay: job %s queued (%d chars, %d files, timeout %.0fs)", job_id, len(prompt), len(job.get("files") or []), job["timeout"])
                 try:
                     result = await asyncio.wait_for(fut, max(5.0, min(300.0, job["timeout"] + 15.0)))
+                    ok = bool(result.get("ok")) and bool((result.get("text") or "").strip())
                     text = result.get("text") or ""
-                    log.info("relay: job %s finished (%d chars)", job_id, len(text))
-                    await _http_reply(writer, 200, {"ok": True, "text": text}, origin)
+                    log.info("relay: job %s finished (ok=%s, %d chars)", job_id, ok, len(text))
+                    await _http_reply(writer, 200 if ok else 502, {"ok": ok, "text": text, "error": None if ok else (result.get("error") or "empty reply from browser")}, origin)
                 except asyncio.TimeoutError:
                     log.warning("relay: job %s timed out after %.0fs", job_id, job["timeout"])
                     await _http_reply(writer, 504, {"ok": False, "error": "the browser did not answer in time"}, origin)

@@ -200,11 +200,14 @@
       let list;
       try { list = files.map(WMB.dom.fileFrom); } catch { return false; }
 
-      const root = composer.closest('form, fieldset') ?? composer.parentElement?.parentElement?.parentElement ?? composer;
+      const root = composer.closest('input-area-v2, .input-area-container, .text-input-field, form, fieldset') ?? composer.parentElement?.parentElement?.parentElement ?? composer;
       const before = root.getElementsByTagName('*').length;
+      const previewSel = '.attachment-preview-wrapper, uploader-file-preview-container, uploader-file-preview, file-preview, [data-test-id*="file-preview" i]';
+      const beforePreviews = document.querySelectorAll(previewSel).length;
       const grew = async () => {
-        for (let i = 0; i < 10; i += 1) {
+        for (let i = 0; i < 15; i += 1) {
           await WMB.sleep(300);
+          if (document.querySelectorAll(previewSel).length > beforePreviews) return true;
           if (root.getElementsByTagName('*').length - before >= 3) return true;
         }
         return false;

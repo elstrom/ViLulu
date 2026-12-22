@@ -204,6 +204,46 @@
 
   dom.getText = (el) => ('value' in el ? el.value : (el.innerText || el.textContent || ''));
 
+  // Teks balasan bersih: buang tombol/label UI Gemini (JSON Tree Kode, Copy path) dan blok mcp_call yang duplikat.
+  dom.replyText = (el) => {
+    if (!el) return '';
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('button, [role="button"], mat-icon, svg').forEach((n) => n.remove());
+    const raw = clone.innerText || clone.textContent || '';
+    const cleaned = raw.replace(/JSON\s*Tree\s*Kode|JSON\s*Tree\s*Code|Tree\s*Kode|Copy\s*path/g, '');
+    const seen = new Set();
+    return cleaned
+      .split('\n')
+      .filter((line) => {
+        const key = line.trim();
+        if (!key.startsWith('{') || !key.includes('"mcp_call"')) return true;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  };
+
+  // Gemini kadang menampilkan JSON di tampilan Tree; pindah ke tab Code dulu supaya blok mcp_call bisa dibaca.
+  dom.ensureCodeView = async (el) => {
+    let scope = el;
+    for (let depth = 0; depth < 6 && scope; depth += 1) {
+      const candidates = Array.from(scope.querySelectorAll('button, [role="tab"], [role="button"], mat-button-toggle, .mat-button-toggle-button'));
+      const code = candidates.find((t) => /^(code|kode)$/i.test((t.textContent || '').trim()));
+      if (code) {
+        const selected = code.getAttribute('aria-selected') === 'true' || code.getAttribute('aria-pressed') === 'true' || code.classList.contains('mat-button-toggle-checked');
+        if (selected) return false;
+        code.click();
+        await WMB.sleep(300);
+        return true;
+      }
+      scope = scope.parentElement;
+    }
+    return false;
+  };
+
   const STALE_BLOCK = /\[MCP_RESULT\b[\s\S]*?\[\/MCP_RESULT\]/g;
   const STALE_LINE = /^[ \t]*\[WMB\][^\n]*$/gm;
 

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [2026-12-22 23:29:09] [INFO] [ViLulu.avatar.expr] [PRESET] sumber: json (11 preset)
 [2026-12-22 23:29:17] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\1proyek\ViLulu\data\logs\sessions\session_20261222_232917
 [2026-12-22 23:29:17] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
@@ -1392,3 +1393,186 @@ websockets.exceptions.ConnectionClosedOK: received 1001 (going away); then sent 
 [2026-12-23 00:42:16] [INFO] [ViLulu.avatar.vts] [VTS-CONN] Connecting to ws://127.0.0.1:8001...
 [2026-12-23 00:42:18] [ERROR] [ViLulu.avatar.vts] [VTS-CONN] Connection failed (TimeoutError): timed out during opening handshake; retry in 30.0s
 [2026-12-23 00:42:24] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=3058.55 nextAt=0.00 host=127.0.0.1:2090
+=======
+[2026-12-18 20:10:10] [INFO] [ViLulu.control_hub] [SERVER_START] Menyiapkan ViLulu pipeline pada 127.0.0.1:2090...
+[2026-12-18 20:10:10] [INFO] [ViLulu.control_hub] [SPAWN] ViLulu main.py berjalan (PID=27588) pada http://127.0.0.1:2090/dashboard
+[2026-12-18 20:10:12] [INFO] [ViLulu.avatar.expr] [PRESET] sumber: json (11 preset)
+[2026-12-18 20:10:16] [INFO] [ViLulu.telemetry.session_logger] Session logs directory initialized: C:\AI\ViLulu\data\logs\sessions\session_20261218_201016
+[2026-12-18 20:10:16] [INFO] [ViLulu.rag.retriever] Loaded HybridCatalogRetriever with 26 products in RAM
+[2026-12-18 20:10:16] [INFO] [ViLulu.rag.faq_cache] Loaded 6 FAQ items into SemanticFAQCache
+[2026-12-18 20:10:16] [INFO] [ViLulu.main] Dashboard URL: http://127.0.0.1:2090/dashboard (Tekan Ctrl+R untuk Restart)
+[2026-12-18 20:10:16] [INFO] [ViLulu.audio.phrase_cache] Loaded 0/0 pre-rendered audio phrases into RAM
+[2026-12-18 20:10:16] [INFO] [ViLulu.audio.router] AudioRouter active on device [7] CABLE In 16ch (VB-Audio Virtual
+[2026-12-18 20:10:16] [INFO] [ViLulu.audio.router] AudioOutputStream opened on [7] CABLE In 16ch (VB-Audio Virtual
+[2026-12-18 20:10:16] [INFO] [ViLulu.agent.live2d_bridge] Starting Live2D WebSocket Bridge on ws://127.0.0.1:8765
+[2026-12-18 20:10:16] [INFO] [ViLulu.agent.live2d_bridge] Live2D WebSocket Bridge ready
+[2026-12-18 20:10:16] [INFO] [ViLulu.core.orchestrator] [VISION] reset OfV saat start mode=content_recording
+[2026-12-18 20:10:16] [INFO] [ViLulu.core.orchestrator] [CONTENT] sesi rekam dibuka: id=15
+[2026-12-18 20:10:16] [INFO] [ViLulu.core.orchestrator] ViLulu — AI Live Stream Shopping Agent orchestrator started
+[2026-12-18 20:10:16] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:10:17] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 1.0s
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub] [TUNNEL_OK] Cloudflare Tunnel aktif -> https://vilulu.lulabid.com/dashboard (log: cloudflared.log)
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub] ============================================================
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub] [READY] ViLulu AI Live Stream Shopping Agent SIAP!
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub]    Dashboard  : http://127.0.0.1:2090/dashboard
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub]    Public URL : https://vilulu.lulabid.com/dashboard
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub]    LLM / TTS  : gemini_web | arbotts_nina
+[2026-12-18 20:10:17] [INFO] [ViLulu.control_hub] ============================================================
+[2026-12-18 20:10:18] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:10:19] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 2.0s
+[2026-12-18 20:10:22] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:10:22] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 4.0s
+[2026-12-18 20:10:26] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:10:27] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 8.0s
+[2026-12-18 20:10:35] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:10:36] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error ('NoneType' object is not subscriptable); reconnecting in 16.0s
+[2026-12-18 20:10:52] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:10:53] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:11:03] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] PAGE-LOAD href=https://vilulu.lulabid.com/ ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/15
+[2026-12-18 20:11:04] [INFO] [ViLulu.web.server] [WS-DASH] connect clients=1
+[2026-12-18 20:11:04] [INFO] [ViLulu.agent.live2d_bridge] Live2D Web Client connected. Total clients: 1
+[2026-12-18 20:11:13] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] AUDIOCTX-NEW state=running
+[2026-12-18 20:11:14] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:11:18] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=visible
+[2026-12-18 20:11:18] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=5.24 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:11:23] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:11:23] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:11:33] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=20.23 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:11:36] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:11:48] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=33.65 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:11:53] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:11:54] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:12:03] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=43.54 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:12:18] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=53.41 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:12:24] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:12:24] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:12:33] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=visible
+[2026-12-18 20:12:33] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=63.07 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:12:34] [INFO] [ViLulu.web.server] [WS-DASH] disconnect clients=0
+[2026-12-18 20:12:34] [INFO] [ViLulu.agent.live2d_bridge] Live2D Web Client disconnected.
+[2026-12-18 20:12:34] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:12:34] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] PAGE-LOAD href=https://vilulu.lulabid.com/ ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/15
+[2026-12-18 20:12:34] [INFO] [ViLulu.web.server] [WS-DASH] connect clients=1
+[2026-12-18 20:12:35] [INFO] [ViLulu.agent.live2d_bridge] Live2D Web Client connected. Total clients: 1
+[2026-12-18 20:12:45] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] AUDIOCTX-NEW state=running
+[2026-12-18 20:12:49] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=3.52 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:12:54] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:12:55] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:13:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=18.53 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:13:15] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:13:19] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=33.96 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:13:25] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:13:25] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:13:34] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=48.96 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:13:49] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=63.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:13:55] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:13:56] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:14:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=78.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:14:26] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:14:27] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:14:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=113.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:14:57] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:14:58] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:15:28] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:15:28] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:15:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=173.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:15:58] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:15:59] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:16:29] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:16:30] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:16:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=233.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:17:00] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:17:01] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:17:31] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:17:31] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:17:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=293.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:18:01] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:18:02] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:18:32] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:18:32] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:18:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=353.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:19:03] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:19:03] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:19:33] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:19:34] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:19:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=413.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:20:04] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:20:04] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:20:34] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:20:35] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:20:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=473.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:21:05] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:21:05] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (Expecting value: line 1 column 1 (char 0)); reconnecting in 30.0s
+[2026-12-18 20:21:35] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:21:36] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> The requested TikTok LIVE user '@lwskuji' is offline.); reconnecting in 30.0s
+[2026-12-18 20:21:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=533.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:22:06] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:22:07] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:22:37] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:22:37] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:22:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=593.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:22:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=visible
+[2026-12-18 20:22:42] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:22:46] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=visible
+[2026-12-18 20:22:49] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=603.06 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:23:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=618.06 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:23:06] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:23:07] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:23:08] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:23:19] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=633.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:23:32] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=visible
+[2026-12-18 20:23:34] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=648.06 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:23:38] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:23:38] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:23:49] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=663.06 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:24:03] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] visibility=hidden
+[2026-12-18 20:24:04] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=678.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:24:08] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:24:09] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:24:19] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=693.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:24:34] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=708.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:24:39] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:24:40] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:24:49] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=723.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:25:10] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:25:10] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:25:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=773.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:25:40] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:25:41] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:26:11] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:26:12] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:26:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=833.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:26:42] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:26:42] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:27:12] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:27:13] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:27:39] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=893.51 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:27:43] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:27:43] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:28:13] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:28:14] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:28:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=939.72 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:28:44] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:28:45] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:29:15] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:29:16] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:29:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=979.13 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:29:46] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:29:46] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:30:16] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:30:17] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:30:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=1017.49 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:30:47] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:30:48] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:31:18] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:31:18] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:31:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=1056.72 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:31:48] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:31:49] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:32:19] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:32:20] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:32:40] [INFO] [ViLulu.web.server] [CLIENT] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=0 sched=0 ctxTime=1096.19 nextAt=0.00 host=vilulu.lulabid.com
+[2026-12-18 20:32:50] [INFO] [ViLulu.stream_bridge.tiktok] Menghubungkan ke TikTok Live @lwskuji
+[2026-12-18 20:32:50] [WARNING] [ViLulu.stream_bridge.base] tiktok bridge error (TikTokLive v7.0.1 -> UserOfflineError); reconnecting in 30.0s
+[2026-12-18 20:32:58] [INFO] [ViLulu.control_hub] [SERVER_STOP] Menghentikan server ViLulu & Cloudflare Tunnel...
+>>>>>>> 02dfbce254054fd637b5d30bb2e2af211ab397bd

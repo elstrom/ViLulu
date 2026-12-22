@@ -50,3 +50,26 @@
 [2026-12-18 11:12:20] bridge down -> starting
 [2026-12-18 11:12:20] bridge down -> starting
 [2026-12-18 11:12:27] bridge exited, retrying in 1s
+[2026-12-20 18:46:20] bridge exited, retrying in 2s
+[2026-12-20 18:46:22] bridge down -> starting
+[2026-12-20 18:46:24] bridge down -> starting
+[2026-12-20 18:46:25] bridge exited, retrying in 1s
+[2026-12-20 22:51:33] bridge exited, retrying in 1s
+[2026-12-20 22:51:36] bridge down -> starting
+[2026-12-20 22:51:37] bridge down -> starting
+[2026-12-20 22:51:38] bridge exited, retrying in 1s
+[2026-12-20 23:04:18] bridge exited, retrying in 1s
+[2026-12-20 23:04:20] bridge down -> starting
+[2026-12-20 23:04:21] bridge down -> starting
+[2026-12-20 23:04:22] bridge exited, retrying in 1s
+[2026-12-20 23:04:22] bridge exited, retrying in 1s
+[2026-12-21 23:52:08] launcher START v1.8.1 dir=C:\AI\ViLulu\core\tools\vilulu-bridge\server
+[2026-12-21 23:52:08] launcher START v1.8.1 dir=C:\AI\ViLulu\core\tools\vilulu-bridge\server
+[2026-12-21 23:52:10] bridge down -> starting
+[2026-12-21 23:52:10] bridge down -> starting
+[2026-12-21 23:52:15] bridge exited, retrying in 1s
+[2026-12-22 11:23:25] launcher START v1.8.1 dir=C:\AI\ViLulu\core\tools\vilulu-bridge\server
+[2026-12-22 11:23:25] launcher START v1.8.1 dir=C:\AI\ViLulu\core\tools\vilulu-bridge\server
+[2026-12-22 11:23:27] bridge down -> starting
+[2026-12-22 11:23:27] bridge down -> starting
+[2026-12-22 11:23:32] bridge exited, retrying in 1s

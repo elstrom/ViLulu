@@ -1135,3 +1135,143 @@
 18:08:05 INFO    relay: job 79ea45fcf40e4b4fb530f79dcf87de16 queued (4417 chars, timeout 90s)
 18:08:05 INFO    relay: job 79ea45fcf40e4b4fb530f79dcf87de16 picked up by the extension
 18:08:10 INFO    relay: job 79ea45fcf40e4b4fb530f79dcf87de16 finished (2060 chars)
+18:14:20 INFO    relay: job 87195c32e6234f89b5af6bc422bb7e86 queued (2513 chars, timeout 90s)
+18:14:20 INFO    relay: job 87195c32e6234f89b5af6bc422bb7e86 picked up by the extension
+18:14:24 INFO    relay: job 87195c32e6234f89b5af6bc422bb7e86 finished (503 chars)
+17:49:40 INFO    relay: job 9be972e7dcc54816b897abab541ae619 queued (531 chars, timeout 90s)
+17:49:40 INFO    relay: job 9be972e7dcc54816b897abab541ae619 picked up by the extension
+17:50:13 WARNING relay: job 9be972e7dcc54816b897abab541ae619 failed: Tidak bisa memastikan hasil terkirim ke chat.
+17:50:13 INFO    relay: job 9be972e7dcc54816b897abab541ae619 finished (0 chars)
+17:50:17 INFO    relay: job 46a3245ad7f74d8ab6f0d8a12544837e queued (531 chars, timeout 90s)
+17:50:17 INFO    relay: job 46a3245ad7f74d8ab6f0d8a12544837e picked up by the extension
+17:50:26 WARNING relay: job 46a3245ad7f74d8ab6f0d8a12544837e failed: could not attach the image
+17:50:26 INFO    relay: job 46a3245ad7f74d8ab6f0d8a12544837e finished (0 chars)
+17:50:27 INFO    relay: job b1ebe4c3f1604d66b68fb4ae7cfa7bf0 queued (531 chars, timeout 90s)
+17:50:27 INFO    relay: job b1ebe4c3f1604d66b68fb4ae7cfa7bf0 picked up by the extension
+17:50:37 WARNING relay: job b1ebe4c3f1604d66b68fb4ae7cfa7bf0 failed: could not attach the image
+17:50:37 INFO    relay: job b1ebe4c3f1604d66b68fb4ae7cfa7bf0 finished (0 chars)
+17:50:37 INFO    relay: job 5b2ecfd4e307418d858a1d44fd0b8f95 queued (531 chars, timeout 90s)
+17:50:38 INFO    relay: job 5b2ecfd4e307418d858a1d44fd0b8f95 picked up by the extension
+17:50:48 WARNING relay: job 5b2ecfd4e307418d858a1d44fd0b8f95 failed: could not attach the image
+17:50:48 INFO    relay: job 5b2ecfd4e307418d858a1d44fd0b8f95 finished (0 chars)
+17:50:51 INFO    relay: job 298a8f66f0e140958ba232fd970d53ca queued (531 chars, timeout 90s)
+17:50:51 INFO    relay: job 298a8f66f0e140958ba232fd970d53ca picked up by the extension
+17:51:01 WARNING relay: job 298a8f66f0e140958ba232fd970d53ca failed: could not attach the image
+17:51:01 INFO    relay: job 298a8f66f0e140958ba232fd970d53ca finished (0 chars)
+17:51:12 INFO    relay: job b712fe0a701a4b05b801bb1506d0129c queued (531 chars, timeout 90s)
+17:51:12 INFO    relay: job b712fe0a701a4b05b801bb1506d0129c picked up by the extension
+17:51:21 WARNING relay: job b712fe0a701a4b05b801bb1506d0129c failed: could not attach the image
+17:51:21 INFO    relay: job b712fe0a701a4b05b801bb1506d0129c finished (0 chars)
+17:56:47 INFO    relay: job c01baaabcc734c59a3cc6f79ad3399f4 queued (531 chars, timeout 90s)
+17:56:47 INFO    relay: job c01baaabcc734c59a3cc6f79ad3399f4 picked up by the extension
+17:56:56 WARNING relay: job c01baaabcc734c59a3cc6f79ad3399f4 failed: could not attach the image
+17:56:56 INFO    relay: job c01baaabcc734c59a3cc6f79ad3399f4 finished (0 chars)
+17:57:03 INFO    relay: job cb789edf65074ed38dac4c933d831e9b queued (531 chars, timeout 90s)
+17:57:03 INFO    relay: job cb789edf65074ed38dac4c933d831e9b picked up by the extension
+17:57:13 WARNING relay: job cb789edf65074ed38dac4c933d831e9b failed: could not attach the image
+17:57:13 INFO    relay: job cb789edf65074ed38dac4c933d831e9b finished (0 chars)
+17:57:16 INFO    relay: job 4033bf1b70674c5ab9ed109f2c936a8f queued (531 chars, timeout 90s)
+17:57:16 INFO    relay: job 4033bf1b70674c5ab9ed109f2c936a8f picked up by the extension
+17:57:26 WARNING relay: job 4033bf1b70674c5ab9ed109f2c936a8f failed: could not attach the image
+17:57:26 INFO    relay: job 4033bf1b70674c5ab9ed109f2c936a8f finished (0 chars)
+17:57:33 INFO    relay: job 9c9dc0d5b3aa442c9415c3e677dd2182 queued (531 chars, timeout 90s)
+17:57:33 INFO    relay: job 9c9dc0d5b3aa442c9415c3e677dd2182 picked up by the extension
+17:57:42 WARNING relay: job 9c9dc0d5b3aa442c9415c3e677dd2182 failed: could not attach the image
+17:57:42 INFO    relay: job 9c9dc0d5b3aa442c9415c3e677dd2182 finished (0 chars)
+17:57:57 INFO    relay: job 5d35bed6e8cc4d979db9aac333bf8fcb queued (531 chars, timeout 90s)
+17:57:57 INFO    relay: job 5d35bed6e8cc4d979db9aac333bf8fcb picked up by the extension
+17:58:07 WARNING relay: job 5d35bed6e8cc4d979db9aac333bf8fcb failed: could not attach the image
+17:58:07 INFO    relay: job 5d35bed6e8cc4d979db9aac333bf8fcb finished (0 chars)
+17:58:22 INFO    relay: job 224da6bff1384ec8b3bab08e67341cce queued (531 chars, timeout 90s)
+17:58:22 INFO    relay: job 224da6bff1384ec8b3bab08e67341cce picked up by the extension
+17:58:32 WARNING relay: job 224da6bff1384ec8b3bab08e67341cce failed: could not attach the image
+17:58:32 INFO    relay: job 224da6bff1384ec8b3bab08e67341cce finished (0 chars)
+18:06:22 INFO    relay: job a839d6953ec04bb4b9cecb43517ac293 queued (531 chars, timeout 90s)
+18:06:22 INFO    relay: job a839d6953ec04bb4b9cecb43517ac293 picked up by the extension
+18:06:31 WARNING relay: job a839d6953ec04bb4b9cecb43517ac293 failed: could not attach the image
+18:06:31 INFO    relay: job a839d6953ec04bb4b9cecb43517ac293 finished (0 chars)
+18:06:31 INFO    relay: job 22886bae18cf4965b1100fa8d651606e queued (531 chars, timeout 90s)
+18:06:32 INFO    relay: job 22886bae18cf4965b1100fa8d651606e picked up by the extension
+18:06:42 WARNING relay: job 22886bae18cf4965b1100fa8d651606e failed: could not attach the image
+18:06:42 INFO    relay: job 22886bae18cf4965b1100fa8d651606e finished (0 chars)
+18:06:45 INFO    relay: job 7ee6c0ceb3284034a9c4355ef24da22c queued (531 chars, timeout 90s)
+18:06:45 INFO    relay: job 7ee6c0ceb3284034a9c4355ef24da22c picked up by the extension
+18:06:54 WARNING relay: job 7ee6c0ceb3284034a9c4355ef24da22c failed: could not attach the image
+18:06:54 INFO    relay: job 7ee6c0ceb3284034a9c4355ef24da22c finished (0 chars)
+18:06:55 INFO    relay: job a63b836587934aa6ad840b30926c7a2d queued (531 chars, timeout 90s)
+18:06:56 INFO    relay: job a63b836587934aa6ad840b30926c7a2d picked up by the extension
+18:07:05 WARNING relay: job a63b836587934aa6ad840b30926c7a2d failed: could not attach the image
+18:07:05 INFO    relay: job a63b836587934aa6ad840b30926c7a2d finished (0 chars)
+18:07:08 INFO    relay: job 4f84495f14154d9d859549abae637a70 queued (531 chars, timeout 90s)
+18:07:08 INFO    relay: job 4f84495f14154d9d859549abae637a70 picked up by the extension
+18:07:18 WARNING relay: job 4f84495f14154d9d859549abae637a70 failed: could not attach the image
+18:07:18 INFO    relay: job 4f84495f14154d9d859549abae637a70 finished (0 chars)
+18:07:30 INFO    relay: job 1e56602861e24aa8bb4635f80bde7abb queued (531 chars, timeout 90s)
+18:07:30 INFO    relay: job 1e56602861e24aa8bb4635f80bde7abb picked up by the extension
+18:07:40 WARNING relay: job 1e56602861e24aa8bb4635f80bde7abb failed: could not attach the image
+18:07:40 INFO    relay: job 1e56602861e24aa8bb4635f80bde7abb finished (0 chars)
+18:21:11 INFO    relay: job 9b4fb13cda214b878e07877459395c27 queued (531 chars, timeout 90s)
+18:21:11 INFO    relay: job 9b4fb13cda214b878e07877459395c27 picked up by the extension
+18:21:50 WARNING relay: job 9b4fb13cda214b878e07877459395c27 failed: Tidak bisa memastikan hasil terkirim ke chat.
+18:21:50 INFO    relay: job 9b4fb13cda214b878e07877459395c27 finished (0 chars)
+18:33:13 INFO    relay: job 368369a6ebf441aebfbb08a3afa937bc queued (531 chars, timeout 90s)
+18:33:13 INFO    relay: job 368369a6ebf441aebfbb08a3afa937bc picked up by the extension
+18:33:21 INFO    relay: job 368369a6ebf441aebfbb08a3afa937bc finished (405 chars)
+18:38:26 INFO    relay: job 342a5847623640cbab987a1ae2528213 queued (531 chars, timeout 90s)
+18:38:26 INFO    relay: job 342a5847623640cbab987a1ae2528213 picked up by the extension
+18:38:59 WARNING relay: job 342a5847623640cbab987a1ae2528213 failed: Tidak bisa memastikan hasil terkirim ke chat.
+18:38:59 INFO    relay: job 342a5847623640cbab987a1ae2528213 finished (0 chars)
+18:46:25 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+18:57:12 INFO    relay: job a909923dfe6e4637931497940b7512da queued (531 chars, 5 files, timeout 90s)
+18:57:12 INFO    relay: job a909923dfe6e4637931497940b7512da picked up by the extension
+18:57:45 WARNING relay: job a909923dfe6e4637931497940b7512da failed: Tidak bisa memastikan hasil terkirim ke chat.
+18:57:45 INFO    relay: job a909923dfe6e4637931497940b7512da finished (ok=False, 0 chars)
+18:57:47 INFO    relay: job 7d983c5accce498bad41b63da4493767 queued (531 chars, 5 files, timeout 90s)
+18:57:47 INFO    relay: job 7d983c5accce498bad41b63da4493767 picked up by the extension
+18:57:56 WARNING relay: job 7d983c5accce498bad41b63da4493767 failed: could not attach the image
+18:57:56 INFO    relay: job 7d983c5accce498bad41b63da4493767 finished (ok=False, 0 chars)
+18:57:59 INFO    relay: job b14104c8c8c04333a5d75fdad1b32dc6 queued (531 chars, 5 files, timeout 90s)
+18:57:59 INFO    relay: job b14104c8c8c04333a5d75fdad1b32dc6 picked up by the extension
+18:58:08 WARNING relay: job b14104c8c8c04333a5d75fdad1b32dc6 failed: could not attach the image
+18:58:08 INFO    relay: job b14104c8c8c04333a5d75fdad1b32dc6 finished (ok=False, 0 chars)
+18:58:11 INFO    relay: job 22899f51f6984929b5f632dbb43ece2a queued (531 chars, 5 files, timeout 90s)
+18:58:11 INFO    relay: job 22899f51f6984929b5f632dbb43ece2a picked up by the extension
+18:58:20 WARNING relay: job 22899f51f6984929b5f632dbb43ece2a failed: could not attach the image
+18:58:20 INFO    relay: job 22899f51f6984929b5f632dbb43ece2a finished (ok=False, 0 chars)
+18:58:22 INFO    relay: job d053fa4baa9f4f89b85257b71803ae59 queued (531 chars, 5 files, timeout 90s)
+18:58:22 INFO    relay: job d053fa4baa9f4f89b85257b71803ae59 picked up by the extension
+18:58:32 WARNING relay: job d053fa4baa9f4f89b85257b71803ae59 failed: could not attach the image
+18:58:32 INFO    relay: job d053fa4baa9f4f89b85257b71803ae59 finished (ok=False, 0 chars)
+19:09:02 INFO    relay: job b17f5192f8d24e22b0ef36a46a02ca01 queued (531 chars, 5 files, timeout 90s)
+19:09:02 INFO    relay: job b17f5192f8d24e22b0ef36a46a02ca01 picked up by the extension
+19:09:34 WARNING relay: job b17f5192f8d24e22b0ef36a46a02ca01 failed: Tidak bisa memastikan hasil terkirim ke chat.
+19:09:34 INFO    relay: job b17f5192f8d24e22b0ef36a46a02ca01 finished (ok=False, 0 chars)
+19:09:37 INFO    relay: job f841e67063a14514aa1337892073006e queued (531 chars, 5 files, timeout 90s)
+19:09:37 INFO    relay: job f841e67063a14514aa1337892073006e picked up by the extension
+19:09:51 WARNING relay: job f841e67063a14514aa1337892073006e failed: could not attach the image
+19:09:51 INFO    relay: job f841e67063a14514aa1337892073006e finished (ok=False, 0 chars)
+19:09:53 INFO    relay: job 218482929b564df5983434cc888ddb93 queued (531 chars, 5 files, timeout 90s)
+19:09:53 INFO    relay: job 218482929b564df5983434cc888ddb93 picked up by the extension
+19:10:27 WARNING relay: job 218482929b564df5983434cc888ddb93 failed: Tidak bisa memastikan hasil terkirim ke chat.
+19:10:27 INFO    relay: job 218482929b564df5983434cc888ddb93 finished (ok=False, 0 chars)
+22:33:41 INFO    relay: job 780a61d821764ab7a3ae4f0a3f231e7b queued (531 chars, 5 files, timeout 90s)
+22:33:41 INFO    relay: job 780a61d821764ab7a3ae4f0a3f231e7b picked up by the extension
+22:35:26 WARNING relay: job 780a61d821764ab7a3ae4f0a3f231e7b timed out after 90s
+22:51:33 INFO    Shutdown requested through the control port
+22:51:38 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+22:56:59 INFO    relay: job f63a1717c659459cb01280fc03273045 queued (531 chars, 5 files, timeout 90s)
+22:56:59 INFO    relay: job f63a1717c659459cb01280fc03273045 picked up by the extension
+22:58:44 WARNING relay: job f63a1717c659459cb01280fc03273045 timed out after 90s
+23:04:16 INFO    Shutdown requested through the control port
+23:04:22 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+23:04:22 WARNING bridge already running for this config (pid 22560, port 2199): exiting
+23:05:36 INFO    relay: job 961f69de8929428bae6f2c7d18666b48 queued (531 chars, 5 files, timeout 90s)
+23:05:36 INFO    relay: job 961f69de8929428bae6f2c7d18666b48 picked up by the extension
+23:05:41 INFO    relay: job 961f69de8929428bae6f2c7d18666b48 finished (ok=True, 917 chars)
+23:15:40 INFO    relay: job 91613ec609b843afa004f95a23a36f29 queued (97 chars, 0 files, timeout 90s)
+23:15:40 INFO    relay: job 91613ec609b843afa004f95a23a36f29 picked up by the extension
+23:15:44 INFO    relay: job 91613ec609b843afa004f95a23a36f29 finished (ok=True, 23 chars)
+23:52:13 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+23:52:13 WARNING bridge already running for this config (pid 20644, port 2199): exiting
+11:23:30 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+11:23:30 WARNING bridge already running for this config (pid 21740, port 2199): exiting

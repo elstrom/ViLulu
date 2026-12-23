@@ -44,7 +44,8 @@ def export_beats(session_id, source_video, out_dir, ffmpeg='ffmpeg'):
             str(out_file),
         ]
         try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=3600,
+                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         except (OSError, subprocess.TimeoutExpired) as exc:
             results.append({'ok': False, 'id': item['id'], 'error': str(exc)})
             continue

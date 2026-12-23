@@ -1,0 +1,38 @@
+{
+  "session_id": "session_20261223_193324",
+  "updated_at": "2026-12-23T19:36:55.630824+07:00",
+  "total_turns": 1,
+  "turns": [
+    {
+      "timestamp": "2026-12-23T19:36:55.630810+07:00",
+      "task_id": "task-000617",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "bikin plan nya jualan yang goku",
+      "lulu_reply": "[excited] Wah, siap banget! Kita gas bikin rencana jualan yang gokil, seru, dan tetap ngalir biar penonton betah nongkrong. [explaining] Pertama, kita buka sesi dengan sapaan yang hangat dan santai, lalu langsung kenalin produk utamanya lewat cerita singkat yang gampang kebayang. [thinking] Setelah itu, kita mainin interaksi cepat kayak tebak-tebakan atau tanya kebutuhan mereka, baru masuk ke promo bundling dan penutup yang bikin mereka nggak ragu checkout. [happy] Kalau mau kita sesuaikan sama jenis barangnya, boleh banget kasih tahu dulu produknya apa.",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010"
+      ],
+      "latency": {
+        "turn_id": "task-000617",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 5143.71,
+        "ttfa_ms": 6754.15,
+        "total_turn_ms": 41858.04,
+        "durations_ms": {
+          "hybrid_rag_ms": 22.23
+        },
+        "marks": {
+          "ttft": 5143.71,
+          "ttfa": 6754.15,
+          "total_turn": 41858.04
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

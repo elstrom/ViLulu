@@ -41,6 +41,7 @@ async def decode_audio_bytes_to_pcm(raw_bytes: bytes, input_format: str) -> byte
             input=raw_bytes,
             capture_output=True,
             check=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
         return proc.stdout
 

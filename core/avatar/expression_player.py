@@ -181,7 +181,7 @@ class ExpressionPlayer:
             self._task.cancel()
         self._task = None
         self.current = "neutral"
-        self._director.clear_expression_override()
+        self._director.clear_manual_override()
 
     async def _play(self, name: str) -> None:
         _log.info("[EXPR-PLAYER] _play start: name=%r", name)
@@ -195,7 +195,7 @@ class ExpressionPlayer:
                     t = i / steps
                     e = t * t * (3 - 2 * t)
                     state = {k: cur[k] + (target[k] - cur[k]) * e for k in target}
-                    self._director.set_expression_override(to_cubism(state))
+                    self._director.set_manual_override(to_cubism(state))
                     await asyncio.sleep(1 / FPS)
                 cur = target
         except asyncio.CancelledError:
@@ -208,4 +208,4 @@ class ExpressionPlayer:
             if self.current == name:
                 _log.info("[EXPR-PLAYER] _play finished: name=%r -> neutral", name)
                 self.current = "neutral"
-                self._director.clear_expression_override()
+                self._director.clear_manual_override()

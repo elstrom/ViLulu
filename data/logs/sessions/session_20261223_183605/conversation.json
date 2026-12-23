@@ -1,0 +1,905 @@
+{
+  "session_id": "session_20261223_183605",
+  "updated_at": "2026-12-23T19:00:53.834585+07:00",
+  "total_turns": 28,
+  "turns": [
+    {
+      "timestamp": "2026-12-23T18:36:22.470675+07:00",
+      "task_id": "task-000555",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000555",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2079.22,
+        "durations_ms": {
+          "hybrid_rag_ms": 15.01
+        },
+        "marks": {
+          "total_turn": 2079.22
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:36:57.628862+07:00",
+      "task_id": "task-000556",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-002",
+        "PRD-001",
+        "PRD-003",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000556",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2091.63,
+        "durations_ms": {
+          "hybrid_rag_ms": 15.35
+        },
+        "marks": {
+          "total_turn": 2091.63
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:37:33.258480+07:00",
+      "task_id": "task-000557",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-003",
+        "PRD-001",
+        "PRD-007",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000557",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 2093.91,
+        "durations_ms": {
+          "hybrid_rag_ms": 16.26
+        },
+        "marks": {
+          "total_turn": 2093.91
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:39:11.361601+07:00",
+      "task_id": "task-000558",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Ngomong-ngomong soal seri Tenkaichi Budokai yang lagi kita pajang, ada satu figur yang sering banget luput dari perhatian padahal justru paling ikonik, yaitu World Martial Arts Tournament Announcer versi MASTERLISE di Etalase 4! Jujur ya, jarang banget lho ada lini figur resmi yang mau repot-repot bikin karakter non-petarung dengan kualitas detail sekelas MASTERLISE kayak gini. Kalau kalian perhatikan, kacamata hitam khasnya, potongan rambut rapi, sampai ekspresi panik tapi tetap profesional pas ngelihat arena hancur itu bener-bener nangkep esensi klasik Dragon Ball banget. Bayangin aja kalau di rak pajangan kalian isinya cuma petarung yang lagi pasang kuda-kuda berantem, rasanya bakal kurang lengkap tanpa ada sang komentator yang berdiri di pinggir arena buat memandu pertandingan. Dia ini stoknya cuma ada satu aja di etalase kita, jadi cocok banget buat kolektor yang pengen diorama Tenkaichi Budokai-nya terasa jauh lebih hidup dan nggak monoton!",
+      "product_ids": [
+        "PRD-004",
+        "PRD-001",
+        "PRD-003",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000558",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5869.56,
+        "ttfa_ms": 9084.79,
+        "total_turn_ms": 65007.99,
+        "durations_ms": {
+          "hybrid_rag_ms": 14.14
+        },
+        "marks": {
+          "ttft": 5869.56,
+          "ttfa": 9084.79,
+          "total_turn": 65007.99
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:41:32.604108+07:00",
+      "task_id": "task-000560",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "jualin yang variant goku aja silahkan bikin plan",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010"
+      ],
+      "latency": {
+        "turn_id": "task-000560",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 100079.01,
+        "durations_ms": {
+          "hybrid_rag_ms": 11.53
+        },
+        "marks": {
+          "total_turn": 100079.01
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:41:47.945307+07:00",
+      "task_id": "task-000561",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Dragon Stand Collection (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-006",
+        "PRD-005",
+        "PRD-007",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000561",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 59.08,
+        "durations_ms": {
+          "hybrid_rag_ms": 12.6
+        },
+        "marks": {
+          "total_turn": 59.08
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:44:02.781974+07:00",
+      "task_id": "task-000563",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "tes",
+      "lulu_reply": "Halo Lulu, tes masuk nih! Suaraku kedengeran jelas nggak di sana? Aku siap banget nih buat ngobrol santai atau lanjut bahas koleksi Dragon Ball tadi.",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000563",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 32147.68,
+        "ttfa_ms": 32528.42,
+        "total_turn_ms": 41298.93,
+        "durations_ms": {
+          "hybrid_rag_ms": 14.1
+        },
+        "marks": {
+          "ttft": 32147.68,
+          "ttfa": 32528.42,
+          "total_turn": 41298.93
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:44:40.145510+07:00",
+      "task_id": "task-000564",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "jualin yang variant goku aja silahkan bikin plan",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010"
+      ],
+      "latency": {
+        "turn_id": "task-000564",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 25980.67,
+        "durations_ms": {
+          "hybrid_rag_ms": 12.0
+        },
+        "marks": {
+          "total_turn": 25980.67
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:45:21.282412+07:00",
+      "task_id": "task-000565",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-008",
+        "PRD-007",
+        "PRD-005",
+        "PRD-001",
+        "PRD-006"
+      ],
+      "latency": {
+        "turn_id": "task-000565",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 25237.88,
+        "durations_ms": {
+          "hybrid_rag_ms": 12.92
+        },
+        "marks": {
+          "total_turn": 25237.88
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:46:42.964998+07:00",
+      "task_id": "task-000566",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "jualin yang variant goku aja silahkan bikin plan",
+      "lulu_reply": "Oke siap, kita fokus jualin yang varian Goku aja ya... apalagi ini bukan Goku sembarangan, ini Goku Last One Ver. MASTERLISE dari seri Ichiban Kuji Dragon Ball EX Fierce Battle Tenkaichi Budōkai! Plan jualannya simpel aja tapi nendang: pertama, kita bakal tonjolin eksklusivitasnya, soalnya embel-embel Last One itu artinya barang ini cuma bisa didapetin kalau ada yang borong kupon terakhir di Jepang sana... jadi beneran langka dan punya nilai koleksi tinggi. Kedua, kita mainin sisi emosional fans Dragon Ball Z lewat detail seri MASTERLISE yang terkenal gede, pahatan ototnya tajam, dan catnya super rapi dibanding figure reguler. Terus buat eksekusinya di live, aku bisa mulai dengan hook nanya siapa yang dulu suka nungguin episode turnamen Tenkaichi Budōkai, abis itu baru kita masuk ke storytelling kenapa versi Goku Last One ini wajib banget mejeng di rak utama mereka. Terakhir, kita kasih sentuhan urgency dikit, bilang stoknya beneran cuma itu doang... kalau kelewat, bakal susah banget nyari yang kondisinya mulus kayak gini lagi! Gimana, plan kayak gitu udah pas buat mulai kita gas jualan sekarang?",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010"
+      ],
+      "latency": {
+        "turn_id": "task-000566",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 5947.2,
+        "ttfa_ms": 6428.08,
+        "total_turn_ms": 75322.4,
+        "durations_ms": {
+          "hybrid_rag_ms": 17.92
+        },
+        "marks": {
+          "ttft": 5947.2,
+          "ttfa": 6428.08,
+          "total_turn": 75322.4
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:48:09.241024+07:00",
+      "task_id": "task-000567",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Ngomong-ngomong soal Visual Sheet dari seri Tenkaichi Budōkai ini... sebenernya banyak banget kolektor yang awalnya suka nyepelein hadiah papan visual atau lembaran ilustrasi kayak gini, padahal kalau udah dipajang bareng figure, efeknya beda banget loh! Bayangin aja nih, rak display kamu isinya figure Goku atau Piccolo berdiri gagah, nah Visual Sheet ini tinggal diselipin jadi background di belakangnya... langsung kerasa vibes arena turnamennya, nggak kelihatan kosong atau polos lagi! Ditambah lagi, bahan Visual Sheet dari Ichiban Kuji itu biasanya tebel dan hasil cetaknya tajam banget, jadi warnanya nggak gampang pudar... mau dibingkai buat pajangan dinding di meja kerja juga cakep banget. Kalian di sini tipe yang suka pajang figure polosan aja di rak, atau tim yang wajib banget dikasih backdrop biar estetik? Coba dong absen di kolom komentar, siapa tahu kita bisa tukeran ide setup rak display yang keren... stok Visual Sheet di etalase sembilan juga cuma sisa satu nih, pas banget buat ngelengkapin sudut kamar kalian!",
+      "product_ids": [
+        "PRD-009",
+        "PRD-007",
+        "PRD-005",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000567",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6977.19,
+        "ttfa_ms": 7522.67,
+        "total_turn_ms": 70435.25,
+        "durations_ms": {
+          "hybrid_rag_ms": 10.2
+        },
+        "marks": {
+          "ttft": 6977.19,
+          "ttfa": 7522.67,
+          "total_turn": 70435.25
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:49:12.572776+07:00",
+      "task_id": "task-000570",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "kita mau recoding jadi kamu untuk skerang selalu jawab satu kata saja ya",
+      "lulu_reply": "Siap!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000570",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 5875.89,
+        "ttfa_ms": 5944.04,
+        "total_turn_ms": 6311.12,
+        "durations_ms": {
+          "hybrid_rag_ms": 9.58
+        },
+        "marks": {
+          "ttft": 5875.89,
+          "ttfa": 5944.04,
+          "total_turn": 6311.12
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:49:33.131925+07:00",
+      "task_id": "task-000571",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Keren!",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-012",
+        "PRD-015",
+        "PRD-014"
+      ],
+      "latency": {
+        "turn_id": "task-000571",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4348.35,
+        "ttfa_ms": 4442.68,
+        "total_turn_ms": 4720.09,
+        "durations_ms": {
+          "hybrid_rag_ms": 7.06
+        },
+        "marks": {
+          "ttft": 4348.35,
+          "ttfa": 4442.68,
+          "total_turn": 4720.09
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:49:42.331838+07:00",
+      "task_id": "task-000572",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "nanti kalau aku sudah bilang akting baru nanti kamu mulai ngomong sesuai plan yang tadi kita bilang ya",
+      "lulu_reply": "Siap!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000572",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 3799.74,
+        "ttfa_ms": 3893.23,
+        "total_turn_ms": 4265.87,
+        "durations_ms": {
+          "hybrid_rag_ms": 6.15
+        },
+        "marks": {
+          "ttft": 3799.74,
+          "ttfa": 3893.23,
+          "total_turn": 4265.87
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:50:09.971305+07:00",
+      "task_id": "task-000573",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Keren!",
+      "product_ids": [
+        "PRD-012",
+        "PRD-014",
+        "PRD-013",
+        "PRD-011",
+        "PRD-015"
+      ],
+      "latency": {
+        "turn_id": "task-000573",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5876.67,
+        "ttfa_ms": 5987.18,
+        "total_turn_ms": 6434.56,
+        "durations_ms": {
+          "hybrid_rag_ms": 18.48
+        },
+        "marks": {
+          "ttft": 5876.67,
+          "ttfa": 5987.18,
+          "total_turn": 6434.56
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:50:44.203640+07:00",
+      "task_id": "task-000574",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Keren!",
+      "product_ids": [
+        "PRD-013",
+        "PRD-011",
+        "PRD-012",
+        "PRD-015",
+        "PRD-014"
+      ],
+      "latency": {
+        "turn_id": "task-000574",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5067.24,
+        "ttfa_ms": 5172.73,
+        "total_turn_ms": 5498.52,
+        "durations_ms": {
+          "hybrid_rag_ms": 14.42
+        },
+        "marks": {
+          "ttft": 5067.24,
+          "ttfa": 5172.73,
+          "total_turn": 5498.52
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:51:19.303191+07:00",
+      "task_id": "task-000575",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Itachi Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Keren!",
+      "product_ids": [
+        "PRD-014",
+        "PRD-012",
+        "PRD-013",
+        "PRD-011",
+        "PRD-015"
+      ],
+      "latency": {
+        "turn_id": "task-000575",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4922.05,
+        "ttfa_ms": 5060.79,
+        "total_turn_ms": 5383.37,
+        "durations_ms": {
+          "hybrid_rag_ms": 14.98
+        },
+        "marks": {
+          "ttft": 4922.05,
+          "ttfa": 5060.79,
+          "total_turn": 5383.37
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:52:05.465071+07:00",
+      "task_id": "task-000577",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Hadiah A menampilkan Goku dari Turnamen Tenkaichi Budokai ke-23 saat tiba di arena sambil memegang payung, kini bergabung dalam lini MASTERLISE! Mulai dari pakaiannya yang khas—berbeda dari dōgi biasanya—hingga tekstur sorban dan detail pahatan payungnya, setiap elemen dibuat ulang dengan sangat akurat dalam figure yang istimewa ini! ini adalah skrip yang nanti kamu omongin",
+      "lulu_reply": "Siap!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010",
+        "PRD-004",
+        "PRD-003",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000577",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 11322.48,
+        "ttfa_ms": 11414.2,
+        "total_turn_ms": 11775.84,
+        "durations_ms": {
+          "hybrid_rag_ms": 15.56
+        },
+        "marks": {
+          "ttft": 11322.48,
+          "ttfa": 11414.2,
+          "total_turn": 11775.84
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:53:24.564819+07:00",
+      "task_id": "task-000579",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "ooke sekrang gladi bersih silahkan bilang sesuai yang aku tadi kasih, silahkan akting",
+      "lulu_reply": "Halo semuanya... coba lihat deh, Hadiah A menampilkan Goku dari Turnamen Tenkaichi Budokai ke-23 saat tiba di arena sambil memegang payung, kini bergabung dalam lini MASTERLISE! Mulai dari pakaiannya yang khas, berbeda dari dogi biasanya, hingga tekstur sorban dan detail pahatan payungnya... setiap elemen dibuat ulang dengan sangat akurat dalam figure yang istimewa ini! Beneran kerasa banget nostalgia momen ikoniknya pas Goku baru nyampe arena, apalagi ini lini MASTERLISE yang terkenal detail dan solid banget buat dipajang. Stoknya di etalase juga cuma ada satu nih... jadi buat kalian fans berat Dragon Ball Z yang nggak mau kelewatan koleksi langka kayak gini, langsung aja gercep sebelum disamber yang lain!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000579",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 13396.79,
+        "ttfa_ms": 13613.59,
+        "total_turn_ms": 58434.89,
+        "durations_ms": {
+          "hybrid_rag_ms": 20.78
+        },
+        "marks": {
+          "ttft": 13396.79,
+          "ttfa": 13613.59,
+          "total_turn": 58434.89
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:54:39.443286+07:00",
+      "task_id": "task-000580",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Clear Poster (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Oh iya, buat kalian yang lagi santai mantengin live... pernah nggak sih kepikiran buat ngubah suasana tembok kamar atau sudut meja kerja biar nggak polos-polos amat? Nah, Clear Poster dari seri Ichiban Kuji Naruto Shippuden Bonds of the Ninja yang ada di etalase tujuh belas ini tuh cocok banget loh buat dijadiin pajangan! Beda sama poster kertas biasa yang gampang lecek atau sobek kena lembap, Clear Poster tuh bahannya lebih awet, tahan air, dan hasil cetaknya biasanya jauh lebih tajam dan mengilap. Kalian tinggal masukin ke bingkai tipis warna hitam atau putih, terus tempel di dekat monitor atau rak koleksi... langsung berasa banget vibes shinobi-nya! Kebetulan stoknya cuma sisa satu aja nih, jadi kalau ada yang lagi nyari dekorasi kamar bertema Naruto yang simpel tapi keren, boleh banget langsung dicek etalase tujuh belas ya!",
+      "product_ids": [
+        "PRD-017",
+        "PRD-015",
+        "PRD-011",
+        "PRD-016",
+        "PRD-013"
+      ],
+      "latency": {
+        "turn_id": "task-000580",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6915.6,
+        "ttfa_ms": 7419.26,
+        "total_turn_ms": 58986.74,
+        "durations_ms": {
+          "hybrid_rag_ms": 10.09
+        },
+        "marks": {
+          "ttft": 6915.6,
+          "ttfa": 7419.26,
+          "total_turn": 58986.74
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:55:57.124195+07:00",
+      "task_id": "task-000581",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Kakashi Hatake Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Ngomongin karakter yang auranya paling tenang tapi selalu bikin merinding kalau udah serius... Kakashi Hatake tuh emang nggak pernah ada matinya ya. Di seri Ichiban Kuji Naruto Shippuden Bonds of the Ninja ini, figure Kakashi yang ada di etalase delapan belas tuh pas banget buat kamu yang suka koleksi karakter guru favorit Tim Tujuh. Bayangin aja, karisma santainya dengan masker dan ikat kepala miring yang ikonik itu beneran bikin rak display kelihatan makin keren, apalagi kalau dipajang berdampingan sama Naruto atau Sasuke... langsung kerasa banget ikatan timnya! Oh iya, stoknya beneran cuma sisa satu aja nih di etalase delapan belas... jarang-jarang loh bisa nemu Kakashi resmi dari seri ini dalam kondisi siap angkut. Kalian sendiri paling suka momen Kakashi yang mana nih, pas lagi santai baca buku atau pas udah buka Sharingan di medan perang? Coba dong cerita di kolom komentar biar obrolan kita makin seru!",
+      "product_ids": [
+        "PRD-018",
+        "PRD-011",
+        "PRD-013",
+        "PRD-012",
+        "PRD-015"
+      ],
+      "latency": {
+        "turn_id": "task-000581",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 6608.85,
+        "ttfa_ms": 7268.12,
+        "total_turn_ms": 62332.01,
+        "durations_ms": {
+          "hybrid_rag_ms": 5.88
+        },
+        "marks": {
+          "ttft": 6608.85,
+          "ttfa": 7268.12,
+          "total_turn": 62332.01
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:57:26.841124+07:00",
+      "task_id": "task-000582",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Gemini Saga Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Kalau kita geser sebentar ke seri klasik yang legendaris banget, Saint Seiya Gold Saints Arc... siapa sih yang nggak langsung keinget sama aura ikoniknya Gemini Saga? Sebagai salah satu Gold Saint paling kuat dan kompleks di semesta Saint Seiya, Gemini Saga tuh punya pesona dua sisi yang beneran bikin karakter ini susah dilupain... apalagi dengan armor emas Gemini yang desainnya megah banget! Di etalase sembilan belas ini, figure Gemini Saga dari seri Ichiban Kuji beneran nangkep kharisma itu dengan pas, mulai dari siluet armor emasnya sampai postur berdirinya yang kelihatan berwibawa banget pas ditaruh di rak. Bahkan buat yang nggak koleksi seluruh Gold Saint pun, punya satu Gemini Saga aja di meja kerja atau lemari kaca udah langsung bikin nuansa ruangan kelihatan mewah dan klasik. Stoknya di etalase sembilan belas juga cuma ada satu nih... jadi kalau di sini ada fans Saint Seiya garis keras yang dari dulu nge-idolain zodiak Gemini, jangan sampai kelewatan ya! Ngomong-ngomong, kalian sendiri kalau di Saint Seiya paling suka Gold Saint zodiak apa nih, atau langsung tim Gemini Saga juga?",
+      "product_ids": [
+        "PRD-019",
+        "PRD-026",
+        "PRD-020",
+        "PRD-024",
+        "PRD-023"
+      ],
+      "latency": {
+        "turn_id": "task-000582",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 7369.35,
+        "ttfa_ms": 8090.51,
+        "total_turn_ms": 73778.16,
+        "durations_ms": {
+          "hybrid_rag_ms": 8.75
+        },
+        "marks": {
+          "ttft": 7369.35,
+          "ttfa": 8090.51,
+          "total_turn": 73778.16
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:58:46.545613+07:00",
+      "task_id": "task-000583",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Pegasus Seiya Figure (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Kalau udah ngomongin Saint Seiya, rasanya kurang lengkap banget nggak sih kalau belum nyebut bintang utamanya, Pegasus Seiya! Di etalase dua puluh, ada figure Pegasus Seiya dari seri Ichiban Kuji Saint Seiya Gold Saints Arc yang langsung ngingetin kita sama adegan klasik teriak Pegasus Ryu Sei Ken! Yang bikin figure ini asik buat dikoleksi tuh, desain armor Pegasus-nya kelihatan kontras banget dan super ikonik pas disejajarin sama armor emas para Gold Saint di rak display. Terus, buat kalian yang tumbuh besar nonton anime lawas, nyimpen satu figure Seiya di meja kerja tuh rasanya kayak punya pengingat nostalgia soal semangat pantang menyerah masa kecil dulu. Stoknya di etalase dua puluh juga beneran cuma sisa satu aja nih... jarang banget kan nemu barang resmi Ichiban Kuji seri ini dalam kondisi siap angkut? Ngomong-ngomong, dulu kalian kalau main sama temen sering niruin jurus Pegasus Meteor Fist nggak sih, atau justru lebih suka jurus karakter lain?",
+      "product_ids": [
+        "PRD-020",
+        "PRD-019",
+        "PRD-024",
+        "PRD-023",
+        "PRD-021"
+      ],
+      "latency": {
+        "turn_id": "task-000583",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5526.84,
+        "ttfa_ms": 6476.15,
+        "total_turn_ms": 64226.42,
+        "durations_ms": {
+          "hybrid_rag_ms": 8.8
+        },
+        "marks": {
+          "ttft": 5526.84,
+          "ttfa": 6476.15,
+          "total_turn": 64226.42
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:59:14.573488+07:00",
+      "task_id": "task-000585",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "berhenti ngomong kita akan rekaman lagi cukup satu kata saja sampai akubilang akting",
+      "lulu_reply": "Siap!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000585",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 5815.37,
+        "ttfa_ms": 5928.54,
+        "total_turn_ms": 6336.71,
+        "durations_ms": {
+          "hybrid_rag_ms": 17.61
+        },
+        "marks": {
+          "ttft": 5815.37,
+          "ttfa": 5928.54,
+          "total_turn": 6336.71
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T18:59:42.552274+07:00",
+      "task_id": "task-000586",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Big Metallic Art Sheet (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Keren!",
+      "product_ids": [
+        "PRD-022",
+        "PRD-025",
+        "PRD-020",
+        "PRD-023",
+        "PRD-024"
+      ],
+      "latency": {
+        "turn_id": "task-000586",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5188.32,
+        "ttfa_ms": 5302.73,
+        "total_turn_ms": 5672.34,
+        "durations_ms": {
+          "hybrid_rag_ms": 14.22
+        },
+        "marks": {
+          "ttft": 5188.32,
+          "ttfa": 5302.73,
+          "total_turn": 5672.34
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:00:22.584722+07:00",
+      "task_id": "task-000587",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Acrylic Stand (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Keren!",
+      "product_ids": [
+        "PRD-023",
+        "PRD-020",
+        "PRD-024",
+        "PRD-019",
+        "PRD-022"
+      ],
+      "latency": {
+        "turn_id": "task-000587",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 9964.93,
+        "ttfa_ms": 10072.39,
+        "total_turn_ms": 10490.54,
+        "durations_ms": {
+          "hybrid_rag_ms": 20.58
+        },
+        "marks": {
+          "ttft": 9964.93,
+          "ttfa": 10072.39,
+          "total_turn": 10490.54
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:00:32.396138+07:00",
+      "task_id": "task-000588",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Hadiah A menampilkan Goku dari Turnamen Tenkaichi Budokai ke-23 saat tiba di arena sambil memegang payung, kini bergabung dalam lini MASTERLISE! Mulai dari pakaiannya yang khas—berbeda dari dōgi biasanya—hingga tekstur sorban dan detail pahatan payungnya, setiap elemen dibuat ulang dengan sangat akurat dalam figure yang istimewa ini! ini adalah skrip yang nanti kamu omongin tungu aba aba ku",
+      "lulu_reply": "Siap!",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010",
+        "PRD-004",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000588",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 4436.18,
+        "ttfa_ms": 4532.87,
+        "total_turn_ms": 4945.07,
+        "durations_ms": {
+          "hybrid_rag_ms": 12.59
+        },
+        "marks": {
+          "ttft": 4436.18,
+          "ttfa": 4532.87,
+          "total_turn": 4945.07
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:00:53.834576+07:00",
+      "task_id": "task-000589",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Visual Board (Ichiban Kuji Ichiban Kuji Saint Seiya – Gold Saints Arc - Saint Seiya) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Keren!",
+      "product_ids": [
+        "PRD-024",
+        "PRD-025",
+        "PRD-020",
+        "PRD-019",
+        "PRD-023"
+      ],
+      "latency": {
+        "turn_id": "task-000589",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5047.23,
+        "ttfa_ms": 5199.44,
+        "total_turn_ms": 5611.04,
+        "durations_ms": {
+          "hybrid_rag_ms": 7.59
+        },
+        "marks": {
+          "ttft": 5047.23,
+          "ttfa": 5199.44,
+          "total_turn": 5611.04
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

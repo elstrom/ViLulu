@@ -33,6 +33,7 @@ class PiperTTSEngine(TTSEngineBase):
                 input=clean.encode("utf-8"),
                 capture_output=True,
                 check=True,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
             return proc.stdout
 

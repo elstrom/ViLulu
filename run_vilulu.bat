@@ -1,50 +1,32 @@
 ﻿@echo off
+setlocal
 cd /d "%~dp0"
 
-REM Determine Python executable - try common locations
-set "PY="
-if exist "D:/Miniconda/python.exe" set "PY=D:/Miniconda/python.exe"
-if not defined PY if exist "%USERPROFILE%/miniconda3/python.exe" set "PY=%USERPROFILE%/miniconda3/python.exe"
-if not defined PY if exist "C:/laragon/bin/python/python-3.13/python.exe" set "PY=C:/laragon/bin/python/python-3.13/python.exe"
-if not defined PY if exist "%LOCALAPPDATA%/Programs/Python/Python313/python.exe" set "PY=%LOCALAPPDATA%/Programs/Python/Python313/python.exe"
-if not defined PY if exist "%LOCALAPPDATA%/Programs/Python/Python312/python.exe" set "PY=%LOCALAPPDATA%/Programs/Python/Python312/python.exe"
-if not defined PY if exist "%LOCALAPPDATA%/Programs/Python/Python311/python.exe" set "PY=%LOCALAPPDATA%/Programs/Python/Python311/python.exe"
-if not defined PY if exist "%LOCALAPPDATA%/Programs/Python/Python310/python.exe" set "PY=%LOCALAPPDATA%/Programs/Python/Python310/python.exe"
-if not defined PY if exist "%LOCALAPPDATA%/Programs/Python/Python39/python.exe" set "PY=%LOCALAPPDATA%/Programs/Python/Python39/python.exe"
-if not defined PY for /f "delims=" %%a in ('where python.exe 2^>nul') do set "PY=%%a"
-if not defined PY (
-    echo [ERROR] Python not found. Please install Python 3.10+ and ensure it's in PATH.
+REM Locate pythonw.exe (windowless) so NO console window is created
+set "PYW="
+if exist "D:/Miniconda/pythonw.exe" set "PYW=D:/Miniconda/pythonw.exe"
+if not defined PYW if exist "%USERPROFILE%/miniconda3/pythonw.exe" set "PYW=%USERPROFILE%/miniconda3/pythonw.exe"
+if not defined PYW if exist "%USERPROFILE%/anaconda3/pythonw.exe" set "PYW=%USERPROFILE%/anaconda3/pythonw.exe"
+if not defined PYW if exist "C:/laragon/bin/python/python-3.13/pythonw.exe" set "PYW=C:/laragon/bin/python/python-3.13/pythonw.exe"
+if not defined PYW if exist "%LOCALAPPDATA%/Programs/Python/Python313/pythonw.exe" set "PYW=%LOCALAPPDATA%/Programs/Python/Python313/pythonw.exe"
+if not defined PYW if exist "%LOCALAPPDATA%/Programs/Python/Python312/pythonw.exe" set "PYW=%LOCALAPPDATA%/Programs/Python/Python312/pythonw.exe"
+if not defined PYW if exist "%LOCALAPPDATA%/Programs/Python/Python311/pythonw.exe" set "PYW=%LOCALAPPDATA%/Programs/Python/Python311/pythonw.exe"
+if not defined PYW if exist "%LOCALAPPDATA%/Programs/Python/Python310/pythonw.exe" set "PYW=%LOCALAPPDATA%/Programs/Python/Python310/pythonw.exe"
+if not defined PYW if exist "%LOCALAPPDATA%/Programs/Python/Python39/pythonw.exe" set "PYW=%LOCALAPPDATA%/Programs/Python/Python39/pythonw.exe"
+if not defined PYW for /f "delims=" %%a in ('where pythonw.exe 2^>nul') do set "PYW=%%a"
+if not defined PYW (
+    echo [ERROR] pythonw.exe not found. Install Python 3.10+ and ensure it is in PATH.
     pause
     exit /b 1
 )
 
-REM Kill any existing ViLulu processes on ports 2090, 8765, 2199
-for /f "tokens=5" %%p in ('netstat -ano ^| findstr ":2090 :8765 :2199"') do (
+REM Stop stale ViLulu-owned listeners only (2090 web, 8765 live2d bridge, 2199 MCP bridge)
+for /f "tokens=5" %%p in ('netstat -ano ^| findstr "LISTENING" ^| findstr ":2090 :8765 :2199"') do (
     taskkill /F /PID %%p >nul 2>&1
 )
 
-REM Start the main ViLulu server (main.py) which launches all subsystems including VTS, OBS, Dashboard
-echo [INFO] Starting ViLulu main server...
-start "ViLulu Main Server" "%PY%" main.py --port 2090 --mode live_streaming
+REM Launch ONLY the Slint Control Hub in background (pythonw, no console).
+REM The server (main.py) is NOT started here - it starts only when you click "Start Server" in Slint.
+start "" "%PYW%" "frontend\dashboard\dashboard.py"
 
-REM Give it a moment to start
-timeout /t 3 >nul
-
-REM Then start the Slint Control Hub dashboard
-echo [INFO] Starting Slint Control Hub...
-if exist "D:/Miniconda/pythonw.exe" (
-    start "" "D:/Miniconda/pythonw.exe" frontend/dashboard/dashboard.py
-) else if exist "%USERPROFILE%/miniconda3/pythonw.exe" (
-    start "" "%USERPROFILE%/miniconda3/pythonw.exe" frontend/dashboard/dashboard.py
-) else if exist "C:/laragon/bin/python/python-3.13/pythonw.exe" (
-    start "" "C:/laragon/bin/python/python-3.13/pythonw.exe" frontend/dashboard/dashboard.py
-) else (
-    start "" pythonw frontend/dashboard/dashboard.py
-)
-
-echo.
-echo ViLulu started. Check dashboard at http://127.0.0.1:2090/dashboard
-echo VTS WebSocket: ws://127.0.0.1:8001 (ensure VTube Studio is running with ViLuluController plugin)
-echo OBS WebSocket: ws://127.0.0.1:4455
-echo.
-pause
+exit /b 0

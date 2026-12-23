@@ -726,8 +726,11 @@ class ViLuluOrchestrator:
                                             await clause_queue.put(rest_part)
                                     else:
                                         await clause_queue.put(text_clean)
-                                elif not isinstance(item, (SessionChatCue, ExprCue, ParamCue)):
-                                                                    await clause_queue.put(item)
+                                elif isinstance(item, (ExprCue, ParamCue)):
+                                    if not session_chat_cues:
+                                        await clause_queue.put(item)
+                                elif not isinstance(item, SessionChatCue):
+                                    await clause_queue.put(item)
                     else:
                         for _item in tag_stream.flush():
                             if isinstance(_item, SessionChatCue):

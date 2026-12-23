@@ -4920,3 +4920,7 @@
 2026-12-18T13:32:58Z ERR  error="read tcp 127.0.0.1:58075->127.0.0.1:2090: wsarecv: An existing connection was forcibly closed by the remote host." connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:2090
 2026-12-18T13:32:58Z ERR Request failed error="read tcp 127.0.0.1:58075->127.0.0.1:2090: wsarecv: An existing connection was forcibly closed by the remote host." connIndex=2 dest=https://vilulu.lulabid.com/api/vts_stream.mjpg event=0 ip=198.41.200.53 type=http
 >>>>>>> 02dfbce254054fd637b5d30bb2e2af211ab397bd
+[2026-12-23 18:37:53] [ERROR] Perintah cloudflared tidak ditemukan di PATH.
+[2026-12-23 18:46:04] [ERROR] Perintah cloudflared tidak ditemukan di PATH.
+[2026-12-23 19:33:27] [ERROR] Perintah cloudflared tidak ditemukan di PATH.
+[2026-12-23 19:50:57] [ERROR] Perintah cloudflared tidak ditemukan di PATH.

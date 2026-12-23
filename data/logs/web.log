@@ -1,65 +1,56 @@
-2026-12-22T13:29:06.095Z [LOG] [AUDIO-WEB] PAGE-LOAD href=http://127.0.0.1:2090/dashboard ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/15
-2026-12-22T13:29:06.188Z [LOG] [EXPR] init
-2026-12-22T13:29:07.672Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 7696, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":true,"detail":"extension tersambung (tab: 0)","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":true,"detail":"aktif di port 4455","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}
-2026-12-22T13:29:08.095Z [LOG] [EXPR] ws open ws://127.0.0.1:2090/ws/live2d
-2026-12-22T13:29:21.099Z [LOG] [AUDIO-WEB] HB ctx=x vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=- nextAt=0.00 host=127.0.0.1:2090
-2026-12-22T13:29:22.631Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 7696, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":true,"detail":"extension tersambung (tab: 0)","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":true,"detail":"aktif di port 4455","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}
-2026-12-22T13:29:27.926Z [LOG] [AUDIO-WEB] AUDIOCTX-NEW state=running
-2026-12-22T13:29:28.008Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"happy","hold":true}}
-2026-12-22T13:29:28.029Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"happy","hold":true}}
-2026-12-22T13:29:30.091Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:30.102Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:30.592Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"happy","hold":true}}
-2026-12-22T13:29:30.601Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"happy","hold":true}}
-2026-12-22T13:29:31.125Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:31.133Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:31.539Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"happy","hold":true}}
-2026-12-22T13:29:31.548Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"happy","hold":true}}
-2026-12-22T13:29:31.756Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:31.766Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:32.105Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"happy","hold":true}}
-2026-12-22T13:29:32.116Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"happy","hold":true}}
-2026-12-22T13:29:32.287Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:32.301Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:32.475Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"happy","hold":true}}
-2026-12-22T13:29:32.482Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"happy","hold":true}}
-2026-12-22T13:29:32.636Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:32.649Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:33.166Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"explaining","hold":true}}
-2026-12-22T13:29:33.182Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"explaining","hold":true}}
-2026-12-22T13:29:33.346Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:33.356Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:33.716Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"explaining","hold":true}}
-2026-12-22T13:29:33.725Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"explaining","hold":true}}
-2026-12-22T13:29:33.877Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:33.884Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:34.035Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"explaining","hold":true}}
-2026-12-22T13:29:34.050Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"explaining","hold":true}}
-2026-12-22T13:29:34.194Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:34.204Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:34.347Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"explaining","hold":true}}
-2026-12-22T13:29:34.357Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"explaining","hold":true}}
-2026-12-22T13:29:34.495Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:34.507Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:34.858Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"explaining","hold":true}}
-2026-12-22T13:29:34.871Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"explaining","hold":true}}
-2026-12-22T13:29:35.008Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:35.014Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:36.103Z [LOG] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=8.19 nextAt=0.00 host=127.0.0.1:2090
-2026-12-22T13:29:37.072Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"excited","hold":true}}
-2026-12-22T13:29:37.080Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"excited","hold":true}}
-2026-12-22T13:29:37.242Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:37.250Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:37.395Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"excited","hold":true}}
-2026-12-22T13:29:37.406Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"excited","hold":true}}
-2026-12-22T13:29:37.546Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 7696, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":false,"detail":"extension belum polling / tab Gemini belum aktif","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":true,"detail":"aktif di port 4455","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}
-2026-12-22T13:29:37.556Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:37.564Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:37.714Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"excited","hold":true}}
-2026-12-22T13:29:37.725Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"excited","hold":true}}
-2026-12-22T13:29:39.265Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:39.278Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:39.814Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"surprised","hold":true}}
-2026-12-22T13:29:39.828Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"surprised","hold":true}}
-2026-12-22T13:29:40.046Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
-2026-12-22T13:29:40.061Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
+2026-12-23T12:35:35.869Z [LOG] [AUDIO-WEB] PAGE-LOAD href=http://127.0.0.1:2090/dashboard ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/15
+2026-12-23T12:35:35.909Z [LOG] [EXPR] init
+2026-12-23T12:35:36.056Z [LOG] [EXPR] ws open ws://127.0.0.1:2090/ws/live2d
+2026-12-23T12:35:37.775Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 22452, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":true,"detail":"extension tersambung (tab: 0)","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":false,"detail":"port 4455 tertutup","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}
+2026-12-23T12:35:38.965Z [LOG] [AUDIO-WEB] AUDIOCTX-NEW state=running
+2026-12-23T12:35:39.018Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"happy","hold":true}}
+2026-12-23T12:35:39.074Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"happy","hold":true}}
+2026-12-23T12:35:39.075Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"happy","hold":true}}
+2026-12-23T12:35:42.277Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
+2026-12-23T12:35:42.285Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
+2026-12-23T12:35:42.285Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
+2026-12-23T12:35:42.927Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"cute","hold":true}}
+2026-12-23T12:35:42.934Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"cute","hold":true}}
+2026-12-23T12:35:42.938Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"cute","hold":true}}
+2026-12-23T12:35:45.657Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
+2026-12-23T12:35:45.664Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
+2026-12-23T12:35:45.665Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
+2026-12-23T12:35:46.639Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"narsis","hold":true}}
+2026-12-23T12:35:46.650Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"narsis","hold":true}}
+2026-12-23T12:35:46.650Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"narsis","hold":true}}
+2026-12-23T12:35:50.881Z [LOG] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=11.85 nextAt=0.00 host=127.0.0.1:2090
+2026-12-23T12:35:52.967Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 22452, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":true,"detail":"extension tersambung (tab: 0)","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":false,"detail":"port 4455 tertutup","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}
+2026-12-23T12:35:54.888Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
+2026-12-23T12:35:54.895Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
+2026-12-23T12:35:54.896Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
+2026-12-23T12:35:55.449Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"narsis","hold":true}}
+2026-12-23T12:35:55.454Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"narsis","hold":true}}
+2026-12-23T12:35:55.460Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"narsis","hold":true}}
+2026-12-23T12:35:58.938Z [LOG] [EXPR] send {"type":"expression","payload":{"emotion":"neutral","hold":false}}
+2026-12-23T12:35:58.944Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
+2026-12-23T12:35:58.945Z [LOG] [EXPR] recv {"type":"expression","payload":{"emotion":"neutral","hold":false}}
+2026-12-23T12:36:01.627Z [LOG] [PLAN-WEB] plan aktif 16 HTTP 200 item 0
+2026-12-23T12:36:05.871Z [LOG] [AUDIO-WEB] HB ctx=running vis=visible pending=0 unlockBtn=false recv=0 sched=0 ctxTime=26.84 nextAt=0.00 host=127.0.0.1:2090
+2026-12-23T12:36:07.717Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 22452, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":true,"detail":"extension tersambung (tab: 0)","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":false,"detail":"port 4455 tertutup","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}
+2026-12-23T12:36:16.662Z [LOG] [AUDIO-WEB] visibility=hidden
+2026-12-23T12:36:20.539Z [LOG] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=140216
+2026-12-23T12:36:20.549Z [LOG] [AUDIO-WEB] SCHED dur=2.19 start=41.51 now=41.51 len=52580 sr=24000
+2026-12-23T12:36:20.872Z [LOG] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=1 sched=1 ctxTime=41.78 nextAt=43.70 host=127.0.0.1:2090
+2026-12-23T12:36:22.627Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 22452, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":true,"detail":"extension tersambung (tab: 1)","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":false,"detail":"port 4455 tertutup","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}
+2026-12-23T12:36:23.542Z [LOG] [AUDIO-WEB] pcm diterima, ctx.state=running bytes_b64=2075872
+2026-12-23T12:36:23.610Z [LOG] [AUDIO-WEB] SCHED dur=32.44 start=44.52 now=44.52 len=778451 sr=24000
+2026-12-23T12:36:35.875Z [LOG] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=2 sched=2 ctxTime=56.80 nextAt=76.96 host=127.0.0.1:2090
+2026-12-23T12:36:37.239Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 22452, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":true,"detail":"extension tersambung (tab: 1)","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":false,"detail":"port 4455 tertutup","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}
+2026-12-23T12:36:50.880Z [LOG] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=2 sched=2 ctxTime=71.80 nextAt=76.96 host=127.0.0.1:2090
+2026-12-23T12:36:52.274Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 22452, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":true,"detail":"extension tersambung (tab: 1)","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":false,"detail":"port 4455 tertutup","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}
+2026-12-23T12:37:05.872Z [LOG] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=2 sched=2 ctxTime=86.79 nextAt=76.96 host=127.0.0.1:2090
+2026-12-23T12:37:07.587Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 22452, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":true,"detail":"extension tersambung (tab: 1)","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":false,"detail":"port 4455 tertutup","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}
+2026-12-23T12:37:20.870Z [LOG] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=2 sched=2 ctxTime=101.79 nextAt=76.96 host=127.0.0.1:2090
+2026-12-23T12:37:22.528Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 22452, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":true,"detail":"extension tersambung (tab: 1)","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":false,"detail":"port 4455 tertutup","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}
+2026-12-23T12:38:10.659Z [LOG] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=2 sched=2 ctxTime=151.59 nextAt=76.96 host=127.0.0.1:2090
+2026-12-23T12:38:12.543Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 22452, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":true,"detail":"extension tersambung (tab: 1)","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":false,"detail":"port 4455 tertutup","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}
+2026-12-23T12:39:10.652Z [LOG] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=2 sched=2 ctxTime=211.57 nextAt=76.96 host=127.0.0.1:2090
+2026-12-23T12:39:12.564Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 22452, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":true,"detail":"extension tersambung (tab: 1)","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":false,"detail":"port 4455 tertutup","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}
+2026-12-23T12:40:10.668Z [LOG] [AUDIO-WEB] HB ctx=running vis=hidden pending=0 unlockBtn=false recv=2 sched=2 ctxTime=271.59 nextAt=76.96 host=127.0.0.1:2090
+2026-12-23T12:40:11.995Z [LOG] [AUDIO-WEB] visibility=visible
+2026-12-23T12:40:12.592Z [LOG] [sys-status] /api/system/status {"ok":true,"components":[{"id":"bridge","name":"Bridge ViLulu","running":true,"detail":"aktif (pid 22452, v1.8.1)","fatal":true},{"id":"relay","name":"Relay Gemini","running":true,"detail":"extension tersambung (tab: 1)","fatal":false},{"id":"vts","name":"VTube Studio","running":true,"detail":"aktif di port 8001","fatal":false},{"id":"obs","name":"OBS WebSocket","running":false,"detail":"port 4455 tertutup","fatal":false},{"id":"tunnel","name":"Cloudflare Tunnel","running":false,"detail":"tidak aktif","fatal":false},{"id":"main","name":"ViLulu Server","running":true,"detail":"aktif di port 2090","fatal":true}]}

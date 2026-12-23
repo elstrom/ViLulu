@@ -1,0 +1,692 @@
+{
+  "session_id": "session_20261223_190401",
+  "updated_at": "2026-12-23T19:18:31.713011+07:00",
+  "total_turns": 22,
+  "turns": [
+    {
+      "timestamp": "2026-12-23T19:04:43.359299+07:00",
+      "task_id": "task-000591",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Goku MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "",
+      "product_ids": [
+        "PRD-001",
+        "PRD-003",
+        "PRD-010",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000591",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": null,
+        "ttfa_ms": null,
+        "total_turn_ms": 26556.16,
+        "durations_ms": {
+          "hybrid_rag_ms": 8.32
+        },
+        "marks": {
+          "total_turn": 26556.16
+        },
+        "alert_level": "unknown"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:06:07.518341+07:00",
+      "task_id": "task-000592",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Chi-Chi MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Ngomong-ngomong soal lini Tenkaichi Budokai yang lagi kita pajang, ada satu figur di etalase dua yang sering bikin kolektor langsung noleh, yaitu Chi-Chi MASTERLISE! Serius deh, jarang banget kan ada figur Chi-Chi versi muda pas dia ikut turnamen bela diri yang dibuat semegah dan seproporsional seri MASTERLISE ini? Detail pakaian tradisionalnya, potongan rambut panjangnya yang berkibar, sampai ekspresi tegasnya waktu berhadapan sama Goku di arena itu bener-bener ikonik banget dan penuh nostalgia. Kerennya lagi, walaupun kelihatannya kalem, aura jagoan perempuannya dapet banget buat dipajang sendirian maupun disandingin langsung sama figur Goku yang ada di sebelah! Oh iya, stoknya cuma ada satu nih di etalase dua, varian original resmi langsung dari seri Ichiban Kuji Dragon Ball EX Fierce Battle Tenkaichi Budokai. Menurut kalian yang lagi santai nonton, lebih seru kalau Chi-Chi ini dipajang solo sebagai centerpiece unik, atau wajib banget diduetin bareng Goku di rak koleksi kalian?",
+      "product_ids": [
+        "PRD-002",
+        "PRD-001",
+        "PRD-003",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000592",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 8049.71,
+        "ttfa_ms": 10130.22,
+        "total_turn_ms": 68268.55,
+        "durations_ms": {
+          "hybrid_rag_ms": 12.01
+        },
+        "marks": {
+          "ttft": 8049.71,
+          "ttfa": 10130.22,
+          "total_turn": 68268.55
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:06:27.658846+07:00",
+      "task_id": "task-000593",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Piccolo MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Siap.",
+      "product_ids": [
+        "PRD-003",
+        "PRD-001",
+        "PRD-007",
+        "PRD-005",
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000593",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 3962.03,
+        "ttfa_ms": 4016.01,
+        "total_turn_ms": 4555.06,
+        "durations_ms": {
+          "hybrid_rag_ms": 8.46
+        },
+        "marks": {
+          "ttft": 3962.03,
+          "ttfa": 4016.01,
+          "total_turn": 4555.06
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:07:03.953352+07:00",
+      "task_id": "task-000594",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang World Martial Arts Tournament Announcer MASTERLISE (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Siap.",
+      "product_ids": [
+        "PRD-004",
+        "PRD-001",
+        "PRD-003",
+        "PRD-007",
+        "PRD-005"
+      ],
+      "latency": {
+        "turn_id": "task-000594",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5000.75,
+        "ttfa_ms": 5107.49,
+        "total_turn_ms": 5604.83,
+        "durations_ms": {
+          "hybrid_rag_ms": 13.61
+        },
+        "marks": {
+          "ttft": 5000.75,
+          "ttfa": 5107.49,
+          "total_turn": 5604.83
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:07:24.503309+07:00",
+      "task_id": "task-000595",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "Hadiah A menampilkan Goku dari Turnamen Tenkaichi Budokai ke-23 saat tiba di arena sambil memegang payung, kini bergabung dalam lini MASTERLISE! Mulai dari pakaiannya yang khas—berbeda dari dōgi biasanya—hingga tekstur sorban dan detail pahatan payungnya, setiap elemen dibuat ulang dengan sangat akurat dalam figure yang istimewa ini! ini adalah skrip yang nanti kamu omongin tungu aba aba ku",
+      "lulu_reply": "Siap.",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010",
+        "PRD-004",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000595",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 5985.32,
+        "ttfa_ms": 6086.0,
+        "total_turn_ms": 6457.88,
+        "durations_ms": {
+          "hybrid_rag_ms": 9.36
+        },
+        "marks": {
+          "ttft": 5985.32,
+          "ttfa": 6086.0,
+          "total_turn": 6457.88
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:07:46.033690+07:00",
+      "task_id": "task-000596",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang DRAGON ARCHIVES (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Siap.",
+      "product_ids": [
+        "PRD-005",
+        "PRD-007",
+        "PRD-006",
+        "PRD-001",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000596",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4888.12,
+        "ttfa_ms": 5032.73,
+        "total_turn_ms": 5488.47,
+        "durations_ms": {
+          "hybrid_rag_ms": 12.68
+        },
+        "marks": {
+          "ttft": 4888.12,
+          "ttfa": 5032.73,
+          "total_turn": 5488.47
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:08:54.762782+07:00",
+      "task_id": "task-000598",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "akting",
+      "lulu_reply": "Hadiah A menampilkan Goku dari Turnamen Tenkaichi Budokai ke-23 saat tiba di arena sambil memegang payung, kini bergabung dalam lini MASTERLISE! Mulai dari pakaiannya yang khas... berbeda dari dōgi biasanya... hingga tekstur sorban dan detail pahatan payungnya, setiap elemen dibuat ulang dengan sangat akurat dalam figure yang istimewa ini!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000598",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 12613.72,
+        "ttfa_ms": 16152.36,
+        "total_turn_ms": 37935.59,
+        "durations_ms": {
+          "hybrid_rag_ms": 22.49
+        },
+        "marks": {
+          "ttft": 12613.72,
+          "ttfa": 16152.36,
+          "total_turn": 37935.59
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:09:31.507172+07:00",
+      "task_id": "task-000599",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "ulangi",
+      "lulu_reply": "Hadiah A menampilkan Goku dari Turnamen Tenkaichi Budokai ke-23 saat tiba di arena sambil memegang payung, kini bergabung dalam lini MASTERLISE! Mulai dari pakaiannya yang khas... berbeda dari dōgi biasanya... hingga tekstur sorban dan detail pahatan payungnya, setiap elemen dibuat ulang dengan sangat akurat dalam figure yang istimewa ini!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000599",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 5376.5,
+        "ttfa_ms": 7416.16,
+        "total_turn_ms": 29036.39,
+        "durations_ms": {
+          "hybrid_rag_ms": 12.45
+        },
+        "marks": {
+          "ttft": 5376.5,
+          "ttfa": 7416.16,
+          "total_turn": 29036.39
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:09:53.551616+07:00",
+      "task_id": "task-000600",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Tumbler (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Siap.",
+      "product_ids": [
+        "PRD-007",
+        "PRD-005",
+        "PRD-001",
+        "PRD-003",
+        "PRD-009"
+      ],
+      "latency": {
+        "turn_id": "task-000600",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5656.45,
+        "ttfa_ms": 5813.69,
+        "total_turn_ms": 6264.35,
+        "durations_ms": {
+          "hybrid_rag_ms": 16.0
+        },
+        "marks": {
+          "ttft": 5656.45,
+          "ttfa": 5813.69,
+          "total_turn": 6264.35
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:10:52.349531+07:00",
+      "task_id": "task-000601",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "tambahkan lagi skripnya biar panjang lalu ulangi",
+      "lulu_reply": "Hadiah A menampilkan Goku dari Turnamen Tenkaichi Budokai ke-23 saat tiba di arena sambil memegang payung, kini bergabung dalam lini MASTERLISE! Mulai dari pakaiannya yang khas... berbeda dari dōgi biasanya... hingga tekstur sorban dan detail pahatan payungnya, setiap elemen dibuat ulang dengan sangat akurat dalam figure yang istimewa ini! Bayangin aja gimana ikoniknya momen dia melangkah masuk ke arena turnamen dengan aura santai tapi penuh percaya diri, dan sekarang detail itu bisa kamu pajang langsung di rak koleksi kamu. Dari lipatan kain jubahnya, warna aksennya, sampai posisi tangannya memegang payung, semuanya kerasa hidup banget kalau dilihat dari dekat. Buat kamu yang ngikutin arc Tenkaichi Budokai ke-23, figure ini jelas jadi pusat perhatian yang nggak boleh dilewatin sih!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000601",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 6930.92,
+        "ttfa_ms": 8575.89,
+        "total_turn_ms": 57286.22,
+        "durations_ms": {
+          "hybrid_rag_ms": 15.12
+        },
+        "marks": {
+          "ttft": 6930.92,
+          "ttfa": 8575.89,
+          "total_turn": 57286.22
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:11:29.233040+07:00",
+      "task_id": "task-000603",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "berenti",
+      "lulu_reply": "Siap.",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000603",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 5525.84,
+        "ttfa_ms": 5620.4,
+        "total_turn_ms": 6042.56,
+        "durations_ms": {
+          "hybrid_rag_ms": 19.05
+        },
+        "marks": {
+          "ttft": 5525.84,
+          "ttfa": 5620.4,
+          "total_turn": 6042.56
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:11:50.084736+07:00",
+      "task_id": "task-000604",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Round Plate (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Siap.",
+      "product_ids": [
+        "PRD-008",
+        "PRD-007",
+        "PRD-005",
+        "PRD-001",
+        "PRD-006"
+      ],
+      "latency": {
+        "turn_id": "task-000604",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4601.01,
+        "ttfa_ms": 4732.27,
+        "total_turn_ms": 5183.61,
+        "durations_ms": {
+          "hybrid_rag_ms": 7.91
+        },
+        "marks": {
+          "ttft": 4601.01,
+          "ttfa": 4732.27,
+          "total_turn": 5183.61
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:12:25.333183+07:00",
+      "task_id": "task-000605",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Visual Sheet (Ichiban Kuji Ichiban Kuji Dragon Ball EX Fierce Battle!! Tenkaichi Budōkai - Dragon Ball Z) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Siap.",
+      "product_ids": [
+        "PRD-009",
+        "PRD-007",
+        "PRD-005",
+        "PRD-001",
+        "PRD-003"
+      ],
+      "latency": {
+        "turn_id": "task-000605",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4708.78,
+        "ttfa_ms": 4815.33,
+        "total_turn_ms": 5268.71,
+        "durations_ms": {
+          "hybrid_rag_ms": 18.19
+        },
+        "marks": {
+          "ttft": 4708.78,
+          "ttfa": 4815.33,
+          "total_turn": 5268.71
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:13:13.802748+07:00",
+      "task_id": "task-000606",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "setelah baca skrip hadiah A lalu tambahkan skrip lagi silahkan cek etalase yaa, silahkan diorder terimakasih",
+      "lulu_reply": "Hadiah A menampilkan Goku dari Turnamen Tenkaichi Budokai ke-23 saat tiba di arena sambil memegang payung, kini bergabung dalam lini MASTERLISE! Mulai dari pakaiannya yang khas... berbeda dari dōgi biasanya... hingga tekstur sorban dan detail pahatan payungnya, setiap elemen dibuat ulang dengan sangat akurat dalam figure yang istimewa ini! Silahkan cek etalase yaa, silahkan diorder terimakasih!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000606",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 5077.06,
+        "ttfa_ms": 6170.66,
+        "total_turn_ms": 31624.32,
+        "durations_ms": {
+          "hybrid_rag_ms": 10.29
+        },
+        "marks": {
+          "ttft": 5077.06,
+          "ttfa": 6170.66,
+          "total_turn": 31624.32
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:14:08.003863+07:00",
+      "task_id": "task-000608",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "ulangi",
+      "lulu_reply": "Hadiah A menampilkan Goku dari Turnamen Tenkaichi Budokai ke-23 saat tiba di arena sambil memegang payung, kini bergabung dalam lini MASTERLISE! Mulai dari pakaiannya yang khas... berbeda dari dōgi biasanya... hingga tekstur sorban dan detail pahatan payungnya, setiap elemen dibuat ulang dengan sangat akurat dalam figure yang istimewa ini! Silahkan cek etalase yaa, silahkan diorder terimakasih!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000608",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 7962.36,
+        "ttfa_ms": 9101.57,
+        "total_turn_ms": 34515.33,
+        "durations_ms": {
+          "hybrid_rag_ms": 7.64
+        },
+        "marks": {
+          "ttft": 7962.36,
+          "ttfa": 9101.57,
+          "total_turn": 34515.33
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:14:28.579841+07:00",
+      "task_id": "task-000609",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Naruto Uzumaki Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Siap.",
+      "product_ids": [
+        "PRD-011",
+        "PRD-013",
+        "PRD-012",
+        "PRD-015",
+        "PRD-014"
+      ],
+      "latency": {
+        "turn_id": "task-000609",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4430.81,
+        "ttfa_ms": 4522.44,
+        "total_turn_ms": 4969.75,
+        "durations_ms": {
+          "hybrid_rag_ms": 8.22
+        },
+        "marks": {
+          "ttft": 4430.81,
+          "ttfa": 4522.44,
+          "total_turn": 4969.75
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:15:30.304410+07:00",
+      "task_id": "task-000610",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "ulangi",
+      "lulu_reply": "Hadiah A menampilkan Goku dari Turnamen Tenkaichi Budokai ke-23 saat tiba di arena sambil memegang payung, kini bergabung dalam lini MASTERLISE! Mulai dari pakaiannya yang khas... berbeda dari dōgi biasanya... hingga tekstur sorban dan detail pahatan payungnya, setiap elemen dibuat ulang dengan sangat akurat dalam figure yang istimewa ini! Silahkan cek etalase yaa, silahkan diorder terimakasih!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000610",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 9415.94,
+        "ttfa_ms": 10786.95,
+        "total_turn_ms": 36077.34,
+        "durations_ms": {
+          "hybrid_rag_ms": 17.26
+        },
+        "marks": {
+          "ttft": 9415.94,
+          "ttfa": 10786.95,
+          "total_turn": 36077.34
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:16:07.421805+07:00",
+      "task_id": "task-000611",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "tambahkan skrip lagi di tunggu video selanjutnya yaaa",
+      "lulu_reply": "Hadiah A menampilkan Goku dari Turnamen Tenkaichi Budokai ke-23 saat tiba di arena sambil memegang payung, kini bergabung dalam lini MASTERLISE! Mulai dari pakaiannya yang khas... berbeda dari dōgi biasanya... hingga tekstur sorban dan detail pahatan payungnya, setiap elemen dibuat ulang dengan sangat akurat dalam figure yang istimewa ini! Silahkan cek etalase yaa, silahkan diorder terimakasih, dan ditunggu video selanjutnya yaaa!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000611",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 4359.2,
+        "ttfa_ms": 5466.21,
+        "total_turn_ms": 33178.53,
+        "durations_ms": {
+          "hybrid_rag_ms": 12.62
+        },
+        "marks": {
+          "ttft": 4359.2,
+          "ttfa": 5466.21,
+          "total_turn": 33178.53
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:16:55.301262+07:00",
+      "task_id": "task-000612",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "ulangi lagi",
+      "lulu_reply": "Hadiah A menampilkan Goku dari Turnamen Tenkaichi Budokai ke-23 saat tiba di arena sambil memegang payung, kini bergabung dalam lini MASTERLISE! Mulai dari pakaiannya yang khas... berbeda dari dōgi biasanya... hingga tekstur sorban dan detail pahatan payungnya, setiap elemen dibuat ulang dengan sangat akurat dalam figure yang istimewa ini! Silahkan cek etalase yaa, silahkan diorder terimakasih, dan ditunggu video selanjutnya yaaa!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000612",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 4605.56,
+        "ttfa_ms": 5496.48,
+        "total_turn_ms": 33428.62,
+        "durations_ms": {
+          "hybrid_rag_ms": 6.18
+        },
+        "marks": {
+          "ttft": 4605.56,
+          "ttfa": 5496.48,
+          "total_turn": 33428.62
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:17:34.733035+07:00",
+      "task_id": "task-000613",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "ulangi",
+      "lulu_reply": "Hadiah A menampilkan Goku dari Turnamen Tenkaichi Budokai ke-23 saat tiba di arena sambil memegang payung, kini bergabung dalam lini MASTERLISE! Mulai dari pakaiannya yang khas... berbeda dari dōgi biasanya... hingga tekstur sorban dan detail pahatan payungnya, setiap elemen dibuat ulang dengan sangat akurat dalam figure yang istimewa ini! Silahkan cek etalase yaa, silahkan diorder terimakasih, dan ditunggu video selanjutnya yaaa!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000613",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 7275.11,
+        "ttfa_ms": 9166.6,
+        "total_turn_ms": 36847.93,
+        "durations_ms": {
+          "hybrid_rag_ms": 11.24
+        },
+        "marks": {
+          "ttft": 7275.11,
+          "ttfa": 9166.6,
+          "total_turn": 36847.93
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:17:55.320215+07:00",
+      "task_id": "task-000614",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Sasuke Uchiha Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Siap.",
+      "product_ids": [
+        "PRD-012",
+        "PRD-014",
+        "PRD-013",
+        "PRD-011",
+        "PRD-015"
+      ],
+      "latency": {
+        "turn_id": "task-000614",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 4147.19,
+        "ttfa_ms": 4240.03,
+        "total_turn_ms": 4695.18,
+        "durations_ms": {
+          "hybrid_rag_ms": 9.33
+        },
+        "marks": {
+          "ttft": 4147.19,
+          "ttfa": 4240.03,
+          "total_turn": 4695.18
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:18:31.712968+07:00",
+      "task_id": "task-000615",
+      "priority": 3,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "[IDLE] Ngobrol santai tentang Gaara Figure (Ichiban Kuji Ichiban Kuji NARUTO - Naruto - Shippuden: Bonds of the Ninja - Naruto) untuk penonton yang sedang diam. Pilih satu sudut bahasan yang berbeda dari sebelumnya, dan jangan mengulang ringkasan sesi sebelumnya.",
+      "lulu_reply": "Siap.",
+      "product_ids": [
+        "PRD-013",
+        "PRD-011",
+        "PRD-012",
+        "PRD-015",
+        "PRD-014"
+      ],
+      "latency": {
+        "turn_id": "task-000615",
+        "priority": 3,
+        "source": "idle_pitch",
+        "ttft_ms": 5227.13,
+        "ttfa_ms": 5404.83,
+        "total_turn_ms": 5898.79,
+        "durations_ms": {
+          "hybrid_rag_ms": 20.29
+        },
+        "marks": {
+          "ttft": 5227.13,
+          "ttfa": 5404.83,
+          "total_turn": 5898.79
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}

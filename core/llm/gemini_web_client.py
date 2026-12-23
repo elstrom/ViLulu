@@ -235,6 +235,9 @@ class GeminiWebRelayClient:
     def _compose_prompt(self, messages: list[dict[str, Any]]) -> str:
         system_parts: list[str] = []
         last_user = ''
+        # In content recording mode the user message is from the admin (not a viewer),
+        # so it must NOT be wrapped in [[CHAT_PENONTON]] (viewer rule would ignore its instructions).
+        is_content = getattr(self, 'content_session_id', None) is not None
         for msg in messages:
             role = str(msg.get('role') or '').lower()
             content = str(msg.get('content') or '').strip()
@@ -243,7 +246,8 @@ class GeminiWebRelayClient:
             if role == 'system':
                 system_parts.append(content)
             elif role == 'user':
-                last_user = FORMAT_REMINDER + ' ' + self._wrap_viewer(content)
+                body = content if is_content else self._wrap_viewer(content)
+                last_user = FORMAT_REMINDER + ' ' + body
 
         system_block = (NL + NL).join(system_parts)
         if system_block:

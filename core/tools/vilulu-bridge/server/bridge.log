@@ -1313,3 +1313,186 @@
 11:23:30 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
 11:23:30 WARNING bridge already running for this config (pid 21740, port 2199): exiting
 >>>>>>> 02dfbce254054fd637b5d30bb2e2af211ab397bd
+18:37:34 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+18:38:06 INFO    relay: job b2d75a69125f419dabcbe69782597db8 queued (4449 chars, 0 files, timeout 90s)
+18:38:06 INFO    relay: job b2d75a69125f419dabcbe69782597db8 picked up by the extension
+18:38:12 INFO    relay: job b2d75a69125f419dabcbe69782597db8 finished (ok=True, 1065 chars)
+18:39:27 INFO    relay: job 1b04a9f38e5b4439bb57cfae693a2ec9 queued (4348 chars, 0 files, timeout 90s)
+18:39:27 INFO    relay: job 1b04a9f38e5b4439bb57cfae693a2ec9 picked up by the extension
+18:39:52 INFO    relay: job f384e76a2d0b4f0bb7b7b604b2892dec queued (4387 chars, 0 files, timeout 90s)
+18:41:12 WARNING relay: job 1b04a9f38e5b4439bb57cfae693a2ec9 timed out after 90s
+18:41:37 WARNING relay: job f384e76a2d0b4f0bb7b7b604b2892dec timed out after 90s
+18:41:48 INFO    relay: job f384e76a2d0b4f0bb7b7b604b2892dec picked up by the extension
+18:42:23 INFO    relay: job 3301d5f4615141c0be91143fa7c5a3d0 queued (4330 chars, 0 files, timeout 90s)
+18:42:23 INFO    relay: job 3301d5f4615141c0be91143fa7c5a3d0 picked up by the extension
+18:43:21 INFO    relay: job 8042fa73d54f426e9078111653b38a70 queued (1669 chars, 0 files, timeout 90s)
+18:43:40 INFO    relay: job 3301d5f4615141c0be91143fa7c5a3d0 finished (ok=True, 1090 chars)
+18:43:41 INFO    relay: job 8042fa73d54f426e9078111653b38a70 picked up by the extension
+18:43:53 INFO    relay: job 8042fa73d54f426e9078111653b38a70 finished (ok=True, 221 chars)
+18:44:14 INFO    relay: job f64f6344debb4e26a9ae77e561d64580 queued (1759 chars, 0 files, timeout 90s)
+18:44:14 INFO    relay: job f64f6344debb4e26a9ae77e561d64580 picked up by the extension
+18:44:40 WARNING relay: job f64f6344debb4e26a9ae77e561d64580 failed: the Gemini tab did not respond
+18:44:40 INFO    relay: job f64f6344debb4e26a9ae77e561d64580 finished (ok=False, 0 chars)
+18:44:56 INFO    relay: job bcd341443d9940888ebfec137abcef08 queued (6970 chars, 0 files, timeout 90s)
+18:44:56 INFO    relay: job bcd341443d9940888ebfec137abcef08 picked up by the extension
+18:45:21 WARNING relay: job bcd341443d9940888ebfec137abcef08 failed: the Gemini tab did not respond
+18:45:21 INFO    relay: job bcd341443d9940888ebfec137abcef08 finished (ok=False, 0 chars)
+18:45:27 INFO    relay: job 7d7d09884584452194ed0a27466726fb queued (1759 chars, 0 files, timeout 90s)
+18:45:27 INFO    relay: job 7d7d09884584452194ed0a27466726fb picked up by the extension
+18:45:33 INFO    relay: job 7d7d09884584452194ed0a27466726fb finished (ok=True, 1232 chars)
+18:46:58 INFO    relay: job 5b80c9f47cc2491b8af162b2f70b8324 queued (4335 chars, 0 files, timeout 90s)
+18:46:59 INFO    relay: job 5b80c9f47cc2491b8af162b2f70b8324 picked up by the extension
+18:47:05 INFO    relay: job 5b80c9f47cc2491b8af162b2f70b8324 finished (ok=True, 1139 chars)
+18:48:25 INFO    relay: job b17e391977f3468dba5a327c978ce525 queued (4387 chars, 0 files, timeout 90s)
+18:48:25 INFO    relay: job b17e391977f3468dba5a327c978ce525 picked up by the extension
+18:48:33 INFO    relay: job b17e391977f3468dba5a327c978ce525 finished (ok=True, 1425 chars)
+18:48:38 INFO    relay: job f16602f294ff4d0d808467380fe052bf queued (1751 chars, 0 files, timeout 90s)
+18:48:38 INFO    relay: job f16602f294ff4d0d808467380fe052bf picked up by the extension
+18:48:58 INFO    relay: job f16602f294ff4d0d808467380fe052bf finished (ok=True, 372 chars)
+18:49:06 INFO    relay: job 81d2aa7f9b3b4b6f96b58a4c5dbc4ad4 queued (4435 chars, 0 files, timeout 90s)
+18:49:06 INFO    relay: job 81d2aa7f9b3b4b6f96b58a4c5dbc4ad4 picked up by the extension
+18:49:12 INFO    relay: job 81d2aa7f9b3b4b6f96b58a4c5dbc4ad4 finished (ok=True, 53 chars)
+18:49:28 INFO    relay: job f11bb613a2654dd69db58da5795e5a6a queued (4298 chars, 0 files, timeout 90s)
+18:49:28 INFO    relay: job f11bb613a2654dd69db58da5795e5a6a picked up by the extension
+18:49:32 INFO    relay: job f11bb613a2654dd69db58da5795e5a6a finished (ok=True, 54 chars)
+18:49:38 INFO    relay: job c10d4e5f52b64f4ba036f614812aec55 queued (1867 chars, 0 files, timeout 90s)
+18:49:38 INFO    relay: job c10d4e5f52b64f4ba036f614812aec55 picked up by the extension
+18:49:41 INFO    relay: job c10d4e5f52b64f4ba036f614812aec55 finished (ok=True, 53 chars)
+18:50:03 INFO    relay: job 8f9f5f5579fd4c89bd67c2cbe04ba8e6 queued (4297 chars, 0 files, timeout 90s)
+18:50:04 INFO    relay: job 8f9f5f5579fd4c89bd67c2cbe04ba8e6 picked up by the extension
+18:50:09 INFO    relay: job 8f9f5f5579fd4c89bd67c2cbe04ba8e6 finished (ok=True, 54 chars)
+18:50:38 INFO    relay: job 7b0a10e20f0e435581ffda51a29fcb84 queued (4289 chars, 0 files, timeout 90s)
+18:50:38 INFO    relay: job 7b0a10e20f0e435581ffda51a29fcb84 picked up by the extension
+18:50:43 INFO    relay: job 7b0a10e20f0e435581ffda51a29fcb84 finished (ok=True, 54 chars)
+18:51:13 INFO    relay: job c7918a445a5d46ec9df0fa5841e7b63d queued (6925 chars, 0 files, timeout 90s)
+18:51:13 INFO    relay: job c7918a445a5d46ec9df0fa5841e7b63d picked up by the extension
+18:51:18 INFO    relay: job c7918a445a5d46ec9df0fa5841e7b63d finished (ok=True, 54 chars)
+18:51:49 INFO    relay: job bd99c1234d8e46dc9c4e92ed1c3110e9 queued (4276 chars, 0 files, timeout 90s)
+18:51:49 INFO    relay: job bd99c1234d8e46dc9c4e92ed1c3110e9 picked up by the extension
+18:51:53 INFO    relay: job bd99c1234d8e46dc9c4e92ed1c3110e9 finished (ok=True, 54 chars)
+18:51:53 INFO    relay: job 0ff61249b9604955a61f7c023a88c269 queued (4968 chars, 0 files, timeout 90s)
+18:51:54 INFO    relay: job 0ff61249b9604955a61f7c023a88c269 picked up by the extension
+18:52:05 INFO    relay: job 0ff61249b9604955a61f7c023a88c269 finished (ok=True, 53 chars)
+18:52:24 INFO    relay: job 1857e5f038d447ffafa39cdf7b4a346f queued (4263 chars, 0 files, timeout 90s)
+18:52:24 INFO    relay: job 1857e5f038d447ffafa39cdf7b4a346f picked up by the extension
+18:52:26 INFO    relay: job 45eb8b6363f846638a516bece3524a0c queued (1833 chars, 0 files, timeout 90s)
+18:52:33 INFO    relay: job 1857e5f038d447ffafa39cdf7b4a346f finished (ok=True, 54 chars)
+18:52:34 INFO    relay: job 45eb8b6363f846638a516bece3524a0c picked up by the extension
+18:52:39 INFO    relay: job 45eb8b6363f846638a516bece3524a0c finished (ok=True, 807 chars)
+18:53:40 INFO    relay: job fb47913ea64b441681be973554693c99 queued (6889 chars, 0 files, timeout 90s)
+18:53:40 INFO    relay: job fb47913ea64b441681be973554693c99 picked up by the extension
+18:53:47 INFO    relay: job fb47913ea64b441681be973554693c99 finished (ok=True, 944 chars)
+18:54:54 INFO    relay: job 933eff549eb947fc968e51d115d900cd queued (4300 chars, 0 files, timeout 90s)
+18:54:54 INFO    relay: job 933eff549eb947fc968e51d115d900cd picked up by the extension
+18:55:01 INFO    relay: job 933eff549eb947fc968e51d115d900cd finished (ok=True, 1042 chars)
+18:56:13 INFO    relay: job fde1de2aeb5c4bcc83c22eb4c466eb19 queued (4178 chars, 0 files, timeout 90s)
+18:56:13 INFO    relay: job fde1de2aeb5c4bcc83c22eb4c466eb19 picked up by the extension
+18:56:20 INFO    relay: job fde1de2aeb5c4bcc83c22eb4c466eb19 finished (ok=True, 1225 chars)
+18:57:42 INFO    relay: job 65c9205d30b0468988cc1af9e43c73fc queued (4150 chars, 0 files, timeout 90s)
+18:57:42 INFO    relay: job 65c9205d30b0468988cc1af9e43c73fc picked up by the extension
+18:57:47 INFO    relay: job 65c9205d30b0468988cc1af9e43c73fc finished (ok=True, 1086 chars)
+18:59:01 INFO    relay: job 1021ece94fd245bca8c1b21bfed907a8 queued (4149 chars, 0 files, timeout 90s)
+18:59:01 INFO    relay: job 1021ece94fd245bca8c1b21bfed907a8 picked up by the extension
+18:59:07 INFO    relay: job 1021ece94fd245bca8c1b21bfed907a8 finished (ok=True, 1271 chars)
+18:59:08 INFO    relay: job d70f639d31824294a251be94da6e758f queued (4459 chars, 0 files, timeout 90s)
+18:59:08 INFO    relay: job d70f639d31824294a251be94da6e758f picked up by the extension
+18:59:14 INFO    relay: job d70f639d31824294a251be94da6e758f finished (ok=True, 53 chars)
+18:59:36 INFO    relay: job 1a4d657dbe8b4305a0c99f34a2d872f8 queued (4176 chars, 0 files, timeout 90s)
+18:59:36 INFO    relay: job 1a4d657dbe8b4305a0c99f34a2d872f8 picked up by the extension
+18:59:42 INFO    relay: job 1a4d657dbe8b4305a0c99f34a2d872f8 finished (ok=True, 54 chars)
+19:00:12 INFO    relay: job e27a67bcf132461289aa0fd116ca478c queued (4149 chars, 0 files, timeout 90s)
+19:00:12 INFO    relay: job e27a67bcf132461289aa0fd116ca478c picked up by the extension
+19:00:22 INFO    relay: job e27a67bcf132461289aa0fd116ca478c finished (ok=True, 54 chars)
+19:00:27 INFO    relay: job ecfa3cc723ae44f6b8abb63e2e268fce queued (4599 chars, 0 files, timeout 90s)
+19:00:27 INFO    relay: job ecfa3cc723ae44f6b8abb63e2e268fce picked up by the extension
+19:00:31 INFO    relay: job ecfa3cc723ae44f6b8abb63e2e268fce finished (ok=True, 53 chars)
+19:00:48 INFO    relay: job 09bb77854e4c4e76b5460ccea3fab122 queued (4158 chars, 0 files, timeout 90s)
+19:00:48 INFO    relay: job 09bb77854e4c4e76b5460ccea3fab122 picked up by the extension
+19:00:53 INFO    relay: job 09bb77854e4c4e76b5460ccea3fab122 finished (ok=True, 54 chars)
+19:01:23 INFO    relay: job 103a006113fb4bd884e61316fc54ec31 queued (6809 chars, 0 files, timeout 90s)
+19:01:23 INFO    relay: job 103a006113fb4bd884e61316fc54ec31 picked up by the extension
+19:02:44 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+19:03:52 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+19:04:16 INFO    relay: job 606731e423e54a139fcaa0882c5f89ff queued (6472 chars, 0 files, timeout 90s)
+19:04:17 INFO    relay: job 606731e423e54a139fcaa0882c5f89ff picked up by the extension
+19:04:43 WARNING relay: job 606731e423e54a139fcaa0882c5f89ff failed: the Gemini tab did not respond
+19:04:43 INFO    relay: job 606731e423e54a139fcaa0882c5f89ff finished (ok=False, 0 chars)
+19:04:59 INFO    relay: job cde9b73d6bf84e19a4d578099ee0270f queued (4353 chars, 0 files, timeout 90s)
+19:04:59 INFO    relay: job cde9b73d6bf84e19a4d578099ee0270f picked up by the extension
+19:05:07 INFO    relay: job cde9b73d6bf84e19a4d578099ee0270f finished (ok=True, 1112 chars)
+19:06:23 INFO    relay: job db77c664d667494aac9784bebb6b9bfe queued (4353 chars, 0 files, timeout 90s)
+19:06:23 INFO    relay: job db77c664d667494aac9784bebb6b9bfe picked up by the extension
+19:06:27 INFO    relay: job db77c664d667494aac9784bebb6b9bfe finished (ok=True, 53 chars)
+19:06:58 INFO    relay: job 233a64a6164f4db38b8aba6efdf9d45c queued (4449 chars, 0 files, timeout 90s)
+19:06:58 INFO    relay: job 233a64a6164f4db38b8aba6efdf9d45c picked up by the extension
+19:07:03 INFO    relay: job 233a64a6164f4db38b8aba6efdf9d45c finished (ok=True, 53 chars)
+19:07:18 INFO    relay: job 4c7693a41eb94d0b9babb016d9ef074c queued (4599 chars, 0 files, timeout 90s)
+19:07:18 INFO    relay: job 4c7693a41eb94d0b9babb016d9ef074c picked up by the extension
+19:07:24 INFO    relay: job 4c7693a41eb94d0b9babb016d9ef074c finished (ok=True, 53 chars)
+19:07:40 INFO    relay: job 6a1066378c25430987c082a7fa10a94b queued (6976 chars, 0 files, timeout 90s)
+19:07:40 INFO    relay: job 6a1066378c25430987c082a7fa10a94b picked up by the extension
+19:07:45 INFO    relay: job 6a1066378c25430987c082a7fa10a94b finished (ok=True, 53 chars)
+19:08:15 INFO    relay: job 173f6b16a5db4a498a22f68c84a45143 queued (4368 chars, 0 files, timeout 90s)
+19:08:15 INFO    relay: job 173f6b16a5db4a498a22f68c84a45143 picked up by the extension
+19:08:16 INFO    relay: job 844e5db46c9e436197bb24b7b9069084 queued (1675 chars, 0 files, timeout 90s)
+19:08:21 INFO    relay: job 173f6b16a5db4a498a22f68c84a45143 finished (ok=True, 53 chars)
+19:08:23 INFO    relay: job 844e5db46c9e436197bb24b7b9069084 picked up by the extension
+19:08:29 INFO    relay: job 844e5db46c9e436197bb24b7b9069084 finished (ok=True, 408 chars)
+19:09:02 INFO    relay: job 7e5de6206f544e4f9f104159d4381fdf queued (1675 chars, 0 files, timeout 90s)
+19:09:02 INFO    relay: job 7e5de6206f544e4f9f104159d4381fdf picked up by the extension
+19:09:07 INFO    relay: job 7e5de6206f544e4f9f104159d4381fdf finished (ok=True, 408 chars)
+19:09:47 INFO    relay: job 67baafa387ad4c6a87fb0c0057d61914 queued (4330 chars, 0 files, timeout 90s)
+19:09:47 INFO    relay: job 67baafa387ad4c6a87fb0c0057d61914 picked up by the extension
+19:09:52 INFO    relay: job 67baafa387ad4c6a87fb0c0057d61914 finished (ok=True, 53 chars)
+19:09:55 INFO    relay: job eb83122f9a4345ef81ae0711ebbef395 queued (4387 chars, 0 files, timeout 90s)
+19:09:55 INFO    relay: job eb83122f9a4345ef81ae0711ebbef395 picked up by the extension
+19:10:01 INFO    relay: job eb83122f9a4345ef81ae0711ebbef395 finished (ok=True, 901 chars)
+19:11:06 INFO    relay: job f424e330f7874d5583d3f7e034ff183d queued (2228 chars, 0 files, timeout 90s)
+19:11:06 INFO    relay: job f424e330f7874d5583d3f7e034ff183d picked up by the extension
+19:11:12 INFO    relay: job f424e330f7874d5583d3f7e034ff183d finished (ok=True, 570 chars)
+19:11:23 INFO    relay: job fc6103b3299d4bcd8bb401dd8bb38cb6 queued (1677 chars, 0 files, timeout 90s)
+19:11:23 INFO    relay: job fc6103b3299d4bcd8bb401dd8bb38cb6 picked up by the extension
+19:11:28 INFO    relay: job fc6103b3299d4bcd8bb401dd8bb38cb6 finished (ok=True, 53 chars)
+19:11:44 INFO    relay: job fa8cfb99ac5e4247a481c361aa8cf566 queued (4342 chars, 0 files, timeout 90s)
+19:11:44 INFO    relay: job fa8cfb99ac5e4247a481c361aa8cf566 picked up by the extension
+19:11:49 INFO    relay: job fa8cfb99ac5e4247a481c361aa8cf566 finished (ok=True, 53 chars)
+19:12:20 INFO    relay: job bb7e09a1f7c34e1081250b386a5335dd queued (4335 chars, 0 files, timeout 90s)
+19:12:20 INFO    relay: job bb7e09a1f7c34e1081250b386a5335dd picked up by the extension
+19:12:24 INFO    relay: job bb7e09a1f7c34e1081250b386a5335dd finished (ok=True, 53 chars)
+19:12:42 INFO    relay: job b74919057e9b48c581a94a30bb59c27b queued (5022 chars, 0 files, timeout 90s)
+19:12:42 INFO    relay: job b74919057e9b48c581a94a30bb59c27b picked up by the extension
+19:12:47 INFO    relay: job b74919057e9b48c581a94a30bb59c27b finished (ok=True, 476 chars)
+19:13:29 INFO    relay: job 5ae7c2aebb56449cbaf1ec738301ad63 queued (4387 chars, 0 files, timeout 90s)
+19:13:29 INFO    relay: job 5ae7c2aebb56449cbaf1ec738301ad63 picked up by the extension
+19:13:33 INFO    relay: job d3ba7e1941284f8186fbf02d02b3bae2 queued (1675 chars, 0 files, timeout 90s)
+19:13:35 INFO    relay: job 5ae7c2aebb56449cbaf1ec738301ad63 finished (ok=True, 53 chars)
+19:13:36 INFO    relay: job d3ba7e1941284f8186fbf02d02b3bae2 picked up by the extension
+19:13:41 INFO    relay: job d3ba7e1941284f8186fbf02d02b3bae2 finished (ok=True, 476 chars)
+19:14:23 INFO    relay: job f09050c45483450681c80e1b47f18534 queued (4298 chars, 0 files, timeout 90s)
+19:14:23 INFO    relay: job f09050c45483450681c80e1b47f18534 picked up by the extension
+19:14:28 INFO    relay: job f09050c45483450681c80e1b47f18534 finished (ok=True, 53 chars)
+19:14:54 INFO    relay: job 30c9c10a997240949549ba150c099066 queued (1675 chars, 0 files, timeout 90s)
+19:14:54 INFO    relay: job 30c9c10a997240949549ba150c099066 picked up by the extension
+19:15:03 INFO    relay: job 30c9c10a997240949549ba150c099066 finished (ok=True, 476 chars)
+19:15:34 INFO    relay: job b8ba6406760945cfb8293c4bbc70a670 queued (4397 chars, 0 files, timeout 90s)
+19:15:34 INFO    relay: job b8ba6406760945cfb8293c4bbc70a670 picked up by the extension
+19:15:38 INFO    relay: job b8ba6406760945cfb8293c4bbc70a670 finished (ok=True, 513 chars)
+19:16:21 INFO    relay: job 2d90ba2a42064a1a9c2c394343ca0e08 queued (1685 chars, 0 files, timeout 90s)
+19:16:22 INFO    relay: job 2d90ba2a42064a1a9c2c394343ca0e08 picked up by the extension
+19:16:26 INFO    relay: job 2d90ba2a42064a1a9c2c394343ca0e08 finished (ok=True, 513 chars)
+19:16:57 INFO    relay: job 07852f09531848169291b24bd7d953cd queued (1675 chars, 0 files, timeout 90s)
+19:16:57 INFO    relay: job 07852f09531848169291b24bd7d953cd picked up by the extension
+19:17:05 INFO    relay: job 07852f09531848169291b24bd7d953cd finished (ok=True, 513 chars)
+19:17:50 INFO    relay: job 6c07a8ee8b82420c8db172d621686ab8 queued (4297 chars, 0 files, timeout 90s)
+19:17:50 INFO    relay: job 6c07a8ee8b82420c8db172d621686ab8 picked up by the extension
+19:17:54 INFO    relay: job 6c07a8ee8b82420c8db172d621686ab8 finished (ok=True, 53 chars)
+19:18:25 INFO    relay: job 64759734ac4043c38a69ff445a1aecf3 queued (4289 chars, 0 files, timeout 90s)
+19:18:25 INFO    relay: job 64759734ac4043c38a69ff445a1aecf3 picked up by the extension
+19:18:31 INFO    relay: job 64759734ac4043c38a69ff445a1aecf3 finished (ok=True, 53 chars)
+19:19:01 INFO    relay: job d5a3908a040c4074bcee72d41bbca771 queued (6925 chars, 0 files, timeout 90s)
+19:19:01 INFO    relay: job d5a3908a040c4074bcee72d41bbca771 picked up by the extension
+19:19:06 INFO    relay: job d5a3908a040c4074bcee72d41bbca771 finished (ok=True, 596 chars)
+19:32:23 INFO    Control at http://127.0.0.1:2199  (/health /servers /reload /shutdown)
+19:36:13 INFO    relay: job 1e8ab84d3d7c40c9889fd73afb1f4d73 queued (3513 chars, 0 files, timeout 90s)
+19:36:13 INFO    relay: job 1e8ab84d3d7c40c9889fd73afb1f4d73 picked up by the extension
+19:36:18 INFO    relay: job 1e8ab84d3d7c40c9889fd73afb1f4d73 finished (ok=True, 595 chars)

@@ -84,6 +84,7 @@ class FishSpeechEngine(TTSEngineBase):
             env=env,
             stdout=log_file,
             stderr=subprocess.STDOUT,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
 
     async def warm_up(self) -> None:

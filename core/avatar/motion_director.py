@@ -126,6 +126,7 @@ class MotionDirector:
         self._task: asyncio.Task[None] | None = None
         self.last_values: dict[str, float] = {}
         self._expr_override: dict[str, float] = {}
+        self._manual_override: dict[str, float] = {}
         self._idle_gain = 1.0
         self._target_idle_gain = 1.0  # target for smooth transition
         self._body_keys: list = []
@@ -237,9 +238,11 @@ class MotionDirector:
         idle_a = 0.5 * math.sin(2 * math.pi * 0.23 * t) + 0.5 * math.sin(2 * math.pi * 0.11 * t + 1.3)
         idle_b = math.sin(2 * math.pi * 0.17 * t + 0.7)
         idle_c = math.sin(2 * math.pi * 0.09 * t + 2.1)
-        target_gain = 0.0 if now < self._freeze_until else 1.0
-        self._idle_gain += (target_gain - self._idle_gain) * min(1.0, 3.0 / TICK_HZ)
-        body_a, body_b, body_c = idle_a * self._idle_gain, idle_b * self._idle_gain, idle_c * self._idle_gain
+        ig = self._idle_gain
+        idle_a *= ig
+        idle_b *= ig
+        idle_c *= ig
+        body_a, body_b, body_c = idle_a, idle_b, idle_c
         tx = self._text
         smile = max(0.0, min(1.0, tx['smile'] + 0.15 * energy))
         breath = 0.5 + 0.5 * math.sin(2 * math.pi * 0.21 * t)
@@ -270,14 +273,20 @@ class MotionDirector:
 
     def set_expression_override(self, values: dict) -> None:
         self._expr_override = {k: float(v) for k, v in values.items()}
-        if self._expr_override:
-            self._target_idle_gain = 0.0  # pause idle when expression active
-        else:
-            self._target_idle_gain = 1.0  # resume idle when cleared
+        self._target_idle_gain = 0.0 if (self._expr_override or self._manual_override) else 1.0
 
     def clear_expression_override(self) -> None:
         self._expr_override = {}
-        self._target_idle_gain = 1.0  # resume idle
+        self._target_idle_gain = 0.0 if self._manual_override else 1.0
+
+    def set_manual_override(self, values: dict) -> None:
+        """Manual control (Kontrol Ekspresi Avatar). Wins over LLM tag timeline."""
+        self._manual_override = {k: float(v) for k, v in values.items()}
+        self._target_idle_gain = 0.0 if (self._expr_override or self._manual_override) else 1.0
+
+    def clear_manual_override(self) -> None:
+        self._manual_override = {}
+        self._target_idle_gain = 0.0 if self._expr_override else 1.0
 
     def push_body_segments(self, start_ts: float, duration_s: float) -> None:
         """Pecah durasi klausa jadi segmen sekitar 2 detik, tiap segmen dapat pose baru."""
@@ -343,29 +352,32 @@ class MotionDirector:
             open_v, form_v, energy_v, f0_v = self._sample_at(now)
             targets = self._targets(open_v, form_v, energy_v, f0_v, now)
 
-            # Smoothly transition idle gain towards target (pause/resume idle smoothly)
-            if self._idle_gain != self._target_idle_gain:
-                gain_dt = min(1.0, 5.0 * dt)  # transition speed: 5.0 = ~200ms to target
-                if self._target_idle_gain > self._idle_gain:
-                    self._idle_gain = min(self._target_idle_gain, self._idle_gain + gain_dt)
+            # Smoothly transition idle gain: pause idle when LLM freeze or any override is active
+            desired_gain = 0.0 if (now < self._freeze_until or self._target_idle_gain == 0.0) else 1.0
+            if self._idle_gain != desired_gain:
+                gain_dt = min(1.0, 5.0 * dt)  # ~200ms smooth transition
+                if desired_gain > self._idle_gain:
+                    self._idle_gain = min(desired_gain, self._idle_gain + gain_dt)
                 else:
-                    self._idle_gain = max(self._target_idle_gain, self._idle_gain - gain_dt)
+                    self._idle_gain = max(desired_gain, self._idle_gain - gain_dt)
 
-            # Apply idle gain to idle targets (body/breath) when expression override is NOT active
-            # When expression is active, idle gain goes to 0.0, so idle contribution fades out smoothly
-            if self._idle_gain < 1.0:
-                for _k in ("ParamBodyAngleX", "ParamBodyAngleY", "ParamBodyAngleZ", "ParamBreath"):
-                    if _k in targets:
-                        targets[_k] *= self._idle_gain
-
+            override_keys = set(self._expr_override) | set(self._manual_override)
             for _k, _v in self._expr_override.items():
                 if _k == 'ParamMouthOpenY' and self._timeline:
-                    continue
+                    continue  # mouth always automatic while speaking
                 lo_, hi_ = _PARAM_SPECS.get(_k, (1.0, -1e9, 1e9))[1:]
-                # Expression override takes full precedence (no idle bleed)
                 targets[_k] = min(hi_, max(lo_, float(_v)))
+            # Manual control (Kontrol Ekspresi Avatar) applied last and wins over LLM timeline
+            for _k, _v in self._manual_override.items():
+                if _k == 'ParamMouthOpenY' and self._timeline:
+                    continue  # mouth stays automatic while speaking
+                lo_, hi_ = _PARAM_SPECS.get(_k, (1.0, -1e9, 1e9))[1:]
+                targets[_k] = min(hi_, max(lo_, float(_v)))
+
             if now < self._freeze_until:
                 for _k in ("ParamBodyAngleX", "ParamBodyAngleY", "ParamBodyAngleZ"):
+                    if _k in override_keys:
+                        continue  # body expression override still allowed during freeze
                     targets[_k] = self._springs[_k].x
                     self._springs[_k].v = 0.0
             values = {name: spring.step(targets[name], dt) for name, spring in self._springs.items()}

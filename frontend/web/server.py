@@ -619,7 +619,8 @@ def create_web_app(
             _log.error("[WEBCAM] ffmpeg not found in PATH; camera list will be empty")
             return {"ok": True, "cameras": []}
         try:
-            proc = subprocess.run([ff, "-hide_banner", "-list_devices", "true", "-f", "dshow", "-i", "dummy"], capture_output=True, text=True, timeout=15)
+            proc = subprocess.run([ff, "-hide_banner", "-list_devices", "true", "-f", "dshow", "-i", "dummy"], capture_output=True, text=True, timeout=15,
+                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             out = (proc.stderr or "") + (proc.stdout or "")
         except subprocess.TimeoutExpired:
             _log.error("[WEBCAM] ffmpeg camera list timed out after 15s")
@@ -681,7 +682,8 @@ def create_web_app(
             return JSONResponse({"error": "ffmpeg not available"}, status_code=503)
         cmd = [ff, "-hide_banner", "-loglevel", "error", "-f", "dshow", "-rtbufsize", "64M", "-i", "video=VTubeStudioCam", "-vf", "fps=15,scale=640:-1", "-q:v", "6", "-f", "mpjpeg", "-boundary_tag", "frame", "pipe:1"]
         try:
-            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         except Exception as exc:
             _log.error("[VTS-STREAM] Failed to start ffmpeg process: %s", exc, exc_info=True)
             return JSONResponse({"error": str(exc)}, status_code=500)

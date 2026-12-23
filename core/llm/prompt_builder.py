@@ -23,6 +23,20 @@ REKAM_NOTE = (
     "Jika akting sudah selesai, tulis [AKTING:OFF] di luar [[SPEAK]]. "
     "Tidak pakai emoji. Tulis seperti naskah bicara yang rapi, dengan tanda baca untuk jeda dan intonasi."
 )
+PLAN_NOTE = (
+    "[PERINTAH PLAN - WAJIB] Kamu bisa membuat dan mengelola rencana konten sesi lewat baris perintah "
+    "DI LUAR [[SPEAK]] (tidak dibacakan). Tulis tepat satu perintah per baris dengan format persis: "
+    "PLAN|tambah|judul item|catatan ; "
+    "PLAN|ubah|id|judul baru|catatan baru ; "
+    "PLAN|status|id|status ; "
+    "PLAN|urutan|id|posisi ; "
+    "PLAN|hapus|id ; "
+    "PLAN|sql|SELECT ... (hanya SELECT). "
+    "Gunakan id dari bagian [Plan Sesi]; status yang umum: belum, proses, selesai. "
+    "Jika admin meminta rencana/topik/babak jualan, WAJIB buat item-item lewat PLAN|tambah "
+    "(minimal 3 langkah yang runtut), jangan hanya menjelaskan rencana di ucapan. "
+    "Baris PLAN ditulis setelah [[/SPEAK]], di luar blok ucapan, dan tidak akan dibacakan."
+)
 PLANNING_NOTE = REKAM_NOTE
 ACTING_NOTE = REKAM_NOTE
 
@@ -62,6 +76,7 @@ class KVCachePromptBuilder:
                 sections.append(f"[Plan Sesi]\n{plan_text}")
             sections.append(f"[Pesan Admin]\n{task.combined_text}")
             sections.append(ACTING_NOTE if acting else PLANNING_NOTE)
+            sections.append(PLAN_NOTE)
             messages.append({"role": "user", "content": "\n\n".join(sections)})
             return messages
 

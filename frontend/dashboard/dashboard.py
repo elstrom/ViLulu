@@ -135,6 +135,47 @@ class DashboardController:
         except Exception:
             return False
 
+    def _kill_port_listeners(self, port: int) -> list[int]:
+        """Kill any process LISTENING on the given local TCP port (Windows)."""
+        killed: list[int] = []
+        if sys.platform != "win32":
+            return killed
+        try:
+            res = subprocess.run(
+                ["netstat", "-ano", "-p", "TCP"],
+                capture_output=True,
+                text=True,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                timeout=8,
+            )
+        except Exception as exc:
+            _log.error("[SERVER_STOP] Gagal membaca netstat untuk port %d: %s", port, exc)
+            return killed
+        pids: set[str] = set()
+        for line in (res.stdout or "").splitlines():
+            if "LISTENING" not in line:
+                continue
+            parts = line.split()
+            if len(parts) < 5:
+                continue
+            local_addr, pid = parts[1], parts[-1]
+            if local_addr.endswith(f":{port}") and pid.isdigit() and pid != "0":
+                pids.add(pid)
+        for pid in pids:
+            try:
+                subprocess.run(
+                    ["taskkill", "/F", "/T", "/PID", pid],
+                    capture_output=True,
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                    timeout=8,
+                )
+                killed.append(int(pid))
+            except Exception as exc:
+                _log.error("[SERVER_STOP] Gagal menghentikan PID %s (port %d): %s", pid, port, exc)
+        if killed:
+            _log.info("[SERVER_STOP] Proses pada port %d dihentikan (PID: %s)", port, ", ".join(str(p) for p in killed))
+        return killed
+
     def is_tunnel_running(self) -> bool:
         if self.tunnel_process is not None and self.tunnel_process.poll() is None:
             return True
@@ -467,6 +508,12 @@ class DashboardController:
                     )
                 except Exception:
                     pass
+                # Kill by port as well: works even if main.py was started outside Slint (e.g. run_vilulu.bat)
+                for _attempt in range(3):
+                    killed = self._kill_port_listeners(port) + self._kill_port_listeners(8765)
+                    if not killed:
+                        break
+                    time.sleep(0.5)
             self.stop_tunnel()
 
         threading.Thread(target=_stop_worker, daemon=True).start()

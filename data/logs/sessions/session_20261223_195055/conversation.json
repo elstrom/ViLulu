@@ -1,0 +1,320 @@
+{
+  "session_id": "session_20261223_195055",
+  "updated_at": "2026-12-23T20:31:11.474590+07:00",
+  "total_turns": 11,
+  "turns": [
+    {
+      "timestamp": "2026-12-23T19:51:36.363128+07:00",
+      "task_id": "task-000618",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "bikin plan nya jualan yang goku",
+      "lulu_reply": "Siap, kita bikin rencana jualan yang gokil dan tetap nyambung biar penonton nggak cepet kabur! Aku udah susun alurnya di papan rencana dari pembuka sampai penutup, jadi tinggal kita eksekusi pelan-pelan. Kalau produknya udah ada di etalase, boleh kasih tau fokus utamanya biar porsi demo sama promonya makin pas.",
+      "product_ids": [
+        "PRD-001",
+        "PRD-010"
+      ],
+      "latency": {
+        "turn_id": "task-000618",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 4941.75,
+        "ttfa_ms": 6859.53,
+        "total_turn_ms": 25999.76,
+        "durations_ms": {
+          "hybrid_rag_ms": 8.97
+        },
+        "marks": {
+          "ttft": 4941.75,
+          "ttfa": 6859.53,
+          "total_turn": 25999.76
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:52:52.989760+07:00",
+      "task_id": "task-000620",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "maksudnay di planya diubah lagi perbanyak",
+      "lulu_reply": "Oh, paham sekarang, maksudnya isi di papan rencananya yang dirombak dan diperbanyak, bukan cuma naskah bicaranya. Aku udah ubah empat item lama jadi lebih spesifik buat Goku MASTERLISE sama Goku Last One Ver. MASTERLISE, terus aku tambahin lagi babak-babak baru biar alur jualannya makin rapat. Jadi mulai dari hook Tenkaichi Budōkai, bedah pahatan, adu versi reguler versus Last One, sampai urusan rak, bujet, dan penutupan semuanya udah ada pegangannya.",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000620",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 6738.66,
+        "ttfa_ms": 7616.85,
+        "total_turn_ms": 40307.31,
+        "durations_ms": {
+          "hybrid_rag_ms": 6.86
+        },
+        "marks": {
+          "ttft": 6738.66,
+          "ttfa": 7616.85,
+          "total_turn": 40307.31
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:56:52.117845+07:00",
+      "task_id": "task-000621",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "penomeranya yang rapih hanya jual yang Goku, Chi-Chi, sama Tumbler.",
+      "lulu_reply": "Sip, penomorannya udah kurapiin tanpa angka ganda dan fokus jualannya kita kunci di Goku, Chi-Chi, sama Tumbler aja. Di papan rencana, alurnya sekarang jalan dari pembuka Budōkai, bedah Goku reguler sama Last One, masuk ke Chi-Chi, lanjut bahas Tumbler, lalu komparasi dan penutup promo. Kalau nanti mau nambah detail stok atau harga per item, tinggal bilang aja.",
+      "product_ids": [
+        "PRD-002"
+      ],
+      "latency": {
+        "turn_id": "task-000621",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 6356.24,
+        "ttfa_ms": 7511.49,
+        "total_turn_ms": 31127.05,
+        "durations_ms": {
+          "hybrid_rag_ms": 11.22
+        },
+        "marks": {
+          "ttft": 6356.24,
+          "ttfa": 7511.49,
+          "total_turn": 31127.05
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:57:43.550987+07:00",
+      "task_id": "task-000622",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "pernomernya pajnagingin kalimatnya",
+      "lulu_reply": "Siap, sekarang aku panjengin catatan tiap nomor di papan rencana biar kalimatnya lebih tebal, jelas, dan langsung siap dipakai pas live tanpa perlu mikir ulang. Aku juga sekalian urutin lagi alur nomornya biar cerita Goku, Chi-Chi, dan Tumbler mengalir dari pembuka, dua figur utama Goku, Chi-Chi, Tumbler, perbandingan, sampai penutup promo. Kalau nanti mau disesuaikan lagi sama stok aktual atau harga bundling, tinggal kasih komando aja.",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000622",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 5279.77,
+        "ttfa_ms": 7152.88,
+        "total_turn_ms": 36402.6,
+        "durations_ms": {
+          "hybrid_rag_ms": 8.91
+        },
+        "marks": {
+          "ttft": 5279.77,
+          "ttfa": 7152.88,
+          "total_turn": 36402.6
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T19:59:32.309837+07:00",
+      "task_id": "task-000623",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "coba gladi bersih kamu akting sesuai plan",
+      "lulu_reply": "Halo semuanya, selamat datang di arena Tenkaichi Budōkai versi santai bareng Lulu! Wah, yang baru masuk dan cuma ngintip di pojokan, kelihatan banget ya, pura-pura lewat padahal udah ngiler lihat etalase. Coba tebak dulu, di turnamen kali ini siapa yang paling tahan banting di meja pajangan, tim Goku, tim Chi-Chi, atau tim Tumbler yang paling rajin nemenin? Kita mulai bedah dulu ya, Goku MASTERLISE versi reguler dari Ichiban Kuji Dragon Ball EX Fierce Battle Tenkaichi Budōkai ini punya siluet dan lipatan gi yang tegas banget, rasanya kayak baru turun dari ring. Nah, geser ke Goku Last One Ver. MASTERLISE, auranya langsung beda, lebih dramatis dan bikin mata otomatis berhenti di satu titik. Terus jangan lupakan Chi-Chi MASTERLISE dari seri yang sama, ini penyelamat biar rak koleksi nggak isinya cowok berotot semua, ada cerita keluarganya yang hidup. Sambil ngelawak dan ngecek layar, aku juga angkat Tumbler harian kita, karena sekeren apa pun pajangan, tenggorokan tetap butuh minum pas lagi maraton. Banyak yang bilang wajib borong semua, padahal jujur aja, sesuaikan sama ruang rak dan bujet masing-masing, nggak perlu maksa kalau satu item aja udah bikin hati adem. Kalau mau paket hematnya, pantengin flash bundle yang lagi dibuka, cek stoknya sebelum kehabisan, pastiin checkout dan packing amannya, lalu kabari lagi ya kalau mau mampir di sesi berikutnya!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000623",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 5514.5,
+        "ttfa_ms": 6103.64,
+        "total_turn_ms": 91121.17,
+        "durations_ms": {
+          "hybrid_rag_ms": 9.84
+        },
+        "marks": {
+          "ttft": 5514.5,
+          "ttfa": 6103.64,
+          "total_turn": 91121.17
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T20:06:21.158434+07:00",
+      "task_id": "task-000624",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "ubah lagi plannya, sekarang tiap nomor langsung kalimat yang mau di omongin aja",
+      "lulu_reply": "Siap, sekarang isi di papan rencananya aku ubah jadi kalimat siap ucap semua, tanpa catatan arahan lagi. Tinggal baca urut dari nomor satu sampai enam aja pas live atau gladi bersih. Kalau mau ganti gaya bahasa di salah satu nomor, tinggal kasih tau aja.",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000624",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 6303.36,
+        "ttfa_ms": 7421.35,
+        "total_turn_ms": 23876.84,
+        "durations_ms": {
+          "hybrid_rag_ms": 11.1
+        },
+        "marks": {
+          "ttft": 6303.36,
+          "ttfa": 7421.35,
+          "total_turn": 23876.84
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T20:27:38.240230+07:00",
+      "task_id": "task-000625",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "ubah jadi jaualan cici saja",
+      "lulu_reply": "Siap, sekarang seluruh papan rencana udah aku ubah jadi khusus jualan Chi-Chi MASTERLISE saja, dan tetap dalam bentuk kalimat siap ucap. Urutannya jalan dari pembuka sapaan, sorot detail figur Chi-Chi, alasan kenapa dia cocok buat variasi rak koleksi, tanya jawab ringan soal ruang pajang, sampai ajakan cek stok dan checkout. Tinggal dibaca santai dari nomor satu sampai enam pas mulai live.",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000625",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 5312.63,
+        "ttfa_ms": 6609.95,
+        "total_turn_ms": 31124.52,
+        "durations_ms": {
+          "hybrid_rag_ms": 46.85
+        },
+        "marks": {
+          "ttft": 5312.63,
+          "ttfa": 6609.95,
+          "total_turn": 31124.52
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T20:28:05.737065+07:00",
+      "task_id": "task-000626",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "kamu nanti jangan ngomong siap l;agi",
+      "lulu_reply": "Noted, mulai sekarang aku ganti pembukaannya jadi lebih variatif biar nggak terdengar template. Papan rencananya udah aman dan nggak ada perubahan lagi untuk sesi Chi-Chi MASTERLISE ini.",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000626",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 5921.35,
+        "ttfa_ms": 6405.31,
+        "total_turn_ms": 17307.29,
+        "durations_ms": {
+          "hybrid_rag_ms": 10.91
+        },
+        "marks": {
+          "ttft": 5921.35,
+          "ttfa": 6405.31,
+          "total_turn": 17307.29
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T20:29:10.616390+07:00",
+      "task_id": "task-000627",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "akting",
+      "lulu_reply": "Halo semuanya, selamat datang bareng Lulu! Hari ini kita fokus bahas satu bintang spesial di etalase, yaitu Chi-Chi MASTERLISE dari Ichiban Kuji Dragon Ball EX Fierce Battle Tenkaichi Budōkai. Coba lihat dulu siluet dan ekspresi wajahnya, detailnya bikin rak pajangan langsung punya nuansa yang beda dari figur pertarungan biasa. Buat yang raknya udah penuh pose cowok berotot, Chi-Chi ini penyelamat banget biar suasana koleksinya makin hidup dan seimbang. Ukurannya juga pas buat nemenin di meja kerja atau lemari kaca tanpa bikin sudut pajangan kelihatan sumpek. Kalau masih ragu soal ruang rak atau cocok nggaknya sama koleksi lama kamu, langsung tanya aja di chat ya, kita bahas jujur. Nah, kalau udah sreg sama Chi-Chi MASTERLISE ini, langsung cek stoknya sekarang, pastiin checkout dan packing amannya, terus kabari lagi kalau mau mampir di sesi berikutnya!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000627",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 4462.99,
+        "ttfa_ms": 4788.42,
+        "total_turn_ms": 57170.86,
+        "durations_ms": {
+          "hybrid_rag_ms": 7.37
+        },
+        "marks": {
+          "ttft": 4462.99,
+          "ttfa": 4788.42,
+          "total_turn": 57170.86
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T20:30:01.886661+07:00",
+      "task_id": "task-000628",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "akting sedih karena stoknya habis",
+      "lulu_reply": "Yah, jujur aku lemes banget nih ngabarinnya... stok Chi-Chi MASTERLISE kita ternyata udah beneran habis. Padahal tadi udah semangat banget mau pamerin detailnya bareng kalian, eh pas dicek ulang di etalase malah udah kosong duluan. Maaf ya buat yang udah nungguin atau niat checkout dari tadi, aku tahu rasanya nyesek banget pas incaran tiba-tiba sold out. Tapi jangan patah semangat dulu, soalnya stok etalase kita kan diperbarui real-time setiap menit, jadi siapa tahu nanti ada yang batal checkout atau restock dadakan, pantengin terus ya!",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000628",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 6038.58,
+        "ttfa_ms": 6328.58,
+        "total_turn_ms": 39292.37,
+        "durations_ms": {
+          "hybrid_rag_ms": 8.64
+        },
+        "marks": {
+          "ttft": 6038.58,
+          "ttfa": 6328.58,
+          "total_turn": 39292.37
+        },
+        "alert_level": "red"
+      }
+    },
+    {
+      "timestamp": "2026-12-23T20:31:11.474582+07:00",
+      "task_id": "task-000629",
+      "priority": 0,
+      "usernames": [
+        "Lulu"
+      ],
+      "chat_text": "gunakan hanya exp body ekpresi sad jangan yang lain",
+      "lulu_reply": "Oke, mulai sekarang semua kalimat bakal pakai ekspresi sad aja, nggak ada ekspresi lain. Rasanya memang berat sih pas tahu stok Chi-Chi MASTERLISE udah habis, padahal baru aja mau kita bahas bareng. Kalau nanti ada perubahan rencana atau mau coba cek seri kuji lain yang masih ada, kabari aja ya.",
+      "product_ids": [],
+      "latency": {
+        "turn_id": "task-000629",
+        "priority": 0,
+        "source": "admin_whisper",
+        "ttft_ms": 6691.49,
+        "ttfa_ms": 7343.56,
+        "total_turn_ms": 25069.93,
+        "durations_ms": {
+          "hybrid_rag_ms": 10.55
+        },
+        "marks": {
+          "ttft": 6691.49,
+          "ttfa": 7343.56,
+          "total_turn": 25069.93
+        },
+        "alert_level": "red"
+      }
+    }
+  ]
+}
